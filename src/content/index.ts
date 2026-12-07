@@ -1,0 +1,63 @@
+import type { Topic } from './types'
+import { lessons as otherLessons, topics as otherTopics } from './lessons'
+import { tasks as originalTasks } from './tasks'
+import { questions as originalQuestions } from './questions'
+import * as principles from './foundations/principles'
+import * as techniques from './foundations/process-and-design'
+import * as delivery from './foundations/risks-and-delivery'
+import { trainerTasks } from './foundations/trainers'
+import * as testDesign from './test-design'
+import { practiceCases } from './test-design/practice-cases'
+import { interviewCases } from './test-design/interview-cases'
+import { designWorkshops } from './test-design/workshops'
+import { advancedPractice } from './test-design/practice-advanced'
+import { practicalInterview } from './test-design/interview-practical'
+import { decisionInterview } from './test-design/interview-decisions'
+import { practiceChecks } from './test-design/practice-checks'
+import { scenarioPractice } from './test-design/practice-scenarios'
+import { extendedInterview } from './test-design/interview-extension'
+import * as documentation from './documentation'
+import * as architecture from './architecture'
+import * as networking from './networking'
+import * as api from './api'
+
+export type { CourseModule, Lesson, Question, Task, Topic, Track } from './types'
+export { modules, tracks } from './modules'
+export { taskKindLabels } from './tasks'
+
+const foundations = [principles, techniques, delivery]
+const firstModuleLessons = foundations.flatMap((section) => section.lessons)
+const firstModuleTopics = new Map(
+  firstModuleLessons.map(({ topicId: id, topic: title, moduleId }) => [id, { id, title, moduleId }]),
+)
+const testDesignTopics = testDesign.lessons.map(({ topicId: id, topic: title, moduleId }) => ({ id, title, moduleId }))
+export const topics: Topic[] = [...firstModuleTopics.values(), ...testDesignTopics, ...documentation.topics, ...architecture.topics, ...networking.topics, ...api.topics, ...otherTopics]
+export const lessons = [
+  ...firstModuleLessons,
+  ...testDesign.lessons.filter((lesson) => ['td01', 'td02'].includes(lesson.id)),
+  ...otherLessons.filter((lesson) => lesson.id === 'l02'),
+  ...testDesign.lessons.filter((lesson) => !['td01', 'td02'].includes(lesson.id)),
+  ...networking.lessons.filter((lesson) => ['net01', 'net02', 'net03', 'net04', 'net05', 'net06', 'net07', 'net08', 'net09'].includes(lesson.id)),
+  ...otherLessons.filter((lesson) => lesson.id === 'l05'),
+  ...networking.lessons.filter((lesson) => ['net11', 'net12', 'net13', 'net14', 'net15', 'net16', 'net17', 'net18', 'net19', 'net20', 'net21', 'net22', 'net23', 'net24', 'net25'].includes(lesson.id)),
+  ...otherLessons.filter((lesson) => !['l02', 'l05'].includes(lesson.id)),
+  ...documentation.lessons,
+  ...architecture.lessons,
+  ...api.lessons,
+]
+export const tasks = [
+  ...originalTasks,
+  ...foundations.flatMap((section) => section.tasks),
+  ...trainerTasks,
+  ...testDesign.tasks,
+  ...practiceCases,
+  ...designWorkshops,
+  ...advancedPractice,
+  ...practiceChecks,
+  ...scenarioPractice,
+  ...documentation.tasks,
+  ...architecture.tasks,
+  ...networking.tasks,
+  ...api.tasks,
+]
+export const questions = [...originalQuestions, ...foundations.flatMap((section) => section.questions), ...testDesign.questions, ...interviewCases, ...practicalInterview, ...decisionInterview, ...extendedInterview, ...documentation.questions, ...architecture.questions, ...networking.questions, ...api.questions]

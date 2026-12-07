@@ -1,0 +1,21 @@
+import { expect, test } from '@playwright/test'
+
+test('broker models distinguish offset replay from queue redelivery and enforce local transaction boundary', async ({ page }) => {
+  await page.goto('/modules/m04/simulators')
+  await page.getByRole('button', { name: 'Kafka' }).click()
+  await page.getByRole('button', { name: 'Опубликовать событие' }).click()
+  await page.getByRole('button', { name: 'Прочитать следующую запись' }).click()
+  await page.getByRole('button', { name: 'Перезапустить consumer' }).click()
+  await expect(page.getByText(/может прийти повторно/)).toBeVisible()
+  await page.getByRole('button', { name: 'RabbitMQ' }).click()
+  await page.getByRole('button', { name: 'Опубликовать' }).click()
+  await expect(page.getByText(/routed to critical, all/)).toBeVisible()
+  await page.getByRole('button', { name: 'Репликация' }).click()
+  await page.getByRole('button', { name: /записать значение 800/i }).click()
+  await expect(page.getByText('Есть replication lag')).toBeVisible()
+  await page.getByRole('button', { name: 'ACID' }).click()
+  await page.getByRole('button', { name: /списать 200/i }).click()
+  await page.getByRole('button', { name: /зачислить 200/i }).click()
+  await page.getByRole('button', { name: /commit/i }).click()
+  await expect(page.getByText(/committed/)).toBeVisible()
+})

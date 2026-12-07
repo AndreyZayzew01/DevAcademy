@@ -1,0 +1,21 @@
+import { expect, test } from '@playwright/test'
+
+test('Saga compensation, guarded concurrent updates and circuit recovery are deterministic', async ({ page }) => {
+  await page.goto('/modules/m04/simulators')
+  await page.getByRole('button', { name: 'Saga' }).click()
+  for (let i = 0; i < 3; i += 1) await page.getByRole('button', { name: 'Выполнить следующий шаг' }).click()
+  await expect(page.getByText(/требуется компенсация/)).toBeVisible()
+  await page.getByRole('button', { name: 'Сбой компенсации' }).click()
+  await expect(page.getByText(/требуется восстановление/)).toBeVisible()
+  await page.getByRole('button', { name: 'Race condition' }).click()
+  await page.getByLabel('Механизм').selectOption('conditional')
+  for (const id of ['A', 'B', 'A', 'B', 'A', 'B']) await page.getByRole('button', { name: `Выполнить следующий шаг ${id}` }).click()
+  await expect(page.getByRole('status')).toContainText('Финансовый инвариант сохраняется')
+  await page.getByRole('button', { name: 'Circuit Breaker' }).click()
+  for (let i = 0; i < 3; i += 1) await page.getByRole('button', { name: 'Вызов завершился ошибкой' }).click()
+  await page.getByRole('button', { name: 'Продвинуть virtual time' }).click()
+  await page.getByRole('button', { name: 'Продвинуть virtual time' }).click()
+  await expect(page.getByText('half-open', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Успешная probe' }).click()
+  await expect(page.getByText('closed', { exact: true })).toBeVisible()
+})

@@ -1,0 +1,257 @@
+import { ArrowLeft, ChevronRight, CodeXml, MessageSquareText, Mic, Search, Shuffle } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { lessons, modules, questions, tasks, type Question, type Task } from '../content'
+import { useProgress } from '../domain'
+import { Interview } from './Interview'
+import { QuestionWork } from './QuestionWork'
+import { TaskWork } from './TaskWork'
+import { Empty, Favorite, resultNames, taskLabel } from './shared'
+
+type Mode = 'practice' | 'questions'
+const questionStatus: Record<string, string> = {
+  new: 'Не начат',
+  studied: 'Изучен',
+  reviewed: 'Требует практики',
+  mastered: 'Освоен',
+}
+const taskStatus: Record<string, string> = { new: 'Не начато', ...resultNames }
+const lessonModules=new Map(lessons.map(lesson=>[lesson.id,lesson.moduleId]))
+
+function Library({ mode }: { mode: Mode }) {
+  const [params, setParams] = useSearchParams()
+  const data = useProgress((state) => state.data)
+  const practice = mode === 'practice'
+  const items: (Task | Question)[] = practice ? tasks : questions
+  const statusNames = practice ? taskStatus : questionStatus
+  const id = params.get('id')
+  const interview = !practice && params.get('view') === 'interview'
+  const search = params.get('search') ?? ''
+  const level = params.get('level') ?? ''
+  const status = params.get('status') ?? ''
+  const moduleId = params.get('module') ?? ''
+  const selected = items.find((item) => item.id === id)
+  const moduleFor = (item: Task | Question) => lessonModules.get(item.lessonId)
+  const availableModules = new Set(items.map(moduleFor))
+
+  function statusFor(itemId: string) {
+    if (practice) return data.tasks[itemId]?.result ?? 'new'
+    const entry = data.questions[itemId]
+    if (entry?.studied) return 'studied'
+    return !entry?.answer.trim() ? 'new' : entry.level >= 4 ? 'mastered' : 'reviewed'
+  }
+  function urlWith(key: string, value: string) {
+    const next = new URLSearchParams(params)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    return next
+  }
+  function changeFilter(key: string, value: string) {
+    const next=urlWith(key,value);next.delete('visible');setParams(next, { replace: true })
+  }
+  function hrefFor(itemId: string) {
+    const next = urlWith('id', itemId)
+    return { pathname: '/' + mode, search: next.toString() }
+  }
+  const filtered = items.filter(
+    (item) =>
+      item.title.toLocaleLowerCase('ru').includes(search.toLocaleLowerCase('ru').trim()) &&
+      (!level || item.level === level) &&
+      (!moduleId || moduleFor(item) === moduleId) &&
+      (!status || statusFor(item.id) === status),
+  )
+  function random() {
+    const pool = filtered.length > 1 && id ? filtered.filter((item) => item.id !== id) : filtered
+    if (pool.length) setParams(urlWith('id', pool[Math.floor(Math.random() * pool.length)].id))
+  }
+  const title = practice ? 'Практические задачи' : 'База вопросов'
+  const visible=Math.max(50,Math.min(items.length,Number(params.get('visible'))||50))
+  const Icon = practice ? CodeXml : MessageSquareText
+  const selectedLesson = selected ? lessons.find((item) => item.id === selected.lessonId) : null
+  return (
+    <div className="study">
+      <header className="study-page-head">
+        <h1>{title}</h1>
+        <p>
+          {practice
+            ? 'Решайте задачи по учебным модулям, проверяйте ответы и разбирайте решения.'
+            : 'Готовьте ответы на технические вопросы и тренируйтесь в формате собеседования.'}
+        </p>
+      </header>
+      {!practice && (
+        <nav className="study-tabs" aria-label="Режим подготовки">
+          <button
+            type="button"
+            aria-current={!interview ? 'page' : undefined}
+            onClick={() => setParams(urlWith('view', ''))}
+          >
+            <MessageSquareText size={16} />
+            Банк вопросов
+          </button>
+          <button
+            type="button"
+            aria-current={interview ? 'page' : undefined}
+            onClick={() => {
+              const next = urlWith('view', 'interview')
+              next.delete('id')
+              setParams(next)
+            }}
+          >
+            <Mic size={16} />
+            Собеседование
+          </button>
+        </nav>
+      )}
+      {interview ? (
+        <Interview />
+      ) : id ? (
+        <div className="study-stack">
+          <div className="study-toolbar">
+            <Link to={hrefFor('')} className="study-link">
+              <ArrowLeft size={15} />
+              {practice ? 'К списку задач' : 'К списку вопросов'}
+            </Link>
+            {!practice && filtered.length > 1 && (
+              <button type="button" className="study-button" onClick={random}>
+                <Shuffle size={15} />
+                Случайный вопрос
+              </button>
+            )}
+          </div>
+          {selected ? (
+            <>
+              {'prompt' in selected ? (
+                <TaskWork key={id} task={selected} />
+              ) : (
+                <QuestionWork key={id} question={selected} />
+              )}
+              {selectedLesson && (
+                <Link className="study-link" to={'/lessons/' + selectedLesson.id}>
+                  {'Урок «' + selectedLesson.title + '»'}
+                  <ChevronRight size={14} />
+                </Link>
+              )}
+            </>
+          ) : (
+            <Empty title={practice ? 'Задача не найдена' : 'Вопрос не найден'} />
+          )}
+        </div>
+      ) : (
+        <section className="study-card study-library">
+          <div className="study-filters">
+            <div className="study-toolbar">
+              <label className="study-search">
+                <Search size={17} />
+                <input
+                  type="search"
+                  aria-label={practice ? 'Поиск задач' : 'Поиск вопросов'}
+                  placeholder={practice ? 'Найти задачу…' : 'Найти вопрос…'}
+                  value={search}
+                  onChange={(event) => changeFilter('search', event.target.value)}
+                />
+              </label>
+              {!practice && (
+                <button
+                  type="button"
+                  className="study-button"
+                  disabled={!filtered.length}
+                  onClick={random}
+                >
+                  <Shuffle size={15} />
+                  Случайный вопрос
+                </button>
+              )}
+            </div>
+            <div className="study-filter-grid">
+              <label className="study-field">
+                Модуль
+                <select
+                  value={moduleId}
+                  onChange={(event) => changeFilter('module', event.target.value)}
+                >
+                  <option value="">Все модули</option>
+                  {modules
+                    .filter((item) => availableModules.has(item.id))
+                    .map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.title}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <label className="study-field">
+                Сложность
+                <select value={level} onChange={(event) => changeFilter('level', event.target.value)}>
+                  <option value="">Все уровни</option>
+                  {[...new Set(items.map((item) => item.level))].map((item) => (
+                    <option key={item}>{item}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="study-field">
+                Статус
+                <select value={status} onChange={(event) => changeFilter('status', event.target.value)}>
+                  <option value="">Любой статус</option>
+                  {Object.entries(statusNames).map(([key, label]) => (
+                    <option key={key} value={key}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          </div>
+          <div className="study-result-count">
+            <span aria-live="polite">
+              Найдено {practice ? 'задач' : 'вопросов'} — {filtered.length}
+            </span>
+            {Boolean(search || level || status || moduleId) && (
+              <button type="button" onClick={() => setParams({}, { replace: true })}>
+                Сбросить фильтры
+              </button>
+            )}
+          </div>
+          {filtered.length ? (
+            <ul className="study-library-list">
+              {filtered.slice(0,visible).map((item) => {
+                const itemStatus = statusFor(item.id)
+                const module = modules.find((entry) => entry.id === moduleFor(item))
+                return (
+                  <li key={item.id}>
+                    <Link className="study-library-row" to={hrefFor(item.id)}>
+                      <span className="study-bank-icon">
+                        <Icon size={19} aria-hidden="true" />
+                      </span>
+                      <div className="study-row-text">
+                        <strong>{item.title}</strong>
+                        <small>
+                          {module && 'Модуль ' + String(module.number).padStart(2, '0') + ' · '}
+                          {'kind' in item ? taskLabel(item.kind) + ' · ' : ''}
+                          {item.level}
+                        </small>
+                      </div>
+                      <span className={'study-status s-' + itemStatus}>{statusNames[itemStatus]}</span>
+                      <ChevronRight className="study-row-arrow" size={16} />
+                    </Link>
+                    <Favorite id={item.id} name={item.title} />
+                  </li>
+                )
+              })}
+            </ul>
+          ) : (
+            <Empty title="Совпадений нет">
+              <p>Попробуйте изменить запрос или фильтры.</p>
+            </Empty>
+          )}
+          {filtered.length>visible&&<button className="study-button" onClick={()=>setParams(urlWith('visible',String(visible+50)),{replace:true})}>Показать ещё 50 ({visible} из {filtered.length})</button>}
+        </section>
+      )}
+    </div>
+  )
+}
+
+export function PracticePage() {
+  return <Library mode="practice" />
+}
+export function QuestionsPage() {
+  return <Library mode="questions" />
+}

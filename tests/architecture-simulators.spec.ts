@@ -1,0 +1,33 @@
+import { expect, test } from '@playwright/test'
+
+test('сценарии этапа B воспроизводимо показывают latency, балансировку и stale cache', async ({ page }) => {
+  await page.goto('/modules/m04/simulators')
+  await expect(page.getByRole('status')).toContainText('230 мс')
+  await page.getByLabel('Порядок вызовов').selectOption('parallel')
+  await expect(page.getByRole('status')).toContainText('150 мс')
+  await page.getByRole('button', { name: 'Балансировщик' }).click()
+  await page.getByRole('button', { name: 'Отправить учебный запрос' }).click()
+  await expect(page.getByText('Запрос назначен Backend A.')).toBeVisible()
+  await page.getByRole('button', { name: 'Кэш' }).click()
+  await page.getByLabel('Инвалидация при записи').uncheck()
+  await page.getByRole('button', { name: 'Прочитать balance' }).click()
+  await page.getByRole('button', { name: /изменить базу/i }).click()
+  await expect(page.getByText(/Несогласованность: в кэше 1000, в базе 800/)).toBeVisible()
+})
+
+test('модель сравнивает область отказа монолита и отдельных сервисов', async ({ page }) => {
+  await page.goto('/modules/m04/simulators')
+  await page.getByRole('button', { name: 'Монолит и сервисы' }).click()
+  await page.getByLabel('Точка отказа').selectOption('notification')
+  await page.getByLabel('Маршрут').selectOption('catalog-read')
+  await page.getByRole('button', { name: 'Выполнить запрос' }).click()
+  await expect(page.getByRole('status')).toContainText('Запрос завершился отказом')
+  await page.getByLabel('Топология').selectOption('services')
+  await page.getByRole('button', { name: 'Выполнить запрос' }).click()
+  await expect(page.getByRole('status')).toContainText('Запрос прошёл')
+  await expect(page.getByText(/упрощённое сравнение/)).toBeVisible()
+  await page.getByRole('button', { name: 'Сохранить эксперимент' }).click()
+  await expect(page.getByText('Снимок и история текущей модели сохранены в профиле.')).toBeVisible()
+  const experiments = await page.evaluate(() => JSON.parse(localStorage.getItem('devacademy.progress') || '{}').architectureLab.experiments)
+  expect(experiments).toHaveLength(1)
+})

@@ -1,0 +1,89 @@
+import { describe, expect, it } from 'vitest'
+import { acknowledgeRabbit, acknowledgeKafka, advanceRace, advanceSaga, callCircuit, compensateSaga, createCircuitModel, createKafkaModel, createRabbitModel, createRaceModel, createReplicationModel, createSagaState, createTransactionModel, deliverKafka, deliverRabbit, produceKafka, publishRabbit, replicateData, restartKafkaConsumer, tickCircuit, transactionStep, writePrimary } from './architecture-distributed'
+
+describe('учебные модели брокеров и распределённых данных', () => {
+  it('Kafka consumer возобновляет чтение с committed offset после restart', () => {
+    let state = produceKafka(createKafkaModel(), 'TransferCompleted')
+    state = deliverKafka(state)
+    expect(state.delivery?.offset).toBe(0)
+    state = restartKafkaConsumer(state)
+    state = deliverKafka(state)
+    expect(state.delivery?.id).toBe('event-1')
+    state = acknowledgeKafka(state)
+    expect(state.committedOffset).toBe(1)
+    expect(deliverKafka(restartKafkaConsumer(state)).events.at(-1)).toContain('Новых записей')
+  })
+
+  it('RabbitMQ-модель маршрутизирует в каждую подходящую очередь и requeue-ит без ack', () => {
+    let state = publishRabbit(createRabbitModel(), 'payment.failed')
+    expect(state.queues.critical).toHaveLength(1)
+    expect(state.queues.all).toHaveLength(1)
+    state = deliverRabbit(state)
+    const delivered = state.pending?.message
+    state = acknowledgeRabbit(state, false)
+    expect(state.queues.critical[0]).toBe(delivered)
+    expect(state.events.at(-1)).toContain('повторно')
+  })
+
+  it('replica показывает расхождение до применения новой версии', () => {
+    let state = writePrimary(createReplicationModel(), 800)
+    expect(state.replica).toBe(1000)
+    state = replicateData(state)
+    expect(state.replica).toBe(800)
+  })
+
+  it('transaction не коммитит неполный перевод, rollback восстанавливает состояние', () => {
+    let state = transactionStep(createTransactionModel(), 'debit')
+    expect(transactionStep(state, 'commit').status).toBe('debited')
+    state = transactionStep(state, 'fail')
+    expect(state.status).toBe('rolled-back')
+    expect(state.sender).toBe(1000)
+    expect(state.recipient).toBe(400)
+  })
+
+  it('commit фиксирует только полный перевод с сохранением суммы', () => {
+    let state = transactionStep(createTransactionModel(), 'debit')
+    state = transactionStep(state, 'credit')
+    state = transactionStep(state, 'commit')
+    expect(state.status).toBe('committed')
+    expect(state.sender + state.recipient).toBe(1400)
+  })
+
+  it('Saga откатывает завершённые шаги в обратном порядке и показывает ошибку compensation', () => {
+    let state = createSagaState('Списать оплату')
+    state = advanceSaga(state)
+    state = advanceSaga(state)
+    state = advanceSaga(state)
+    expect(state.status).toBe('compensating')
+    state = compensateSaga(state, true)
+    expect(state.status).toBe('compensation-failed')
+    state = compensateSaga(state)
+    state = compensateSaga(state)
+    expect(state.status).toBe('rolled-back')
+    expect(state.compensated).toEqual(['Зарезервировать товар', 'Создать заказ'])
+  })
+
+  it('conditional update предотвращает lost update в заданном расписании двух списаний', () => {
+    let unsafe = createRaceModel('unsafe')
+    unsafe = advanceRace(advanceRace(advanceRace(advanceRace(unsafe, 'A'), 'B'), 'A'), 'B')
+    unsafe = advanceRace(advanceRace(unsafe, 'A'), 'B')
+    expect(unsafe.recordedOutgoing).toBe(1600)
+    expect(unsafe.balance + unsafe.recordedOutgoing).not.toBe(1000)
+    let safe = createRaceModel('conditional')
+    safe = advanceRace(advanceRace(advanceRace(advanceRace(safe, 'A'), 'B'), 'A'), 'B')
+    safe = advanceRace(advanceRace(safe, 'A'), 'B')
+    expect(safe.recordedOutgoing).toBe(800)
+    expect(safe.balance + safe.recordedOutgoing).toBe(1000)
+  })
+
+  it('Circuit Breaker открывается по порогу, допускает probe и закрывается по успеху', () => {
+    let state = createCircuitModel()
+    state = callCircuit(callCircuit(callCircuit(state, false), false), false)
+    expect(state.status).toBe('open')
+    state = tickCircuit(tickCircuit(state))
+    expect(state.status).toBe('half-open')
+    state = callCircuit(state, true)
+    expect(state.status).toBe('closed')
+    expect(state.failures).toBe(0)
+  })
+})

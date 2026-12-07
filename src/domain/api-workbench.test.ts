@@ -1,0 +1,5 @@
+import {expect,it} from 'vitest'
+import {field,runAssertion,contractDiff,generateTasks,exportAssertion} from './api-workbench'
+const e={status:201,headers:{'Content-Type':'application/json'},body:'{"items":[{"id":"a"}],"n":3}',durationMs:20}
+it('assertions distinguish expected/actual and support safe nested access',()=>{expect(field(JSON.parse(e.body),'items.0.id')).toBe('a');expect(()=>field({},'constructor.prototype')).toThrow();expect(runAssertion({kind:'equals',path:'n',expected:'3'},e).passed).toBe(true);expect(runAssertion({kind:'equals',path:'n',expected:'"3"'},e).passed).toBe(false);expect(runAssertion({kind:'header-equals',path:'content-type',expected:'application/json'},e).passed).toBe(true);expect(runAssertion({kind:'json',path:'',expected:''},{...e,body:'bad'}).passed).toBe(false);expect(exportAssertion({kind:'status',path:'',expected:'201'})).toContain('.toBe(201)')})
+it('contract differences and factories are deterministic and bounded',()=>{expect(contractDiff({type:'integer'},{type:'string'}).join()).toContain('integer');expect(generateTasks(2,3)).toEqual(generateTasks(2,3));expect(()=>generateTasks(2,101)).toThrow()})

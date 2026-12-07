@@ -1,0 +1,6 @@
+import {tasks} from '../content/api'
+import type {ExamItem} from '../domain/assessment'
+import {NetworkExam} from './NetworkExam'
+const objective:ExamItem[]=tasks.filter(task=>task.kind==='single').map(task=>({id:`exam-${task.id}`,lessonId:task.lessonId,part:'theory',prompt:task.prompt,options:task.options!,key:task.correct![0],reference:task.solution,criteria:[],followups:[],answer:'',points:null,correct:null}))
+const cases:ExamItem[]=tasks.filter(task=>['api17','api19','api20','api21','api22','api24','api28','api30'].includes(task.lessonId)&&task.kind==='api-test').map(task=>({id:`exam-${task.id}`,lessonId:task.lessonId,part:'automation',prompt:task.prompt,options:[],key:null,reference:task.solution,criteria:[...task.criteria,'Аргументированы ограничения schema/mock/live проверок.','Вывод связан с риском продукта.'],followups:[],answer:'',points:null,correct:null}))
+export function ApiExam(){return <NetworkExam moduleId="m06" examTitle="Экзамен по REST API" examBank={[...objective,...cases]} description="30 объективных вопросов и 8 открытых кейсов: права, идемпотентность, атомарность, гонки, jobs, контракты, автоматизация и банковский проект. Объективные ответы проверяются автоматически; открытые — по рубрике. Попытка сохраняется."/>}
