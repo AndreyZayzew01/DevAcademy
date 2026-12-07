@@ -13,6 +13,7 @@ export function choice(
   level: Level,
   title: string,
   prompt: string,
+  expected: string,
   options: string[],
   right: number[],
   hint: string,
@@ -33,9 +34,7 @@ export function choice(
     hint,
     solution,
     mistakes,
-    expected: multiple
-      ? 'Отметьте все варианты, соответствующие указанным условиям.'
-      : 'Выберите один вариант, который отвечает на поставленный вопрос.',
+    expected,
     criteria: correct.map((option) => 'Верно определено: ' + option),
   }
 }
