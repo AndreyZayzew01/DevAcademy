@@ -23,3 +23,19 @@ test('карта на телефоне доступна через главно�
   await expect(page.getByRole('heading', { name: 'Карта обучения', exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
+
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`верхняя панель остаётся доступной при прокрутке урока (${viewport.width}px)`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await page.goto('/lessons/f01')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+
+    const topbar = page.getByRole('banner')
+    await page.evaluate(() => window.scrollTo(0, 600))
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300)
+    await expect.poll(async () => (await topbar.boundingBox())?.y).toBe(0)
+    await topbar.getByRole('button', { name: 'Включить тёмную тему' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  })
+}
