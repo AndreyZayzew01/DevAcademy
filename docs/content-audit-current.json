@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-08T14:26:38.437Z",
+  "at": "2026-12-08T14:43:18.696Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
     "lessons": 186,
     "tasks": 1133,
     "questions": 1076,
-    "proseWords": 101454,
-    "exampleSections": 29,
+    "proseWords": 102406,
+    "exampleSections": 37,
     "errors": 0,
     "warnings": 13,
-    "reviewItems": 629,
+    "reviewItems": 628,
     "taskLevels": {
       "Introduction": 2,
       "Junior": 421,
@@ -4159,9 +4159,9 @@
       "id": "api19",
       "moduleId": "m06",
       "title": "Идемпотентность",
-      "proseWords": 524,
-      "exampleSections": 0,
-      "codeBlocks": 2,
+      "proseWords": 1476,
+      "exampleSections": 8,
+      "codeBlocks": 3,
       "diagrams": 1,
       "taskCount": 6,
       "objectiveTasks": 1,
@@ -4169,7 +4169,7 @@
       "explicitIndependentTasks": 0,
       "unclassifiedPracticeModes": 6,
       "questionCount": 6,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": true,
@@ -8812,12 +8812,6 @@
       "code": "repeated-paragraph",
       "id": "api18",
       "message": "6 дословных длинных абзацев встречаются в других уроках; повторы могут быть обоснованы контекстом"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "api19",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
     },
     {
       "severity": "review",

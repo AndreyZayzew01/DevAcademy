@@ -18,6 +18,8 @@
 
 ## Модуль REST API (этап 7)
 
+Урок `src/content/api/api19.md` расширяется вручную в этапе 9.1 и исключён из перезаписи `scripts/generate-api-lessons.mjs`. Его компонентный исполняемый эталон — `examples/learning/idempotency.node.ts`; команда `node --test examples/learning/idempotency.node.ts`. Он проверяет настоящий Bank в отдельной in-memory базе, без HTTP и без выполнения пользовательского кода.
+
 `src/content/api` содержит api01–api30 (Markdown), предметные `records.ts` и типизированные tasks/questions. Генератор `node scripts/generate-api-lessons.mjs` воспроизводимо обновляет Markdown из авторских условий. IDs стабильны. Добавлено 180 практик в шести форматах и 180 вопросов; objective задания отделены от открытой самооценки.
 
 Backend находится в `server`, его данные SQLite отделены от профиля браузера. Рабочий контракт — `server/CONTRACT.md`, OpenAPI JSON формируется из `server/openapi.ts`, реальный Ajv исполняется локально на сервере. Не добавляйте HTTP proxy к произвольным URL или выполнение пользовательских выражений.
