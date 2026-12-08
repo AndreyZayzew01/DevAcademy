@@ -63,7 +63,7 @@
 - [x] Многоуровневые hints и attempt provenance: independent/minor-help/major-help/reference-studied/unsolved. Проверить, что открытие reference не даёт independent pass и не переписывает прошлую попытку.
 - [ ] Practice Center: module/topic/skill/difficulty/format/technology/status/errors/hints/date и режимы new/retry/errors/assisted/weak/random/interview/live/cumulative, все из одного каталога.
 - [x] Mistakes Journal: фактическая objective reason либо явно самостоятельная запись, комментарий/категория, связь с повторной попыткой.
-- [ ] Review Center: existing schedule + last attempts/errors/hints/confidence, прозрачная учебная эвристика, не прогноз забывания.
+- [x] Review Center: existing schedule + last attempts/errors/hints/confidence, прозрачная учебная эвристика, не прогноз забывания.
 - [ ] Cumulative/Live Coding: prerequisites, no-hints mode, optional timer, drafts/reset/copy/export/alternatives; только безопасные объективные checks, без исполнения неизвестного кода.
 - [x] Для новых profile fields добавить отдельную схему и миграции V1–V8 с roundtrip старых ответов/заметок/workspaces. Исключить устаревшие async whole-workspace saves.
 - [ ] UI: только наполненные вкладки, TOC/search/bookmarks/reading position, сопоставление ответа и solution после попытки, next task и attempts.

@@ -25,6 +25,7 @@ export function TaskWork({ task }: { task: Task }) {
   const [newAttempt,setNewAttempt]=useState(()=>!!task.learning&&!!active&&!active.closed&&active.id!==attempts?.[0]?.sessionId)
   const [showSolution, setShowSolution] = useState(false)
   const [checked, setChecked] = useState<string[]>([])
+  const [confidence,setConfidence]=useState<number|undefined>(undefined)
   const id = useId()
   const objective = task.kind === 'single' || task.kind === 'multiple' || task.kind === 'classification'
   const current =
@@ -37,13 +38,14 @@ export function TaskWork({ task }: { task: Task }) {
   const scored = !objective && !!task.expected
   const noHints=!!active?.noHints
   function save(id:string,value:string[],result:TaskResult) {
-    if(task.learning)learningSave(id,task.lessonId,value,result,result==='self-checked'?'Самооценка по критериям; код не запускался':result==='saved'?'Ответ сохранён; выполнение не подтверждено':'Сверка с формальным ключом')
+    if(task.learning)learningSave(id,task.lessonId,value,result,result==='self-checked'?'Самооценка по критериям; код не запускался':result==='saved'?'Ответ сохранён; выполнение не подтверждено':'Сверка с формальным ключом',confidence)
     else legacySave(id,value,result)
     setNewAttempt(false)
   }
   function restart(withoutHints:boolean) {
     begin(task.id,withoutHints)
     setNewAttempt(true);setShowSolution(false);setOpenHints([]);setChecked([])
+    setConfidence(undefined)
   }
 
   function edit(next: string[]) {
@@ -159,6 +161,7 @@ export function TaskWork({ task }: { task: Task }) {
         </details>
       )}
       <div className="study-actions">
+        {task.learning&&<label className="study-field">Уверенность перед сохранением (самооценка)<select value={confidence??''} onChange={event=>setConfidence(event.target.value===''?undefined:Number(event.target.value))}><option value="">Не указывать</option>{[0,1,2,3,4,5].map(value=><option key={value} value={value}>{value}/5</option>)}</select></label>}
         <button
           type="button"
           className="study-button study-primary"

@@ -11,3 +11,9 @@ it('rejects empty learning help and broken prerequisite/checkpoint references',(
  const result=auditContent({modules:[{id:'m01',title:'Модуль'}],topics:[{id:'topic',moduleId:'m01',title:'Тема'}],lessons:[{...lesson,learning:{...boundaryLearning,checkpointTaskIds:['missing']}}],tasks:[extended],questions:[]})
  expect(result.issues.map(issue=>issue.code)).toEqual(expect.arrayContaining(['invalid-learning-metadata','broken-learning-reference','broken-checkpoint-reference']))
 })
+it('reports recorded subject review separately from automated structural observations',()=>{
+ const reviewed={...lesson,learning:{...boundaryLearning,review:{status:'reviewed' as const,at:'2026-12-08T04:05:12.000Z',notes:'Предметная проверка зафиксирована'}}}
+ const row=auditContent({modules:[{id:'m01',title:'Модуль'}],topics:[{id:'topic',moduleId:'m01',title:'Тема'}],lessons:[reviewed],tasks:[task],questions:[]}).lessons[0]
+ expect(row).toMatchObject({declaredReviewStatus:'reviewed',declaredReviewAt:'2026-12-08T04:05:12.000Z',technicalReview:'not-performed-by-auditor'})
+ expect(row.reviewStatus).toBe('manual-review-required')
+})

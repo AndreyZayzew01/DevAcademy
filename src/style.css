@@ -1110,6 +1110,23 @@ h1,
   padding: 4px;
   border-radius: 5px;
 }
+.task-review-panel > p {
+  margin: 12px 0;
+}
+.task-review-panel > label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.task-review-panel select {
+  max-width: 100%;
+  padding: 8px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
 .rank-group h3 {
   font-weight: 700;
   font-size: 13px;

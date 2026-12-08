@@ -143,3 +143,11 @@ lesson('topic-partitions', {
 V9 добавляет learningProgress, сохраняя V1–V8 через прежние валидаторы. Новая история хранит objective/self-assessment/draft, уровни помощи, просмотр эталона и неизменяемый snapshot ответа. Старым результатам provenance не назначается. ID команды создавайте до change reducer: адаптер повторно применяет reducer под write lock. Журнал ошибок ссылается на стабильный ID попытки.
 
 Лёгкий catalog-summary.json формируется командой npm run catalog:summary перед dev/build. Это производные метаданные из typed catalog, без Markdown/solutions/correct answers. Домашние страницы используют catalog-summary.ts, учебные — полный каталог. Staleness test сравнивает IDs и поля; не исправляйте generated summary вручную. Учебный каталог пока загружается целиком при входе в study, дальнейшее разделение по модулям остаётся задачей. expanded Markdown загружается через закрытый import.meta.glob manifest.
+
+### Учебные сценарии CORS и повторение задач
+
+net17 расширяется файлами expanded/m05/net17; старые net17-task-* и net17-question-* остаются. Новые задачи/questions имеют net17-v2-*. Chromium reference — tests/cors-protocol.spec.ts с двумя синтетическими loopback origins; запуск не доказывает конфигурацию production gateway.
+
+TaskReview использует только последнюю learningProgress.attempts запись; confidence — опциональная собственная оценка0–5, не выводится из результата. Интервалы/причины показаны на /review. Legacy task records не получают придуманный provenance. Reading map в V9 сохраняет section/scrollTop через adapter, не изменяя lesson flags/history прохождения. Autosave начинается после фактической прокрутки; возврат к месту явный, начальная позиция0 не затирает старую.
+
+Подготовленные интервью находятся в interview-scenarios.ts: конечный граф canonical Question IDs без семантической оценки. Ветка выбирается пользователем. История использует существующую модель interviews и текстовую отметку о подготовленном сценарии; до финального сохранения ответы интервью живут в текущей странице. Не обещайте восстановление незавершённого интервью после reload.

@@ -1,42 +1,42 @@
 {
-  "at": "2026-12-08T03:29:23.622Z",
+  "at": "2026-12-08T04:10:19.115Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
     "lessons": 186,
-    "tasks": 1093,
-    "questions": 1052,
-    "proseWords": 95023,
-    "exampleSections": 13,
+    "tasks": 1113,
+    "questions": 1064,
+    "proseWords": 98161,
+    "exampleSections": 21,
     "errors": 0,
     "warnings": 13,
-    "reviewItems": 635,
+    "reviewItems": 632,
     "taskLevels": {
-      "Introduction": 1,
-      "Junior": 414,
-      "Junior+": 7,
-      "Middle": 528,
-      "Middle+": 134,
+      "Introduction": 2,
+      "Junior": 419,
+      "Junior+": 12,
+      "Middle": 534,
+      "Middle+": 137,
       "Базовый": 4,
       "Продвинутый": 1,
       "Средний": 4
     },
     "taskFormats": {
       "api-test": 87,
-      "bug-report": 53,
+      "bug-report": 54,
       "checklist": 24,
       "classification": 22,
-      "code": 1,
-      "code-analysis": 36,
+      "code": 2,
+      "code-analysis": 37,
       "contract": 56,
-      "debug": 56,
-      "http": 4,
-      "multiple": 23,
-      "playwright": 2,
-      "single": 187,
-      "strategy": 221,
-      "test-cases": 133,
-      "theory": 183,
+      "debug": 57,
+      "http": 5,
+      "multiple": 24,
+      "playwright": 3,
+      "single": 193,
+      "strategy": 225,
+      "test-cases": 134,
+      "theory": 185,
       "unit-test": 5
     },
     "qualityAssessment": "not-automated; subject review required"
@@ -73,7 +73,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f02",
@@ -107,7 +109,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f03",
@@ -141,7 +145,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f04",
@@ -174,7 +180,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f05",
@@ -208,7 +216,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f06",
@@ -241,7 +251,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f07",
@@ -275,7 +287,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f08",
@@ -311,7 +325,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "l01",
@@ -346,7 +362,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f10",
@@ -380,7 +398,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f11",
@@ -414,7 +434,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f12",
@@ -448,7 +470,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f13",
@@ -482,7 +506,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f14",
@@ -516,7 +542,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f15",
@@ -549,7 +577,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f16",
@@ -581,7 +611,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f17",
@@ -614,7 +646,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "f18",
@@ -647,7 +681,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td01",
@@ -677,7 +713,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td02",
@@ -709,7 +747,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "l02",
@@ -755,7 +795,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-08T04:05:12.000Z",
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td04",
@@ -786,7 +828,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td05",
@@ -817,7 +861,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td06",
@@ -847,7 +893,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td07",
@@ -877,7 +925,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td08",
@@ -907,7 +957,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td09",
@@ -937,7 +989,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td10",
@@ -967,7 +1021,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td11",
@@ -997,7 +1053,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td12",
@@ -1028,7 +1086,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td13",
@@ -1060,7 +1120,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td14",
@@ -1091,7 +1153,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td15",
@@ -1124,7 +1188,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net01",
@@ -1153,7 +1219,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net02",
@@ -1182,7 +1250,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net03",
@@ -1211,7 +1281,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net04",
@@ -1240,7 +1312,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net05",
@@ -1269,7 +1343,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net06",
@@ -1298,7 +1374,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net07",
@@ -1327,7 +1405,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net08",
@@ -1356,7 +1436,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net09",
@@ -1385,7 +1467,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "l05",
@@ -1420,7 +1504,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net11",
@@ -1449,7 +1535,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net12",
@@ -1478,7 +1566,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net13",
@@ -1507,7 +1597,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net14",
@@ -1536,7 +1628,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net15",
@@ -1565,7 +1659,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net16",
@@ -1594,36 +1690,53 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net17",
       "moduleId": "m05",
       "title": "CORS и Same-Origin Policy",
-      "proseWords": 270,
-      "exampleSections": 0,
-      "codeBlocks": 0,
+      "proseWords": 3408,
+      "exampleSections": 8,
+      "codeBlocks": 2,
       "diagrams": 1,
-      "taskCount": 5,
-      "objectiveTasks": 0,
-      "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "taskCount": 25,
+      "objectiveTasks": 7,
+      "codeWritingTasks": 2,
+      "explicitIndependentTasks": 7,
       "unclassifiedPracticeModes": 5,
-      "questionCount": 5,
-      "sourceCount": 5,
-      "hasAdvancedSection": false,
+      "questionCount": 17,
+      "sourceCount": 16,
+      "hasAdvancedSection": true,
       "hasTopicCheck": false,
-      "hasSummary": false,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 3,
-        "Middle": 2
+        "Introduction": 1,
+        "Junior": 8,
+        "Junior+": 5,
+        "Middle": 8,
+        "Middle+": 3
       },
       "taskFormats": {
-        "theory": 5
+        "bug-report": 1,
+        "code": 1,
+        "code-analysis": 1,
+        "debug": 1,
+        "http": 1,
+        "multiple": 1,
+        "playwright": 1,
+        "single": 6,
+        "strategy": 4,
+        "test-cases": 1,
+        "theory": 7
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-08T04:05:12.000Z",
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net18",
@@ -1652,7 +1765,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net19",
@@ -1681,7 +1796,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net20",
@@ -1710,7 +1827,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net21",
@@ -1739,7 +1858,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net22",
@@ -1768,7 +1889,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net23",
@@ -1797,7 +1920,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net24",
@@ -1826,7 +1951,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "net25",
@@ -1855,7 +1982,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "l15",
@@ -1886,7 +2015,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc01",
@@ -1921,7 +2052,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc02",
@@ -1956,7 +2089,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc03",
@@ -1991,7 +2126,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc04",
@@ -2026,7 +2163,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc05",
@@ -2061,7 +2200,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc06",
@@ -2096,7 +2237,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc07",
@@ -2131,7 +2274,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc08",
@@ -2166,7 +2311,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc09",
@@ -2201,7 +2348,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc10",
@@ -2236,7 +2385,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc11",
@@ -2271,7 +2422,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc12",
@@ -2306,7 +2459,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc13",
@@ -2341,7 +2496,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc14",
@@ -2376,7 +2533,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc15",
@@ -2411,7 +2570,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc16",
@@ -2446,7 +2607,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc17",
@@ -2481,7 +2644,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "doc18",
@@ -2516,7 +2681,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch01",
@@ -2548,7 +2715,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch02",
@@ -2580,7 +2749,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch03",
@@ -2612,7 +2783,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch04",
@@ -2644,7 +2817,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch05",
@@ -2676,7 +2851,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch06",
@@ -2708,7 +2885,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch07",
@@ -2740,7 +2919,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch08",
@@ -2772,7 +2953,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch09",
@@ -2804,7 +2987,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch10",
@@ -2836,7 +3021,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch11",
@@ -2868,7 +3055,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch12",
@@ -2900,7 +3089,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch13",
@@ -2932,7 +3123,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch14",
@@ -2964,7 +3157,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch15",
@@ -2996,7 +3191,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch16",
@@ -3028,7 +3225,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch17",
@@ -3060,7 +3259,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch18",
@@ -3092,7 +3293,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch19",
@@ -3124,7 +3327,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch20",
@@ -3156,7 +3361,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch21",
@@ -3188,7 +3395,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch22",
@@ -3220,7 +3429,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch23",
@@ -3252,7 +3463,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch24",
@@ -3284,7 +3497,9 @@
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api01",
@@ -3318,7 +3533,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api02",
@@ -3352,7 +3569,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api03",
@@ -3386,7 +3605,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api04",
@@ -3420,7 +3641,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api05",
@@ -3454,7 +3677,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api06",
@@ -3488,7 +3713,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api07",
@@ -3522,7 +3749,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api08",
@@ -3556,7 +3785,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api09",
@@ -3590,7 +3821,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api10",
@@ -3624,7 +3857,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api11",
@@ -3658,7 +3893,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api12",
@@ -3692,7 +3929,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api13",
@@ -3726,7 +3965,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api14",
@@ -3760,7 +4001,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api15",
@@ -3794,7 +4037,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api16",
@@ -3828,7 +4073,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api17",
@@ -3862,7 +4109,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api18",
@@ -3896,7 +4145,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api19",
@@ -3930,7 +4181,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api20",
@@ -3964,7 +4217,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api21",
@@ -3998,7 +4253,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api22",
@@ -4032,7 +4289,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api23",
@@ -4066,7 +4325,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api24",
@@ -4100,7 +4361,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api25",
@@ -4134,7 +4397,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api26",
@@ -4168,7 +4433,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api27",
@@ -4202,7 +4469,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api28",
@@ -4236,7 +4505,9 @@
       },
       "repeatedParagraphs": 5,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api29",
@@ -4270,7 +4541,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "api30",
@@ -4304,7 +4577,9 @@
       },
       "repeatedParagraphs": 6,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas01",
@@ -4338,7 +4613,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas02",
@@ -4372,7 +4649,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas03",
@@ -4406,7 +4685,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas04",
@@ -4440,7 +4721,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas05",
@@ -4474,7 +4757,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas06",
@@ -4508,7 +4793,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas07",
@@ -4542,7 +4829,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas08",
@@ -4576,7 +4865,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas09",
@@ -4610,7 +4901,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas10",
@@ -4644,7 +4937,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas11",
@@ -4678,7 +4973,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas12",
@@ -4712,7 +5009,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas13",
@@ -4746,7 +5045,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas14",
@@ -4780,7 +5081,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas15",
@@ -4814,7 +5117,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas16",
@@ -4848,7 +5153,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas17",
@@ -4882,7 +5189,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas18",
@@ -4916,7 +5225,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas19",
@@ -4950,7 +5261,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas20",
@@ -4984,7 +5297,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas21",
@@ -5018,7 +5333,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas22",
@@ -5052,7 +5369,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas23",
@@ -5086,7 +5405,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas24",
@@ -5120,7 +5441,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "oas25",
@@ -5154,7 +5477,9 @@
       },
       "repeatedParagraphs": 8,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm01",
@@ -5188,7 +5513,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm02",
@@ -5222,7 +5549,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm03",
@@ -5256,7 +5585,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm04",
@@ -5290,7 +5621,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm05",
@@ -5324,7 +5657,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm06",
@@ -5358,7 +5693,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm07",
@@ -5392,7 +5729,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm08",
@@ -5426,7 +5765,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm09",
@@ -5460,7 +5801,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm10",
@@ -5494,7 +5837,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm11",
@@ -5528,7 +5873,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm12",
@@ -5562,7 +5909,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm13",
@@ -5596,7 +5945,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm14",
@@ -5630,7 +5981,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm15",
@@ -5664,7 +6017,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm16",
@@ -5698,7 +6053,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm17",
@@ -5732,7 +6089,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm18",
@@ -5766,7 +6125,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm19",
@@ -5800,7 +6161,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm20",
@@ -5834,7 +6197,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm21",
@@ -5868,7 +6233,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm22",
@@ -5902,7 +6269,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm23",
@@ -5936,7 +6305,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm24",
@@ -5970,7 +6341,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm25",
@@ -6004,7 +6377,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm26",
@@ -6038,7 +6413,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm27",
@@ -6072,7 +6449,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm28",
@@ -6106,7 +6485,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm29",
@@ -6140,7 +6521,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "pm30",
@@ -6174,7 +6557,9 @@
       },
       "repeatedParagraphs": 7,
       "reviewStatus": "manual-review-required",
-      "technicalReview": "not-performed"
+      "declaredReviewStatus": "unrecorded",
+      "declaredReviewAt": null,
+      "technicalReview": "not-performed-by-auditor"
     }
   ],
   "issues": [
@@ -7046,24 +7431,6 @@
       "severity": "review",
       "code": "interview-below-guideline",
       "id": "net16",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "net17",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "net17",
-      "message": "5 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "net17",
       "message": "5 вопросов; проверить применимость ориентира 10–15"
     },
     {

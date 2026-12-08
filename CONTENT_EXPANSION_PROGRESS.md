@@ -106,3 +106,57 @@ Read-only reviewer по requesting-code-review обнаружил два P2: п�
 Реальный экспорт .txt проверен Playwright чтением скачанного файла; текст точно совпал, код globalThis.__draftExecuted не выполнился. Подтверждённый reset после reload оставляет сохранённые ответы/историю. Русские подписи навыков добавлены, machine skill IDs в данных/URL сохранены.
 
 Этот checkpoint завершает общий блок попыток/помощи/журнала/фильтров и отделение главной от полного каталога. Вся цель9.1 не закрыта: очередь C (пять оставшихся pilots и полный педагогический review BVA), D (все восемь модулей), оставшаяся E (Review Center/reading/branching/per-module loading) и итоговая F остаются открытыми. Следующий старт: net17 CORS, с существующим ID и проверенными первоисточниками WHATWG Fetch; затем очередь по плану. Начальное обсуждение пользовательского navigation bug по просьбе пользователя не продолжалось.
+
+## C2 CORS: авторские материалы и фактический браузерный эталон
+
+Продолжение после публикации checkpoint466f2f5. Старые ID/данные не удалялись. Урок net17 получил4 lazy Markdown sections,8 предметных worked examples,20 новых задач и12 вопросов с basic/Middle/advanced раскрытием. Вместе с прежними5 задачами/5 вопросами это25/17; дубликат урока не создавался. Задания охватывают6 режимов: guided/independent/advanced/live-coding/cumulative/checkpoint;20 новых ID net17-v2-*, старые net17-task-* сохранены. Новый cumulative case явно требует api19; свободный код остаётся текстом и не исполняется формой.
+
+Добавлен доверенный examples/learning/cors-server.ts: два loopback origin, синтетический счётчик, без proxy/реальных credentials/произвольного исполнения. tests/cors-protocol.spec.ts сначала упал на отсутствующем сервере, после реализации4/4 Chromium checks прошли: public/opaque no-cors, POST effect со скрытым ответом, rejected preflight vs rejected actual, include+wildcard без cookies, credentialless preflight и explicit response exposure. Это фактический локальный browser run, не проверка production gateway.
+
+Новый content test red→green2/2: schema/20 задач/12 вопросов/6 режимов/4 hints/check membership/4 sections/8 cases. Audit exit0:186 уроков,1113 задач,1064 вопроса,98161 prose words,21 распознанный example heading,0 structural errors;13 source warnings и632 manual items остаются. Техническое/педагогическое review CORS pending; вызван независимый read-only reviewer. UI E2E/общая регрессия и build следующими, не считаются уже пройденными.
+
+## E: Review Center, уверенность и позиция чтения
+
+Новый task-review.ts вычисляет рекомендации из последней новой попытки: результат, зарегистрированная помощь/эталон, явно введённая confidence0–5 и уровень. Интервалы0/1/3/7 дней — собственная прозрачная учебная эвристика, не prediction забывания. Черновик не считается выполнением; старым task records расписание/помощь не выдумывается. Два domain tests red→green. /review сохраняет прежнее расписание уроков и добавляет очередь задач, причины, даты, ошибки/assisted/all фильтры и переход к повтору/теории. Страница использует lightweight catalog-summary, не возвращает все lectures на home.
+
+TaskWork позволяет опционально указать уверенность до сохранения; значение не выводится из правильности, не копируется из старого ответа и сбрасывается при новой попытке. Передаётся существующим adapter в V9 optional field. Persistence test red→green. UI browser test подтвердил low-confidence due на следующие сутки, сохранность correct result и confidence после reload.
+
+ReadingPosition использует уже существующую V9 reading map, без новой миграции. Позиция сохраняется через adapter после500ms остановки прокрутки; можно явно сохранить0 и явно продолжить или открыть сохранённый раздел. Initial top не затирает прежнюю позицию. Открытие/прокрутка не выставляет flags и не пишет прохождение в history; domain test roundtrip/неизменнаяhistory прошёл. Loader/UI tests вместе7/7. Browser reading-resume проверяется отдельно.
+
+CORS UI tests обнаружили общий дефект TopicCheckpoint: begin в NetworkExam заменял весь query и терял tab=checkpoint. Теперь сохраняет остальные параметры; test сначала упал на URL, после исправления checkpoint draft/hidden reference/submit прошёл. Данное исправление действует также для BVA и не пересчитывает существующие exam snapshots.
+
+Независимый CORS review нашёл один P2 — неявные денежные единицы cumulative case. Исправлены копейки amount10000, балансы100000→90000 и50000→60000; явно названа отдельная подготовленная синтетическая фикстура, а не стандартные seed данные. Других технических ошибок reviewer не нашёл; его повторный browser reference4/4 прошёл. Review новых common механизмов запрошен; общие тесты/build ещё впереди.
+
+## E: подготовленные ветвления интервью
+
+Создан типизированный DAG cors-diagnosis-v1 с canonical Question IDs из уже опубликованного каталога. Ученик явно выбирает основу/preflight, практику/error handling или автоматизацию; затем доступно углубление либо разбор. Маршрут не выбирается по ключевым словам ответа и не объявлен LLM-оценкой. Общий random interview сохранён. В history используются прежние interview entries/IDs и самооценка; первая запись включает текстовую отметку о подготовленном сценарии, новой схемы/миграции не требуется.
+
+Content test сначала упал на отсутствующем графе, после реализации проверил finite paths, module/question refs и завершение без циклов. Вместе с прежним Study7/7. Новый browser test подтвердил выбранную ветвь sent-read→http-errors, скрытие reference до разбора, две самооценки и canonical IDs в истории. Первая E2E попытка имела слишком строгий exact label для общего RatingSelect (label включает option text); selector приведён к используемому в прежних тестах, повтор прошёл. Содержание ответов не оценивалось автоматически.
+
+Отдельное review common механизмов не обнаружило дефектов; reviewer выполнил14/14 domain/Study checks. Browser reading resume также прошёл: после ухода и возврата восстановлены700px, theory/examples flags остались false. UI5 сценариев проверялись целевыми прогонами; полный suite после последних изменений выполняется отдельно.
+
+## C2 закрыт: проверенная образцовая тема CORS
+
+net17 review.status=reviewed (8 декабря): независимое предметное review всех новых материалов выполнено, замечание денежных единиц исправлено; подтверждены8 разных примеров,20 новых задач/6 режимов,12 вопросов с уровнями раскрытия, явные constraints/oracles/alternatives/criteria и источники. Собственные25 задач/17 вопросов темы с прежними материалами соответствуют выбранному фундаментальному масштабу без массовых перестановок чисел. Проверено5 учебных browser сценариев и4 протокольных Chromium сценария. Ограничения: реальный remote gateway и Firefox/WebKit не проверялись, старые5 задач сохраняют прежний формат, полное расширение остальных тем не выводится из статуса C2.
+
+Общая свежая проверка перед checkpoint:205/205 unit (65 files),31/31 content (15 files), build exit0. Audit:186/1113/1064,0 errors,13 warnings,632 ручных пункта. Все baseline files сохранены отдельно. Полный E2E71 сценарий выполняется, успешность всего прогона пока не заявлена.
+
+## Проверки C2/E: полный браузерный прогон
+
+npm run test:e2e -- --workers=2 завершился71/71 passed. Включает прежние API/Architecture/QA/Postman/networking/exam и новые5 CORS-learning +4 реальных Chromium CORS проверки. Проверены375px/light/dark, старые notes/answers, checkpoint tab/snapshot/скрытый reference, confidence/review, reading resume без flags и user-selected interview branch с canonical IDs.
+
+Отчёт аудитора до этого ошибочно имел единый technicalReview=not-performed независимо от зафиксированной проверки автора. Теперь declaredReviewStatus/At показываются отдельно, а technicalReview явно означает not-performed-by-auditor. Автоматическая структурная проверка по-прежнему не объявляет качество доказанным. Новая регрессия red→green, audit tests4/4. Baseline не меняется. После этого добавления выполняется финальный общий unit/build.
+
+Очередь после этого checkpoint: C3 arch14 Kafka/RabbitMQ, C4 api19 idempotency, C5 oas12 JSON Schema, C6 pm09 Postman scopes; затем последовательное расширение m01–m08. C1 педагогический review остаётся pending. Общие Review Center/reading/prepared branching работают, но ещё нужны дополнительные authored interview scenarios по будущим расширенным модулям, оставшиеся режимы Practice и разделение полного учебного каталога по модулям. Вся цель9.1 не завершена; публикация checkpoint не означает завершение D/F.
+
+## C1 закрыт после педагогической доработки
+
+Для20 новых BVA задач вместо одной общей рубрики добавлены20 предметных наборов критериев (JSON types, финансовые дельты, строгие края, singleton, Unicode, pagination, concurrency, mutants, validator и код тестов). Формальные expected, условия, IDs и прошлые результаты не менялись. Два общих критерия остались только для альтернатив/честного источника результата. Полнота рубрик проверяется при создании каталога; content suite32/32 прошёл. Технические замечания предыдущего review уже исправлены; вместе с проверкой8 разборов/5 режимов/4 hints это закрывает педагогический остаток C1. review.status=reviewed. Старые exam snapshots/самооценки не пересчитывались.
+
+Итого закрыты C1 BVA и C2 CORS, общие Review Center/reading/prepared branching реализованы. Следующий незавершённый pilot — C3 Kafka/RabbitMQ. Исторические записи выше о pending C1 относятся к состоянию до данной доработки. Полный scope m01–m08 не закрыт.
+
+## Финальный проверенный checkpoint C1/C2/E
+
+Фактические результаты:206/206 unit (65 files);32/32 validate:content (15 files);71/71 full UI E2E; дополнительная проверка после предметных BVA rubrics4/4; audit:content exit0; финальные TypeScript/Vite build exit0; git diff --check exit0. Сборка сохраняет предупреждения Zod PURE и крупных учебных chunks — не объявлены устранёнными. Две лекционные темы имеют recorded subject review; структурный аудитор лишь отображает декларацию и не вычисляет качество.
+
+Проверенный checkpoint готовится к публикации в ранее указанный GitHub Pages. Scope всей9.1 остаётся открытым: C3–C6, последовательное D m01–m08, remaining Practice modes/per-module lazy и итоговая приёмка полного scope. Существующие пользовательские данные, IDs и история не удалялись; модель осталась V9, optional confidence/reading fields уже существовали.

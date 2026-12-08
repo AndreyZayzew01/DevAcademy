@@ -5,6 +5,7 @@ import { lessons, tasks, questions } from '../content/catalog-summary'
 import { useProgress } from '../domain'
 import { Empty, PageTitle } from '../ui/Common'
 import { dateText, dayKey, weaknesses } from '../ui/catalog'
+import {TaskReviews} from './TaskReviews'
 
 export function Notes() {
   const data = useProgress((s) => s.data)
@@ -110,6 +111,7 @@ export function Reviews() {
         title="Повторение материала"
         description="Вернитесь к теме и оцените понимание, чтобы назначить следующее повторение."
       />
+      <TaskReviews/>
       <p className="sr-only" role="status">
         {message}
       </p>

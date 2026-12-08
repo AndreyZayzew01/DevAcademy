@@ -2,16 +2,16 @@
 
 - modulesWithLessons: 9
 - lessons: 186
-- tasks: 1093
-- questions: 1052
-- proseWords: 95023
-- exampleSections: 13
+- tasks: 1113
+- questions: 1064
+- proseWords: 98161
+- exampleSections: 21
 - errors: 0
 - warnings: 13
-- reviewItems: 635
+- reviewItems: 632
 - qualityAssessment: not-automated; subject review required
 
-Слова, заголовки примеров и количество задач — структурные наблюдения, не оценка качества. Для каждого урока technicalReview=not-performed до предметного review; самостоятельный режим не выводится автоматически из сложности или открытого формата. Не распознанный заголовок не доказывает отсутствие примеров. Все issues, distributions и IDs находятся в соседнем JSON.
+Слова, заголовки примеров и количество задач — структурные наблюдения, не оценка качества. Аудитор не выполняет предметное review (technicalReview=not-performed-by-auditor); declaredReviewStatus/At отдельно показывают зафиксированную ручную проверку, а не автоматическую оценку; самостоятельный режим не выводится автоматически из сложности или открытого формата. Не распознанный заголовок не доказывает отсутствие примеров. Все issues, distributions и IDs находятся в соседнем JSON.
 
 | ID | Модуль | Тема | Слов prose | Разделов примеров | Задач | Вопросов | Код-практика | Источников |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@
 | net14 | m05 | HTTPS и TLS | 277 | 0 | 5 | 5 | 0 | 3 |
 | net15 | m05 | Cookies и Session | 271 | 0 | 5 | 5 | 0 | 2 |
 | net16 | m05 | Аутентификация и авторизация | 287 | 0 | 5 | 5 | 0 | 4 |
-| net17 | m05 | CORS и Same-Origin Policy | 270 | 0 | 5 | 5 | 0 | 5 |
+| net17 | m05 | CORS и Same-Origin Policy | 3408 | 8 | 25 | 17 | 2 | 16 |
 | net18 | m05 | HTTP-кэширование | 276 | 0 | 5 | 5 | 0 | 2 |
 | net19 | m05 | Версии HTTP | 280 | 0 | 5 | 5 | 0 | 4 |
 | net20 | m05 | WebSocket | 225 | 0 | 5 | 5 | 0 | 3 |

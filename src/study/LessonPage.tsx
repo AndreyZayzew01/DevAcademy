@@ -20,6 +20,7 @@ import { CoverageTrainer } from './CoverageTrainer'
 import { PartitionTrainer } from './PartitionTrainer'
 import { QuestionWork } from './QuestionWork'
 import { TaskWork } from './TaskWork'
+import {ReadingPosition} from './ReadingPosition'
 import {LearningSection} from './LearningSection'
 import {TopicCheckpoint} from './TopicCheckpoint'
 import { Crumbs, Empty, Favorite, RatingSelect } from './shared'
@@ -205,13 +206,14 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
       </nav>
       <div className="study-columns study-lesson-columns">
         <div className="study-stack">
-          {tab==='theory'&&lesson.learning?.sectionFiles.lecture&&<LearningSection key={lesson.learning.sectionFiles.lecture} file={lesson.learning.sectionFiles.lecture}/>}
+          {tab==='theory'&&lesson.learning?.sectionFiles.lecture&&<LearningSection key={lesson.learning.sectionFiles.lecture} file={lesson.learning.sectionFiles.lecture} lessonId={lesson.id} section="theory"/>}
           {tab === 'theory' && !lesson.learning?.sectionFiles.lecture && (
             <article className="study-card study-reading">
+              <ReadingPosition key={`${lesson.id}:theory`} lessonId={lesson.id} section="theory"/>
               <Markdown value={lesson.markdown} contents />
             </article>
           )}
-          {(['advanced','examples','summary'] as const).map(section=>tab===section&&lesson.learning?.sectionFiles[section]?<LearningSection key={lesson.learning.sectionFiles[section]} file={lesson.learning.sectionFiles[section]!}/>:null)}
+          {(['advanced','examples','summary'] as const).map(section=>tab===section&&lesson.learning?.sectionFiles[section]?<LearningSection key={lesson.learning.sectionFiles[section]} file={lesson.learning.sectionFiles[section]!} lessonId={lesson.id} section={section}/>:null)}
           {tab==='advanced-practice'&&practice.filter(task=>task.learning?.mode==='advanced').map(task=><TaskWork key={task.id} task={task}/>)}
           {tab==='live'&&practice.filter(task=>task.learning?.mode==='live-coding').map(task=><TaskWork key={task.id} task={task}/>)}
           {tab==='checkpoint'&&<TopicCheckpoint lesson={lesson} tasks={practice}/>}

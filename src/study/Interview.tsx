@@ -6,6 +6,7 @@ import { QuestionReference } from './QuestionWork'
 import { RatingSelect } from './shared'
 import { Rubric } from './Rubric'
 import { sumPoints, type Points } from '../domain/assessment'
+import {interviewScenarios,type InterviewScenario} from '../content/interview-scenarios'
 
 interface ResponseEntry {
   id: string
@@ -181,13 +182,26 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
   const [index, setIndex] = useState(0)
   const [review, setReview] = useState(false)
   const [saved, setSaved] = useState(false)
+  const [scenario,setScenario]=useState<InterviewScenario|null>(null)
   const question = pool[index]
   function start(items: Question[]) {
+    setScenario(null)
     setPool(items)
     setRecords(items.map((item) => ({ id: item.id, answer: '', level: '' })))
     setIndex(0)
     setReview(false)
     setSaved(false)
+  }
+  function startScenario(next:InterviewScenario){
+    const root=questions.find(question=>question.id===next.rootQuestionId)
+    if(!root)return
+    start([root]);setScenario(next)
+  }
+  function advanceScenario(nextId:string|null){
+    if(!nextId){setReview(true);return}
+    const next=questions.find(question=>question.id===nextId)
+    if(!next||pool.some(question=>question.id===next.id))return
+    setPool([...pool,next]);setRecords([...records,{id:next.id,answer:'',level:''}]);setIndex(index+1)
   }
   function update(recordIndex: number, change: Partial<ResponseEntry>) {
     setRecords((previous) =>
@@ -196,11 +210,12 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
   }
   function finish() {
     if (records.some((item) => item.level === '' || !item.answer.trim())) return
-    saveInterview(records.map((entry) => ({ ...entry, level: Number(entry.level) })))
+    saveInterview(records.map((entry,recordIndex) => ({ ...entry, answer:scenario&&recordIndex===0?`Подготовленный сценарий: ${scenario.title}. Ветви выбраны пользователем; оценки самостоятельные.\n\n${entry.answer}`:entry.answer, level: Number(entry.level) })))
     setPool([])
     setRecords([])
     setReview(false)
     setSaved(true)
+    setScenario(null)
   }
   if (!pool.length)
     return (
@@ -211,6 +226,7 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
           </p>
         )}
         <InterviewSetup onStart={start} moduleId={moduleId} />
+        {interviewScenarios.filter(item=>!moduleId||item.moduleId===moduleId).map(item=><section className="study-card study-section" key={item.id}><h2>Подготовленное интервью: CORS</h2><p>{item.title}. Маршрут выбираете вы; это заранее подготовленные ветвления без автоматической оценки текста. Эталоны откроются в разборе.</p><button className="study-button" onClick={()=>startScenario(item)}>Начать подготовленный сценарий CORS</button></section>)}
         <InterviewHistory />
       </div>
     )
@@ -261,6 +277,7 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
         <span>{question.level}</span>
       </div>
       <h2>{question.title}</h2>
+      {scenario&&<p>Подготовленный сценарий «{scenario.title}». Выберите следующую ветвь после ответа; программа не оценивает его содержание.</p>}
       <label className="study-field">
         Ваш ответ
         <textarea
@@ -271,13 +288,13 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
         />
       </label>
       <div className="study-actions">
-        {index > 0 && (
+        {index > 0 && !scenario && (
           <button type="button" className="study-button" onClick={() => setIndex(index - 1)}>
             <ArrowLeft size={15} />
             Назад
           </button>
         )}
-        <button
+        {scenario?scenario.steps[question.id].map(choice=><button key={choice.label} className="study-button study-primary" disabled={!records[index].answer.trim()} onClick={()=>advanceScenario(choice.nextId)}>{choice.label}</button>):<button
           type="button"
           className="study-button study-primary"
           disabled={!records[index].answer.trim()}
@@ -285,7 +302,7 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
         >
           {index + 1 === pool.length ? 'Завершить ответы' : 'Следующий вопрос'}
           <ArrowRight size={15} />
-        </button>
+        </button>}
       </div>
     </article>
   )

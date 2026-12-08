@@ -10,7 +10,7 @@ import {
   type UserData,
 } from './model'
 import { nextReviewAt } from './learning'
-import {beginLearningAttempt,recordLearningDraft,recordLearningHelp,submitLearningAttempt} from './learning-progress'
+import {beginLearningAttempt,recordLearningDraft,recordLearningHelp,submitLearningAttempt,learningProgressSchema} from './learning-progress'
 import { decodeData, localProgressRepository, type ProgressRepository } from './storage'
 import { qaWorkspaceSchema, validateWorkspace, type QaWorkspace } from './qa-workspace'
 import { architectureLabSchema, validateArchitectureLab, type ArchitectureLabData } from './architecture-lab'
@@ -32,8 +32,9 @@ export interface ProgressState {
   beginLearningTask(id:string,noHints:boolean):void
   saveLearningDraft(id:string,answer:string[]):void
   recordLearningHelp(id:string,kind:1|2|3|4|'solution'):void
-  saveLearningTask(id:string,lessonId:string,answer:string[],result:TaskResult,feedback:string):void
+  saveLearningTask(id:string,lessonId:string,answer:string[],result:TaskResult,feedback:string,confidence?:number):void
   saveMistakeNote(attemptId:string,category:string,comment:string):void
+  saveReadingPosition(id:string,section:string,scrollTop:number):void
   saveQuestion(id: string, answer: string, level: number): void
   markQuestion(id: string, studied: boolean): void
   saveInterview(entries: InterviewEntry[]): void
@@ -231,6 +232,10 @@ export function createProgressStore(repository: ProgressRepository) {
       const sessionId=crypto.randomUUID()
       change(data=>({...data,learningProgress:beginLearningAttempt(data.learningProgress,id,at,noHints,sessionId)}))
     },
+    saveReadingPosition(id,section,scrollTop) {
+      const record=learningProgressSchema.shape.reading.parse({[id]:{section,scrollTop,updatedAt:new Date().toISOString()}})
+      change(data=>({...data,learningProgress:{...data.learningProgress,reading:{...data.learningProgress.reading,...record}}}))
+    },
     saveMistakeNote(attemptId,category,comment) {
       if(category.length>120||comment.length>10000)throw new Error('Превышена длина записи журнала')
       const updatedAt=new Date().toISOString()
@@ -249,13 +254,13 @@ export function createProgressStore(repository: ProgressRepository) {
       const sessionId=crypto.randomUUID()
       change(data=>log({...data,learningProgress:recordLearningHelp(data.learningProgress,id,kind,at,sessionId)},id,kind==='solution'?'reference-opened':`hint-${kind}-opened`,at))
     },
-    saveLearningTask(id,lessonId,answer,result,feedback) {
+    saveLearningTask(id,lessonId,answer,result,feedback,confidence) {
       const at=new Date().toISOString()
       const attemptId=crypto.randomUUID(),sessionId=crypto.randomUUID()
       change(data=>{
         const previous=data.tasks[id]
         const oldAttempts=previous?.attempts??(previous?[{answer:previous.answer,result:previous.result,at:null}]:[])
-        return log({...data,learningProgress:submitLearningAttempt(data.learningProgress,{id:attemptId,sessionId,taskId:id,lessonId,answer,result,feedback,at}),tasks:{...data.tasks,[id]:{answer:[...answer],result,attempts:[{answer:[...answer],result,at},...oldAttempts]}}},id,`task-${result}`,at)
+        return log({...data,learningProgress:submitLearningAttempt(data.learningProgress,{id:attemptId,sessionId,taskId:id,lessonId,answer,result,feedback,confidence,at}),tasks:{...data.tasks,[id]:{answer:[...answer],result,attempts:[{answer:[...answer],result,at},...oldAttempts]}}},id,`task-${result}`,at)
       })
     },
     saveTask(id, answer, result) {
