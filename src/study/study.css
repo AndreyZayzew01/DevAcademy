@@ -535,6 +535,73 @@
   padding: 8px;
   min-height: 38px;
 }
+.study-field .study-rating-select {
+  min-height: 44px;
+  padding: 9px 12px;
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  cursor: pointer;
+}
+
+.study-rating-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .study-rating-select,
+  .study-rating-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .study-rating-select::picker(select) {
+    width: anchor-size(width);
+    min-width: 0;
+    margin-block: 6px;
+    padding: 5px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+    color: var(--text);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+  }
+
+  .study-rating-select::picker-icon,
+  .study-rating-select option::checkmark {
+    color: var(--accent);
+  }
+
+  .study-rating-select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .study-rating-select option {
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    white-space: normal;
+  }
+
+  .study-rating-select option:disabled {
+    display: none;
+  }
+
+  .study-rating-select option:checked {
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    font-weight: 650;
+  }
+
+  .study-rating-select option:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  }
+
+  .study-rating-select option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+}
+
 .study-field textarea {
   width: 100%;
   resize: vertical;
