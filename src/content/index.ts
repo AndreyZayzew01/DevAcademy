@@ -24,6 +24,7 @@ import * as openapiCourse from './openapi'
 import * as postmanCourse from './postman'
 import {boundaryLearning,boundaryTasks,boundaryQuestions} from './expanded/m02/l02'
 import {corsLearning,corsTasks,corsQuestions} from './expanded/m05/net17'
+import {brokerRecoveryTasks} from './expanded/m04/arch14/recovery'
 
 export type { CourseModule, Lesson, Question, Task, Topic, Track } from './types'
 export { modules, tracks } from './modules'
@@ -70,5 +71,6 @@ export const tasks = [
   ...postmanCourse.tasks,
   ...boundaryTasks,
   ...corsTasks,
+  ...brokerRecoveryTasks,
 ]
 export const questions = [...originalQuestions, ...foundations.flatMap((section) => section.questions), ...testDesign.questions, ...interviewCases, ...practicalInterview, ...decisionInterview, ...extendedInterview, ...documentation.questions, ...architecture.questions, ...networking.questions, ...api.questions, ...openapiCourse.questions, ...postmanCourse.questions, ...boundaryQuestions, ...corsQuestions]

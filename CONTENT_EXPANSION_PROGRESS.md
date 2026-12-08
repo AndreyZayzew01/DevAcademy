@@ -160,3 +160,19 @@ npm run test:e2e -- --workers=2 завершился71/71 passed. Включае
 Фактические результаты:206/206 unit (65 files);32/32 validate:content (15 files);71/71 full UI E2E; дополнительная проверка после предметных BVA rubrics4/4; audit:content exit0; финальные TypeScript/Vite build exit0; git diff --check exit0. Сборка сохраняет предупреждения Zod PURE и крупных учебных chunks — не объявлены устранёнными. Две лекционные темы имеют recorded subject review; структурный аудитор лишь отображает декларацию и не вычисляет качество.
 
 Проверенный checkpoint готовится к публикации в ранее указанный GitHub Pages. Scope всей9.1 остаётся открытым: C3–C6, последовательное D m01–m08, remaining Practice modes/per-module lazy и итоговая приёмка полного scope. Существующие пользовательские данные, IDs и история не удалялись; модель осталась V9, optional confidence/reading fields уже существовали.
+
+## C3: восстановление обработки Kafka/RabbitMQ — первый реализованный блок
+
+Прочитаны исходный architecture-14.md, существующая Architecture distributed lab и первоисточники KafkaConsumer4.1 / RabbitMQ confirms/publishers. Работающая лаборатория не переписывалась. Lesson ID arch14 и прежние задания/вопросы сохранены.
+
+Добавлен safeCommitOffset для одной partition при завершённых предыдущих пакетах: первый незавершённый delivered offset либо предоставленная клиентом next position. Учитывает разрывы offset, порядок delivered, unknown completions и точность64-битных значений через decimal strings/BigInt. Это ограниченный алгоритмический эталон, не клиент Kafka и не доказательство exactly-once SQL эффекта. Unit tests red→green3/3; отдельный фактический Node reference1/1, четыре явных oracle. Existing broker simulator сохранён.
+
+Добавлены8 новых авторских задач arch14-v2-* (guided/independent/advanced/live-coding), четыре ступени помощи и предметные критерии. Темы: unfinished frontier, client position со sparse offsets, независимые группы/retention, SQL crash window, publisher confirm, ранний consumer ack, poison message и код тестов helper. Skill — восстановление обработки сообщений; технологии фильтруются по реальному сценарию. Новый content test red→green1/1; domain+content4/4.
+
+Лекция дополнена объяснением механизма, BigInt ограничений, двух подтверждений и атомарности receipt/business effect, стратегиями bounded retry. Новые поля профиля не добавлялись. C3 не объявлен завершённым: до полноценного pilot ещё нужны разделённые большие материалы/разборы, дополнительные задачи и вопросы, контрольная и итоговое предметное review. Ближайший шаг — продолжить именно arch14, не повторять C1/C2.
+
+## Проверенный checkpoint C3-recovery
+
+Фактические финальные проверки:210/210 unit (67 files),33/33 content (16 files),72/72 полный E2E, отдельный Node reference1/1, дополнительный focused domain/content4/4, audit exit0 и финальный build exit0. Аудит:186 уроков,1121 задача (+8),1064 вопроса,98787 prose words,0 структурных ошибок;13 источниковых предупреждений и632 ручных пункта остаются. Предметный reviewer конкретных дефектов данного ограниченного блока не обнаружил, повторил3 Vitest +1 Node; это не приёмка полного C3. Старые лаборатории и профиль не менялись.
+
+Новый E2E проверил формальный ответ12, minor-help provenance, сохранение после reload,375px/тёмную тему и новый раздел лекции. Existing distributed lab E2E тоже прошёл. Проверенный checkpoint публикуется в прежний GitHub Pages; обязательства C3–C6/D/F сохраняются.

@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-08T04:10:19.115Z",
+  "at": "2026-12-08T04:21:00.704Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
     "lessons": 186,
-    "tasks": 1113,
+    "tasks": 1121,
     "questions": 1064,
-    "proseWords": 98161,
+    "proseWords": 98787,
     "exampleSections": 21,
     "errors": 0,
     "warnings": 13,
@@ -15,15 +15,15 @@
       "Introduction": 2,
       "Junior": 419,
       "Junior+": 12,
-      "Middle": 534,
-      "Middle+": 137,
+      "Middle": 541,
+      "Middle+": 138,
       "Базовый": 4,
       "Продвинутый": 1,
       "Средний": 4
     },
     "taskFormats": {
       "api-test": 87,
-      "bug-report": 54,
+      "bug-report": 55,
       "checklist": 24,
       "classification": 22,
       "code": 2,
@@ -33,11 +33,11 @@
       "http": 5,
       "multiple": 24,
       "playwright": 3,
-      "single": 193,
-      "strategy": 225,
-      "test-cases": 134,
-      "theory": 185,
-      "unit-test": 5
+      "single": 196,
+      "strategy": 226,
+      "test-cases": 135,
+      "theory": 186,
+      "unit-test": 6
     },
     "qualityAssessment": "not-automated; subject review required"
   },
@@ -3131,29 +3131,32 @@
       "id": "arch14",
       "moduleId": "m04",
       "title": "Брокеры сообщений — Kafka и RabbitMQ",
-      "proseWords": 433,
+      "proseWords": 1059,
       "exampleSections": 0,
       "codeBlocks": 0,
       "diagrams": 0,
-      "taskCount": 5,
-      "objectiveTasks": 0,
-      "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "taskCount": 13,
+      "objectiveTasks": 3,
+      "codeWritingTasks": 1,
+      "explicitIndependentTasks": 3,
       "unclassifiedPracticeModes": 5,
       "questionCount": 5,
-      "sourceCount": 3,
-      "hasAdvancedSection": false,
+      "sourceCount": 5,
+      "hasAdvancedSection": true,
       "hasTopicCheck": false,
       "hasSummary": false,
       "taskLevels": {
         "Junior": 2,
-        "Middle": 2,
-        "Middle+": 1
+        "Middle": 9,
+        "Middle+": 2
       },
       "taskFormats": {
-        "strategy": 1,
-        "test-cases": 3,
-        "theory": 1
+        "bug-report": 1,
+        "single": 3,
+        "strategy": 2,
+        "test-cases": 4,
+        "theory": 2,
+        "unit-test": 1
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
@@ -8175,7 +8178,7 @@
       "severity": "review",
       "code": "practice-below-guideline",
       "id": "arch14",
-      "message": "5 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
+      "message": "13 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
     },
     {
       "severity": "review",

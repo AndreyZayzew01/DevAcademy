@@ -1,0 +1,16 @@
+import {test,expect} from '@playwright/test'
+test('recovery practice persists formal results and remains separate from actual broker execution',async({page})=>{
+ await page.setViewportSize({width:375,height:812})
+ await page.goto('/practice?id=arch14-v2-unfinished')
+ await page.getByRole('radio',{name:'12',exact:true}).check()
+ await page.getByRole('button',{name:'Подсказка 1',exact:true}).click()
+ await page.getByRole('button',{name:'Проверить ответ',exact:true}).click()
+ await page.reload()
+ await expect(page.getByRole('radio',{name:'12',exact:true})).toBeChecked()
+ const attempt=await page.evaluate(()=>JSON.parse(localStorage.getItem('devacademy.progress')!).learningProgress.attempts['arch14-v2-unfinished'][0])
+ expect(attempt).toMatchObject({result:'correct',source:'objective',assistance:'minor-help'})
+ await page.goto('/lessons/arch14')
+ await expect(page.getByRole('heading',{name:'Разбор: параллельная обработка и безопасная позиция',exact:true})).toBeVisible()
+ await page.getByRole('button',{name:'Включить тёмную тему',exact:true}).click()
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+})
