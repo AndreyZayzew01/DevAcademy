@@ -24,7 +24,7 @@ import * as openapiCourse from './openapi'
 import * as postmanCourse from './postman'
 import {boundaryLearning,boundaryTasks,boundaryQuestions} from './expanded/m02/l02'
 import {corsLearning,corsTasks,corsQuestions} from './expanded/m05/net17'
-import {brokerRecoveryTasks} from './expanded/m04/arch14/recovery'
+import {brokerLearning,brokerTasks,brokerQuestions} from './expanded/m04/arch14'
 
 export type { CourseModule, Lesson, Question, Task, Topic, Track } from './types'
 export { modules, tracks } from './modules'
@@ -52,7 +52,7 @@ const publishedLessons = [
   ...openapiCourse.lessons,
   ...postmanCourse.lessons,
 ]
-export const lessons=publishedLessons.map(lesson=>lesson.id==='l02'?{...lesson,learning:boundaryLearning,minutes:70}:lesson.id==='net17'?{...lesson,learning:corsLearning,minutes:85}:lesson)
+export const lessons=publishedLessons.map(lesson=>lesson.id==='l02'?{...lesson,learning:boundaryLearning,minutes:70}:lesson.id==='net17'?{...lesson,learning:corsLearning,minutes:85}:lesson.id==='arch14'?{...lesson,learning:brokerLearning,minutes:100}:lesson)
 export const tasks = [
   ...originalTasks,
   ...foundations.flatMap((section) => section.tasks),
@@ -71,6 +71,6 @@ export const tasks = [
   ...postmanCourse.tasks,
   ...boundaryTasks,
   ...corsTasks,
-  ...brokerRecoveryTasks,
+  ...brokerTasks,
 ]
-export const questions = [...originalQuestions, ...foundations.flatMap((section) => section.questions), ...testDesign.questions, ...interviewCases, ...practicalInterview, ...decisionInterview, ...extendedInterview, ...documentation.questions, ...architecture.questions, ...networking.questions, ...api.questions, ...openapiCourse.questions, ...postmanCourse.questions, ...boundaryQuestions, ...corsQuestions]
+export const questions = [...originalQuestions, ...foundations.flatMap((section) => section.questions), ...testDesign.questions, ...interviewCases, ...practicalInterview, ...decisionInterview, ...extendedInterview, ...documentation.questions, ...architecture.questions, ...networking.questions, ...api.questions, ...openapiCourse.questions, ...postmanCourse.questions, ...boundaryQuestions, ...corsQuestions, ...brokerQuestions]

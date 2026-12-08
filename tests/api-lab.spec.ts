@@ -1,5 +1,13 @@
 import { expect,test } from '@playwright/test'
 
+test('API route loads only API tools without the full lesson catalog',async({page})=>{
+ const heavy:string[]=[]
+ page.on('request',request=>{if(/\/src\/(?:content|study)\/index\.ts/.test(request.url()))heavy.push(request.url())})
+ await page.goto('/modules/m06/api-lab')
+ await page.getByRole('heading',{name:'Testing Bank — API Lab'}).waitFor()
+ expect(heavy).toEqual([])
+})
+
 test('API Lab explains local execution and does not send requests on page open',async({page})=>{
   let external=0
   page.on('request',request=>{if(request.url().startsWith('http://127.0.0.1:401'))external++})

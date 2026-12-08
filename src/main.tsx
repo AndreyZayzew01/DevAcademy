@@ -28,7 +28,7 @@ const ArchitectureDesigner = lazy(() => study().then((m) => ({ default: m.Archit
 const ArchitectureInterview = lazy(() => study().then((m) => ({ default: () => <m.Interview moduleId="m04" /> })))
 const ArchitectureExam = lazy(() => study().then((m) => ({ default: m.ArchitectureExam })))
 const NetworkLab = lazy(() => study().then((m) => ({ default: m.NetworkLab })))
-const ApiLab = lazy(() => study().then((m) => ({ default: m.ApiLab })))
+const ApiLab = lazy(() => import('./study/ApiWorkbench').then((m) => ({ default: m.ApiWorkbench })))
 const ApiExam = lazy(() => study().then((m) => ({ default: m.ApiExam })))
 const ApiOverview = lazy(() => study().then((m) => ({ default: m.ApiOverview })))
 const OpenapiLab = lazy(() => study().then((m) => ({ default: m.OpenapiLab })))

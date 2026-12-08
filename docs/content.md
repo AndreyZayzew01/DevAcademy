@@ -151,3 +151,9 @@ net17 расширяется файлами expanded/m05/net17; старые net
 TaskReview использует только последнюю learningProgress.attempts запись; confidence — опциональная собственная оценка0–5, не выводится из результата. Интервалы/причины показаны на /review. Legacy task records не получают придуманный provenance. Reading map в V9 сохраняет section/scrollTop через adapter, не изменяя lesson flags/history прохождения. Autosave начинается после фактической прокрутки; возврат к месту явный, начальная позиция0 не затирает старую.
 
 Подготовленные интервью находятся в interview-scenarios.ts: конечный граф canonical Question IDs без семантической оценки. Ветка выбирается пользователем. История использует существующую модель interviews и текстовую отметку о подготовленном сценарии; до финального сохранения ответы интервью живут в текущей странице. Не обещайте восстановление незавершённого интервью после reload.
+
+### Расширенная arch14
+
+expanded/m04/arch14 объединяет неизменённые recovery8 и design12, а не регистрирует recovery повторно. brokerLearning добавляет4 ленивых раздела,8 worked examples и checkpoint namespace checkpoint:arch14. Прежний architecture/architecture-14.md сохранён как legacy источник; актуальный расширенный текст читается из sectionFiles. Предметные материалы и prepared interview используют те же canonical IDs, что Practice, history и review. Kafka4.1 / RabbitMQ4.4 AMQP0-9-1 документация задаёт область разбора; исполнение Node safeCommitOffset не выдаётся за запуск broker/client.
+
+API Lab route загружает ApiWorkbench напрямую, без общего study barrel/content index; компонент сам подключает study.css. Этот узкий маршрут не нуждается в лекциях/вопросах и защищён network regression. Остальные учебные страницы пока могут загружать полный каталог; это не завершение общей per-module lazy задачи. E2E architecture interview рассчитывает ожидаемое число вопросов из catalog-summary, сохраняя проверку module scope и history.

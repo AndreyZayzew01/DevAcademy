@@ -2,13 +2,13 @@
 
 - modulesWithLessons: 9
 - lessons: 186
-- tasks: 1121
-- questions: 1064
-- proseWords: 98787
-- exampleSections: 21
+- tasks: 1133
+- questions: 1076
+- proseWords: 101454
+- exampleSections: 29
 - errors: 0
 - warnings: 13
-- reviewItems: 632
+- reviewItems: 629
 - qualityAssessment: not-automated; subject review required
 
 Слова, заголовки примеров и количество задач — структурные наблюдения, не оценка качества. Аудитор не выполняет предметное review (technicalReview=not-performed-by-auditor); declaredReviewStatus/At отдельно показывают зафиксированную ручную проверку, а не автоматическую оценку; самостоятельный режим не выводится автоматически из сложности или открытого формата. Не распознанный заголовок не доказывает отсутствие примеров. Все issues, distributions и IDs находятся в соседнем JSON.
@@ -105,7 +105,7 @@
 | arch11 | m04 | Масштабирование и высокая доступность | 287 | 0 | 5 | 5 | 0 | 1 |
 | arch12 | m04 | Базы данных и хранилища | 329 | 0 | 5 | 5 | 0 | 1 |
 | arch13 | m04 | Кэширование и Redis | 384 | 0 | 5 | 5 | 0 | 2 |
-| arch14 | m04 | Брокеры сообщений — Kafka и RabbitMQ | 1059 | 0 | 13 | 5 | 1 | 5 |
+| arch14 | m04 | Брокеры сообщений — Kafka и RabbitMQ | 3726 | 8 | 25 | 17 | 1 | 9 |
 | arch15 | m04 | Событийная архитектура | 276 | 0 | 5 | 5 | 0 | 1 |
 | arch16 | m04 | Согласованность данных и CAP | 348 | 0 | 5 | 5 | 0 | 0 |
 | arch17 | m04 | Транзакции и свойства ACID | 260 | 0 | 5 | 5 | 0 | 0 |

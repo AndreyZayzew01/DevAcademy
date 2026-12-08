@@ -176,3 +176,45 @@ npm run test:e2e -- --workers=2 завершился71/71 passed. Включае
 Фактические финальные проверки:210/210 unit (67 files),33/33 content (16 files),72/72 полный E2E, отдельный Node reference1/1, дополнительный focused domain/content4/4, audit exit0 и финальный build exit0. Аудит:186 уроков,1121 задача (+8),1064 вопроса,98787 prose words,0 структурных ошибок;13 источниковых предупреждений и632 ручных пункта остаются. Предметный reviewer конкретных дефектов данного ограниченного блока не обнаружил, повторил3 Vitest +1 Node; это не приёмка полного C3. Старые лаборатории и профиль не менялись.
 
 Новый E2E проверил формальный ответ12, minor-help provenance, сохранение после reload,375px/тёмную тему и новый раздел лекции. Existing distributed lab E2E тоже прошёл. Проверенный checkpoint публикуется в прежний GitHub Pages; обязательства C3–C6/D/F сохраняются.
+
+## C3: дополнение до полноценного образцового модуля темы
+
+Проверка перед продолжением: рабочее дерево было чистым, прежний commit64fce9d уже имел GitHub Pages deployment success; повторная публикация неизменного кода не требовалась. Продолжена именно arch14.
+
+Сохранены8 recovery задач и исходные5 task/question IDs. Добавлены12 новых author tasks (routing, groups, order, lag, rebalance, Outbox, compatibility, unroutable,3 checkpoint items) и12 вопросов с basic/Middle/advanced ответами. Всего в теме25 задач и17 вопросов;6 новых practice modes покрыты с учётом прежних8 recovery. Новые ID arch14-v2-* не заменяют сохранённые результаты. Добавлен отдельный typed prepared interview route Kafka/RabbitMQ; UI setup использует shortTitle, прежний CORS label сохраняется.
+
+Созданы4 split Markdown sections и8 worked cases. Сильная прежняя лекция использована как основа новой lecture с вводной/целями/prerequisites; исходный legacy файл сохранён. Advanced разбирает group ownership, callback order, receipts/Outbox и границы внешних эффектов; examples охватывают разные механизмы, summary фиксирует observer/guarantee matrix. Heavy sections подключаются через существующий manifest. Числа являются ориентиром, качество ждёт итогового предметного review.
+
+Content tests сначала упали на отсутствующем expanded index; после создания2/2 прошли. Итоговая wiring/schema/audit, UI E2E, review и общие проверки выполняются; C3 ещё не отмечен завершённым. Реальный Kafka/RabbitMQ cluster не запускался и не подменён Node helper test.
+
+## C3: review и учебные сценарии проверены
+
+Независимый read-only reviewer не обнаружил конкретных технических дефектов в новых материалах: direct/topic routing, group/lag/ownership, Outbox и внешние эффекты имеют явные условия. Он повторил6/6 content/graph/helper tests. Условия применения альтернатив, разные observers и ограничения модели проверены отдельно от численных квот. По measured current audit до последней routing-вставки3357 prose words,25 задач/17 вопросов/8 examples; объём не выдан за доказательство качества.
+
+UI3/3 прошёл:375px/dark direct link, прежние notes/answers, checkpoint со стабильным tab и сохранёнными ответами/скрытым reference, prepared broker interview с canonical IDs. Первый UI run упал из-за чтения localStorage до ready приложения; исправлено ожидание наличия lesson profile, бизнес-код не менялся. Content35/35 прошёл. review.status C3=reviewed с явным ограничением: реальные broker/client/cluster этим этапом не исполнялись. Полная общая regression/build выполняется отдельно.
+
+## C3: готовность к публикации
+
+Свежие общие проверки:212/212 unit (68 files),35/35 content (17 files), финальный TypeScript/Vite build exit0, audit exit0 и git diff --check exit0. Heavy Kafka sections действительно отдельными chunks. Аудит всего каталога:186 уроков,1133 задачи,1076 вопросов,101442 prose words,29 распознанных examples,0 errors;13 source warnings и629 ручных review items сохраняются в остальных материалах. Эти числа не являются автоматическим quality score.
+
+C3 теперь имеет4 раздела,8 разных worked cases,25 задач/17 вопросов с сохранённым legacy и3-item checkpoint. Prepared Kafka/RabbitMQ route проверен на канонических Question IDs. Основная публикация включает этот законченный pilot, а не объявляет завершёнными следующие C4 api19/C5 oas12/C6 pm09 и последовательный D m01–m08. Реальный broker/client integration остаётся явно вне выполненных команд данного pilot.
+
+Полный browser regression74 сценария сейчас выполняется; success до фактического завершения не заявлен. После него — commit/push и проверка GitHub Pages.
+
+## Диагностика общего E2E
+
+Первый full74 run выявил два разных отказа: API Lab не успел выйти из «Загрузка материалов…» за5s после cold Vite transform; architecture interview ожидал старую константу120, хотя добавлены12 canonical questions. Второй expectation заменён вычислением числа из lightweight catalog-summary по module/lesson IDs; проверки сохранения3 архитектурных ответов оставлены. Таймауты, skips и бизнес-assertions не ослаблялись. API source при этом не менялся; targeted run на уже запущенном сервере проверяет гипотезу cold compilation. Успех всех74 до повторного фактического прогона не заявляется. Разделение тяжёлого учебного каталога по модулям остаётся открытой задачей E.
+
+## Узкое исправление lazy loading API Lab
+
+Диагностика подтвердила лишнюю зависимость: main ApiLab route импортировал общий study barrel, через него все экраны и полный content index. Новый regression сначала упал на фактических запросах /src/study/index.ts и /src/content/index.ts. Маршрут теперь импортирует ApiWorkbench напрямую, а нужный study.css подключён самим компонентом. Никакая логика Bank/API не переписывалась, таймауты не менялись. Это частичное улучшение E, а не утверждение о полном разделении всех материалов по модулям. Целевой повтор API+interview выполняется после этого изменения.
+
+Подтверждение routing-исправления: targeted API/interview4/4 прошёл, включая отсутствие запросов полного study/content catalog. Production build выделил ApiWorkbench в отдельный chunk32.29kB. На повторном cold full75 run первые API tests уже прошли без увеличения5s assertions; окончательный статус оставшихся тестов ещё ожидается. Это реальное сокращение route dependencies, а не прогрев сервера или retry-mask.
+
+## C3 закрыт и проверен перед публикацией
+
+Финальное состояние:4 split sections,8 worked cases,25 задач/17 вопросов (legacy сохранён),6 practice modes,3 checkpoint items и prepared broker interview. Предметное review выполнено, review.status=reviewed. Уточнено различие logical partition и физических log segments. C3 завершён в границах учебного pilot; это не развёртывание и не integration proof настоящего Kafka/RabbitMQ cluster.
+
+Фактические проверки:212/212 unit (68 files),35/35 content (17 files), полный повторный E2E75/75, targeted API/interview4/4, Node broker reference1/1, финальный audit/build/diff-check exit0. Первый full run72/74 с диагностикой сохранён выше; два отказа исправлены содержательно (real catalog count и узкая route dependency), таймауты/skips не менялись. Production ApiWorkbench chunk32.29kB; module-level lazy остальных учебных страниц ещё не завершён. Аудит1133 tasks/1076 questions/186 lessons/101454 prose words,0 errors,13 warnings/629 manual items.
+
+Публикуется следующий checkpoint. Очередь: C4 api19 «идемпотентность», C5 oas12 JSON Schema, C6 pm09 Postman scopes, затем D m01–m08 и оставшаяся E/F. Весь этап9.1 не отмечается завершённым. Пользовательские IDs/data/exam snapshots не удалялись и не пересчитывались.

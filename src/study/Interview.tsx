@@ -226,7 +226,7 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
           </p>
         )}
         <InterviewSetup onStart={start} moduleId={moduleId} />
-        {interviewScenarios.filter(item=>!moduleId||item.moduleId===moduleId).map(item=><section className="study-card study-section" key={item.id}><h2>Подготовленное интервью: CORS</h2><p>{item.title}. Маршрут выбираете вы; это заранее подготовленные ветвления без автоматической оценки текста. Эталоны откроются в разборе.</p><button className="study-button" onClick={()=>startScenario(item)}>Начать подготовленный сценарий CORS</button></section>)}
+        {interviewScenarios.filter(item=>!moduleId||item.moduleId===moduleId).map(item=><section className="study-card study-section" key={item.id}><h2>Подготовленное интервью: {item.shortTitle}</h2><p>{item.title}. Маршрут выбираете вы; это заранее подготовленные ветвления без автоматической оценки текста. Эталоны откроются в разборе.</p><button className="study-button" onClick={()=>startScenario(item)}>Начать подготовленный сценарий {item.shortTitle}</button></section>)}
         <InterviewHistory />
       </div>
     )

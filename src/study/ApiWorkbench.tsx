@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import './study.css'
 import {Link} from 'react-router-dom'
 import {useProgress} from '../domain'
 import {buildHttpRequest} from '../domain/http'
