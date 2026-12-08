@@ -126,6 +126,20 @@ describe('Интервальное повторение', () => {
 })
 
 describe('Резервная копия и хранилище', () => {
+  it('сохраняет прежний ответ из старого профиля при записи новой версии', () => {
+    const target = repository()
+    const store = createProgressStore(target)
+    const old = { ...store.getState().data, questions: { q: { answer: 'Прежний ответ', level: 2 } } }
+    store.getState().importData(JSON.stringify(old))
+    store.getState().saveQuestion('q', 'Новый ответ', 4)
+    store.getState().saveQuestion('q', 'Новый ответ', 4)
+    expect(createProgressStore(target).getState().data.questions.q).toMatchObject({
+      answer: 'Новый ответ',
+      level: 4,
+      previousAnswers: [{ answer: 'Прежний ответ', level: 2, at: null }],
+    })
+  })
+
   it('переносит все данные и сохраняет результаты самостоятельной тренировки', () => {
     const from = createProgressStore(repository()).getState
     from().openLesson('a')
@@ -143,7 +157,11 @@ describe('Резервная копия и хранилище', () => {
     const current = createProgressStore(target).getState
     current().importData(exportData(from().data))
     expect(current().data).toEqual(from().data)
-    expect(current().data.questions.q).toEqual({ answer: 'Обновлённый ответ', level: 4 })
+    expect(current().data.questions.q).toMatchObject({
+      answer: 'Обновлённый ответ',
+      level: 4,
+      previousAnswers: [{ answer: 'контракт', level: 2 }],
+    })
     expect(current().data.favorites).toEqual(['q'])
     expect(createProgressStore(target).getState().data).toEqual(from().data)
     current().reset()

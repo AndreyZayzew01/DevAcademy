@@ -1,0 +1,19 @@
+[
+  {
+    "case": "title-asc",
+    "path": "/api/v1/tasks?sort=title&direction=asc",
+    "status": 200,
+    "sort": "asc"
+  },
+  {
+    "case": "title-desc",
+    "path": "/api/v1/tasks?sort=title&direction=desc",
+    "status": 200,
+    "sort": "desc"
+  },
+  {
+    "case": "unknown-field",
+    "path": "/api/v1/tasks?sort=not-a-field",
+    "status": 422
+  }
+]

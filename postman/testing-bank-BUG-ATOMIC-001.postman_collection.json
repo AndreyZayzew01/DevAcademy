@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "Testing Bank — BUG-ATOMIC-001 (bug-hunt)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Known isolated defect BUG-ATOMIC-001; compare the SAME oracle with Reference. For MIN/MAX provide validation-data.json/CSV. Financial amounts are integer RUB kopecks. No concurrent execution is claimed."
+  },
+  "item": [
+    {
+      "name": "Create session",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/sessions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mode\":\"bug-hunt\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.environment.set(\"labSession\",pm.response.json().sessionId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activate isolated fault",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/fault",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"BUG-ATOMIC-001\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Fault activated\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"alice\",\"password\":\"demo-only\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.environment.set(\"accessToken\",pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inject after debit failure",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/failure",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"afterDebit\":true}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Failure fixture\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transfer must roll back",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/transfers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "atomic-isolated-case"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"B002\",\"amount\":10000}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 503\",()=>pm.response.to.have.status(503));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authoritative state",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/test-support/state",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const state=pm.response.json();pm.test(\"Source balance unchanged\",()=>pm.expect(state.accounts.find(a=>a.id===\"A001\").balance).to.eql(1000000));",
+              "pm.test(\"Recipient balance unchanged\",()=>pm.expect(state.accounts.find(a=>a.id===\"B002\").balance).to.eql(300000));",
+              "pm.test(\"No committed history\",()=>pm.expect(state.transfers).to.have.lengthOf(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Release session",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/test-support/sessions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "[\"accessToken\",\"oldToken\",\"labSession\",\"jobId\"].forEach(k=>pm.environment.unset(k));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

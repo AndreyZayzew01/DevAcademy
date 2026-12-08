@@ -1,0 +1,29 @@
+[
+  {
+    "case": "zero-limit",
+    "path": "/api/v1/tasks?limit=0",
+    "status": 422
+  },
+  {
+    "case": "one-limit",
+    "path": "/api/v1/tasks?limit=1",
+    "status": 200,
+    "length": 1
+  },
+  {
+    "case": "above-max",
+    "path": "/api/v1/tasks?limit=101",
+    "status": 422
+  },
+  {
+    "case": "negative-offset",
+    "path": "/api/v1/tasks?offset=-1",
+    "status": 422
+  },
+  {
+    "case": "beyond-end",
+    "path": "/api/v1/tasks?offset=11&limit=5",
+    "status": 200,
+    "length": 0
+  }
+]

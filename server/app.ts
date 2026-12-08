@@ -7,6 +7,9 @@ import { createRequire } from 'node:module'
 import { join,dirname } from 'node:path'
 import { openapi } from './openapi.ts'
 import { validateSchema } from './schema-validation.ts'
+import {checkText,validateExamples,validateExchange,type Exchange} from './openapi-validation.ts'
+import {generateTypes} from './openapi-tools.ts'
+import {validatePostmanCollection} from './postman-validation.ts'
 
 export function createBankServer(root:Bank,options:{supportKey?:string}={}){
   const sessions=new Map<string,{bank:Bank;resources:Resources}>(),rootResources=new Resources(root)
@@ -16,20 +19,26 @@ export function createBankServer(root:Bank,options:{supportKey?:string}={}){
     const send=(status:number,data:unknown)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data))}
     try{
       const url=new URL(req.url??'/','http://127.0.0.1'),path=url.pathname
-      if(path==='/openapi.json'&&req.method==='GET')return send(200,openapi)
+      if(path==='/openapi.json'&&req.method==='GET'){if(req.headers.origin&&['http://127.0.0.1:5173','http://localhost:5173','http://127.0.0.1:4173','http://localhost:4173'].includes(req.headers.origin))res.setHeader('Access-Control-Allow-Origin',req.headers.origin);return send(200,openapi)}
       if(path==='/docs'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end('<!doctype html><html lang="ru"><head><title>Testing Bank API</title><link rel="stylesheet" href="/swagger-ui.css"></head><body><div id="swagger-ui"></div><script src="/swagger-ui-bundle.js"></script><script>SwaggerUIBundle({url:"/openapi.json",dom_id:"#swagger-ui",persistAuthorization:false})</script></body></html>')}
       if(['/swagger-ui.css','/swagger-ui-bundle.js'].includes(path)&&req.method==='GET'){res.writeHead(200,{'Content-Type':path.endsWith('.css')?'text/css':'application/javascript'});return res.end(readFileSync(join(swaggerPath,path.slice(1))))}
-      if(req.method==='GET'&&path==='/health')return send(200,{status:'ok',mode:bank.mode})
-      if(req.headers.origin&&!['http://127.0.0.1:5173','http://localhost:5173'].includes(req.headers.origin))return send(403,{code:'ORIGIN_DENIED'})
+
+      if(req.headers.origin&&!['http://127.0.0.1:5173','http://localhost:5173','http://127.0.0.1:4173','http://localhost:4173'].includes(req.headers.origin))return send(403,{code:'ORIGIN_DENIED'})
       if(req.headers.origin)res.setHeader('Access-Control-Allow-Origin',req.headers.origin)
       res.setHeader('Vary','Origin')
+      if(req.method==='GET'&&path==='/health')return send(200,{status:'ok',mode:bank.mode})
       if(req.method==='OPTIONS'){res.setHeader('Access-Control-Allow-Methods','GET,POST,PUT,PATCH,DELETE,OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type,Authorization,Idempotency-Key,X-Lab-Session,X-Test-Key');res.writeHead(204);return res.end()}
       let body:unknown
       if(['POST','PUT','PATCH'].includes(req.method??'')){
         if(req.headers['content-type']?.split(';')[0].trim()!=='application/json')throw new BankError(415,'JSON_REQUIRED')
         let size=0;const chunks:Buffer[]=[]
-        for await(const chunk of req){size+=chunk.length;if(size>65536)throw new BankError(413,'BODY_TOO_LARGE');chunks.push(chunk)}
+        for await(const chunk of req){size+=chunk.length;if(size>(path.startsWith('/api/v1/openapi/')||path.startsWith('/api/v1/postman/')?350000:65536))throw new BankError(413,'BODY_TOO_LARGE');chunks.push(chunk)}
         try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{throw new BankError(400,'INVALID_JSON')}
+      }
+      if(path==='/api/v1/postman/validate'&&req.method==='POST')return send(200,validatePostmanCollection(body))
+      if(path.startsWith('/api/v1/openapi/')&&req.method==='POST'){
+        const input=object(body);if(typeof input.text!=='string')throw new BankError(422,'SPEC_TEXT_REQUIRED')
+        try{const checked=checkText(input.text);if(path.endsWith('/check'))return send(200,{issues:checked.issues});if(path.endsWith('/examples'))return send(200,{checks:validateExamples(checked.document)});if(path.endsWith('/types'))return send(200,{code:await generateTypes(input.text)});if(path.endsWith('/validate'))return send(200,validateExchange(checked.document,input.exchange as Exchange))}catch(error){return send(422,{status:'Specification Invalid',violations:[String(error)]})}
       }
       if(path.startsWith('/test-support/')){
         if(!options.supportKey||req.headers['x-test-key']!==options.supportKey)throw new BankError(403,'TEST_SUPPORT_DISABLED')

@@ -1,0 +1,539 @@
+{
+  "info": {
+    "name": "Testing Bank — Dataset sorting",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Generated from scenario-template.mjs. Each case has an independent session; dataset expected values are assertions, not published run results."
+  },
+  "item": [
+    {
+      "name": "title-asc",
+      "item": [
+        {
+          "name": "Create session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/test-support/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Test-Key",
+                "value": "{{testKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "pm.environment.set(\"labSession\",pm.response.json().sessionId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"alice\",\"password\":\"demo-only\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.environment.set(\"accessToken\",pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prepare immutable tasks",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/test-support/seed",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "X-Test-Key",
+                "value": "{{testKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"count\":11}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Seed\",()=>pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "title-asc",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/tasks?sort=title&direction=asc",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP for title-asc\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Ordered titles\",()=>{const actual=pm.response.json().items.map(item=>item.title);const sorted=[...actual].sort((a,b)=>a.localeCompare(b)*1);pm.expect(actual).to.deep.eql(sorted);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Release session",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/test-support/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "X-Test-Key",
+                "value": "{{testKey}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "[\"accessToken\",\"oldToken\",\"labSession\",\"jobId\"].forEach(k=>pm.environment.unset(k));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "title-desc",
+      "item": [
+        {
+          "name": "Create session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/test-support/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Test-Key",
+                "value": "{{testKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "pm.environment.set(\"labSession\",pm.response.json().sessionId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"alice\",\"password\":\"demo-only\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.environment.set(\"accessToken\",pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prepare immutable tasks",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/test-support/seed",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "X-Test-Key",
+                "value": "{{testKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"count\":11}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Seed\",()=>pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "title-desc",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/tasks?sort=title&direction=desc",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP for title-desc\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Ordered titles\",()=>{const actual=pm.response.json().items.map(item=>item.title);const sorted=[...actual].sort((a,b)=>a.localeCompare(b)*-1);pm.expect(actual).to.deep.eql(sorted);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Release session",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/test-support/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "X-Test-Key",
+                "value": "{{testKey}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "[\"accessToken\",\"oldToken\",\"labSession\",\"jobId\"].forEach(k=>pm.environment.unset(k));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unknown-field",
+      "item": [
+        {
+          "name": "Create session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/test-support/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Test-Key",
+                "value": "{{testKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "pm.environment.set(\"labSession\",pm.response.json().sessionId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"alice\",\"password\":\"demo-only\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.environment.set(\"accessToken\",pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prepare immutable tasks",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/test-support/seed",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "X-Test-Key",
+                "value": "{{testKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"count\":11}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Seed\",()=>pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "unknown-field",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/tasks?sort=not-a-field",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected HTTP for unknown-field\",()=>pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Release session",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/test-support/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Lab-Session",
+                "value": "{{labSession}}"
+              },
+              {
+                "key": "X-Test-Key",
+                "value": "{{testKey}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "[\"accessToken\",\"oldToken\",\"labSession\",\"jobId\"].forEach(k=>pm.environment.unset(k));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

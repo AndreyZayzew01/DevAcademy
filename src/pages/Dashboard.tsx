@@ -11,7 +11,7 @@ import {
   TrendingUp,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { lessons, modules, questions, tasks } from '../content'
+import { lessons, modules, questions, tasks } from '../content/catalog-summary'
 import { totalPercent, useProgress } from '../domain'
 import { ActivityGrid, ActivityList } from '../ui/Activity'
 import { Bar, Empty, Metric, ModuleRow, PageTitle, PanelTitle } from '../ui/Common'

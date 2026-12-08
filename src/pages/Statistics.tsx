@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BookCheck, CheckCheck, CodeXml, Gauge } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { lessons, modules, tasks } from '../content'
+import { lessons, modules, tasks } from '../content/catalog-summary'
 import { useProgress } from '../domain'
 import { ActivityGrid, ActivityList } from '../ui/Activity'
 import { Bar, Metric, PageTitle, PanelTitle } from '../ui/Common'
@@ -21,7 +21,7 @@ export function Statistics() {
     today = new Date()
   const key = dayKey(shiftDay(today, 1 - period))
   const existing = new Set(lessons.map((l) => l.id)),
-    objective = new Set(tasks.filter((t) => t.correct?.length).map((t) => t.id))
+    objective = new Set(tasks.filter((t) => t.objective).map((t) => t.id))
   const studied = new Set(
     data.history
       .filter(

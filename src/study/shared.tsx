@@ -25,7 +25,7 @@ export function RatingSelect({
   return (
     <label className="study-field">
       {label}
-      <select value={value} onChange={(event) => onChange(Number(event.target.value))}>
+      <select className="study-rating-select" value={value} onChange={(event) => onChange(Number(event.target.value))}>
         {value === '' && (
           <option value="" disabled>
             Выберите оценку

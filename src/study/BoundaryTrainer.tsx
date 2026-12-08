@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { boundaryValues } from '../domain/boundaries'
+import { boundaryValues,partitionBoundaryValues } from '../domain/boundaries'
 import { useProgress } from '../domain'
 import { AttemptHistory } from './AttemptHistory'
 
@@ -10,15 +10,17 @@ const cases = [
 
 export function BoundaryTrainer() {
   const [index, setIndex] = useState(0)
+  const [model,setModel]=useState<'thresholds'|'all-partitions'>('thresholds')
   const data = useProgress((s) => s.data)
   const saveTask = useProgress((s) => s.saveTask)
   const item = cases[index]
-  const saved = data.tasks[item.id]
+  const taskId=model==='all-partitions'?`${item.id}-partitions-v1`:item.id
+  const saved = data.tasks[taskId]
   const [answer, setAnswer] = useState(saved?.answer[0] ?? '')
   const [points, setPoints] = useState<2 | 3>(saved?.answer[1] === '3' ? 3 : 2)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
-  const expected = boundaryValues(item, points)
+  const expected = model==='all-partitions'?partitionBoundaryValues(item,points):boundaryValues(item, points)
   const values = answer.split(',').map((value) => value.trim()).filter(Boolean)
   const normalize = (value: string) => {
     if (!/^-?\d+(?:\.\d+)?$/.test(value)) throw new Error('Введите числа через запятую, используя точку для дробной части.')
@@ -41,13 +43,13 @@ export function BoundaryTrainer() {
       const input = values.map(normalize)
       if (!input.length) throw new Error('Введите хотя бы одно значение.')
       setError('')
-      saveTask(item.id, [answer, String(points)], expected.every((value) => input.includes(value)) && input.every((value) => expected.includes(value)) ? 'correct' : 'incorrect')
+      saveTask(taskId, [answer, String(points)], expected.every((value) => input.includes(value)) && input.every((value) => expected.includes(value)) ? 'correct' : 'incorrect')
       setSubmitted(true)
     } catch (err) { setError(err instanceof Error ? err.message : 'Проверьте ввод.') }
   }
   function selectCase(value: number) {
     setIndex(value)
-    const previous = data.tasks[cases[value].id]
+    const previous = data.tasks[model==='all-partitions'?`${cases[value].id}-partitions-v1`:cases[value].id]
     setAnswer(previous?.answer[0] ?? '')
     setPoints(previous?.answer[1] === '3' ? 3 : 2)
     setSubmitted(false)
@@ -55,9 +57,11 @@ export function BoundaryTrainer() {
   }
   return <section className="study-card study-section">
     <h2>Тренажёр граничных значений</h2>
+    <label className="study-field">Модель покрытия<select value={model} onChange={event=>{const next=event.target.value as typeof model;setModel(next);const previous=data.tasks[next==='all-partitions'?`${item.id}-partitions-v1`:item.id];setAnswer(previous?.answer[0]??'');setPoints(previous?.answer[1]==='3'?3:2);setSubmitted(false);setError('')}}><option value="thresholds">Учебная модель: соседи двух порогов</option><option value="all-partitions">CTFL: границы всех трёх классов</option></select></label>
+    <p className="study-small">Область этих задач — числа на указанной сетке без дополнительного ограничения снизу/сверху. Учебная модель порогов сохраняет прежние попытки; она не означает полное 3-value BVA всех классов. Режим CTFL имеет отдельные ID и не переоценивает старые ответы.</p>
     <label className="study-field">Учебная ситуация<select value={index} onChange={(event) => selectCase(Number(event.target.value))}>{cases.map((entry, i) => <option value={i} key={entry.id}>{entry.title}</option>)}</select></label>
     <p>{item.description}</p>
-    <label className="study-field">Метод<select value={points} onChange={(event) => { setPoints(Number(event.target.value) as 2 | 3); setSubmitted(false) }}><option value={2}>Двухточечный анализ</option><option value={3}>Трёхточечный анализ</option></select></label>
+    <label className="study-field">Метод<select value={points} onChange={(event) => { setPoints(Number(event.target.value) as 2 | 3); setSubmitted(false) }}><option value={2}>{model==='all-partitions'?'2-value BVA всех классов':'Две стороны переходов'}</option><option value={3}>{model==='all-partitions'?'3-value BVA всех классов':'Три точки около каждого порога'}</option></select></label>
     <div className="study-diagram boundary-axis-wrap"><svg className="boundary-axis" viewBox="0 0 360 76" role="img" aria-label={`Числовая ось: допустимая область от ${item.min} до ${item.max}, шаг ${item.step}; ${item.includeMin ? 'минимум включён' : 'минимум исключён'}, ${item.includeMax ? 'максимум включён' : 'максимум исключён'}`}>
       <line className="boundary-axis-base" x1="24" y1="35" x2="336" y2="35" />
       <line className="boundary-axis-valid" x1={axisX(item.min)} y1="35" x2={axisX(item.max)} y2="35" />
@@ -70,13 +74,13 @@ export function BoundaryTrainer() {
     <label className="study-field">Значения через запятую<input value={answer} onChange={(event) => { setAnswer(event.target.value); setSubmitted(false) }} placeholder="Например, 99.99, 100.00" /></label>
     <button className="study-button study-primary" onClick={submit}>Проверить значения</button>
     {error && <p role="alert">{error}</p>}
-    {submitted && <div className="study-reference" role="status"><strong>Покрыто {expected.length - missing.length} из {expected.length} значений</strong><p>Верные значения: {expected.filter((value) => normalized.includes(value)).join(', ') || 'нет'}</p><p>Пропущено: {missing.join(', ') || 'нет'}</p><p>Дополнительные значения: {extra.join(', ') || 'нет'}</p><p>Двухточечный анализ охватывает обе стороны перехода. Трёхточечный включает саму заданную границу и её соседей. Ожидаемый результат определяется включительностью границ.</p><ul>{expected.map((value) => {
+    {submitted && <div className="study-reference" role="status"><strong>Покрыто {expected.length - missing.length} из {expected.length} значений</strong><p>Верные значения: {expected.filter((value) => normalized.includes(value)).join(', ') || 'нет'}</p><p>Пропущено: {missing.join(', ') || 'нет'}</p><p>Дополнительные значения: {extra.join(', ') || 'нет'}</p><p>{model==='all-partitions'?'Покрываются конечные границы всех выбранных классов; для 3-value также оба допустимых по области соседа каждой границы. Дубликаты объединяются.':'Учебная модель выбирает две стороны переходов либо три точки около каждого указанного в требовании порога. Это не полное 3-value покрытие всех классов.'}</p><ul>{expected.map((value) => {
       const integer = BigInt(value.replace('.', ''))
       const min = BigInt(item.min.replace('.', ''))
       const max = BigInt(item.max.replace('.', ''))
       const accepted = (integer > min || integer === min && item.includeMin) && (integer < max || integer === max && item.includeMax)
       return <li key={value}>{value} — {accepted ? 'допустимо' : 'отклонить'}</li>
     })}</ul></div>}
-    <AttemptHistory id={item.id} />
+    <AttemptHistory id={taskId} />
   </section>
 }

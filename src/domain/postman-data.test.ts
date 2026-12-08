@@ -1,0 +1,4 @@
+import {it,expect} from 'vitest'
+import {parseCsv,importOpenapiCollection} from './postman-data'
+it('parses quoted CSV including JSON payload and rejects unsafe headers/invalid rows',()=>{expect(parseCsv('case,payload\na,"{""amount"":10000}"')).toEqual([{case:'a',payload:'{"amount":10000}'}]);expect(()=>parseCsv('a,a\n1,2')).toThrow();expect(()=>parseCsv('__proto__\nx')).toThrow();expect(()=>parseCsv('a,b\n1')).toThrow()})
+it('imports method/path candidate without pretending to generate business tests',()=>{const result=importOpenapiCollection({openapi:'3.1.1',info:{title:'Test',version:'1'},paths:{'/tasks/{id}':{get:{operationId:'readTask',responses:{200:{description:'OK'}}}}}});expect(result.collection.item).toHaveLength(1);expect(JSON.stringify(result.collection)).toContain('{{baseUrl}}/tasks/{{id}}');expect(result.warnings.length).toBeGreaterThan(0)})

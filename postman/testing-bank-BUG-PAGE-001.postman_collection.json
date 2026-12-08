@@ -1,0 +1,348 @@
+{
+  "info": {
+    "name": "Testing Bank — BUG-PAGE-001 (bug-hunt)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Known isolated defect BUG-PAGE-001; compare the SAME oracle with Reference. For MIN/MAX provide validation-data.json/CSV. Financial amounts are integer RUB kopecks. No concurrent execution is claimed."
+  },
+  "item": [
+    {
+      "name": "Create session",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/sessions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mode\":\"bug-hunt\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.environment.set(\"labSession\",pm.response.json().sessionId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activate isolated fault",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/fault",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"BUG-PAGE-001\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Fault activated\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"alice\",\"password\":\"demo-only\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.environment.set(\"accessToken\",pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Seed immutable set",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/seed",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"count\":11}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Page zero",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/tasks?offset=0&limit=5",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"First page\",()=>{const b=pm.response.json();pm.expect(b.total).to.eql(11);pm.expect(b.items).to.have.lengthOf(5);});pm.environment.set(\"pageIds\",JSON.stringify(pm.response.json().items.map(x=>x.id)));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Page one",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/tasks?offset=5&limit=5",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const old=JSON.parse(pm.environment.get(\"pageIds\"));const ids=pm.response.json().items.map(x=>x.id);pm.test(\"No overlap\",()=>pm.expect(ids.filter(id=>old.includes(id))).to.have.lengthOf(0));pm.environment.set(\"pageIds\",JSON.stringify(old.concat(ids)));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Page last",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/tasks?offset=10&limit=5",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const all=JSON.parse(pm.environment.get(\"pageIds\")).concat(pm.response.json().items.map(x=>x.id));pm.test(\"Complete snapshot\",()=>{pm.expect(all).to.have.lengthOf(11);pm.expect(new Set(all).size).to.eql(11);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search subset",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/tasks?search=Seed%201",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Search matches all rows\",()=>pm.response.json().items.forEach(x=>pm.expect(x.title).to.include(\"Seed 1\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid limit",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/tasks?limit=0",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\",()=>pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Release session",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/test-support/sessions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "[\"accessToken\",\"oldToken\",\"labSession\",\"jobId\"].forEach(k=>pm.environment.unset(k));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ export function field(root:unknown,path:string):unknown {
   return parts.reduce<unknown>((value,key)=>value!==null&&typeof value==='object'&&Object.prototype.hasOwnProperty.call(value,key)?(value as Record<string,unknown>)[key]:undefined,root)
 }
 function value(input:string):unknown{try{return JSON.parse(input) as unknown}catch{return input}}
+export function sameJson(a:unknown,b:unknown):boolean{if(a===b)return true;if(a===null||b===null||typeof a!=='object'||typeof b!=='object')return false;if(Array.isArray(a)||Array.isArray(b))return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((item,i)=>sameJson(item,b[i]));const ak=Object.keys(a).sort(),bk=Object.keys(b).sort();return ak.length===bk.length&&ak.every((key,i)=>key===bk[i]&&sameJson((a as Record<string,unknown>)[key],(b as Record<string,unknown>)[key]))}
 export function runAssertion(rule:Assertion,evidence:ApiEvidence){
   let actual:unknown,passed=false
   try{
@@ -17,15 +18,15 @@ export function runAssertion(rule:Assertion,evidence:ApiEvidence){
     if(!['status','status-set','header-exists','header-equals','duration'].includes(rule.kind))json=JSON.parse(evidence.body) as unknown
     actual=rule.kind==='status'||rule.kind==='status-set'?evidence.status:rule.kind==='duration'?evidence.durationMs:rule.kind.startsWith('header')?Object.entries(evidence.headers).find(([key])=>key.toLowerCase()===rule.path.toLowerCase())?.[1]:field(json,rule.path)
     switch(rule.kind){
-      case 'status':case 'equals':case 'header-equals':passed=JSON.stringify(actual)===JSON.stringify(expected);break
-      case 'not-equals':passed=JSON.stringify(actual)!==JSON.stringify(expected);break
+      case 'status':case 'equals':case 'header-equals':passed=sameJson(actual,expected);break
+      case 'not-equals':passed=!sameJson(actual,expected);break
       case 'status-set':passed=Array.isArray(expected)&&expected.includes(actual);break
       case 'header-exists':case 'exists':passed=actual!==undefined;break
       case 'absent':passed=actual===undefined;break
       case 'json':passed=true;actual=json;break
       case 'type':passed=(Array.isArray(actual)?'array':actual===null?'null':typeof actual)===String(expected);break
       case 'contains':passed=typeof actual==='string'&&actual.includes(String(expected));break
-      case 'array-contains':passed=Array.isArray(actual)&&actual.some(item=>JSON.stringify(item)===JSON.stringify(expected));break
+      case 'array-contains':passed=Array.isArray(actual)&&actual.some(item=>sameJson(item,expected));break
       case 'greater':passed=typeof actual==='number'&&typeof expected==='number'&&actual>expected;break
       case 'duration':passed=typeof expected==='number'&&Number.isFinite(expected)&&evidence.durationMs<=expected;break
       case 'length':passed=Array.isArray(actual)&&actual.length===expected;break
@@ -54,5 +55,5 @@ export function contractDiff(before:unknown,after:unknown,path='$'):string[]{
 }
 export function generateTasks(seed:number,count:number){if(!Number.isInteger(count)||count<1||count>100)throw new Error('count: 1..100');let state=seed>>>0;return Array.from({length:count},(_,i)=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return {title:`Synthetic-${i+1}-${state%10000}`,completed:state%2===0}})}
 const rule=z.object({kind:z.enum(assertionKinds),path:z.string().max(300),expected:z.string().max(2000)})
-export const apiDraftSchema=z.object({name:z.string().max(120),path:z.string().regex(/^\/api\/v1\/[a-zA-Z0-9_/?=&%.-]*$/).max(1000),method:z.enum(['GET','POST','PUT','PATCH','DELETE']),body:z.string().max(8000),rules:z.array(rule).max(20),code:z.string().max(8000).default('')})
+export const apiDraftSchema=z.object({name:z.string().max(120),path:z.string().regex(/^\/api\/v1\/[a-zA-Z0-9_/?=&%{}.:-]*$/).max(1000),method:z.enum(['GET','POST','PUT','PATCH','DELETE']),body:z.string().max(8000),rules:z.array(rule).max(20),code:z.string().max(8000).default(''),headers:z.string().max(8000).default('{"Accept":"application/json"}'),accountId:z.string().max(80).default('A001')})
 export type ApiDraft=z.infer<typeof apiDraftSchema>

@@ -1,0 +1,26 @@
+[
+  {
+    "case": "below-min",
+    "payload": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"B002\",\"amount\":9999}",
+    "expectedStatus": 422,
+    "debit": 0
+  },
+  {
+    "case": "minimum",
+    "payload": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"B002\",\"amount\":10000}",
+    "expectedStatus": 201,
+    "debit": 10000
+  },
+  {
+    "case": "maximum",
+    "payload": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"B002\",\"amount\":15000000}",
+    "expectedStatus": 201,
+    "debit": 15000000
+  },
+  {
+    "case": "above-max",
+    "payload": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"B002\",\"amount\":15000001}",
+    "expectedStatus": 422,
+    "debit": 0
+  }
+]

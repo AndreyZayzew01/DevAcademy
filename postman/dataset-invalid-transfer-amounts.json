@@ -1,0 +1,38 @@
+[
+  {
+    "case": "below-min",
+    "payload": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"B002\",\"amount\":9999}",
+    "expectedStatus": 422,
+    "debit": 0
+  },
+  {
+    "case": "above-max",
+    "payload": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"B002\",\"amount\":15000001}",
+    "expectedStatus": 422,
+    "debit": 0
+  },
+  {
+    "case": "wrong-type",
+    "payload": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"B002\",\"amount\":\"10000\"}",
+    "expectedStatus": 422,
+    "debit": 0
+  },
+  {
+    "case": "null",
+    "payload": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"B002\",\"amount\":null}",
+    "expectedStatus": 422,
+    "debit": 0
+  },
+  {
+    "case": "missing",
+    "payload": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"B002\"}",
+    "expectedStatus": 422,
+    "debit": 0
+  },
+  {
+    "case": "same-account",
+    "payload": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"A001\",\"amount\":10000}",
+    "expectedStatus": 422,
+    "debit": 0
+  }
+]

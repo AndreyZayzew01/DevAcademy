@@ -31,6 +31,14 @@ const NetworkLab = lazy(() => study().then((m) => ({ default: m.NetworkLab })))
 const ApiLab = lazy(() => study().then((m) => ({ default: m.ApiLab })))
 const ApiExam = lazy(() => study().then((m) => ({ default: m.ApiExam })))
 const ApiOverview = lazy(() => study().then((m) => ({ default: m.ApiOverview })))
+const OpenapiLab = lazy(() => study().then((m) => ({ default: m.OpenapiLab })))
+const PostmanLab = lazy(() => study().then((m) => ({ default: m.PostmanLab })))
+const PostmanReference = lazy(() => study().then((m) => ({ default: m.PostmanReference })))
+const PostmanOverview = lazy(() => study().then((m) => ({ default: m.PostmanOverview })))
+const PostmanExam = lazy(() => study().then((m) => ({ default: m.PostmanExam })))
+const PostmanInterview = lazy(() => study().then((m) => ({ default: () => <m.Interview moduleId="m08" /> })))
+const OpenapiExam = lazy(() => study().then((m) => ({ default: m.OpenapiExam })))
+const OpenapiInterview = lazy(() => study().then((m) => ({ default: () => <m.Interview moduleId="m07" /> })))
 const ApiInterview = lazy(() => study().then((m) => ({ default: () => <m.Interview moduleId="m06" /> })))
 const NetworkToolsPage = lazy(() => study().then((m) => ({ default: m.NetworkToolsPage })))
 const NetworkExam = lazy(() => study().then((m) => ({ default: m.NetworkExam })))
@@ -63,6 +71,14 @@ function App() {
             <Route path="modules/m06/api-lab" element={<ApiLab />} />
             <Route path="modules/m06/exam" element={<ApiExam />} />
             <Route path="modules/m06/project" element={<ApiOverview />} />
+            <Route path="modules/m07/openapi-lab" element={<OpenapiLab />} />
+            <Route path="modules/m08/postman-lab" element={<PostmanLab />} />
+            <Route path="modules/m08/reference" element={<PostmanReference />} />
+            <Route path="modules/m08/project" element={<PostmanOverview />} />
+            <Route path="modules/m08/exam" element={<PostmanExam />} />
+            <Route path="modules/m08/interview" element={<PostmanInterview />} />
+            <Route path="modules/m07/exam" element={<OpenapiExam />} />
+            <Route path="modules/m07/interview" element={<OpenapiInterview />} />
             <Route path="modules/m06/interview" element={<ApiInterview />} />
             <Route path="modules/m05/tools" element={<NetworkToolsPage />} />
             <Route path="modules/m05/exam" element={<NetworkExam />} />

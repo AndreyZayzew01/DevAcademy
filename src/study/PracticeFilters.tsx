@@ -1,0 +1,22 @@
+import {lessons,tasks} from '../content'
+import {taskLabel} from './shared'
+export const practiceModes:Record<string,string>={guided:'С сопровождением',independent:'Самостоятельная',advanced:'Продвинутая','live-coding':'Live Coding',cumulative:'Накопительная',checkpoint:'Контрольная'}
+const skillLabels:Record<string,string>={
+ 'equivalence-partitions':'Классы эквивалентности','boundary-inclusivity':'Включённость границ','input-domain':'Область входных данных','boundary-coverage':'Покрытие границ','input-types':'Типы входных данных','boundary-validation':'Проверка граничных значений','test-data':'Тестовые данные','financial-invariants':'Финансовые инварианты','state-observation':'Наблюдение состояния','requirements-analysis':'Анализ требований','units':'Единицы измерения','pagination':'Пагинация','test-oracle':'Ожидаемый результат и оракул','edge-cases':'Крайние случаи','unicode-boundaries':'Границы строк Unicode','state-boundaries':'Границы состояний','concurrency':'Конкурентное выполнение','security-validation':'Проверка ограничений доступа','mutation-thinking':'Поиск ошибок через мутации','coverage-limits':'Ограничения покрытия','validator-code':'Код проверки входа','test-code':'Код автотестов','independent-oracle':'Независимый оракул','defect-report':'Описание дефекта',
+}
+export function PracticeFilters({params,change}:{params:URLSearchParams;change:(key:string,value:string)=>void}){
+ const skills=[...new Set(tasks.flatMap(task=>task.learning?.skills??[]))].sort()
+ const technologies=[...new Set(tasks.flatMap(task=>task.learning?.technologies??[]))].sort()
+ const select=(key:string,label:string,options:[string,string][]) => <label className="study-field" key={key}>{label}<select value={params.get(key)??''} onChange={event=>change(key,event.target.value)}><option value="">Все</option>{options.map(([value,title])=><option key={value} value={value}>{title}</option>)}</select></label>
+ return <div className="study-filter-grid">
+  {select('topic','Тема',lessons.filter(lesson=>tasks.some(task=>task.lessonId===lesson.id)&&(!params.get('module')||lesson.moduleId===params.get('module'))).map(lesson=>[lesson.id,lesson.title]))}
+  {select('mode','Режим практики',Object.entries(practiceModes))}
+  {select('format','Формат задания',[...new Set(tasks.map(task=>task.kind))].map(kind=>[kind,taskLabel(kind)]))}
+  {select('skill','Навык',skills.map(skill=>[skill,skillLabels[skill]??skill]))}
+  {select('technology','Технология',technologies.map(tech=>[tech,tech]))}
+  {select('help','Использование помощи',[['used','С подсказками'],['reference','Эталон просмотрен'],['none','Без помощи, по новой истории'],['unknown','Происхождение неизвестно']])}
+  {select('errors','Ошибки',[['yes','Есть ошибки или записи в журнале']])}
+  {select('sort','Порядок',[['recent','Последние попытки сначала']])}
+  <label className="study-field">Попытка начиная с даты (UTC)<input type="date" value={params.get('after')??''} onChange={event=>change('after',event.target.value)}/></label>
+ </div>
+}

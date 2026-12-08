@@ -1,0 +1,433 @@
+{
+  "info": {
+    "name": "Testing Bank — BUG-JOB-001 (bug-hunt)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Known isolated defect BUG-JOB-001; compare the SAME oracle with Reference. For MIN/MAX provide validation-data.json/CSV. Financial amounts are integer RUB kopecks. No concurrent execution is claimed."
+  },
+  "item": [
+    {
+      "name": "Create session",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/sessions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mode\":\"bug-hunt\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.environment.set(\"labSession\",pm.response.json().sessionId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activate isolated fault",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/fault",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"BUG-JOB-001\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Fault activated\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"alice\",\"password\":\"demo-only\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.environment.set(\"accessToken\",pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create pending job",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/jobs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"type\":\"statement\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 202\",()=>pm.response.to.have.status(202));",
+              "pm.environment.set(\"jobId\",pm.response.json().id);pm.test(\"Pending\",()=>pm.expect(pm.response.json().status).to.eql(\"pending\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Advance one second",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/clock",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"seconds\":1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Processing job",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/jobs/{{jobId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Processing\",()=>pm.expect(pm.response.json().status).to.eql(\"processing\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cancel pending work",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/jobs/{{jobId}}/cancel",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Cancelled\",()=>pm.expect(pm.response.json().status).to.eql(\"cancelled\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create completing job",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/jobs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"type\":\"statement\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 202\",()=>pm.response.to.have.status(202));",
+              "pm.environment.set(\"jobId\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Advance two seconds",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/clock",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"seconds\":2}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Completed result",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/jobs/{{jobId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Completed result\",()=>{const b=pm.response.json();pm.expect(b.status).to.eql(\"completed\");pm.expect(b.result.reportId).to.be.a(\"string\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Terminal cancel denied",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/jobs/{{jobId}}/cancel",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Release session",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/test-support/sessions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "[\"accessToken\",\"oldToken\",\"labSession\",\"jobId\"].forEach(k=>pm.environment.unset(k));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

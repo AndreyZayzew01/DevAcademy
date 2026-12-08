@@ -5,30 +5,52 @@ import { checkAnswer, useProgress } from '../domain'
 import { Markdown } from './Markdown'
 import { AnswerScore } from './Rubric'
 import { Favorite, isCodeTask, resultNames, taskLabel } from './shared'
+import {learningAttemptLabel} from '../domain/learning-progress'
+import type {TaskResult} from '../domain'
+import {CodeDraftTools} from './CodeDraftTools'
 
 export function TaskWork({ task }: { task: Task }) {
   const entry = useProgress((state) => state.data.tasks[task.id])
   const scores = useProgress((state) => state.data.scores[task.id])
-  const save = useProgress((state) => state.saveTask)
+  const legacySave = useProgress((state) => state.saveTask)
+  const learningSave = useProgress((state) => state.saveLearningTask)
+  const draft = useProgress((state) => state.saveLearningDraft)
+  const help = useProgress((state) => state.recordLearningHelp)
+  const begin = useProgress((state) => state.beginLearningTask)
+  const active = useProgress((state) => state.data.learningProgress.active[task.id])
+  const attempts = useProgress((state) => state.data.learningProgress.attempts[task.id])
   const recordHint = useProgress((state) => state.recordHint)
-  const [answer, setAnswer] = useState<string[]>(() => entry?.answer ?? [])
+  const [answer, setAnswer] = useState<string[]>(() => (task.learning ? active?.answer : undefined) ?? entry?.answer ?? [])
+  const [openHints,setOpenHints]=useState<number[]>([])
+  const [newAttempt,setNewAttempt]=useState(()=>!!task.learning&&!!active&&!active.closed&&active.id!==attempts?.[0]?.sessionId)
   const [showSolution, setShowSolution] = useState(false)
   const [checked, setChecked] = useState<string[]>([])
   const id = useId()
   const objective = task.kind === 'single' || task.kind === 'multiple' || task.kind === 'classification'
   const current =
-    entry &&
+    !newAttempt && entry &&
     entry.answer.length === answer.length &&
     entry.answer.every((item, index) => answer[index] === item)
   const hasAnswer = task.fields
     ? task.fields.every((_, i) => answer[i]?.trim())
     : answer.some((item) => item.trim())
   const scored = !objective && !!task.expected
+  const noHints=!!active?.noHints
+  function save(id:string,value:string[],result:TaskResult) {
+    if(task.learning)learningSave(id,task.lessonId,value,result,result==='self-checked'?'Самооценка по критериям; код не запускался':result==='saved'?'Ответ сохранён; выполнение не подтверждено':'Сверка с формальным ключом')
+    else legacySave(id,value,result)
+    setNewAttempt(false)
+  }
+  function restart(withoutHints:boolean) {
+    begin(task.id,withoutHints)
+    setNewAttempt(true);setShowSolution(false);setOpenHints([]);setChecked([])
+  }
 
   function edit(next: string[]) {
     setAnswer(next)
     setShowSolution(false)
     setChecked([])
+    if(task.learning)draft(task.id,next)
   }
   function submit() {
     const matches =
@@ -107,6 +129,7 @@ export function TaskWork({ task }: { task: Task }) {
           <textarea
             className={isCodeTask(task.kind) ? 'study-code-input' : ''}
             rows={6}
+            maxLength={task.learning?50000:undefined}
             value={answer[0] ?? ''}
             spellCheck={!isCodeTask(task.kind)}
             placeholder={
@@ -116,7 +139,16 @@ export function TaskWork({ task }: { task: Task }) {
           />
         </label>
       )}
-      {task.hint && (
+      {task.learning&&isCodeTask(task.kind)&&<CodeDraftTools id={task.id} text={answer.join('\n')} onReset={()=>{restart(false);edit([])}}/>}
+      {task.learning && <section className="study-stack" aria-label="Помощь в учебной попытке">
+        <p>Черновик сохраняется автоматически. Код не выполняется. {noHints?'Текущая попытка без подсказок.':'Помощь учитывается в истории попыток.'}</p>
+        <div className="study-actions"><button className="study-button" onClick={()=>restart(false)}>Новая учебная попытка</button><button className="study-button" onClick={()=>restart(true)}>Новая попытка без подсказок</button></div>
+        {task.learning.hints.map((hint,index)=><div key={index}><button className="study-button" disabled={noHints} aria-expanded={openHints.includes(index)} onClick={()=>{
+          if(!openHints.includes(index)){help(task.id,(index+1) as 1|2|3|4);setOpenHints([...openHints,index])}
+          else setOpenHints(openHints.filter(value=>value!==index))
+        }}>Подсказка {index+1}</button>{openHints.includes(index)&&!noHints&&<Markdown value={hint}/>}</div>)}
+      </section>}
+      {!task.learning && task.hint && (
         <details className="study-hint" onToggle={(event) => { if (event.currentTarget.open) recordHint(task.id) }}>
           <summary>
             <Lightbulb size={16} />
@@ -150,7 +182,8 @@ export function TaskWork({ task }: { task: Task }) {
             type="button"
             className="study-button"
             aria-expanded={showSolution}
-            onClick={() => setShowSolution(!showSolution)}
+            disabled={!!task.learning&&noHints}
+            onClick={() => {if(task.learning&&!showSolution)help(task.id,'solution');setShowSolution(!showSolution)}}
           >
             {showSolution ? 'Скрыть эталон' : 'Сверить с эталоном'}
           </button>
@@ -158,7 +191,7 @@ export function TaskWork({ task }: { task: Task }) {
         {current && (
           <span role="status" className={'study-result study-result-' + entry.result}>
             {entry.result !== 'incorrect' && <Check size={14} />}
-            {resultNames[entry.result]}
+            {task.learning&&attempts?.[0]?learningAttemptLabel(attempts[0]):resultNames[entry.result]}
           </span>
         )}
       </div>
@@ -228,7 +261,8 @@ export function TaskWork({ task }: { task: Task }) {
           )}
         </section>
       )}
-      {entry?.attempts && entry.attempts.length > 0 && <details className="study-hint"><summary>История попыток ({entry.attempts.length})</summary><ol>{entry.attempts.map((attempt, index) => <li key={index}><strong>{resultNames[attempt.result]}</strong> · {attempt.at ? new Date(attempt.at).toLocaleString('ru-RU') : 'дата не сохранена'}<p className="study-plaintext">{attempt.answer.join('\n')}</p></li>)}</ol></details>}
+      {task.learning&&attempts?.length ? <details className="study-hint"><summary>История учебных попыток ({attempts.length})</summary><ol>{attempts.map(attempt=><li key={attempt.id}><strong>{learningAttemptLabel(attempt)}</strong> · {new Date(attempt.at).toLocaleString('ru-RU')}<p className="study-plaintext">{attempt.answer.join('\n')}</p></li>)}</ol></details>:null}
+      {entry?.attempts && entry.attempts.length > 0 && <details className="study-hint"><summary>История сохранений ({entry.attempts.length})</summary><ol>{entry.attempts.map((attempt, index) => <li key={index}><strong>{resultNames[attempt.result]}</strong> · {attempt.at ? new Date(attempt.at).toLocaleString('ru-RU') : 'дата не сохранена'}<p className="study-plaintext">{attempt.answer.join('\n')}</p></li>)}</ol></details>}
     </article>
   )
 }

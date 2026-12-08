@@ -1,0 +1,4 @@
+import {it,expect} from 'vitest'
+import {emptyQaWorkspace,qaWorkspaceSchema,validateWorkspace} from './qa-workspace'
+import {attachPostmanReport} from './postman-qa'
+it('imports evidence without manufacturing passed QA runs or replacing data',()=>{const workspace=emptyQaWorkspace();workspace.projects.push({id:'p',name:'Bank',mode:'sandbox',createdAt:new Date().toISOString()});const result=attachPostmanReport(workspace,'p',{id:'r',source:'imported-newman-summary',collection:'Bank',at:new Date().toISOString(),requests:{total:1,failed:0,pending:0},assertions:{total:1,failed:1,pending:0},failures:[{test:'balance',message:'Mismatch'}]},true);expect(qaWorkspaceSchema.safeParse(result).success).toBe(true);expect(validateWorkspace(result)).toEqual([]);expect(result.runs).toEqual([]);expect(result.reports[0].recommendation).toBe('not-ready');expect(result.defects[0].actual).toContain('balance');expect(workspace.reports).toHaveLength(0)})

@@ -1,0 +1,14 @@
+[
+  {
+    "case": "missing",
+    "path": "/api/v1/auth/me",
+    "token": "missing",
+    "status": 401
+  },
+  {
+    "case": "invalid",
+    "path": "/api/v1/auth/me",
+    "token": "invalid",
+    "status": 401
+  }
+]

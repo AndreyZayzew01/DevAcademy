@@ -25,7 +25,7 @@ import {
   X,
 } from 'lucide-react'
 import { useProgress } from '../domain'
-import { tracks } from '../content'
+import { tracks } from '../content/catalog-summary'
 
 const groups = [
   {

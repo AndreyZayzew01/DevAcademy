@@ -10,7 +10,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { modules, tasks } from '../content'
+import { modules, tasks } from '../content/catalog-summary'
 import { useProgress } from '../domain'
 import { Bar, Empty, PageTitle } from '../ui/Common'
 import { moduleIcon, moduleLessons, modulePercent, moduleTone, noun } from '../ui/catalog'

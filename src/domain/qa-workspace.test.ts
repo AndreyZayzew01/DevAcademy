@@ -9,14 +9,14 @@ describe('QA Workspace migration', () => {
     const migrated = decodeData(JSON.stringify(old))
     expect(migrated.favorites).toContain('td01')
     expect(migrated.tasks.saved.answer).toEqual(['x'])
-    expect(migrated.version).toBe(6)
+    expect(migrated.version).toBe(9)
     expect(migrated.qaWorkspace.projects).toEqual([])
   })
 
   it('migrates a V1 profile and preserves theme, history, favorites and lesson state', () => {
     const old={version:1 as const,lessons:{lesson:{flags:{theory:true,examples:false,quiz:false,practice:false,explain:false},rating:3,note:'keep',openedAt:'2026-12-06T00:00:00Z',lastReview:null,nextReview:null}},tasks:{},questions:{},favorites:['lesson'],history:[{kind:'lesson-opened',id:'lesson',at:'2026-12-06T00:00:00Z'}],interviews:[],theme:'dark' as const,lastLesson:'lesson'}
     const migrated=decodeData(JSON.stringify(old))
-    expect(migrated.version).toBe(6);expect(migrated.theme).toBe('dark');expect(migrated.favorites).toEqual(['lesson']);expect(migrated.lessons.lesson.note).toBe('keep');expect(migrated.history).toHaveLength(1)
+    expect(migrated.version).toBe(9);expect(migrated.theme).toBe('dark');expect(migrated.favorites).toEqual(['lesson']);expect(migrated.lessons.lesson.note).toBe('keep');expect(migrated.history).toHaveLength(1)
   })
 
   it('rejects a V3 backup with broken workspace links', () => {

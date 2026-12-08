@@ -71,7 +71,8 @@ test('оси границ и расширенная таблица работа�
   await page.getByRole('button', { name: 'Включить тёмную тему' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await expect(page.getByRole('img', { name: /Числовая ось/ })).toBeVisible()
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  const overflow = await page.evaluate(() => Array.from(document.querySelectorAll('body *')).filter(element=>element.scrollWidth>element.clientWidth+1&&getComputedStyle(element).overflowX==='visible'&&!element.closest('.study-tabs')).slice(0,12).map(element=>({tag:element.tagName,className:element.className,text:element.textContent?.slice(0,80),right:element.getBoundingClientRect().right,width:element.clientWidth,scroll:element.scrollWidth})))
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),JSON.stringify(overflow)).toBe(true)
 })
 
 test('конструктор сохраняет черновик и открывает эталон после заполнения', async ({ page }) => {

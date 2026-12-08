@@ -1,0 +1,5 @@
+import {it,expect} from 'vitest'
+import {exportWorkflowScripts,workflowSchema} from './postman-workflow'
+import {runTrainingCollection} from './postman-runner'
+it('branches by status and bounds polling while setting and clearing variables',async()=>{const result=await runTrainingCollection({info:{name:'Poll'},item:[{name:'Poll job',request:{url:'{{base}}/health'},'x-devacademy':{set:[{key:'base',value:'http://127.0.0.1:4010'}],clear:['old'],maxVisits:2,condition:{path:'status',equals:'processing',next:'Poll job',otherwise:'STOP'}}}]},[],{},'simulation','{"status":"processing"}');expect(result.report.failures.some(f=>f.message.includes('visit limit'))).toBe(true);expect(result.report.requests.total).toBeLessThan(5)})
+it('validates workflow limits and quotes generated branch destinations',()=>{expect(()=>workflowSchema.parse({maxVisits:500})).toThrow();const scripts=exportWorkflowScripts({next:'name"\n',maxVisits:3},'job');expect(scripts.post.join('\n')).toContain('setNextRequest("name\\"\\n")')})

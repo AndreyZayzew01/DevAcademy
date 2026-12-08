@@ -22,7 +22,7 @@ import {
   Terminal,
   Workflow,
 } from 'lucide-react'
-import { modules, lessons, questions, tasks } from '../content'
+import { modules, lessons, questions, tasks } from '../content/catalog-summary'
 import { dueDay, lessonPercent } from '../domain'
 import type { UserData } from '../domain'
 

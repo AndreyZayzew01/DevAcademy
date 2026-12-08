@@ -1,0 +1,24 @@
+name: Postman collections
+on: [push, pull_request]
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run postman:export
+      # Scripts own their ephemeral API lifetime and synthetic test keys.
+      - run: npm run postman:smoke
+      - run: npm run postman:banking
+      - run: npm run postman:data
+      - run: npm run postman:support
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: newman-reports
+          path: postman/reports/
+          retention-days: 7

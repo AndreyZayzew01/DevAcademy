@@ -1,0 +1,8 @@
+[
+  {
+    "case": "missing",
+    "payload": "{\"fromAccountId\":\"A001\",\"toAccountId\":\"B002\"}",
+    "expectedStatus": 422,
+    "debit": 0
+  }
+]

@@ -1,0 +1,264 @@
+{
+  "info": {
+    "name": "Testing Bank — Data-driven validation and rollback",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Each iteration owns a separate in-memory session. JSON/CSV rows validate bounds/types, real status and both balances. Requires local BANK_TEST_KEY."
+  },
+  "item": [
+    {
+      "name": "Setup iteration",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/sessions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "data-{{case}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.response.to.have.status(201);",
+              "pm.environment.set(\"labSession\", pm.response.json().sessionId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prepare source balance",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/test-support/account",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "data-{{case}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"A001\",\"balance\":30000000,\"status\":\"active\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Fixture prepared\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login iteration",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "data-{{case}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"alice\",\"password\":\"demo-only\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.response.to.have.status(200);",
+              "pm.environment.set(\"accessToken\", pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validate transfer row",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/transfers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "data-{{case}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{{payload}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status for row\", () => pm.expect(pm.response.code).to.eql(Number(pm.iterationData.get(\"expectedStatus\"))));",
+              "pm.test(\"JSON contract at least result or error\", () => {const b=pm.response.json(); pm.expect(pm.response.code===201 ? b.status : b.code).to.be.a(\"string\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check both balances and history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/test-support/state",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "data-{{case}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const state=pm.response.json(); const debit=Number(pm.iterationData.get(\"debit\"));",
+              "pm.test(\"Source balance\", () => pm.expect(state.accounts.find(a=>a.id===\"A001\").balance).to.eql(30000000-debit));",
+              "pm.test(\"Recipient balance\", () => pm.expect(state.accounts.find(a=>a.id===\"B002\").balance).to.eql(300000+debit));",
+              "pm.test(\"History count\", () => pm.expect(state.transfers).to.have.lengthOf(debit ? 1 : 0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teardown iteration",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/test-support/sessions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Lab-Session",
+            "value": "{{labSession}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "data-{{case}}"
+          },
+          {
+            "key": "X-Test-Key",
+            "value": "{{testKey}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.response.to.have.status(200);",
+              "pm.environment.unset(\"accessToken\"); pm.environment.unset(\"labSession\");"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

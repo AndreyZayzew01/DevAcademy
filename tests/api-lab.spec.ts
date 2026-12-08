@@ -14,6 +14,7 @@ test('API Lab explains local execution and does not send requests on page open',
 test('API course, skill overview, simulation and exam drafts survive reload on narrow dark layout',async({page})=>{
  await page.setViewportSize({width:390,height:844})
  await page.goto('/modules/m06')
+ await page.getByRole('button',{name:'Включить тёмную тему'}).click()
  await expect(page.getByRole('link',{name:/Основы API/})).toBeVisible()
  await page.goto('/modules/m06/project')
  await expect(page.getByRole('heading',{name:'Навыки и доказательства'})).toBeVisible()

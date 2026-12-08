@@ -6,6 +6,9 @@ import { Interview } from './Interview'
 import { QuestionWork } from './QuestionWork'
 import { TaskWork } from './TaskWork'
 import { Empty, Favorite, resultNames, taskLabel } from './shared'
+import {queryPractice} from '../domain/practice-query'
+import {PracticeFilters} from './PracticeFilters'
+import {MistakesJournal} from './MistakesJournal'
 
 type Mode = 'practice' | 'questions'
 const questionStatus: Record<string, string> = {
@@ -52,7 +55,7 @@ function Library({ mode }: { mode: Mode }) {
     const next = urlWith('id', itemId)
     return { pathname: '/' + mode, search: next.toString() }
   }
-  const filtered = items.filter(
+  const filtered = (practice?queryPractice(tasks,data,params):items).filter(
     (item) =>
       item.title.toLocaleLowerCase('ru').includes(search.toLocaleLowerCase('ru').trim()) &&
       (!level || item.level === level) &&
@@ -101,7 +104,8 @@ function Library({ mode }: { mode: Mode }) {
           </button>
         </nav>
       )}
-      {interview ? (
+      {practice&&<nav className="study-tabs" aria-label="Центр практики"><Link className="study-link" to="/practice">Задачи и фильтры</Link><Link className="study-link" to="/practice?view=mistakes">Журнал ошибок</Link><Link className="study-link" to="/review">Повторение</Link></nav>}
+      {practice&&params.get('view')==='mistakes'?<MistakesJournal/>:interview ? (
         <Interview />
       ) : id ? (
         <div className="study-stack">
@@ -138,6 +142,7 @@ function Library({ mode }: { mode: Mode }) {
       ) : (
         <section className="study-card study-library">
           <div className="study-filters">
+            {practice&&<PracticeFilters params={params} change={changeFilter}/>}
             <div className="study-toolbar">
               <label className="study-search">
                 <Search size={17} />
@@ -204,7 +209,7 @@ function Library({ mode }: { mode: Mode }) {
             <span aria-live="polite">
               Найдено {practice ? 'задач' : 'вопросов'} — {filtered.length}
             </span>
-            {Boolean(search || level || status || moduleId) && (
+            {Boolean(params.size) && (
               <button type="button" onClick={() => setParams({}, { replace: true })}>
                 Сбросить фильтры
               </button>

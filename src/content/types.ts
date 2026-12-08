@@ -1,3 +1,5 @@
+import type {LessonLearning,TaskLearning,QuestionLearning} from './learning-types'
+
 export interface Track {
   id: string
   title: string
@@ -24,6 +26,7 @@ export interface Topic {
 }
 
 export interface Lesson {
+  learning?: LessonLearning
   id: string
   moduleId: string
   topicId: string
@@ -35,6 +38,7 @@ export interface Lesson {
 }
 
 export interface Task {
+  learning?: TaskLearning
   id: string
   lessonId: string
   title: string
@@ -52,6 +56,7 @@ export interface Task {
 }
 
 export interface Question {
+  learning?: QuestionLearning
   id: string
   lessonId: string
   title: string

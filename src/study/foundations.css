@@ -72,14 +72,16 @@
 }
 .lesson-neighbors {
   display: flex;
-  justify-content: space-between;
   gap: 15px;
   flex-wrap: wrap;
   border-top: 1px solid var(--border);
   padding: 17px 0;
-  margin-top: 18px;
   font-weight: 650;
   font-size: 13px;
+}
+.lesson-neighbors .lesson-next {
+  margin-inline-start: auto;
+  text-align: end;
 }
 .lesson-neighbors a:hover,
 .result-topics a:hover {

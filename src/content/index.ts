@@ -20,6 +20,9 @@ import * as documentation from './documentation'
 import * as architecture from './architecture'
 import * as networking from './networking'
 import * as api from './api'
+import * as openapiCourse from './openapi'
+import * as postmanCourse from './postman'
+import {boundaryLearning,boundaryTasks,boundaryQuestions} from './expanded/m02/l02'
 
 export type { CourseModule, Lesson, Question, Task, Topic, Track } from './types'
 export { modules, tracks } from './modules'
@@ -31,8 +34,8 @@ const firstModuleTopics = new Map(
   firstModuleLessons.map(({ topicId: id, topic: title, moduleId }) => [id, { id, title, moduleId }]),
 )
 const testDesignTopics = testDesign.lessons.map(({ topicId: id, topic: title, moduleId }) => ({ id, title, moduleId }))
-export const topics: Topic[] = [...firstModuleTopics.values(), ...testDesignTopics, ...documentation.topics, ...architecture.topics, ...networking.topics, ...api.topics, ...otherTopics]
-export const lessons = [
+export const topics: Topic[] = [...firstModuleTopics.values(), ...testDesignTopics, ...documentation.topics, ...architecture.topics, ...networking.topics, ...api.topics, ...openapiCourse.topics, ...postmanCourse.topics, ...otherTopics]
+const publishedLessons = [
   ...firstModuleLessons,
   ...testDesign.lessons.filter((lesson) => ['td01', 'td02'].includes(lesson.id)),
   ...otherLessons.filter((lesson) => lesson.id === 'l02'),
@@ -44,7 +47,10 @@ export const lessons = [
   ...documentation.lessons,
   ...architecture.lessons,
   ...api.lessons,
+  ...openapiCourse.lessons,
+  ...postmanCourse.lessons,
 ]
+export const lessons=publishedLessons.map(lesson=>lesson.id==='l02'?{...lesson,learning:boundaryLearning,minutes:70}:lesson)
 export const tasks = [
   ...originalTasks,
   ...foundations.flatMap((section) => section.tasks),
@@ -59,5 +65,8 @@ export const tasks = [
   ...architecture.tasks,
   ...networking.tasks,
   ...api.tasks,
+  ...openapiCourse.tasks,
+  ...postmanCourse.tasks,
+  ...boundaryTasks,
 ]
-export const questions = [...originalQuestions, ...foundations.flatMap((section) => section.questions), ...testDesign.questions, ...interviewCases, ...practicalInterview, ...decisionInterview, ...extendedInterview, ...documentation.questions, ...architecture.questions, ...networking.questions, ...api.questions]
+export const questions = [...originalQuestions, ...foundations.flatMap((section) => section.questions), ...testDesign.questions, ...interviewCases, ...practicalInterview, ...decisionInterview, ...extendedInterview, ...documentation.questions, ...architecture.questions, ...networking.questions, ...api.questions, ...openapiCourse.questions, ...postmanCourse.questions, ...boundaryQuestions]

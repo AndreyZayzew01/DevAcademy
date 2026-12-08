@@ -1,0 +1,20 @@
+[
+  {
+    "case": "first",
+    "key": "same logical operation",
+    "status": 201,
+    "effects": 1
+  },
+  {
+    "case": "same-payload-replay",
+    "key": "same logical operation",
+    "status": 200,
+    "effects": 1
+  },
+  {
+    "case": "changed-payload",
+    "key": "same logical operation",
+    "status": 409,
+    "effects": 1
+  }
+]

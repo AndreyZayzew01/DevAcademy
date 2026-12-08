@@ -1,0 +1,20 @@
+[
+  {
+    "case": "alice-owner",
+    "actor": "alice",
+    "path": "/api/v1/accounts/A001",
+    "status": 200
+  },
+  {
+    "case": "bob-not-owner",
+    "actor": "bob",
+    "path": "/api/v1/accounts/A001",
+    "status": 404
+  },
+  {
+    "case": "admin",
+    "actor": "admin",
+    "path": "/api/v1/accounts/A001",
+    "status": 200
+  }
+]

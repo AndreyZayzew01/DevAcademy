@@ -25,7 +25,7 @@ describe('Architecture Lab schema', () => {
     const current = emptyData(); current.favorites.push('arch01'); current.qaWorkspace.projects.push({id:'p',name:'Existing',mode:'sandbox',createdAt:at})
     const {architectureLab: _lab, ...legacy} = {...current,version:3 as const}
     const migrated = decodeData(JSON.stringify(legacy))
-    expect(migrated.version).toBe(6); expect(migrated.favorites).toEqual(['arch01']); expect(migrated.qaWorkspace.projects[0].id).toBe('p'); expect(migrated.architectureLab.diagrams).toEqual([])
+    expect(migrated.version).toBe(9); expect(migrated.favorites).toEqual(['arch01']); expect(migrated.qaWorkspace.projects[0].id).toBe('p'); expect(migrated.architectureLab.diagrams).toEqual([])
     migrated.architectureLab.diagrams.push(diagram())
     expect(decodeData(JSON.stringify(migrated)).architectureLab.diagrams[0].edges[0].label).toBe('POST /transfers')
   })
@@ -33,7 +33,7 @@ describe('Architecture Lab schema', () => {
     const current=emptyData();current.favorites.push('keep-favorite');current.lessons.existing={flags:{theory:true,examples:false,quiz:false,practice:false,explain:false},rating:2,note:'keep note',openedAt:at,lastReview:null,nextReview:null}
     const {networkingLab:_network, ...legacy}={...current,version:4 as const}
     const migrated=decodeData(JSON.stringify(legacy))
-    expect(migrated.version).toBe(6);expect(migrated.favorites).toEqual(['keep-favorite']);expect(migrated.lessons.existing.note).toBe('keep note');expect(migrated.networkingLab.experiments).toEqual([])
+    expect(migrated.version).toBe(9);expect(migrated.favorites).toEqual(['keep-favorite']);expect(migrated.lessons.existing.note).toBe('keep note');expect(migrated.networkingLab.experiments).toEqual([])
   })
   it('rejects a V4 backup with dangling diagram references', () => {
     const profile=emptyData(), broken=diagram(); broken.faultPoints.push('deleted')

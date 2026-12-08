@@ -31,6 +31,14 @@ test('isolated sessions: support protection, seed, reset, CRUD, jobs, clock and 
     await call('/test-support/reset','POST',{},true);assert.equal(bank.accounts('alice')[0].balance,1000000)
     lab=other;token=(await (await call('/api/v1/auth/login','POST',{username:'alice',password:'demo-only'})).json()).accessToken
     assert.equal((await (await call('/api/v1/tasks')).json()).total,0)
+    assert.equal((await call('/api/v1/users','POST',{username:'viewer',email:'viewer@example.test',role:'viewer',status:'active'})).status,403)
+    token=(await (await call('/api/v1/auth/login','POST',{username:'admin',password:'demo-only'})).json()).accessToken
+    const created=await call('/api/v1/users','POST',{username:'viewer',email:'viewer@example.test',role:'viewer',status:'active'});assert.equal(created.status,201)
+    const user=await created.json();assert.equal((await call(`/api/v1/users/${user.id}`,'PATCH',{status:'blocked'})).status,200)
+    assert.equal((await call('/api/v1/auth/login','POST',{username:'viewer',password:'demo-only'})).status,401)
+    await call(`/api/v1/users/${user.id}`,'PATCH',{status:'active'})
+    token=(await (await call('/api/v1/auth/login','POST',{username:'viewer',password:'demo-only'})).json()).accessToken
+    assert.equal((await call('/api/v1/transfers','POST',{fromAccountId:'A001',toAccountId:'B002',amount:10000})).status,403)
     const spec=await (await call('/openapi.json')).json();assert.equal(spec.openapi,'3.1.1');assert(spec.paths['/api/v1/tasks/{taskId}'].delete)
     assert.match(await (await call('/docs')).text(),/SwaggerUIBundle/)
   }finally{await new Promise<void>(r=>server.close(()=>r()));bank.close()}

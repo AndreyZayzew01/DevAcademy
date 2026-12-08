@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Bookmark, CalendarClock, FilePenLine, RotateCcw, Star, X } from 'lucide-react'
-import { lessons, tasks, questions } from '../content'
+import { lessons, tasks, questions } from '../content/catalog-summary'
 import { useProgress } from '../domain'
 import { Empty, PageTitle } from '../ui/Common'
 import { dateText, dayKey, weaknesses } from '../ui/catalog'

@@ -1,5 +1,31 @@
 # Добавление учебных материалов
 
+## Postman и Newman (этап 9)
+
+`src/content/postman` публикует стабильные pm01–pm30, 180 задач и 180 вопросов. `records.ts`, предметные `details.ts` и технические `flows.ts` воспроизводят Markdown через `scripts/generate-postman-lessons.mjs`. API reference и snippets находятся в `reference.ts`; синтаксис примеров проверяется без исполнения.
+
+Типизированные модели Postman находятся в `src/domain/postman*`; профиль V8 читает V1–V7 и прежний V8 без потери прогресса. Новые datasets/scopeDraft/history/details optional. Collection request UUID сохраняется при перестановке, новая копия получает новый ID. Browser simulation, actual declarative HTTP, external Newman, импорт и ручная запись не смешиваются; raw scripts сохраняются текстом, неизвестный JS не исполняется.
+
+Коллекции/окружения/datasets генерируются `postman:export`, public mirrors не являются отдельным источником. Официальная v2.1 schema, настоящие Newman и negative-control harness проверяются отдельно от каталога. [Матрица поддерживаемых возможностей](postman-lab.md) и `MODULE_08_PROGRESS.md` содержат фактические результаты и ограничения CLI/schema/runtime. Просмотр/экспорт/импорт не начисляет объективное прохождение.
+
+## Swagger и OpenAPI (этап 8)
+
+`src/content/openapi` публикует 25 тем oas01–oas25, 150 практик и 150 вопросов. Markdown воспроизводимо создаётся `scripts/generate-openapi-lessons.mjs` из авторских `records.ts`; материалы различают OAS 3.0 и 3.1 и ссылаются на первоисточники. Экзамен использует 50 objective вопросов и 5 открытых кейсов (шесть частей), references до сдачи скрыты.
+
+Канонический контракт — только `server/openapi.ts`. Его копия в OpenAPI Lab не изменяет backend. YAML/JSON parsing/explorer/review находятся в `src/domain/openapi.ts`; runtime validator и настоящий openapi-typescript — в server. Общий `fetchLocalBank` ограничивает API/OpenAPI UI двумя loopback origins. Матрица support/Unsupported — `docs/openapi-lab.md`.
+
+Профиль V7 добавляет отдельные именованные drafts (до 5, без автоматического вытеснения). V1–V6 мигрируют без потери старого прогресса. Review answers остаются manual-unverified, runtime/HTTP/fixtures имеют различимые источники. Генерация QA requirement/case/checklist сохраняет operationId, pointer, версию и snapshot; исходные артефакты не переписываются.
+
+## Модуль REST API (этап 7)
+
+`src/content/api` содержит api01–api30 (Markdown), предметные `records.ts` и типизированные tasks/questions. Генератор `node scripts/generate-api-lessons.mjs` воспроизводимо обновляет Markdown из авторских условий. IDs стабильны. Добавлено 180 практик в шести форматах и 180 вопросов; objective задания отделены от открытой самооценки.
+
+Backend находится в `server`, его данные SQLite отделены от профиля браузера. Рабочий контракт — `server/CONTRACT.md`, OpenAPI JSON формируется из `server/openapi.ts`, реальный Ajv исполняется локально на сервере. Не добавляйте HTTP proxy к произвольным URL или выполнение пользовательских выражений.
+
+Профиль V6 добавляет `apiWorkspace.collections` (до 50 коллекций с кодом и assertions); старые V1–V5 мигрируют с пустым workspace, сохраняя прочие записи. История actual HTTP, hints, objective experiments и manual-unverified reports различается по kind/result в действующем bounded networking adapter. Credentials остаются в памяти вкладки. Открытие теории/эталона не увеличивает число объективно выполненных заданий.
+
+API Lab использует общий HTTP preview builder для Simulation, а Real Local API всегда делает fetch к фиксированному loopback bank origin. Не переключайте недоступный API на Simulation автоматически. Evidence экспортируется в существующие QA/Architecture модели; пользовательский код хранится как текст, реальное выполнение идёт через локальные Node/Playwright команды.
+
 Каталог в `src/content` публикует данные через `index.ts`. Интерфейс, сохранение ответов и расчёт прогресса используют одни и те же идентификаторы. Теория хранится в Markdown, остальные записи описаны TypeScript-интерфейсами из `types.ts`.
 
 ## Как связаны материалы
@@ -109,3 +135,11 @@ lesson('topic-partitions', {
 ## Проверить публикацию
 
 Из корня проекта выполните `npm test -- src/content/catalog.test.ts` и `npm run build`. Тест каталога проверяет уникальность идентификаторов, ссылки на родителей, конфигурацию объективных ответов и наполнение демонстрационных уроков. Откройте новый материал в приложении и проверьте отображение кода, схем, вопросов и эталонов. Для существующих уроков убедитесь, что ранее введённые ответы и заметки доступны после правки текста.
+
+## Расширение 9.1 и происхождение результата
+
+Обязательный формат описан в LEARNING_CONTENT_STANDARD.md; состояние внедрения — CONTENT_EXPANSION_PROGRESS.md. Новые optional learning metadata валидируются learning-schema/audit. Legacy урок не становится проверенным по новому стандарту из-за наличия старых задач.
+
+V9 добавляет learningProgress, сохраняя V1–V8 через прежние валидаторы. Новая история хранит objective/self-assessment/draft, уровни помощи, просмотр эталона и неизменяемый snapshot ответа. Старым результатам provenance не назначается. ID команды создавайте до change reducer: адаптер повторно применяет reducer под write lock. Журнал ошибок ссылается на стабильный ID попытки.
+
+Лёгкий catalog-summary.json формируется командой npm run catalog:summary перед dev/build. Это производные метаданные из typed catalog, без Markdown/solutions/correct answers. Домашние страницы используют catalog-summary.ts, учебные — полный каталог. Staleness test сравнивает IDs и поля; не исправляйте generated summary вручную. Учебный каталог пока загружается целиком при входе в study, дальнейшее разделение по модулям остаётся задачей. expanded Markdown загружается через закрытый import.meta.glob manifest.

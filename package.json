@@ -7,24 +7,42 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "catalog:summary": "node scripts/generate-catalog-summary.mjs",
+    "predev": "npm run catalog:summary",
+    "prebuild": "npm run catalog:summary",
     "bank:start": "node server/start.ts",
+    "postman:export": "node scripts/export-postman.mjs",
+    "postman:smoke": "node scripts/run-postman-smoke.mjs",
+    "postman:banking": "node scripts/run-postman-banking.mjs",
+    "postman:data": "node scripts/run-postman-data.mjs",
+    "postman:support": "node scripts/run-postman-support.mjs",
+    "postman:test": "node --test server/postman.node.ts",
+    "openapi:types": "node scripts/generate-bank-types.mjs",
+    "openapi:test": "node --test server/openapi.node.ts",
     "bank:test:api": "playwright test --config playwright.bank.config.ts",
     "bank:test": "node --test server/bank.node.ts server/extended.node.ts server/bug-regression.node.ts",
-    "bank:typecheck": "tsc --noEmit --strict --skipLibCheck --target es2023 --module nodenext --allowImportingTsExtensions server/bank.ts server/app.ts server/start.ts server/bank.node.ts",
+    "bank:typecheck": "tsc --project server/tsconfig.json",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "validate:content": "vitest run src/content",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "postman:regression": "node scripts/run-postman-support.mjs --regression",
+    "postman:datasets": "node scripts/run-postman-support.mjs --datasets",
+    "postman:bugs": "node scripts/run-postman-bugs.mjs",
+    "audit:content": "node scripts/audit-content.mjs",
+    "learning:boundaries": "node --test examples/learning/boundaries.node.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",
     "@tailwindcss/vite": "^4.1.0",
     "ajv": "^8.20.0",
+    "ajv-draft-04": "^1.0.0",
     "ajv-formats": "^3.0.1",
     "highlight.js": "^11.11.1",
     "lucide-react": "^0.577.0",
+    "openapi-typescript": "^7.13.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-markdown": "^10.1.0",
@@ -33,6 +51,7 @@
     "remark-gfm": "^4.0.1",
     "swagger-ui-dist": "^5.36.0",
     "tailwindcss": "^4.1.0",
+    "yaml": "^2.9.1",
     "zod": "^4.1.0",
     "zustand": "^5.0.0"
   },
@@ -47,8 +66,14 @@
     "@types/swagger-ui-dist": "^3.30.6",
     "@vitejs/plugin-react": "^5.1.0",
     "jsdom": "^27.0.0",
+    "newman": "^6.2.3",
     "typescript": "~5.9.3",
     "vite": "^7.2.0",
     "vitest": "^4.0.0"
+  },
+  "overrides": {
+    "newman": {
+      "handlebars": "4.7.10"
+    }
   }
 }

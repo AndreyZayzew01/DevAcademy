@@ -1,0 +1,43 @@
+[
+  {
+    "case": "empty-title",
+    "method": "POST",
+    "path": "/api/v1/tasks",
+    "body": {
+      "title": "",
+      "completed": false
+    },
+    "status": 422
+  },
+  {
+    "case": "wrong-type",
+    "method": "POST",
+    "path": "/api/v1/tasks",
+    "body": {
+      "title": "Synthetic",
+      "completed": "false"
+    },
+    "status": 422
+  },
+  {
+    "case": "unknown-field",
+    "method": "POST",
+    "path": "/api/v1/tasks",
+    "body": {
+      "title": "Synthetic",
+      "completed": false,
+      "unknown": true
+    },
+    "status": 422
+  },
+  {
+    "case": "valid",
+    "method": "POST",
+    "path": "/api/v1/tasks",
+    "body": {
+      "title": "Synthetic",
+      "completed": false
+    },
+    "status": 201
+  }
+]

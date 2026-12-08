@@ -1,0 +1,14 @@
+[
+  {
+    "case": "match",
+    "path": "/api/v1/tasks?search=Seed%201",
+    "status": 200,
+    "contains": "Seed 1"
+  },
+  {
+    "case": "absent",
+    "path": "/api/v1/tasks?search=not-present",
+    "status": 200,
+    "length": 0
+  }
+]

@@ -10,11 +10,14 @@ import {
   type UserData,
 } from './model'
 import { nextReviewAt } from './learning'
+import {beginLearningAttempt,recordLearningDraft,recordLearningHelp,submitLearningAttempt} from './learning-progress'
 import { decodeData, localProgressRepository, type ProgressRepository } from './storage'
 import { qaWorkspaceSchema, validateWorkspace, type QaWorkspace } from './qa-workspace'
 import { architectureLabSchema, validateArchitectureLab, type ArchitectureLabData } from './architecture-lab'
 import { addNetworkExperiment, type NetworkingProgress } from './networking-progress'
 import {apiWorkspaceSchema,type ApiWorkspace} from './api-workspace'
+import {openapiWorkspaceSchema,type OpenapiWorkspace} from './openapi-workspace'
+import {postmanWorkspaceSchema,type PostmanWorkspace} from './postman-workspace'
 
 export interface ProgressState {
   data: UserData
@@ -26,6 +29,11 @@ export interface ProgressState {
   toggleFavorite(id: string): void
   saveTask(id: string, answer: string[], result: TaskResult): void
   recordHint(id: string): void
+  beginLearningTask(id:string,noHints:boolean):void
+  saveLearningDraft(id:string,answer:string[]):void
+  recordLearningHelp(id:string,kind:1|2|3|4|'solution'):void
+  saveLearningTask(id:string,lessonId:string,answer:string[],result:TaskResult,feedback:string):void
+  saveMistakeNote(attemptId:string,category:string,comment:string):void
   saveQuestion(id: string, answer: string, level: number): void
   markQuestion(id: string, studied: boolean): void
   saveInterview(entries: InterviewEntry[]): void
@@ -42,9 +50,25 @@ export interface ProgressState {
   saveNetworkExperiment(record: Omit<NetworkingProgress['experiments'][number], 'id' | 'at'> & {id?:string;at?:string}):void
   reset(): void
   saveApiWorkspace(workspace:ApiWorkspace):void
+  saveOpenapiWorkspace(workspace:OpenapiWorkspace):void
+  savePostmanWorkspace(workspace:PostmanWorkspace):void
 }
 
 type Change = (data: UserData) => UserData
+
+function recordQuestionAnswer(
+  previous: UserData['questions'][string] | undefined,
+  answer: string,
+  level: number,
+  at: string,
+) {
+  if (previous?.answer === answer && previous.level === level) return previous
+  const history = previous?.previousAnswers ?? []
+  const previousAnswers = previous?.answer.trim()
+    ? [{ answer: previous.answer, level: previous.level, at: previous.savedAt ?? null }, ...history]
+    : history
+  return { ...previous, answer, level, savedAt: at, previousAnswers }
+}
 
 function log(data: UserData, id: string, kind: string, at: string): UserData {
   return { ...data, history: [{ kind, id, at }, ...data.history] }
@@ -202,6 +226,38 @@ export function createProgressStore(repository: ProgressRepository) {
       const at = new Date().toISOString()
       change((data) => log(data, id, 'hint-opened', at))
     },
+    beginLearningTask(id,noHints) {
+      const at=new Date().toISOString()
+      const sessionId=crypto.randomUUID()
+      change(data=>({...data,learningProgress:beginLearningAttempt(data.learningProgress,id,at,noHints,sessionId)}))
+    },
+    saveMistakeNote(attemptId,category,comment) {
+      if(category.length>120||comment.length>10000)throw new Error('Превышена длина записи журнала')
+      const updatedAt=new Date().toISOString()
+      change(data=>{
+        if(!Object.values(data.learningProgress.attempts).some(attempts=>attempts.some(attempt=>attempt.id===attemptId)))throw new Error('Попытка не найдена')
+        return {...data,learningProgress:{...data.learningProgress,mistakeNotes:{...data.learningProgress.mistakeNotes,[attemptId]:{category,comment,updatedAt}}}}
+      })
+    },
+    saveLearningDraft(id,answer) {
+      const at=new Date().toISOString()
+      const sessionId=crypto.randomUUID()
+      change(data=>({...data,learningProgress:recordLearningDraft(data.learningProgress,id,answer,at,sessionId)}))
+    },
+    recordLearningHelp(id,kind) {
+      const at=new Date().toISOString()
+      const sessionId=crypto.randomUUID()
+      change(data=>log({...data,learningProgress:recordLearningHelp(data.learningProgress,id,kind,at,sessionId)},id,kind==='solution'?'reference-opened':`hint-${kind}-opened`,at))
+    },
+    saveLearningTask(id,lessonId,answer,result,feedback) {
+      const at=new Date().toISOString()
+      const attemptId=crypto.randomUUID(),sessionId=crypto.randomUUID()
+      change(data=>{
+        const previous=data.tasks[id]
+        const oldAttempts=previous?.attempts??(previous?[{answer:previous.answer,result:previous.result,at:null}]:[])
+        return log({...data,learningProgress:submitLearningAttempt(data.learningProgress,{id:attemptId,sessionId,taskId:id,lessonId,answer,result,feedback,at}),tasks:{...data.tasks,[id]:{answer:[...answer],result,attempts:[{answer:[...answer],result,at},...oldAttempts]}}},id,`task-${result}`,at)
+      })
+    },
     saveTask(id, answer, result) {
       const at = new Date().toISOString()
       const attempt = { answer: [...answer], result, at }
@@ -228,17 +284,20 @@ export function createProgressStore(repository: ProgressRepository) {
     },
     saveQuestion(id, answer, level) {
       const at = new Date().toISOString()
-      change((data) =>
-        log(
+      change((data) => {
+        const previous = data.questions[id]
+        const entry = recordQuestionAnswer(previous, answer, level, at)
+        if (entry === previous) return data
+        return log(
           {
             ...data,
-            questions: { ...data.questions, [id]: { ...data.questions[id], answer, level } },
+            questions: { ...data.questions, [id]: entry },
           },
           id,
           'question-saved',
           at,
-        ),
-      )
+        )
+      })
     },
     saveInterview(entries) {
       if (!entries.length) return
@@ -247,7 +306,7 @@ export function createProgressStore(repository: ProgressRepository) {
       change((data) => {
         const questions = { ...data.questions }
         for (const { id, answer, level } of interview.entries)
-          questions[id] = { ...questions[id], answer, level }
+          questions[id] = recordQuestionAnswer(questions[id], answer, level, at)
         return log(
           { ...data, questions, interviews: [interview, ...data.interviews] },
           at,
@@ -369,6 +428,8 @@ export function createProgressStore(repository: ProgressRepository) {
       change(emptyData, true)
     },
     saveApiWorkspace(workspace){const parsed=apiWorkspaceSchema.parse(workspace);change(data=>({...data,apiWorkspace:parsed}))},
+    saveOpenapiWorkspace(workspace){const parsed=openapiWorkspaceSchema.parse(workspace);change(data=>({...data,openapiWorkspace:parsed}))},
+    savePostmanWorkspace(workspace){const parsed=postmanWorkspaceSchema.parse(workspace);change(data=>({...data,postmanWorkspace:parsed}))},
   }))
 
   const unsubscribe = repository.subscribe(() => {

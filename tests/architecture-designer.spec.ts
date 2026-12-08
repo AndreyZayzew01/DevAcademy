@@ -31,7 +31,7 @@ test('architecture diagram is created, saved in V5 and survives reload', async (
   await page.getByRole('button', { name: 'Сохранить' }).click()
   await expect(page.getByRole('status')).toContainText('Схема сохранена')
   const profile = await page.evaluate(() => JSON.parse(localStorage.getItem('devacademy.progress') || '{}'))
-  expect(profile.version).toBe(6)
+  expect(profile.version).toBe(9)
   expect(profile.architectureLab.diagrams[0].edges[0].label).toBe('POST /transfers')
   const exportedDiagram = await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('devacademy.progress') || '{}').architectureLab.diagrams[0]))
   await page.getByLabel('JSON импорт').setInputFiles({ name: 'diagram.json', mimeType: 'application/json', buffer: Buffer.from(exportedDiagram) })

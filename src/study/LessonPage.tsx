@@ -20,6 +20,8 @@ import { CoverageTrainer } from './CoverageTrainer'
 import { PartitionTrainer } from './PartitionTrainer'
 import { QuestionWork } from './QuestionWork'
 import { TaskWork } from './TaskWork'
+import {LearningSection} from './LearningSection'
+import {TopicCheckpoint} from './TopicCheckpoint'
 import { Crumbs, Empty, Favorite, RatingSelect } from './shared'
 
 const flags: [Flag, string][] = [
@@ -134,7 +136,17 @@ function LessonNotes({ id }: { id: string }) {
 
 function LessonContent({ lesson }: { lesson: Lesson }) {
   const [params, setParams] = useSearchParams()
-  const tab = tabs.find((item) => item.id === params.get('tab'))?.id ?? 'theory'
+  const sectionTabs=[
+    tabs[0],
+    ...(lesson.learning?.sectionFiles.advanced?[{id:'advanced',label:'Углублённая теория',icon:BookOpen}]:[]),
+    ...(lesson.learning?.sectionFiles.examples?[{id:'examples',label:'Разобранные примеры',icon:BookOpen}]:[]),
+    ...tabs.slice(1),
+    ...(tasks.some(task=>task.lessonId===lesson.id&&task.learning?.mode==='advanced')?[{id:'advanced-practice',label:'Продвинутая практика',icon:ListChecks}]:[]),
+    ...(tasks.some(task=>task.lessonId===lesson.id&&task.learning?.mode==='live-coding')?[{id:'live',label:'Live Coding',icon:FilePenLine}]:[]),
+    ...(lesson.learning?.checkpointTaskIds.length?[{id:'checkpoint',label:'Контрольная работа',icon:Check}]:[]),
+    ...(lesson.learning?.sectionFiles.summary?[{id:'summary',label:'Конспект',icon:BookOpen}]:[]),
+  ]
+  const tab = sectionTabs.find((item) => item.id === params.get('tab'))?.id ?? 'theory'
   const openLesson = useProgress((state) => state.openLesson)
   useEffect(() => {
     openLesson(lesson.id)
@@ -178,7 +190,7 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
         </div>
       </header>
       <nav className="study-tabs" aria-label="Разделы урока">
-        {tabs.map(({ id, label, icon: Icon }) => (
+        {sectionTabs.map(({ id, label, icon: Icon }) => (
           <button
             type="button"
             key={id}
@@ -193,11 +205,16 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
       </nav>
       <div className="study-columns study-lesson-columns">
         <div className="study-stack">
-          {tab === 'theory' && (
+          {tab==='theory'&&lesson.learning?.sectionFiles.lecture&&<LearningSection key={lesson.learning.sectionFiles.lecture} file={lesson.learning.sectionFiles.lecture}/>}
+          {tab === 'theory' && !lesson.learning?.sectionFiles.lecture && (
             <article className="study-card study-reading">
               <Markdown value={lesson.markdown} contents />
             </article>
           )}
+          {(['advanced','examples','summary'] as const).map(section=>tab===section&&lesson.learning?.sectionFiles[section]?<LearningSection key={lesson.learning.sectionFiles[section]} file={lesson.learning.sectionFiles[section]!}/>:null)}
+          {tab==='advanced-practice'&&practice.filter(task=>task.learning?.mode==='advanced').map(task=><TaskWork key={task.id} task={task}/>)}
+          {tab==='live'&&practice.filter(task=>task.learning?.mode==='live-coding').map(task=><TaskWork key={task.id} task={task}/>)}
+          {tab==='checkpoint'&&<TopicCheckpoint lesson={lesson} tasks={practice}/>}
           {tab === 'practice' && lesson.id === 'l02' && <BoundaryTrainer />}
           {tab === 'practice' && lesson.id === 'td05' && <StateTrainer />}
           {tab === 'practice' && lesson.id === 'td04' && <DecisionTrainer />}
@@ -217,17 +234,21 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
               <Empty title="Для этого урока пока нет вопросов" />
             ))}
           {tab === 'notes' && <LessonNotes key={lesson.id} id={lesson.id} />}
+          {(siblings[index - 1] || siblings[index + 1]) && (
+            <nav className="lesson-neighbors" aria-label="Соседние уроки">
+              {siblings[index - 1] && (
+                <Link to={'/lessons/' + siblings[index - 1].id}>← {siblings[index - 1].title}</Link>
+              )}
+              {siblings[index + 1] && (
+                <Link className="lesson-next" to={'/lessons/' + siblings[index + 1].id}>
+                  {siblings[index + 1].title} →
+                </Link>
+              )}
+            </nav>
+          )}
         </div>
         <LessonProgressPanel id={lesson.id} />
       </div>
-      <nav className="lesson-neighbors" aria-label="Соседние уроки">
-        {siblings[index - 1] && (
-          <Link to={'/lessons/' + siblings[index - 1].id}>← {siblings[index - 1].title}</Link>
-        )}
-        {siblings[index + 1] && (
-          <Link to={'/lessons/' + siblings[index + 1].id}>{siblings[index + 1].title} →</Link>
-        )}
-      </nav>
     </div>
   )
 }

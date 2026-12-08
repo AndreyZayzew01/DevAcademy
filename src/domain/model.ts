@@ -4,6 +4,9 @@ import { emptyQaWorkspace, qaWorkspaceSchema } from './qa-workspace'
 import { architectureLabSchema, emptyArchitectureLab } from './architecture-lab'
 import { emptyNetworkingProgress, networkingProgressSchema } from './networking-progress'
 import {apiWorkspaceSchema,emptyApiWorkspace} from './api-workspace'
+import {openapiWorkspaceSchema,emptyOpenapiWorkspace} from './openapi-workspace'
+import {postmanWorkspaceSchema,emptyPostmanWorkspace} from './postman-workspace'
+import {learningProgressSchema,emptyLearningProgress} from './learning-progress'
 
 export const flags = ['theory', 'examples', 'quiz', 'practice', 'explain'] as const
 export type Flag = (typeof flags)[number]
@@ -49,14 +52,27 @@ export const schemaV3 = schemaV2.extend({ version: z.literal(3), qaWorkspace: qa
 export const schemaV4 = schemaV3.extend({ version: z.literal(4), architectureLab: architectureLabSchema })
 export const schemaV5 = schemaV4.extend({version:z.literal(5),networkingLab:networkingProgressSchema})
 export const schemaV6=schemaV5.extend({version:z.literal(6),apiWorkspace:apiWorkspaceSchema})
-export type UserData = z.infer<typeof schemaV6>
+export const schemaV7=schemaV6.extend({version:z.literal(7),openapiWorkspace:openapiWorkspaceSchema})
+export const schemaV8=schemaV7.extend({version:z.literal(8),postmanWorkspace:postmanWorkspaceSchema})
+const savedQuestion = question.extend({
+  savedAt: timestamp.optional(),
+  previousAnswers: z.array(z.object({ answer: z.string(), level, at: timestamp.nullable() })).optional(),
+})
+export const schemaV9=schemaV8.extend({
+  version:z.literal(9),
+  learningProgress:learningProgressSchema,
+  questions: z.record(id, savedQuestion),
+})
+export type LegacyUserData = z.infer<typeof schemaV8>
+export type UserData = z.infer<typeof schemaV9>
 export type LessonProgress = z.infer<typeof lesson>
 export type TaskResult = z.infer<typeof result>
 export type InterviewEntry = z.infer<typeof interviewEntry>
 
 export function emptyData(): UserData {
   return {
-    version: 6,
+    version: 9,
+    learningProgress:emptyLearningProgress(),
     exams: [],
     scores: {},
     lessons: {},
@@ -71,6 +87,8 @@ export function emptyData(): UserData {
     architectureLab: emptyArchitectureLab(),
     networkingLab: emptyNetworkingProgress(),
     apiWorkspace:emptyApiWorkspace(),
+    openapiWorkspace:emptyOpenapiWorkspace(),
+    postmanWorkspace:emptyPostmanWorkspace(),
   }
 }
 

@@ -1,0 +1,18 @@
+image: node:24
+stages: [test]
+newman:
+  stage: test
+  script:
+    - npm ci
+    - npm run postman:export
+    - npm run postman:smoke
+    - npm run postman:banking
+    - npm run postman:data
+    - npm run postman:support
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - postman/reports/
+    reports:
+      junit: postman/reports/smoke-junit.xml

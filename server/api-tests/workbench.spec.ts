@@ -15,6 +15,13 @@ test('real browser workflow: isolated seed, bank transfer, assertions, persisten
  await expect(page.locator('pre[aria-live]')).toContainText('HTTP 200')
  await page.getByRole('button',{name:'Получить счета'}).click()
  await expect(page.locator('pre[aria-live]')).toContainText('990000')
+  await page.getByRole('button',{name:'Сценарии банка',exact:true}).click()
+  for(const scenario of ['idempotency','atomicity','pagination','authorization','jobs']){
+    await page.getByRole('button',{name:`Проверить ${scenario} (HTTP)`,exact:true}).click()
+    await expect(page.locator('pre[aria-live]')).toContainText('"passed": true')
+    await expect(page.locator('pre[aria-live]')).toContainText(`"experiment": "${scenario}"`)
+  }
+  await page.getByRole('button',{name:'Получить счета'}).click()
  await page.getByRole('button',{name:'Assertions Builder',exact:true}).click()
  await expect(page.getByText(/Passed/)).toBeVisible()
  await page.getByRole('button',{name:'Сохранить Assertions'}).click()
