@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
+import { LoadingSkeleton } from './LoadingSkeleton'
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
 import {
   BarChart3,
@@ -255,7 +256,9 @@ export function Shell() {
               {error}
             </p>
           )}
-          <Outlet />
+          <Suspense fallback={<LoadingSkeleton />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>
