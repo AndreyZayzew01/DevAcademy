@@ -1,0 +1,16 @@
+import {test,expect} from '@playwright/test'
+test('contents search navigates the lecture on mobile without marking it complete',async({page})=>{
+ await page.setViewportSize({width:375,height:812})
+ await page.goto('/lessons/net17')
+ await page.getByText('Оглавление урока',{exact:true}).click()
+ const search=page.getByLabel('Поиск раздела в оглавлении')
+ await search.fill('нет такого раздела')
+ await expect(page.getByRole('status').filter({hasText:'Разделы не найдены'})).toBeVisible()
+ await search.fill('')
+ const link=page.locator('.lesson-toc a').first()
+ const target=await link.getAttribute('href')
+ await link.click()
+ await expect(page.locator(`[id="${target!.slice(1)}"]`)).toBeInViewport()
+ await expect(page.getByLabel('Теория изучена')).not.toBeChecked()
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+})

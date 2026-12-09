@@ -37,12 +37,17 @@ function CodeBlock({ text, children }: { text: string; children: ReactNode }) {
 }
 export function Markdown({ value, contents = false }: { value: string; contents?: boolean }) {
   const prefix = useId().replaceAll(':', '')
+  const [query,setQuery]=useState('')
+  let fence:{char:string;size:number}|undefined
   const headings = contents
     ? value
         .split(/\r?\n/)
-        .flatMap((line, i) =>
-          /^##\s+/.test(line) ? [{ line: i + 1, title: line.slice(3).trim() }] : [],
-        )
+        .flatMap((line, i) => {
+          const marker=line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/)
+          if(fence){if(marker&&marker[1][0]===fence.char&&marker[1].length>=fence.size&&!marker[2].trim())fence=undefined;return []}
+          if(marker){fence={char:marker[1][0],size:marker[1].length};return []}
+          return /^##\s+/.test(line)?[{line:i+1,title:line.slice(3).trim().replace(/[*`]/g, '')}]:[]
+        })
     : []
   const anchor = (line: number) => prefix + '-section-' + line
   return (
@@ -53,13 +58,15 @@ export function Markdown({ value, contents = false }: { value: string; contents?
             <List size={17} />
             Оглавление урока
           </summary>
+          <label className="study-field">Поиск раздела в оглавлении<input type="search" value={query} onChange={event=>setQuery(event.target.value)}/></label>
           <ol>
-            {headings.map((h) => (
+            {headings.filter(h=>h.title.toLocaleLowerCase('ru').includes(query.trim().toLocaleLowerCase('ru'))).map((h) => (
               <li key={h.line}>
                 <a href={'#' + anchor(h.line)}>{h.title.replace(/[*`]/g, '')}</a>
               </li>
             ))}
           </ol>
+          {query&&!headings.some(h=>h.title.toLocaleLowerCase('ru').includes(query.trim().toLocaleLowerCase('ru')))&&<p role="status">Разделы не найдены. Текст урока остаётся доступен ниже.</p>}
         </details>
       )}
       <ReactMarkdown

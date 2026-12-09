@@ -6,7 +6,7 @@ import { Interview } from './Interview'
 import { QuestionWork } from './QuestionWork'
 import { TaskWork } from './TaskWork'
 import { Empty, Favorite, resultNames, taskLabel } from './shared'
-import {queryPractice} from '../domain/practice-query'
+import {practiceSelections,queryPractice,weakPracticeExplanation} from '../domain/practice-query'
 import {PracticeFilters} from './PracticeFilters'
 import {MistakesJournal} from './MistakesJournal'
 
@@ -27,7 +27,7 @@ function Library({ mode }: { mode: Mode }) {
   const items: (Task | Question)[] = practice ? tasks : questions
   const statusNames = practice ? taskStatus : questionStatus
   const id = params.get('id')
-  const interview = !practice && params.get('view') === 'interview'
+  const interview = practice ? params.get('session') === 'interview' : params.get('view') === 'interview'
   const search = params.get('search') ?? ''
   const level = params.get('level') ?? ''
   const status = params.get('status') ?? ''
@@ -49,7 +49,7 @@ function Library({ mode }: { mode: Mode }) {
     return next
   }
   function changeFilter(key: string, value: string) {
-    const next=urlWith(key,value);next.delete('visible');setParams(next, { replace: true })
+    const next=urlWith(key,value);next.delete('visible');if(key==='session'){next.delete('id');next.delete('view')}setParams(next, { replace: true })
   }
   function hrefFor(itemId: string) {
     const next = urlWith('id', itemId)
@@ -105,8 +105,17 @@ function Library({ mode }: { mode: Mode }) {
         </nav>
       )}
       {practice&&<nav className="study-tabs" aria-label="Центр практики"><Link className="study-link" to="/practice">Задачи и фильтры</Link><Link className="study-link" to="/practice?view=mistakes">Журнал ошибок</Link><Link className="study-link" to="/review">Повторение</Link></nav>}
+      {practice&&<section className="study-card study-section">
+        <label className="study-field">Подборка практики<select aria-label="Подборка практики" value={params.get('session')??''} onChange={event=>changeFilter('session',event.target.value)}><option value="">Все задачи</option>{Object.entries(practiceSelections).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+        {params.get('session')==='weak'&&<p className="study-muted">{weakPracticeExplanation}</p>}
+        {params.get('session')==='errors'&&<p className="study-muted">Все задачи с ошибкой в истории или записью в журнале, включая уже исправленные.</p>}
+        {params.get('session')==='assisted'&&<p className="study-muted">Задачи с зарегистрированной помощью или просмотром эталона. Старым ответам происхождение не назначается.</p>}
+        {params.get('session')==='random'&&<><p className="study-muted">Порядок сохраняется в ссылке и не меняется при открытии задачи или возвращении к списку. Остальные фильтры продолжают действовать.</p><button type="button" className="study-button" onClick={()=>changeFilter('seed',crypto.randomUUID())}><Shuffle size={15}/>Обновить случайный порядок</button></>}
+        {params.get('session')==='live'&&<p className="study-muted">Live Coding: задачи написания кода из каталога. Код сохраняется как ответ; выполнение зависит от доступного предметного тренажёра. Режим без подсказок включается в задаче.</p>}
+        {interview&&<p className="study-muted">Вопросы общего каталога. Темы, сложность и размер интервью выбираются ниже; фильтры списка задач к интервью не применяются.</p>}
+      </section>}
       {practice&&params.get('view')==='mistakes'?<MistakesJournal/>:interview ? (
-        <Interview />
+        <Interview moduleId={moduleId||undefined}/>
       ) : id ? (
         <div className="study-stack">
           <div className="study-toolbar">
@@ -260,3 +269,4 @@ export function PracticePage() {
 export function QuestionsPage() {
   return <Library mode="questions" />
 }
+

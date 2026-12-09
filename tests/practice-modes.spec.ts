@@ -1,0 +1,26 @@
+import {test,expect} from '@playwright/test'
+
+test('practice selection retains legacy filters and stable random order through direct links',async({page})=>{
+ await page.goto('/practice?topic=l02&mode=guided&session=random&seed=stable')
+ const rows=page.locator('.study-library-row')
+ await expect(rows.first()).toBeVisible()
+ const first=await rows.evaluateAll(items=>items.map(item=>item.getAttribute('href')))
+ expect(first.length).toBeGreaterThan(1)
+ await rows.first().click()
+ await page.getByRole('link',{name:'К списку задач',exact:true}).click()
+ await expect.poll(()=>rows.evaluateAll(items=>items.map(item=>item.getAttribute('href')))).toEqual(first)
+ await page.reload()
+ await expect.poll(()=>rows.evaluateAll(items=>items.map(item=>item.getAttribute('href')))).toEqual(first)
+ await page.getByRole('button',{name:'Обновить случайный порядок'}).click()
+ await expect(page).not.toHaveURL(/seed=stable/)
+ await expect(page).toHaveURL(/topic=l02/)
+ await expect(page).toHaveURL(/mode=guided/)
+ await page.getByLabel('Подборка практики',{exact:true}).selectOption('weak')
+ await expect(page.getByText(/Учебная эвристика: тема попадает/)).toBeVisible()
+ await expect(page.getByText('Совпадений нет',{exact:true})).toBeVisible()
+ await page.getByLabel('Подборка практики',{exact:true}).selectOption('interview')
+ await expect(page.getByRole('heading',{name:'Пробное собеседование',exact:true})).toBeVisible()
+ await page.getByLabel('Подборка практики',{exact:true}).selectOption('live')
+ await expect(page.getByText(/Live Coding: задачи написания кода/)).toBeVisible()
+})
+
