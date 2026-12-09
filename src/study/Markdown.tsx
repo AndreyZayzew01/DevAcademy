@@ -1,4 +1,5 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
+import {ReaderSearch} from './ReaderSearch'
 import { ArrowDown, Copy, List } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -37,6 +38,7 @@ function CodeBlock({ text, children }: { text: string; children: ReactNode }) {
 }
 export function Markdown({ value, contents = false }: { value: string; contents?: boolean }) {
   const prefix = useId().replaceAll(':', '')
+  const body=useRef<HTMLDivElement>(null)
   const [query,setQuery]=useState('')
   let fence:{char:string;size:number}|undefined
   const headings = contents
@@ -69,7 +71,8 @@ export function Markdown({ value, contents = false }: { value: string; contents?
           {query&&!headings.some(h=>h.title.toLocaleLowerCase('ru').includes(query.trim().toLocaleLowerCase('ru')))&&<p role="status">Разделы не найдены. Текст урока остаётся доступен ниже.</p>}
         </details>
       )}
-      <ReactMarkdown
+      {contents&&<ReaderSearch root={body} text={value}/>}
+      <div ref={body}><ReactMarkdown
         skipHtml
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[[rehypeHighlight, { plainText: ['diagram'] }]]}
@@ -112,7 +115,7 @@ export function Markdown({ value, contents = false }: { value: string; contents?
         }}
       >
         {value}
-      </ReactMarkdown>
+      </ReactMarkdown></div>
     </div>
   )
 }

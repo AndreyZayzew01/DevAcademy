@@ -62,6 +62,9 @@ function Library({ mode }: { mode: Mode }) {
       (!moduleId || moduleFor(item) === moduleId) &&
       (!status || statusFor(item.id) === status),
   )
+  const selectedIndex=filtered.findIndex(item=>item.id===id)
+  const previousTask=selectedIndex>0?filtered[selectedIndex-1]:undefined
+  const nextTask=selectedIndex>=0?filtered[selectedIndex+1]:filtered[0]
   function random() {
     const pool = filtered.length > 1 && id ? filtered.filter((item) => item.id !== id) : filtered
     if (pool.length) setParams(urlWith('id', pool[Math.floor(Math.random() * pool.length)].id))
@@ -132,6 +135,16 @@ function Library({ mode }: { mode: Mode }) {
           </div>
           {selected ? (
             <>
+              {practice&&<section aria-label="Навигация по подборке задач">
+                <nav className="study-toolbar" aria-label="Переход между задачами">
+                  {previousTask&&<Link className="study-link" to={hrefFor(previousTask.id)}><ArrowLeft size={15}/>Предыдущая задача</Link>}
+                  {nextTask&&<Link className="study-link" to={hrefFor(nextTask.id)}>Следующая задача<ChevronRight size={15}/></Link>}
+                </nav>
+                <div className="study-muted" role="status">
+                  {selectedIndex<0&&<p>Эта задача не входит в текущую подборку.{nextTask?' Следующая ссылка откроет первую оставшуюся задачу.':''}</p>}
+                  {!filtered.length?<p>В текущей подборке нет задач.</p>:selectedIndex>=0&&!nextTask?<p>Последняя задача текущей подборки.</p>:null}
+                </div>
+              </section>}
               {'prompt' in selected ? (
                 <TaskWork key={id} task={selected} />
               ) : (

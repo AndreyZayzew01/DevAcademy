@@ -1,4 +1,14 @@
 import {test,expect} from '@playwright/test'
+test('full text search selects a lecture fragment without marking completion',async({page})=>{
+ await page.setViewportSize({width:375,height:812})
+ await page.goto('/lessons/api01')
+ await page.getByLabel('Поиск по тексту раздела').fill('API задаёт доступные операции')
+ await page.getByRole('button',{name:'Найти в материале',exact:true}).click()
+ await expect(page.getByText(/Совпадение 1 из \d+/)).toBeVisible()
+ expect(await page.evaluate(()=>getSelection()?.toString())).toBe('API задаёт доступные операции')
+ await expect(page.getByLabel('Теория изучена')).not.toBeChecked()
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+})
 test('contents search navigates the lecture on mobile without marking it complete',async({page})=>{
  await page.setViewportSize({width:375,height:812})
  await page.goto('/lessons/net17')

@@ -1,0 +1,35 @@
+import {render,screen,fireEvent} from '@testing-library/react'
+import {it,expect} from 'vitest'
+import {Markdown} from './Markdown'
+it('finds text across inline formatting without hiding the lecture or changing its DOM',()=>{
+ render(<Markdown contents value={'## Введение\nПервый **HTTP** запрос. Второй HTTP запрос.\n\nОстальной материал.'}/> )
+ fireEvent.change(screen.getByLabelText('Поиск по тексту раздела'),{target:{value:'http запрос'}})
+ fireEvent.click(screen.getByRole('button',{name:'Найти в материале'}))
+ expect(screen.getByText(/Совпадение 1 из 2/)).toBeTruthy()
+ expect(window.getSelection()?.toString()).toBe('HTTP запрос')
+ fireEvent.click(screen.getByRole('button',{name:'Следующее совпадение'}))
+ expect(screen.getByText(/Совпадение 2 из 2/)).toBeTruthy()
+ expect(screen.getByText('Остальной материал.')).toBeTruthy()
+})
+it('treats regex punctuation as literal text and reports no matches',()=>{
+ render(<Markdown contents value={'## Пример\nОператор `.*` в примере.'}/> )
+ fireEvent.change(screen.getByLabelText('Поиск по тексту раздела'),{target:{value:'.*'}})
+ fireEvent.click(screen.getByRole('button',{name:'Найти в материале'}))
+ expect(window.getSelection()?.toString()).toBe('.*')
+ fireEvent.change(screen.getByLabelText('Поиск по тексту раздела'),{target:{value:'['}})
+ fireEvent.click(screen.getByRole('button',{name:'Найти в материале'}))
+ expect(screen.getByText('Совпадений не найдено.')).toBeTruthy()
+ expect(window.getSelection()?.toString()).toBe('')
+})
+it('clears only its own selection on content changes and preserves a later manual selection',()=>{
+ const view=render(<Markdown contents value={'## Глава\nЦель поиска.\n\nРучной выбор.'}/> )
+ fireEvent.change(screen.getByLabelText('Поиск по тексту раздела'),{target:{value:'Цель'}})
+ fireEvent.click(screen.getByRole('button',{name:'Найти в материале'}))
+ expect(window.getSelection()?.toString()).toBe('Цель')
+ view.rerender(<Markdown contents value={'## Глава\nНовый материал.\n\nРучной выбор.'}/> )
+ expect(window.getSelection()?.toString()).toBe('')
+ const manual=document.createRange();manual.selectNodeContents(screen.getByText('Ручной выбор.'))
+ window.getSelection()?.removeAllRanges();window.getSelection()?.addRange(manual)
+ fireEvent.change(screen.getByLabelText('Поиск по тексту раздела'),{target:{value:'Другая цель'}})
+ expect(window.getSelection()?.toString()).toBe('Ручной выбор.')
+})
