@@ -1,11 +1,11 @@
 import type { Lesson } from '../../types'
-import originalLevels from '../../lessons/levels.md?raw'
-import stlc from './stlc.md?raw'
-import requirements from './requirements.md?raw'
-import levels from './levels.md?raw'
-import quality from './quality.md?raw'
-import changes from './changes.md?raw'
-import boxes from './boxes.md?raw'
+const originalLevels="lessons/levels.md"
+const stlc="foundations/process-and-design/stlc.md"
+const requirements="foundations/process-and-design/requirements.md"
+const levels="foundations/process-and-design/levels.md"
+const quality="foundations/process-and-design/quality.md"
+const changes="foundations/process-and-design/changes.md"
+const boxes="foundations/process-and-design/boxes.md"
 
 export { tasks } from './tasks'
 export { questions } from './questions'
@@ -16,9 +16,9 @@ function lesson(
   title: string,
   description: string,
   minutes: number,
-  markdown: string,
+  markdown: string | string[],
 ): Lesson {
-  return { id, topicId, title, description, minutes, markdown, moduleId: 'm01', topic: title }
+  return { id, topicId, title, description, minutes, markdown:'', markdownFile:markdown, moduleId: 'm01', topic: title }
 }
 
 export const lessons: Lesson[] = [
@@ -45,7 +45,7 @@ export const lessons: Lesson[] = [
       'Уровни тестирования: Unit, Integration, E2E',
       'Сравните границы, зависимости и наблюдаемые результаты проверки перевода и оформления заказа.',
       26,
-      levels + '\n\n' + originalLevels,
+      [levels, originalLevels],
     ),
     topic: 'Уровни и границы проверок',
   },

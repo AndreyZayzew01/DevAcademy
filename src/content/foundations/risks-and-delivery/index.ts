@@ -1,10 +1,10 @@
 import type { Lesson, Question, Task } from '../../types'
-import exploration from './13-exploration.md?raw'
-import defectLife from './14-defect-life.md?raw'
-import triage from './15-triage.md?raw'
-import risk from './16-risk.md?raw'
-import automation from './17-automation.md?raw'
-import release from './18-release.md?raw'
+const exploration="foundations/risks-and-delivery/13-exploration.md"
+const defectLife="foundations/risks-and-delivery/14-defect-life.md"
+const triage="foundations/risks-and-delivery/15-triage.md"
+const risk="foundations/risks-and-delivery/16-risk.md"
+const automation="foundations/risks-and-delivery/17-automation.md"
+const release="foundations/risks-and-delivery/18-release.md"
 import { tasks13 } from './tasks13'
 import { tasks14 } from './tasks14'
 import { tasks15 } from './tasks15'
@@ -30,7 +30,8 @@ function foundationLesson(
     title,
     description,
     minutes,
-    markdown,
+    markdown:'',
+    markdownFile:markdown,
     moduleId: 'm01',
     topicId: 'topic-' + id,
     topic: title,

@@ -3,7 +3,7 @@ import {loadLearningSection} from '../content/load-material'
 import {Markdown} from './Markdown'
 import {ReadingPosition} from './ReadingPosition'
 import { LoadingSkeleton } from '../ui/LoadingSkeleton'
-export function LearningSection({file,lessonId,section}:{file:string;lessonId?:string;section?:string}){
+export function LearningSection({file,lessonId,section}:{file:string|string[];lessonId?:string;section?:string}){
  const [state,setState]=useState<{text:string;error:string}>({text:'',error:''})
  useEffect(()=>{let active=true;setState({text:'',error:''});void loadLearningSection(file).then(text=>{if(active)setState({text,error:''})}).catch(error=>{if(active)setState({text:'',error:String(error)})});return()=>{active=false}},[file])
  if(state.error)return <p role="alert">{state.error}</p>

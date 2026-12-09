@@ -27,7 +27,6 @@ const records = [
   { id: 'arch24', title: 'Практический проект: банковский перевод', description: 'Спроектируйте проверку сквозного финансового сценария с повтором, частичными отказами и доказательствами.', minutes: 40 },
 ] as const
 
-const sources = import.meta.glob('./architecture-*.md', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>
 
 export const topics: Topic[] = records.map(({ id, title }) => ({ id: `topic-${id}`, moduleId: 'm04', title }))
 export const lessons: Lesson[] = records.map((item) => ({
@@ -35,7 +34,7 @@ export const lessons: Lesson[] = records.map((item) => ({
   moduleId: 'm04',
   topicId: `topic-${item.id}`,
   topic: item.title,
-  markdown: sources[`./architecture-${item.id.slice(-2)}.md`] ?? '',
+  markdown:'', markdownFile:`architecture/architecture-${item.id.slice(-2)}.md`,
 }))
 
 const exercises: Record<string, { title: string; prompt: string; hint: string; solution: string; criteria: string[] }[]> = {

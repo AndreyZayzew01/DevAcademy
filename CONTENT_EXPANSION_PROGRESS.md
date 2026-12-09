@@ -276,3 +276,11 @@ TDD сначала обнаружил eager текст api01 в каталоге
 C5/C6 commitb73d320 Pages workflow48224881625 завершился success. Авторство D m01 восстановлено после временного quota failure агентов; WIP сохранён без публикации. Полный browser regression и свежая проверка готового content каталога выполняются следующим шагом.
 
 Ленивая загрузка четырёх модулей:44/44 готовых content tests и полный82/82 E2E прошли;229/229 unit, build/audit exit0 подтверждены выше. Независимый read-only reviewer не нашёл дефектов в precedence выбора лекции/manifest/async audit/ID compatibility. Production C5/C6 examples проверены на375px. Подготовлен отдельный E commit без WIP m01; остальные eager legacy материалы и full tasks/questions catalog пока остаются ограничением.
+
+## E: все опубликованные лекции вне общего каталога
+
+Перенесены оставшиеся foundations/test-design/documentation/architecture/legacy уроки:metadata содержит путь, текст сохраняется в прежнем Markdown. Для l01 сохранена композиция двух исходных файлов в исходном порядке через markdownFile:string[]. Закрытый manifest и LearningSection поддерживают строку/список; audit разворачивает прежний полный текст. Проверки всех186лекций прошли; итоговые108389prosewords/1193tasks/1112Q и0errors неизменны. Task/question каталог остаётся общим и не выдаётся за завершённое module-level splitting.
+
+TDD сначала упал на eager f01; после изменения2/2 loader tests,230/230 unit (без WIP m01), build и audit прошли. Сборка однажды остановилась на TS7053 незавершённого m01 test; автор исправил typed key tuple без ослабления assertions, повторный build exit0. Targeted UI17/17 проверил l01 оба документа/порядок, модули документации/архитектуры/test-design, прежний профиль. Независимый read-only review не выявил дефектов. Chunk Rubric теперь1106.18kB; задачи/вопросы и UI routes ещё требуют отдельных улучшений. Публикуется отдельный E checkpoint; D m01 по-прежнему не включён.
+
+Предыдущая публикация c408a4e workflow48263420402 success.

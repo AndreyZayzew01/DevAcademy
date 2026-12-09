@@ -207,7 +207,7 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
       <div className="study-columns study-lesson-columns">
         <div className="study-stack">
           {tab==='theory'&&lesson.learning?.sectionFiles.lecture&&<LearningSection key={lesson.learning.sectionFiles.lecture} file={lesson.learning.sectionFiles.lecture} lessonId={lesson.id} section="theory"/>}
-          {tab==='theory'&&!lesson.learning?.sectionFiles.lecture&&lesson.markdownFile&&<LearningSection key={lesson.markdownFile} file={lesson.markdownFile} lessonId={lesson.id} section="theory"/>}
+          {tab==='theory'&&!lesson.learning?.sectionFiles.lecture&&lesson.markdownFile&&<LearningSection key={lesson.markdownFile.toString()} file={lesson.markdownFile} lessonId={lesson.id} section="theory"/>}
           {tab === 'theory' && !lesson.learning?.sectionFiles.lecture && !lesson.markdownFile && (
             <article className="study-card study-reading">
               <ReadingPosition key={`${lesson.id}:theory`} lessonId={lesson.id} section="theory"/>

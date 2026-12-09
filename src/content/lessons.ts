@@ -1,7 +1,7 @@
 import type { Lesson, Topic } from './types'
-import boundaries from './lessons/boundaries.md?raw'
-import idempotency from './lessons/idempotency.md?raw'
-import waits from './lessons/waits.md?raw'
+const boundaries="lessons/boundaries.md"
+const idempotency="lessons/idempotency.md"
+const waits="lessons/waits.md"
 
 export const topics: Topic[] = [
   { id: 'topic-partitions', moduleId: 'm02', title: 'Выбор тестовых данных' },
@@ -22,7 +22,7 @@ export const lessons: Lesson[] = [
     title: 'Граничные значения и классы эквивалентности',
     description: 'Постройте набор тестовых данных и найдите ошибку на границе допустимого диапазона.',
     minutes: 14,
-    markdown: boundaries,
+    markdown:'', markdownFile:boundaries,
   }),
   lesson('topic-http-semantics', {
     id: 'l05',
@@ -30,13 +30,13 @@ export const lessons: Lesson[] = [
     description:
       'Узнайте, как проверить повтор перевода после потери ответа и обнаружить двойное списание.',
     minutes: 16,
-    markdown: idempotency,
+    markdown:'', markdownFile:idempotency,
   }),
   lesson('topic-browser-sync', {
     id: 'l15',
     title: 'Работа с ожиданиями в Playwright',
     description: 'Замените фиксированные паузы ожиданиями наблюдаемых изменений в интерфейсе.',
     minutes: 15,
-    markdown: waits,
+    markdown:'', markdownFile:waits,
   }),
 ]

@@ -1,3 +1,4 @@
+import {resolveLessonForAudit} from '../load-material'
 import { describe, expect, it } from 'vitest'
 import { lessons, questions, tasks } from '../index'
 import { documentationExamBank } from '../../study/DocumentationExam'
@@ -6,10 +7,10 @@ describe('Модуль тестовой документации', () => {
   const course = lessons.filter((lesson) => lesson.moduleId === 'm03')
   const ids = new Set(course.map((lesson) => lesson.id))
 
-  it('содержит 18 последовательно опубликованных тем', () => {
+  it('содержит 18 последовательно опубликованных тем', async () => {
     expect(course.map((lesson) => lesson.id)).toEqual(Array.from({ length: 18 }, (_, index) => `doc${String(index + 1).padStart(2, '0')}`))
     expect(new Set(course.map((lesson) => lesson.topicId)).size).toBe(18)
-    expect(course.every((lesson) => lesson.markdown.trim().length > 0)).toBe(true)
+    expect((await Promise.all(course.map(resolveLessonForAudit))).every((lesson) => lesson.markdown.trim().length > 0)).toBe(true)
   })
 
   it('содержит не менее 90 заданий и 90 вопросов, с минимум пятью каждого типа на тему', () => {

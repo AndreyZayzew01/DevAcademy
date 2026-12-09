@@ -59,11 +59,10 @@ const taskSolutions = [
   'Сначала зафиксируйте неопределённости и согласуйте требования. Затем свяжите проверки и данные, выполните учебный запуск, зарегистрируйте дефект по наблюдаемым фактам, пересчитайте метрики и сформулируйте рекомендацию вместе с остаточным риском.',
 ]
 const topics = titles.map((title, index) => ({ id: `topic-doc${String(index + 1).padStart(2, '0')}`, moduleId: 'm03', title })) satisfies Topic[]
-const lessonText = import.meta.glob('./doc*.md', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>
 export const lessons: Lesson[] = titles.map((title, index) => ({
   id: `doc${String(index + 1).padStart(2, '0')}`, moduleId: 'm03', topicId: topics[index].id, topic: title,
   title, description: descriptions[index], minutes: index === 17 ? 35 : 18,
-  markdown: lessonText[`./doc${String(index + 1).padStart(2, '0')}.md`] ?? `# ${title}\n\n${descriptions[index]}`,
+  markdown:'', markdownFile:`documentation/doc${String(index + 1).padStart(2, '0')}.md`,
 }))
 // Keep the source lesson text rich and editable in Markdown; importing is centralized here.
 export { topics }

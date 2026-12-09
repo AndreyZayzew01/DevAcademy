@@ -10,3 +10,12 @@ test('an API lesson requests its own lecture without eagerly requesting other AP
  await page.reload()
  await expect(page.getByRole('heading',{name:'Зачем это нужно',exact:true})).toBeVisible()
 })
+test('the published levels lesson retains both source documents in their original order',async({page})=>{
+ await page.goto('/lessons/l01')
+ const first=page.getByRole('heading',{name:'Один перевод, шесть вопросов к качеству',exact:true})
+ const second=page.getByRole('heading',{name:'Где проверять оформление заказа',exact:true})
+ await expect(first).toBeVisible()
+ await expect(second).toBeVisible()
+ const headings=await page.locator('.study-markdown h2').allTextContents()
+ expect(headings.indexOf('Один перевод, шесть вопросов к качеству')).toBeLessThan(headings.indexOf('Где проверять оформление заказа'))
+})

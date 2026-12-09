@@ -1,34 +1,34 @@
 import type { Lesson, Question, Task } from '../types'
-import introduction from './introduction.md?raw'
-import partitions from './partitions.md?raw'
-import decision from './decision.md?raw'
-import states from './states.md?raw'
-import pairwise from './pairwise.md?raw'
-import combinatorial from './combinatorial.md?raw'
-import causes from './causes.md?raw'
-import useCases from './use-cases.md?raw'
-import errorGuessing from './error-guessing.md?raw'
-import exploration from './exploration.md?raw'
-import whiteBox from './white-box.md?raw'
-import negative from './negative.md?raw'
-import combining from './combining.md?raw'
-import automation from './automation.md?raw'
+const introduction="test-design/introduction.md"
+const partitions="test-design/partitions.md"
+const decision="test-design/decision.md"
+const states="test-design/states.md"
+const pairwise="test-design/pairwise.md"
+const combinatorial="test-design/combinatorial.md"
+const causes="test-design/causes.md"
+const useCases="test-design/use-cases.md"
+const errorGuessing="test-design/error-guessing.md"
+const exploration="test-design/exploration.md"
+const whiteBox="test-design/white-box.md"
+const negative="test-design/negative.md"
+const combining="test-design/combining.md"
+const automation="test-design/automation.md"
 
 export const lessons: Lesson[] = [
-  { id: 'td01', moduleId: 'm02', topicId: 'topic-td01', topic: 'Основы тест-дизайна', title: 'От требования к набору проверок', description: 'Разберите связь риска, тестовых условий, данных и ожидаемых результатов.', minutes: 16, markdown: introduction },
-  { id: 'td02', moduleId: 'm02', topicId: 'topic-td02', topic: 'Классы эквивалентности', title: 'Разбиение на классы эквивалентности', description: 'Выберите представителей классов с учётом типов данных и границы системы.', minutes: 18, markdown: partitions },
-  { id: 'td04', moduleId: 'm02', topicId: 'topic-td04', topic: 'Таблицы принятия решений', title: 'Проектирование таблиц решений', description: 'Разберите условия, действия и приоритет ошибок в бизнес-правилах.', minutes: 18, markdown: decision },
-  { id: 'td05', moduleId: 'm02', topicId: 'topic-td05', topic: 'Переходы состояний', title: 'Проверка переходов состояний', description: 'Постройте последовательности событий и проверьте допустимые и запрещённые переходы.', minutes: 18, markdown: states },
-  { id: 'td06', moduleId: 'm02', topicId: 'topic-td06', topic: 'Попарное тестирование', title: 'Покрытие пар значений', description: 'Сократите набор конфигураций, сохранив покрытие достижимых пар.', minutes: 18, markdown: pairwise },
-  { id: 'td07', moduleId: 'm02', topicId: 'topic-td07', topic: 'Комбинаторное тестирование', title: 'Комбинации, ограничения и t-way покрытие', description: 'Выберите факторы, ограничения и силу взаимодействия на примере кредитной системы.', minutes: 17, markdown: combinatorial },
-  { id: 'td08', moduleId: 'm02', topicId: 'topic-td08', topic: 'Причинно-следственные связи', title: 'От логического графа к тестам', description: 'Выразите бизнес-правила через причины, эффекты и ограничения.', minutes: 17, markdown: causes },
-  { id: 'td09', moduleId: 'm02', topicId: 'topic-td09', topic: 'Сценарии использования', title: 'Проектирование проверок по Use Case', description: 'Разберите основной, альтернативный и исключительный потоки.', minutes: 16, markdown: useCases },
-  { id: 'td10', moduleId: 'm02', topicId: 'topic-td10', topic: 'Предугадывание ошибок', title: 'Формирование гипотез о дефектах', description: 'Используйте опыт, архитектуру и прошлые отказы для выбора проверок.', minutes: 16, markdown: errorGuessing },
-  { id: 'td11', moduleId: 'm02', topicId: 'topic-td11', topic: 'Исследовательское тестирование', title: 'Практическая исследовательская сессия', description: 'Составьте хартию и используйте эвристики для исследования прав и данных.', minutes: 16, markdown: exploration },
-  { id: 'td12', moduleId: 'm02', topicId: 'topic-td12', topic: 'Тестирование белого ящика', title: 'Поток управления и покрытие кода', description: 'Различайте покрытие инструкций, ветвей, условий и путей.', minutes: 19, markdown: whiteBox },
-  { id: 'td13', moduleId: 'm02', topicId: 'topic-td13', topic: 'Позитивное и негативное тестирование', title: 'Проверка отказов и побочных эффектов', description: 'Проверьте поведение при ошибке и сохранность данных после отказа.', minutes: 16, markdown: negative },
-  { id: 'td14', moduleId: 'm02', topicId: 'topic-td14', topic: 'Комбинирование техник', title: 'Выбор набора проверок по рискам', description: 'Соедините границы, таблицы решений, состояния и исследование.', minutes: 17, markdown: combining },
-  { id: 'td15', moduleId: 'm02', topicId: 'topic-td15', topic: 'Тест-дизайн в автоматизации', title: 'От тестовых данных к автотестам', description: 'Преобразуйте примеры и сценарии в параметризованные проверки.', minutes: 19, markdown: automation },
+  { id: 'td01', moduleId: 'm02', topicId: 'topic-td01', topic: 'Основы тест-дизайна', title: 'От требования к набору проверок', description: 'Разберите связь риска, тестовых условий, данных и ожидаемых результатов.', minutes: 16, markdown:'', markdownFile:introduction },
+  { id: 'td02', moduleId: 'm02', topicId: 'topic-td02', topic: 'Классы эквивалентности', title: 'Разбиение на классы эквивалентности', description: 'Выберите представителей классов с учётом типов данных и границы системы.', minutes: 18, markdown:'', markdownFile:partitions },
+  { id: 'td04', moduleId: 'm02', topicId: 'topic-td04', topic: 'Таблицы принятия решений', title: 'Проектирование таблиц решений', description: 'Разберите условия, действия и приоритет ошибок в бизнес-правилах.', minutes: 18, markdown:'', markdownFile:decision },
+  { id: 'td05', moduleId: 'm02', topicId: 'topic-td05', topic: 'Переходы состояний', title: 'Проверка переходов состояний', description: 'Постройте последовательности событий и проверьте допустимые и запрещённые переходы.', minutes: 18, markdown:'', markdownFile:states },
+  { id: 'td06', moduleId: 'm02', topicId: 'topic-td06', topic: 'Попарное тестирование', title: 'Покрытие пар значений', description: 'Сократите набор конфигураций, сохранив покрытие достижимых пар.', minutes: 18, markdown:'', markdownFile:pairwise },
+  { id: 'td07', moduleId: 'm02', topicId: 'topic-td07', topic: 'Комбинаторное тестирование', title: 'Комбинации, ограничения и t-way покрытие', description: 'Выберите факторы, ограничения и силу взаимодействия на примере кредитной системы.', minutes: 17, markdown:'', markdownFile:combinatorial },
+  { id: 'td08', moduleId: 'm02', topicId: 'topic-td08', topic: 'Причинно-следственные связи', title: 'От логического графа к тестам', description: 'Выразите бизнес-правила через причины, эффекты и ограничения.', minutes: 17, markdown:'', markdownFile:causes },
+  { id: 'td09', moduleId: 'm02', topicId: 'topic-td09', topic: 'Сценарии использования', title: 'Проектирование проверок по Use Case', description: 'Разберите основной, альтернативный и исключительный потоки.', minutes: 16, markdown:'', markdownFile:useCases },
+  { id: 'td10', moduleId: 'm02', topicId: 'topic-td10', topic: 'Предугадывание ошибок', title: 'Формирование гипотез о дефектах', description: 'Используйте опыт, архитектуру и прошлые отказы для выбора проверок.', minutes: 16, markdown:'', markdownFile:errorGuessing },
+  { id: 'td11', moduleId: 'm02', topicId: 'topic-td11', topic: 'Исследовательское тестирование', title: 'Практическая исследовательская сессия', description: 'Составьте хартию и используйте эвристики для исследования прав и данных.', minutes: 16, markdown:'', markdownFile:exploration },
+  { id: 'td12', moduleId: 'm02', topicId: 'topic-td12', topic: 'Тестирование белого ящика', title: 'Поток управления и покрытие кода', description: 'Различайте покрытие инструкций, ветвей, условий и путей.', minutes: 19, markdown:'', markdownFile:whiteBox },
+  { id: 'td13', moduleId: 'm02', topicId: 'topic-td13', topic: 'Позитивное и негативное тестирование', title: 'Проверка отказов и побочных эффектов', description: 'Проверьте поведение при ошибке и сохранность данных после отказа.', minutes: 16, markdown:'', markdownFile:negative },
+  { id: 'td14', moduleId: 'm02', topicId: 'topic-td14', topic: 'Комбинирование техник', title: 'Выбор набора проверок по рискам', description: 'Соедините границы, таблицы решений, состояния и исследование.', minutes: 17, markdown:'', markdownFile:combining },
+  { id: 'td15', moduleId: 'm02', topicId: 'topic-td15', topic: 'Тест-дизайн в автоматизации', title: 'От тестовых данных к автотестам', description: 'Преобразуйте примеры и сценарии в параметризованные проверки.', minutes: 19, markdown:'', markdownFile:automation },
 ]
 
 export const tasks: Task[] = [

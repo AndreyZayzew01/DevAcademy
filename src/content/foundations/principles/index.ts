@@ -5,12 +5,12 @@ import * as defects from './f03'
 import * as validation from './f04'
 import * as principles from './f05'
 import * as lifecycle from './f06'
-import introductionText from './f01.md?raw'
-import qualityText from './f02.md?raw'
-import defectsText from './f03.md?raw'
-import validationText from './f04.md?raw'
-import principlesText from './f05.md?raw'
-import lifecycleText from './f06.md?raw'
+const introductionText="foundations/principles/f01.md"
+const qualityText="foundations/principles/f02.md"
+const defectsText="foundations/principles/f03.md"
+const validationText="foundations/principles/f04.md"
+const principlesText="foundations/principles/f05.md"
+const lifecycleText="foundations/principles/f06.md"
 
 const lessonEntries = [
   {
@@ -65,6 +65,8 @@ const lessonEntries = [
 
 export const lessons: Lesson[] = lessonEntries.map((entry) => ({
   ...entry,
+  markdownFile:entry.markdown,
+  markdown:'',
   moduleId: 'm01',
   topicId: 'topic-' + entry.id,
   topic: entry.title,
