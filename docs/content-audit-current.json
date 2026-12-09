@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-08T14:43:18.696Z",
+  "at": "2026-12-09T03:26:54.206Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
     "lessons": 186,
     "tasks": 1133,
-    "questions": 1076,
+    "questions": 1079,
     "proseWords": 102406,
     "exampleSections": 37,
     "errors": 0,
@@ -4168,7 +4168,7 @@
       "codeWritingTasks": 1,
       "explicitIndependentTasks": 0,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 6,
+      "questionCount": 9,
       "sourceCount": 3,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
@@ -8823,7 +8823,7 @@
       "severity": "review",
       "code": "interview-below-guideline",
       "id": "api19",
-      "message": "6 вопросов; проверить применимость ориентира 10–15"
+      "message": "9 вопросов; проверить применимость ориентира 10–15"
     },
     {
       "severity": "review",

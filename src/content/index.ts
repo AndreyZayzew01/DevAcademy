@@ -1,3 +1,4 @@
+import {idempotencyQuestions} from './expanded/m06/api19/questions'
 import type { Topic } from './types'
 import { lessons as otherLessons, topics as otherTopics } from './lessons'
 import { tasks as originalTasks } from './tasks'
@@ -73,4 +74,5 @@ export const tasks = [
   ...corsTasks,
   ...brokerTasks,
 ]
-export const questions = [...originalQuestions, ...foundations.flatMap((section) => section.questions), ...testDesign.questions, ...interviewCases, ...practicalInterview, ...decisionInterview, ...extendedInterview, ...documentation.questions, ...architecture.questions, ...networking.questions, ...api.questions, ...openapiCourse.questions, ...postmanCourse.questions, ...boundaryQuestions, ...corsQuestions, ...brokerQuestions]
+export const questions = [...originalQuestions, ...foundations.flatMap((section) => section.questions), ...testDesign.questions, ...interviewCases, ...practicalInterview, ...decisionInterview, ...extendedInterview, ...documentation.questions, ...architecture.questions, ...networking.questions, ...api.questions, ...openapiCourse.questions, ...postmanCourse.questions, ...boundaryQuestions, ...corsQuestions, ...brokerQuestions, ...idempotencyQuestions]
+
