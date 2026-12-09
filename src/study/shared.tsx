@@ -2,7 +2,7 @@ import { Bookmark, ChevronRight, SearchX } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useProgress } from '../domain'
-import { taskKindLabels } from '../content'
+import { taskKindLabels } from '../content/task-kinds'
 
 export const ratingText = [
   'Не изучал',

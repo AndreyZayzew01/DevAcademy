@@ -8,6 +8,7 @@ import { Favorite, isCodeTask, resultNames, taskLabel } from './shared'
 import {learningAttemptLabel} from '../domain/learning-progress'
 import type {TaskResult} from '../domain'
 import {CodeDraftTools} from './CodeDraftTools'
+import {practiceModeLabels,skillLabels} from './learning-labels'
 
 export function TaskWork({ task }: { task: Task }) {
   const entry = useProgress((state) => state.data.tasks[task.id])
@@ -74,6 +75,7 @@ export function TaskWork({ task }: { task: Task }) {
         </div>
         <Favorite id={task.id} name={task.title} />
       </div>
+      {task.learning&&<div className="study-muted"><p>Режим: {practiceModeLabels[task.learning.mode]}</p><p>Проверяемые навыки: {task.learning.skills.map(skill=>skillLabels[skill]??skill).join(' · ')}</p>{task.learning.technologies.length>0&&<p>Технологии: {task.learning.technologies.join(' · ')}</p>}</div>}
       <Markdown value={task.prompt} />
       {task.expected && <p className="study-muted">Результат работы · {task.expected}</p>}
       {task.fields ? (

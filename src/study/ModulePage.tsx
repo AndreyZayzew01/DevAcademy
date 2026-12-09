@@ -1,6 +1,6 @@
 import { ArrowRight, BookOpen, Check, ChevronRight, Clock3, Flag, Layers3 } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
-import { lessons, modules, questions, tasks } from '../content'
+import { lessons, modules, questions, tasks } from '../content/catalog-summary'
 import { lessonPercent, useProgress } from '../domain'
 import { moduleIcon, moduleTone, noun, modulePercent, dayKey, weaknesses } from '../ui/catalog'
 import { Crumbs, Empty, ProgressBar } from './shared'
