@@ -1,3 +1,4 @@
+import {resolveLessonForAudit} from '../load-material'
 import { it, expect } from 'vitest'
 import { lessons, tasks, questions, modules } from '../index'
 import { trainers, trainerTasks } from './trainers'
@@ -36,7 +37,7 @@ it('каждая тема имеет практику, интервью, обо�
   ).toBeGreaterThanOrEqual(10)
   expect(new Set(questions.map((q) => q.title.trim().toLowerCase())).size).toBe(questions.length)
 })
-it('проверяет связи схем тренажёров, экзамена и внутренних ссылок', () => {
+it('проверяет связи схем тренажёров, экзамена и внутренних ссылок', async () => {
   expect(trainers).toHaveLength(6)
   for (const lab of trainers)
     expect(trainerTasks.filter((t) => t.id.startsWith('lab-' + lab.id + '-')).length).toBeGreaterThan(0)
@@ -55,7 +56,7 @@ it('проверяет связи схем тренажёров, экзамен�
   expect(new Set(all.map((t) => t.id)).size).toBe(all.length)
   const documents = [
     reference,
-    ...lessons.map((l) => l.markdown),
+    ...(await Promise.all(lessons.map(resolveLessonForAudit))).map((l) => l.markdown),
     ...tasks.flatMap((t) => [t.prompt, t.solution]),
   ]
   for (const doc of documents) {

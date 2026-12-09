@@ -266,3 +266,13 @@ UI новых тем2/2: direct examples375px/dark, objective checkpoint oas12 2
 C4 commit37c5fd8 успешно задеплоен; production browser подтвердил реальную контрольную с objective вопросом и двумя opencases.
 
 Финальная регрессия C5/C6:81/81 полный E2E прошёл (--workers=1). Обе новые темы и прежние лаборатории/профили проверены. Нормализованы лишние EOF пустые строки C4/C5/C6; перед коммитом выполняется финальная сборка. Все шесть pilots C1–C6 завершены в заявленных учебных границах; весь9.1 остаётся активным: D модули и оставшиеся E/F. Незавершённый m01 authoring не входит в этот commit.
+
+## E: ленивая загрузка legacy лекций четырёх модулей
+
+Каталоги m05/m06/m07/m08 теперь содержат markdownFile вместо eager текста всех лекций. Новый optional Lesson.markdownFile — metadata,не изменение пользовательского профиля. Закрытый Vite manifest загружает выбранный файл; original text по-прежнему разрешается audit и content tests. LessonPage использует прежний LearningSection/ReadingPosition. Опубликованные ID/решения/заметки не меняются.
+
+TDD сначала обнаружил eager текст api01 в каталоге; после изменения5/5 focused catalog+loader tests прошли. Прежние проверки объёма/источников/внутренних ссылок переведены на реальный async loader без ослабления. Новый browser network regression подтверждает ровно один Markdown четырёх курсов при API01 и отсутствие ложного completion;6/6 targeted API/C5/C6/UI прошли. Unit229/229 (исключён незавершённый expanded/m01), build/audit exit0, structuralcounts неизменны. Production Rubric chunk снизился с2238.48kB до1453.69kB; остающиеся большие chunks и eager тексты остальных legacy модулей ещё не объявляются решёнными.
+
+C5/C6 commitb73d320 Pages workflow48224881625 завершился success. Авторство D m01 восстановлено после временного quota failure агентов; WIP сохранён без публикации. Полный browser regression и свежая проверка готового content каталога выполняются следующим шагом.
+
+Ленивая загрузка четырёх модулей:44/44 готовых content tests и полный82/82 E2E прошли;229/229 unit, build/audit exit0 подтверждены выше. Независимый read-only reviewer не нашёл дефектов в precedence выбора лекции/manifest/async audit/ID compatibility. Production C5/C6 examples проверены на375px. Подготовлен отдельный E commit без WIP m01; остальные eager legacy материалы и full tasks/questions catalog пока остаются ограничением.

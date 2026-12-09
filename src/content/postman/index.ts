@@ -1,8 +1,7 @@
 import type {Lesson,Topic,Task,Question} from '../types'
 import {records} from './records'
-const files=import.meta.glob('./pm*.md',{query:'?raw',import:'default',eager:true}) as Record<string,string>
 export const topics:Topic[]=records.map(([title],i)=>({id:`pm-topic-${i+1}`,moduleId:'m08',title}))
-export const lessons:Lesson[]=records.map(([title,,description],i)=>({id:`pm${String(i+1).padStart(2,'0')}`,moduleId:'m08',topicId:topics[i].id,topic:title,title,description,minutes:30,markdown:files[`./pm${String(i+1).padStart(2,'0')}.md`]}))
+export const lessons:Lesson[]=records.map(([title,,description],i)=>({id:`pm${String(i+1).padStart(2,'0')}`,moduleId:'m08',topicId:topics[i].id,topic:title,title,description,minutes:30,markdown:'',markdownFile:`postman/pm${String(i+1).padStart(2,'0')}.md`}))
 export const tasks:Task[]=records.flatMap(([title,term,definition,scenario,code,expected,mistake],i)=>[
  {name:'Корректное наблюдение',kind:'single',prompt:`Выберите корректное направление проверки темы «${title}». ${scenario}`,options:[expected,mistake,'Достаточно открыть раздел без самостоятельной попытки.'],correct:[expected],solution:expected},
  {name:'Разбор кода',kind:'code-analysis',prompt:`Объясните существенные строки примера и scope/runtime:\n\n\`\`\`javascript\n${code}\n\`\`\`\nУсловия: ${scenario}`,solution:`${definition} ${expected} Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет.`},

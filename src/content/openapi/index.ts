@@ -1,8 +1,7 @@
 import type {Lesson,Topic,Task,Question} from '../types'
 import {records} from './records'
-const files=import.meta.glob('./oas*.md',{query:'?raw',import:'default',eager:true}) as Record<string,string>
 export const topics:Topic[]=records.map(([title],i)=>({id:`oas-topic-${i+1}`,moduleId:'m07',title}))
-export const lessons:Lesson[]=records.map(([title,,description],i)=>({id:`oas${String(i+1).padStart(2,'0')}`,moduleId:'m07',topicId:topics[i].id,topic:title,title,description,minutes:28,markdown:files[`./oas${String(i+1).padStart(2,'0')}.md`]}))
+export const lessons:Lesson[]=records.map(([title,,description],i)=>({id:`oas${String(i+1).padStart(2,'0')}`,moduleId:'m07',topicId:topics[i].id,topic:title,title,description,minutes:28,markdown:'',markdownFile:`openapi/oas${String(i+1).padStart(2,'0')}.md`}))
 export const tasks:Task[]=records.flatMap(([title,term,explanation,scenario,yaml,expected,mistake],i)=>[
  {kind:'single',name:'Корректный вывод',prompt:`Какой вывод корректен в условиях темы «${title}»? ${scenario}`,solution:expected,options:[expected,mistake,'Любая валидная схема доказывает правильный финансовый результат.'],correct:[expected]},
  {kind:'contract',name:'Чтение YAML',prompt:`Прочитайте ${term}:\n\n\`\`\`yaml\n${yaml}\n\`\`\`\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.`,solution:`${explanation} ${expected} Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.`},

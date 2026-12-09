@@ -1,8 +1,7 @@
 import type {Lesson,Topic,Task,Question} from '../types'
 import {records} from './records'
-const markdown=import.meta.glob('./api*.md',{query:'?raw',import:'default',eager:true}) as Record<string,string>
 export const topics:Topic[]=records.map(([title],i)=>({id:`api-topic-${i+1}`,moduleId:'m06',title}))
-export const lessons:Lesson[]=records.map(([title,,description],i)=>({id:`api${String(i+1).padStart(2,'0')}`,moduleId:'m06',topicId:topics[i].id,topic:title,title,description,minutes:25,markdown:markdown[`./api${String(i+1).padStart(2,'0')}.md`]}))
+export const lessons:Lesson[]=records.map(([title,,description],i)=>({id:`api${String(i+1).padStart(2,'0')}`,moduleId:'m06',topicId:topics[i].id,topic:title,title,description,minutes:25,markdown:'',markdownFile:`api/api${String(i+1).padStart(2,'0')}.md`}))
 export const tasks:Task[]=records.flatMap(([title,term,definition,scenario,request,expected,pitfall,automation],i)=>{
  const lessonId=lessons[i].id
  const cases=[

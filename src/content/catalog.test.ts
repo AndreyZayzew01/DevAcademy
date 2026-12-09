@@ -1,8 +1,9 @@
+import {resolveLessonForAudit} from './load-material'
 import { describe, expect, it } from 'vitest'
 import { lessons, modules, questions, taskKindLabels, tasks, topics, tracks } from './index'
 
 describe('Учебная программа', () => {
-  it('содержит уникальные идентификаторы и существующие родительские записи', () => {
+  it('содержит уникальные идентификаторы и существующие родительские записи', async () => {
     const ids = [...tracks, ...modules, ...topics, ...lessons, ...tasks, ...questions].map(
       (item) => item.id,
     )
@@ -16,7 +17,7 @@ describe('Учебная программа', () => {
       }
     }
     for (const topic of topics) expect(moduleIds).toContain(topic.moduleId)
-    for (const lesson of lessons) {
+    for (const lesson of await Promise.all(lessons.map(resolveLessonForAudit))) {
       expect(topics.find((topic) => topic.id === lesson.topicId)).toMatchObject({
         title: lesson.topic,
         moduleId: lesson.moduleId,

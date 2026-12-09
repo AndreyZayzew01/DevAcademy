@@ -1,5 +1,9 @@
 # Добавление учебных материалов
 
+## Загрузка лекций
+
+Каталоги сетей, REST API, OpenAPI и Postman хранят путь `Lesson.markdownFile`, а `markdown` оставляют пустым. `loadLearningSection` разрешает только файлы из закрытого Vite manifest внутри `src/content`; `LessonPage` загружает выбранную лекцию через `LearningSection`. У расширенных тем приоритет имеют `learning.sectionFiles`. Для аудита и тестов текста используйте `resolveLessonForAudit`: пустое поле каталога не означает отсутствие лекции. Остальные legacy каталоги пока могут хранить текст непосредственно; опубликованные ID и профиль эта оптимизация не меняет.
+
 ## Postman и Newman (этап 9)
 
 `src/content/postman` публикует стабильные pm01–pm30, 180 задач и 180 вопросов. `records.ts`, предметные `details.ts` и технические `flows.ts` воспроизводят Markdown через `scripts/generate-postman-lessons.mjs`. API reference и snippets находятся в `reference.ts`; синтаксис примеров проверяется без исполнения.

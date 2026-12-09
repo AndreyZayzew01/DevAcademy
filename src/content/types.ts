@@ -35,6 +35,7 @@ export interface Lesson {
   description: string
   minutes: number
   markdown: string
+  markdownFile?: string
 }
 
 export interface Task {

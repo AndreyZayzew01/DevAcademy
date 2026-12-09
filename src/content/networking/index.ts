@@ -28,9 +28,8 @@ const records = [
   { id: 'net25', title: 'Сетевое взаимодействие в автотестах', description: 'Fetch, API checks и перехват/ожидание сети в Playwright.', minutes: 32 },
 ] as const
 
-const sources = import.meta.glob('./net*.md', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>
 export const topics: Topic[] = records.filter(({ id }) => id !== 'net10').map(({ id, title }) => ({ id: `topic-${id}`, moduleId: 'm05', title }))
-export const lessons: Lesson[] = records.filter(({ id }) => id !== 'net10').map((item) => ({ ...item, moduleId: 'm05', topicId: `topic-${item.id}`, topic: item.title, markdown: sources[`./${item.id}.md`] ?? '' }))
+export const lessons: Lesson[] = records.filter(({ id }) => id !== 'net10').map((item) => ({ ...item, moduleId: 'm05', topicId: `topic-${item.id}`, topic: item.title, markdown:'', markdownFile:`networking/${item.id}.md` }))
 
 type Exercise = { title: string; prompt: string; solution: string; criteria: string[] }
 type Interview = { title: string; answer: string; followups: string[] }
