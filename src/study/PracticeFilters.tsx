@@ -4,6 +4,8 @@ export const practiceModes:Record<string,string>={guided:'С сопровожд�
 const skillLabels:Record<string,string>={
  'api-idempotency':'Идемпотентность API',
  'state-oracle':'Проверка конечного состояния',
+ 'schema-arrays':'Ограничения массивов','schema-authoring':'Создание схем','schema-boundaries':'Границы значений схемы','schema-business-oracle':'Схема и бизнес-результат','schema-compatibility':'Совместимость схем','schema-composition':'Композиция схем','schema-dependencies':'Зависимости полей','schema-enum':'Допустимые значения','schema-evaluation':'Оценка свойств объекта','schema-pattern':'Шаблоны строк','schema-presence':'Наличие полей','schema-references':'Ссылки схем','schema-scope':'Границы проверки схемой','schema-testing':'Тестирование схем','schema-types':'Типы данных схемы','schema-validator-config':'Настройки валидатора',
+ 'postman-variable-resolution':'Разрешение переменных Postman','runtime-evidence':'Доказательства выполнения',
  'broker-recovery':'Восстановление обработки сообщений',
  'broker-design':'Проектирование проверок брокеров',
  'origin-comparison':'Сравнение источников','cors-preflight':'Предварительное разрешение CORS','cors-credentials':'Учётные данные в CORS','cors-response':'Доступность ответа браузеру','network-uncertainty':'Неопределённый сетевой исход','http-errors':'Обработка HTTP-ошибок','response-exposure':'Доступ к заголовкам ответа','cookie-policy':'Политика cookies','evidence-scope':'Границы доказательства','cors-cache':'Кэширование разрешений CORS','origin-allowlist':'Разрешённые источники','csrf-model':'Модель CSRF','cors-matrix':'Матрица проверок CORS','browser-cors-tests':'Браузерные проверки CORS','idempotency':'Идемпотентность',

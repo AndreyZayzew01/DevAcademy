@@ -40,13 +40,13 @@
 
 Существующие темы: Boundary Value Analysis (m02), CORS (m05), Kafka (m04), idempotency (m06), JSON Schema (m07), Postman Variables (m08). Точные IDs взять из baseline, не создавать дубликат темы.
 
-- [ ] Для каждой темы: прочитать соседние материалы и первоисточник, составить разные учебные случаи, проверить формальные expected и ограничения.
-- [ ] Добавить раздельные lecture/advanced/examples/tasks/solutions/questions/check/reference материалы; решение не включать в независимое условие.
-- [ ] Включить минимум пять содержательно разных worked examples; фундаментальную тему довести до нескольких групп практики и технических вопросов, не вариаций чисел.
-- [ ] Технически выполняемые эталоны проверять настоящим существующим исполнителем; оставшиеся маркировать как примеры/самооценку.
-- [ ] После каждой темы: audit, предметный review, доступные unit/content проверки, запись фактических изменений в progress.
+- [x] Для каждой темы: прочитать соседние материалы и первоисточник, составить разные учебные случаи, проверить формальные expected и ограничения.
+- [x] Добавить раздельные lecture/advanced/examples/tasks/solutions/questions/check/reference материалы; решение не включать в независимое условие.
+- [x] Включить минимум пять содержательно разных worked examples; фундаментальную тему довести до нескольких групп практики и технических вопросов, не вариаций чисел.
+- [x] Технически выполняемые эталоны проверять настоящим существующим исполнителем; оставшиеся маркировать как примеры/самооценку.
+- [x] После каждой темы: audit, предметный review, доступные unit/content проверки, запись фактических изменений в progress.
 
-Фактические checkpoints C: C1 BVA, C2 CORS и C3 Kafka/RabbitMQ реализованы и прошли предметное review; C4 api19, C5 oas12, C6 pm09 остаются открытыми. Последние результаты команд и ограничения — CONTENT_EXPANSION_PROGRESS.md.
+Фактические checkpoints C: C1 BVA, C2 CORS, C3 Kafka/RabbitMQ, C4 api19, C5 oas12, C6 pm09 реализованы и прошли предметное review и UI проверки. Последние результаты команд и ограничения — CONTENT_EXPANSION_PROGRESS.md.
 
 ## D. Расширение восьми модулей
 
@@ -63,7 +63,7 @@
 Файлы существующих экранов: `src/study/TaskWork.tsx`, `LibraryPages.tsx`, `Interview.tsx`, `LessonPage.tsx`, `Markdown.tsx`; данные — `src/domain` через действующий adapter.
 
 - [x] Многоуровневые hints и attempt provenance: independent/minor-help/major-help/reference-studied/unsolved. Проверить, что открытие reference не даёт independent pass и не переписывает прошлую попытку.
-- [ ] Practice Center: module/topic/skill/difficulty/format/technology/status/errors/hints/date и режимы new/retry/errors/assisted/weak/random/interview/live/cumulative, все из одного каталога.
+- [x] Practice Center: module/topic/skill/difficulty/format/technology/status/errors/hints/date и режимы new/retry/errors/assisted/weak/random/interview/live/cumulative, все из одного каталога.
 - [x] Mistakes Journal: фактическая objective reason либо явно самостоятельная запись, комментарий/категория, связь с повторной попыткой.
 - [x] Review Center: existing schedule + last attempts/errors/hints/confidence, прозрачная учебная эвристика, не прогноз забывания.
 - [ ] Cumulative/Live Coding: prerequisites, no-hints mode, optional timer, drafts/reset/copy/export/alternatives; только безопасные объективные checks, без исполнения неизвестного кода.

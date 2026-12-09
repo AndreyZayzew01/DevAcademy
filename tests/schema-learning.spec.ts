@@ -1,0 +1,18 @@
+import {test,expect} from '@playwright/test'
+test('schema examples and objective checkpoint distinguish data validation from full OpenAPI validation',async({page})=>{
+ await page.setViewportSize({width:375,height:812})
+ await page.goto('/lessons/oas12?tab=examples')
+ await expect(page.getByRole('heading',{name:'Пример 8. Schema pass и business fail одного перевода',exact:true})).toBeVisible()
+ await page.getByRole('button',{name:'Включить тёмную тему',exact:true}).click()
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ await page.goto('/lessons/oas12?tab=checkpoint')
+ await page.getByRole('button',{name:'Начать экзамен',exact:true}).click()
+ await page.getByRole('radio',{name:'Только соответствие числа100 выбранной схеме Amount при данных настройках',exact:true}).check()
+ await page.getByRole('radio',{name:'Только {"kind":"card"} и {"kind":"cash","amount":10}',exact:true}).check()
+ await page.getByRole('textbox').fill('Schema принимает900, business1000-100=900. 800 тоже schema-valid, но неверный эффект. Без baseline дельта не доказана.')
+ await page.reload()
+ await expect(page.getByRole('textbox')).toHaveValue(/Без baseline дельта не доказана/)
+ await expect(page.getByText('Критерии и ориентир',{exact:true})).toBeHidden()
+ await page.getByRole('button',{name:'Завершить попытку',exact:true}).click()
+ await expect(page.getByText('Теория: 2 / 2 верно. Открытые ответы оцените по критериям.',{exact:true})).toBeVisible()
+})

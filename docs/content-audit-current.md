@@ -2,13 +2,13 @@
 
 - modulesWithLessons: 9
 - lessons: 186
-- tasks: 1153
-- questions: 1088
-- proseWords: 103339
-- exampleSections: 37
+- tasks: 1193
+- questions: 1112
+- proseWords: 108389
+- exampleSections: 53
 - errors: 0
 - warnings: 13
-- reviewItems: 626
+- reviewItems: 618
 - qualityAssessment: not-automated; subject review required
 
 Слова, заголовки примеров и количество задач — структурные наблюдения, не оценка качества. Аудитор не выполняет предметное review (technicalReview=not-performed-by-auditor); declaredReviewStatus/At отдельно показывают зафиксированную ручную проверку, а не автоматическую оценку; самостоятельный режим не выводится автоматически из сложности или открытого формата. Не распознанный заголовок не доказывает отсутствие примеров. Все issues, distributions и IDs находятся в соседнем JSON.
@@ -157,7 +157,7 @@
 | oas09 | m07 | Parameters | 524 | 0 | 6 | 6 | 1 | 2 |
 | oas10 | m07 | Request Body | 518 | 0 | 6 | 6 | 1 | 2 |
 | oas11 | m07 | Responses | 528 | 0 | 6 | 6 | 1 | 2 |
-| oas12 | m07 | Schemas | 498 | 0 | 6 | 6 | 1 | 2 |
+| oas12 | m07 | Schemas | 3551 | 8 | 26 | 18 | 4 | 16 |
 | oas13 | m07 | Required и Nullable | 509 | 0 | 6 | 6 | 1 | 2 |
 | oas14 | m07 | Композиция схем | 519 | 0 | 6 | 6 | 1 | 2 |
 | oas15 | m07 | Переиспользование компонентов | 524 | 0 | 6 | 6 | 1 | 2 |
@@ -179,7 +179,7 @@
 | pm06 | m08 | Path и Query Parameters | 739 | 0 | 6 | 6 | 1 | 6 |
 | pm07 | m08 | Headers и Body | 744 | 0 | 6 | 6 | 1 | 6 |
 | pm08 | m08 | Authorization | 743 | 0 | 6 | 6 | 1 | 6 |
-| pm09 | m08 | Variables и области видимости | 750 | 0 | 6 | 6 | 1 | 6 |
+| pm09 | m08 | Variables и области видимости | 2747 | 8 | 26 | 18 | 3 | 6 |
 | pm10 | m08 | Environments | 751 | 0 | 6 | 6 | 1 | 6 |
 | pm11 | m08 | Динамические переменные | 739 | 0 | 6 | 6 | 1 | 6 |
 | pm12 | m08 | Pre-request Scripts | 754 | 0 | 6 | 6 | 1 | 6 |

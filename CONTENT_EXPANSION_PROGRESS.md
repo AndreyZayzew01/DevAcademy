@@ -254,3 +254,15 @@ E checkpoint: общие unit220/220 и build exit0; браузерная рег
 E commit e3a4ee1 уже успешно задеплоен; production browser подтвердил selector random и contents search. C5 schema reference3/3 подготовлен отдельно, но C5/C6 authoring ещё не опубликованы. После C pilots — последовательное расширение D m01→m08 и оставшаяся E/F; весь9.1 не закрыт.
 
 Финальный полный E2E79/79 прошёл (--workers=1), включая C4 и E. Diff-check exit0, remote main без входящих коммитов. C4 проверен и публикуется отдельным commit; незавершённые C5/C6 и schema reference пока не входят в публикацию. Нормализованы только лишние пустые строки EOF в трёх файлах E, без изменения поведения.
+
+## C5/C6: подключение двух оставшихся образцовых тем
+
+C5 oas12:4 раздела/8 разных разборов/20 новых задач/12 вопросов,6 modes и3 checkpoint; вместе с legacy26/18. Реальный доверенный Ajv2020 reference3/3. Материал разделяет instance schema, OAS document, HTTP selection и бизнес-инварианты; coerce/default/remove/format/resolver config указаны явно. Интеграция выявила несовместимость multiple с существующим TopicCheckpoint: неопубликованная check-oneof переделана в single с полным набором объектов и3/3 focusedtests. Предметное review без оставшихся замечаний.
+
+C6 pm09:4 раздела/8 разборов/20 новых задач/12 вопросов,6 modes/3 checkpoint; вместе с legacy26/18. Precedence и disabled/empty/missing отдельно; local value v12 не назван local scope. Browser Runner/Inspector draft/Sandbox/Newman разделены. Исправлена JS sample annotation raw:unknown→raw. Предметное review без блокеров, focused3/3. Actual external Newman/CLI этим content change не запускался.
+
+UI новых тем2/2: direct examples375px/dark, objective checkpoint oas12 2/2, openanswers/reload и скрытые эталоны обеих тем. Общие проверки после финального summary regeneration:43/43 content,228/228 unit, build/audit exit0. Первый content run1stalesummary отказ после параллельной смены kind; summary пересоздан, полный повтор прошёл. Каталог186 lessons/1193tasks/1112Q/108389prose,0errors/13warnings/618manualitems. Полный E2E выполняется перед публикацией. D m01 authoring начат отдельно без подключения к каталогу.
+
+C4 commit37c5fd8 успешно задеплоен; production browser подтвердил реальную контрольную с objective вопросом и двумя opencases.
+
+Финальная регрессия C5/C6:81/81 полный E2E прошёл (--workers=1). Обе новые темы и прежние лаборатории/профили проверены. Нормализованы лишние EOF пустые строки C4/C5/C6; перед коммитом выполняется финальная сборка. Все шесть pilots C1–C6 завершены в заявленных учебных границах; весь9.1 остаётся активным: D модули и оставшиеся E/F. Незавершённый m01 authoring не входит в этот commit.
