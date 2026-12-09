@@ -23,4 +23,3 @@ test('practice selection retains legacy filters and stable random order through 
  await page.getByLabel('Подборка практики',{exact:true}).selectOption('live')
  await expect(page.getByText(/Live Coding: задачи написания кода/)).toBeVisible()
 })
-

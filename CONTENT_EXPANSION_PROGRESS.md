@@ -244,3 +244,13 @@ C3 теперь имеет4 раздела,8 разных worked cases,25 зад
 Целевые проверки Practice:10/10 unit,1/1 E2E; независимое review после двух исправлений не оставило замечаний. Для Markdown оглавления добавлен поиск без скрытия лекции; исключены псевдозаголовки fenced code, нормализовано inline-оформление в поиске. Регрессия сначала упала, после исправления1/1 unit и1/1 mobile E2E прошли. Отметки прохождения не меняются. Общие проверки и публикация выполняются следующим шагом; E целиком ещё не закрыт.
 
 E checkpoint: общие unit220/220 и build exit0; браузерная регрессия practice/contents/content-expansion6/6. Общий content run35 passed/2 expected-red из ещё не публикуемого WIP C5; к E они не относятся, файлы C5 в коммит E не включаются. Опубликованный каталог этим коммитом не меняется. Публикация E выполняется отдельно от незавершённых C4/C5; они продолжаются.
+
+## C4 api19: полноценный образцовый pilot
+
+Созданы4 split Markdown sections,8 разных разборов,20 новых typed задач и9 дополнительных вопросов (12 expansion с прежними3). Вместе с legacy:26 задач/18 вопросов,6 режимов,3 checkpoint. Все опубликованные IDs сохранены и проверяются content test; прежний Markdown оставлен. Приёмка предметного reviewer: нет оставшихся блокеров после standalone baseline, конкретизации parallel input, actor guard/readonly snapshot и permission-before-replay caveat. review.status=reviewed. Открытый код самооценивается; Bank helper не назван HTTP, TTL/email/многосерверность явно условны.
+
+Проверки готового каталога без WIP C5/C6:37/37 content,222/222 unit, TypeScript/Vite build exit0, audit0 errors/13 warnings/626 manual items. Текущий каталог186 lessons,1153 tasks,1088 questions,103339 prose words. UI2/2:375px/light/dark, старый конспект, checkpoint/reload/скрытые до сдачи references. Первые UI тесты уточнены по финальным labels и двум open items, assertions не ослаблены. Полный E2E запущен следующим шагом; success до фактического завершения не заявляется.
+
+E commit e3a4ee1 уже успешно задеплоен; production browser подтвердил selector random и contents search. C5 schema reference3/3 подготовлен отдельно, но C5/C6 authoring ещё не опубликованы. После C pilots — последовательное расширение D m01→m08 и оставшаяся E/F; весь9.1 не закрыт.
+
+Финальный полный E2E79/79 прошёл (--workers=1), включая C4 и E. Diff-check exit0, remote main без входящих коммитов. C4 проверен и публикуется отдельным commit; незавершённые C5/C6 и schema reference пока не входят в публикацию. Нормализованы только лишние пустые строки EOF в трёх файлах E, без изменения поведения.

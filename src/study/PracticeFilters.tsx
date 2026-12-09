@@ -2,6 +2,8 @@ import {lessons,tasks} from '../content'
 import {taskLabel} from './shared'
 export const practiceModes:Record<string,string>={guided:'С сопровождением',independent:'Самостоятельная',advanced:'Продвинутая','live-coding':'Live Coding',cumulative:'Накопительная',checkpoint:'Контрольная'}
 const skillLabels:Record<string,string>={
+ 'api-idempotency':'Идемпотентность API',
+ 'state-oracle':'Проверка конечного состояния',
  'broker-recovery':'Восстановление обработки сообщений',
  'broker-design':'Проектирование проверок брокеров',
  'origin-comparison':'Сравнение источников','cors-preflight':'Предварительное разрешение CORS','cors-credentials':'Учётные данные в CORS','cors-response':'Доступность ответа браузеру','network-uncertainty':'Неопределённый сетевой исход','http-errors':'Обработка HTTP-ошибок','response-exposure':'Доступ к заголовкам ответа','cookie-policy':'Политика cookies','evidence-scope':'Границы доказательства','cors-cache':'Кэширование разрешений CORS','origin-allowlist':'Разрешённые источники','csrf-model':'Модель CSRF','cors-matrix':'Матрица проверок CORS','browser-cors-tests':'Браузерные проверки CORS','idempotency':'Идемпотентность',

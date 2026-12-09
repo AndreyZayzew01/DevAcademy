@@ -1,4 +1,4 @@
-import {idempotencyQuestions} from './expanded/m06/api19/questions'
+import {idempotencyLearning,idempotencyTasks,idempotencyQuestions} from './expanded/m06/api19'
 import type { Topic } from './types'
 import { lessons as otherLessons, topics as otherTopics } from './lessons'
 import { tasks as originalTasks } from './tasks'
@@ -53,7 +53,7 @@ const publishedLessons = [
   ...openapiCourse.lessons,
   ...postmanCourse.lessons,
 ]
-export const lessons=publishedLessons.map(lesson=>lesson.id==='l02'?{...lesson,learning:boundaryLearning,minutes:70}:lesson.id==='net17'?{...lesson,learning:corsLearning,minutes:85}:lesson.id==='arch14'?{...lesson,learning:brokerLearning,minutes:100}:lesson)
+export const lessons=publishedLessons.map(lesson=>lesson.id==='l02'?{...lesson,learning:boundaryLearning,minutes:70}:lesson.id==='net17'?{...lesson,learning:corsLearning,minutes:85}:lesson.id==='arch14'?{...lesson,learning:brokerLearning,minutes:100}:lesson.id==='api19'?{...lesson,learning:idempotencyLearning,minutes:100}:lesson)
 export const tasks = [
   ...originalTasks,
   ...foundations.flatMap((section) => section.tasks),
@@ -73,6 +73,6 @@ export const tasks = [
   ...boundaryTasks,
   ...corsTasks,
   ...brokerTasks,
+  ...idempotencyTasks,
 ]
 export const questions = [...originalQuestions, ...foundations.flatMap((section) => section.questions), ...testDesign.questions, ...interviewCases, ...practicalInterview, ...decisionInterview, ...extendedInterview, ...documentation.questions, ...architecture.questions, ...networking.questions, ...api.questions, ...openapiCourse.questions, ...postmanCourse.questions, ...boundaryQuestions, ...corsQuestions, ...brokerQuestions, ...idempotencyQuestions]
-

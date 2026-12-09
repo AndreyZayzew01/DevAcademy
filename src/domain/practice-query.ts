@@ -26,5 +26,3 @@ export function queryPractice(tasks:Task[],data:UserData,params:URLSearchParams)
  if(session==='random'){const seed=params.get('seed')??'0';return [...filtered].sort((a,b)=>rank(seed+':'+a.id)-rank(seed+':'+b.id)||a.id.localeCompare(b.id))}
  return params.get('sort')==='recent'?[...filtered].sort((a,b)=>lastAt(b.id).localeCompare(lastAt(a.id))):filtered
 }
-
-
