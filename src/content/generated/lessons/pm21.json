@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm21",
+    "moduleId": "m08",
+    "topicId": "pm-topic-21",
+    "topic": "Collection Runner",
+    "title": "Collection Runner",
+    "description": "Runner выполняет collection/folder по данным и настройкам. Iteration не равна request: один row dataset запускает несколько шагов, поэтому счётчики различаются.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm21.md"
+  },
+  "tasks": [
+    {
+      "id": "pm21-task-1",
+      "lessonId": "pm21",
+      "title": "Collection Runner: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Collection Runner». 8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session.",
+      "hint": "Укажите Iterations and lifecycle, runtime и проверяемое правило.",
+      "solution": "Requests/iterations/assertions различаются в отчёте; cleanup учтён.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Requests/iterations/assertions различаются в отчёте; cleanup учтён.",
+        "Считать число запросов числом тест-кейсов или полнотой покрытия.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Requests/iterations/assertions различаются в отчёте; cleanup учтён."
+      ]
+    },
+    {
+      "id": "pm21-task-2",
+      "lessonId": "pm21",
+      "title": "Collection Runner: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.iterationData.get(\"case\");\n```\nУсловия: 8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session.",
+      "expected": "Requests/iterations/assertions различаются в отчёте; cleanup учтён.",
+      "mistakes": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия."
+      ],
+      "hint": "Укажите Iterations and lifecycle, runtime и проверяемое правило.",
+      "solution": "Runner выполняет collection/folder по данным и настройкам. Iteration не равна request: один row dataset запускает несколько шагов, поэтому счётчики различаются. Requests/iterations/assertions различаются в отчёте; cleanup учтён. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm21-task-3",
+      "lessonId": "pm21",
+      "title": "Collection Runner: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Считать число запросов числом тест-кейсов или полнотой покрытия.». Исправьте сценарий для условий: 8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session.",
+      "expected": "Requests/iterations/assertions различаются в отчёте; cleanup учтён.",
+      "mistakes": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия."
+      ],
+      "hint": "Укажите Iterations and lifecycle, runtime и проверяемое правило.",
+      "solution": "Ошибка: Считать число запросов числом тест-кейсов или полнотой покрытия. Корректный expected: Requests/iterations/assertions различаются в отчёте; cleanup учтён. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm21-task-4",
+      "lessonId": "pm21",
+      "title": "Collection Runner: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Collection Runner». Включите setup, целевые assertions и cleanup: 8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session.",
+      "expected": "Requests/iterations/assertions различаются в отчёте; cleanup учтён.",
+      "mistakes": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия."
+      ],
+      "hint": "Укажите Iterations and lifecycle, runtime и проверяемое правило.",
+      "solution": "pm.iterationData.get(\"case\");\n\nRequests/iterations/assertions различаются в отчёте; cleanup учтён. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm21-task-5",
+      "lessonId": "pm21",
+      "title": "Collection Runner: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Collection Runner» и evidence для отчёта: 8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Requests/iterations/assertions различаются в отчёте; cleanup учтён.",
+      "mistakes": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия."
+      ],
+      "hint": "Укажите Iterations and lifecycle, runtime и проверяемое правило.",
+      "solution": "Runner выполняет collection/folder по данным и настройкам. Iteration не равна request: один row dataset запускает несколько шагов, поэтому счётчики различаются. Requests/iterations/assertions различаются в отчёте; cleanup учтён. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm21-task-6",
+      "lessonId": "pm21",
+      "title": "Collection Runner: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Collection Runner»?",
+      "hint": "Укажите Iterations and lifecycle, runtime и проверяемое правило.",
+      "solution": "Считать число запросов числом тест-кейсов или полнотой покрытия. Правильная модель: Runner выполняет collection/folder по данным и настройкам. Iteration не равна request: один row dataset запускает несколько шагов, поэтому счётчики различаются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm21-question-1",
+      "lessonId": "pm21",
+      "title": "Как объяснить Iterations and lifecycle в Postman?",
+      "level": "Junior",
+      "answer": "Runner выполняет collection/folder по данным и настройкам. Iteration не равна request: один row dataset запускает несколько шагов, поэтому счётчики различаются.",
+      "expanded": "Runner выполняет collection/folder по данным и настройкам. Iteration не равна request: один row dataset запускает несколько шагов, поэтому счётчики различаются. 8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session.",
+      "example": "pm.iterationData.get(\"case\");",
+      "keywords": [
+        "Iterations and lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm21-question-2",
+      "lessonId": "pm21",
+      "title": "Как применить «Collection Runner» к банку?",
+      "level": "Junior",
+      "answer": "8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session. Requests/iterations/assertions различаются в отчёте; cleanup учтён.",
+      "expanded": "8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session. Requests/iterations/assertions различаются в отчёте; cleanup учтён. 8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session.",
+      "example": "pm.iterationData.get(\"case\");",
+      "keywords": [
+        "Iterations and lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm21-question-3",
+      "lessonId": "pm21",
+      "title": "Как прочитать script темы «Collection Runner»?",
+      "level": "Middle",
+      "answer": "Runner выполняет collection/folder по данным и настройкам. Iteration не равна request: один row dataset запускает несколько шагов, поэтому счётчики различаются.\n\n```javascript\npm.iterationData.get(\"case\");\n```",
+      "expanded": "Runner выполняет collection/folder по данным и настройкам. Iteration не равна request: один row dataset запускает несколько шагов, поэтому счётчики различаются.\n\n```javascript\npm.iterationData.get(\"case\");\n``` 8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session.",
+      "example": "pm.iterationData.get(\"case\");",
+      "keywords": [
+        "Iterations and lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm21-question-4",
+      "lessonId": "pm21",
+      "title": "Как диагностировать сбой в теме «Collection Runner»?",
+      "level": "Middle",
+      "answer": "Считать число запросов числом тест-кейсов или полнотой покрытия. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Requests/iterations/assertions различаются в отчёте; cleanup учтён.",
+      "expanded": "Считать число запросов числом тест-кейсов или полнотой покрытия. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Requests/iterations/assertions различаются в отчёте; cleanup учтён. 8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session.",
+      "example": "pm.iterationData.get(\"case\");",
+      "keywords": [
+        "Iterations and lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm21-question-5",
+      "lessonId": "pm21",
+      "title": "Как автоматизировать «Collection Runner» безопасно?",
+      "level": "Middle+",
+      "answer": "Requests/iterations/assertions различаются в отчёте; cleanup учтён. pm.iterationData.get(\"case\"); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Requests/iterations/assertions различаются в отчёте; cleanup учтён. pm.iterationData.get(\"case\"); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. 8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session.",
+      "example": "pm.iterationData.get(\"case\");",
+      "keywords": [
+        "Iterations and lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm21-question-6",
+      "lessonId": "pm21",
+      "title": "Какие ограничения проверки «Collection Runner»?",
+      "level": "Middle+",
+      "answer": "Runner выполняет collection/folder по данным и настройкам. Iteration не равна request: один row dataset запускает несколько шагов, поэтому счётчики различаются. Requests/iterations/assertions различаются в отчёте; cleanup учтён. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Runner выполняет collection/folder по данным и настройкам. Iteration не равна request: один row dataset запускает несколько шагов, поэтому счётчики различаются. Requests/iterations/assertions различаются в отчёте; cleanup учтён. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. 8 rows и 6 запросов в нашей data collection дают 48 HTTP requests, а не 8. Каждая iteration имеет свою isolated session.",
+      "example": "pm.iterationData.get(\"case\");",
+      "keywords": [
+        "Iterations and lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать число запросов числом тест-кейсов или полнотой покрытия."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

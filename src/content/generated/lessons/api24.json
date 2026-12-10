@@ -1,0 +1,229 @@
+{
+  "lesson": {
+    "id": "api24",
+    "moduleId": "m06",
+    "topicId": "api-topic-24",
+    "topic": "Контрактное тестирование",
+    "title": "Контрактное тестирование",
+    "description": "Schema test проверяет форму, consumer contract — совместимость конкретных взаимодействий потребителя и поставщика. Ни один сам по себе не подтверждает полный production flow.",
+    "minutes": 25,
+    "markdown": "",
+    "markdownFile": "api/api24.md"
+  },
+  "tasks": [
+    {
+      "id": "api24-task-1",
+      "lessonId": "api24",
+      "title": "Контрактное тестирование: Контракт",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Сформулируйте контракт проверки «Контрактное тестирование»: Strict consumer ожидает balance integer: строка ломает обработку даже при status 200. Запрос: GET /api/v1/accounts/A001. Укажите preconditions и oracle.",
+      "hint": "Опирайтесь на Schema validation and consumer contracts и явно заданные условия, а не на один зелёный status.",
+      "solution": "Schema test проверяет форму, consumer contract — совместимость конкретных взаимодействий потребителя и поставщика. Ни один сам по себе не подтверждает полный production flow. Ожидается: Schema и consumer expectations проходят; business delta проверяется отдельно. Перед действием подготовить отдельную lab session и зафиксировать исходные данные.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api24-task-2",
+      "lessonId": "api24",
+      "title": "Контрактное тестирование: Негативный случай",
+      "kind": "test-cases",
+      "level": "Junior",
+      "prompt": "Для темы «Контрактное тестирование» выберите одно нарушенное условие и спроектируйте негативный тест в условиях: Strict consumer ожидает balance integer: строка ломает обработку даже при status 200.",
+      "hint": "Опирайтесь на Schema validation and consumer contracts и явно заданные условия, а не на один зелёный status.",
+      "solution": "Опорный контракт: Schema и consumer expectations проходят; business delta проверяется отдельно. Не смешивать независимые нарушения. Проверить status/code и конечное состояние. Называть mock ответ доказательством совместимости живого provider. — это ошибка, которую тест должен исключить.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api24-task-3",
+      "lessonId": "api24",
+      "title": "Контрактное тестирование: Диагностика",
+      "kind": "bug-report",
+      "level": "Junior",
+      "prompt": "Коллега утверждает: «Называть mock ответ доказательством совместимости живого provider.». Покажите, чего не хватает для обоснованного вывода, и составьте шаблон evidence для GET /api/v1/accounts/A001.",
+      "hint": "Опирайтесь на Schema validation and consumer contracts и явно заданные условия, а не на один зелёный status.",
+      "solution": "Provider проверяет взаимодействия consumer в CI плюс schema и targeted integration. Сохранить build, actor/owner, request без secrets, response, before/after и минимальный reproduction; отделить факт, гипотезу и риск.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api24-task-4",
+      "lessonId": "api24",
+      "title": "Контрактное тестирование: Автоматизация",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите локальный API-автотест темы «Контрактное тестирование» с подготовкой данных, asserts и cleanup: Strict consumer ожидает balance integer: строка ломает обработку даже при status 200.",
+      "hint": "Опирайтесь на Schema validation and consumer contracts и явно заданные условия, а не на один зелёный status.",
+      "solution": "Provider проверяет взаимодействия consumer в CI плюс schema и targeted integration. Использовать независимый APIRequestContext, уникальные данные/ключи и явные await. Assert ожидаемого результата: Schema и consumer expectations проходят; business delta проверяется отдельно. Код запускается локально, не в браузерном редакторе.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api24-task-5",
+      "lessonId": "api24",
+      "title": "Контрактное тестирование: Границы вывода",
+      "kind": "strategy",
+      "level": "Middle",
+      "prompt": "Выберите между schema-only, mock и настоящей интеграционной проверкой для сценария «Контрактное тестирование». Обоснуйте, что каждый подход докажет: Strict consumer ожидает balance integer: строка ломает обработку даже при status 200.",
+      "hint": "Опирайтесь на Schema validation and consumer contracts и явно заданные условия, а не на один зелёный status.",
+      "solution": "Schema проверяет representation, mock — поведение потребителя на контролируемом ответе, реальный HTTP — выбранную интеграционную границу. Provider проверяет взаимодействия consumer в CI плюс schema и targeted integration. Допустим иной набор, если его oracle соответствует риску и остаточные ограничения явно названы.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api24-task-6",
+      "lessonId": "api24",
+      "title": "Контрактное тестирование: Ревью ответа",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Что является достаточным направлением проверки «Контрактное тестирование» в этом учебном контракте?",
+      "hint": "Опирайтесь на Schema validation and consumer contracts и явно заданные условия, а не на один зелёный status.",
+      "solution": "Schema и consumer expectations проходят; business delta проверяется отдельно.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ],
+      "options": [
+        "Schema и consumer expectations проходят; business delta проверяется отдельно.",
+        "Называть mock ответ доказательством совместимости живого provider.",
+        "Достаточно того, что страница была открыта."
+      ],
+      "correct": [
+        "Schema и consumer expectations проходят; business delta проверяется отдельно."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "api24-question-1",
+      "lessonId": "api24",
+      "title": "Как объяснить Schema validation and consumer contracts?",
+      "level": "Junior",
+      "answer": "Schema test проверяет форму, consumer contract — совместимость конкретных взаимодействий потребителя и поставщика. Ни один сам по себе не подтверждает полный production flow. В условиях: Strict consumer ожидает balance integer: строка ломает обработку даже при status 200. Ожидается: Schema и consumer expectations проходят; business delta проверяется отдельно.",
+      "followups": [
+        "Как проявится ошибка «Называть mock ответ доказательством совместимости живого provider.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Называть mock ответ доказательством совместимости живого provider."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api24-question-2",
+      "lessonId": "api24",
+      "title": "Как проверить «Контрактное тестирование» практически?",
+      "level": "Junior",
+      "answer": "Provider проверяет взаимодействия consumer в CI плюс schema и targeted integration. Запрос GET /api/v1/accounts/A001. До запуска фиксируются данные/роль; после проверяется: Schema и consumer expectations проходят; business delta проверяется отдельно.",
+      "followups": [
+        "Как проявится ошибка «Называть mock ответ доказательством совместимости живого provider.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Называть mock ответ доказательством совместимости живого provider."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api24-question-3",
+      "lessonId": "api24",
+      "title": "Какая ошибка опасна в теме «Контрактное тестирование»?",
+      "level": "Middle",
+      "answer": "Называть mock ответ доказательством совместимости живого provider. Это недостаточное основание. Нужны контракт, изоляция и evidence. Provider проверяет взаимодействия consumer в CI плюс schema и targeted integration.",
+      "followups": [
+        "Как проявится ошибка «Называть mock ответ доказательством совместимости живого provider.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Называть mock ответ доказательством совместимости живого provider."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api24-question-4",
+      "lessonId": "api24",
+      "title": "Как выбрать oracle для «Контрактное тестирование»?",
+      "level": "Middle",
+      "answer": "Schema и consumer expectations проходят; business delta проверяется отдельно. Объективная проверка должна сравнить наблюдаемый результат с договорённым правилом. Для неоднозначной архитектуры объясняются альтернативы и ограничения. Provider проверяет взаимодействия consumer в CI плюс schema и targeted integration.",
+      "followups": [
+        "Как проявится ошибка «Называть mock ответ доказательством совместимости живого provider.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Называть mock ответ доказательством совместимости живого provider."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api24-question-5",
+      "lessonId": "api24",
+      "title": "Что изменится при автоматизации «Контрактное тестирование»?",
+      "level": "Middle+",
+      "answer": "Provider проверяет взаимодействия consumer в CI плюс schema и targeted integration. Нужны bounded deadline, synthetic credentials, независимый setup/cleanup и диагностика ошибок; фиктивный status и просмотр решения не засчитываются как выполненная проверка.",
+      "followups": [
+        "Как проявится ошибка «Называть mock ответ доказательством совместимости живого provider.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Называть mock ответ доказательством совместимости живого provider."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api24-question-6",
+      "lessonId": "api24",
+      "title": "Как ограничить покрытие темы «Контрактное тестирование»?",
+      "level": "Middle+",
+      "answer": "Schema test проверяет форму, consumer contract — совместимость конкретных взаимодействий потребителя и поставщика. Ни один сам по себе не подтверждает полный production flow. Schema, UI mock и live API проверяют разные границы. Для Strict consumer ожидает balance integer: строка ломает обработку даже при status 200. нужно явно выбрать ожидаемый эффект: Schema и consumer expectations проходят; business delta проверяется отдельно. Остаточные риски перечисляются в отчёте.",
+      "followups": [
+        "Как проявится ошибка «Называть mock ответ доказательством совместимости живого provider.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Называть mock ответ доказательством совместимости живого provider."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    }
+  ]
+}

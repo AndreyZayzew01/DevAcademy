@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm04",
+    "moduleId": "m08",
+    "topicId": "pm-topic-4",
+    "topic": "Collections и Folders",
+    "title": "Collections и Folders",
+    "description": "Collection группирует запросы, folders и scripts. Порядок и имена важны для runner/branching; v2.1 JSON экспорт проверяется официальной schema.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm04.md"
+  },
+  "tasks": [
+    {
+      "id": "pm04-task-1",
+      "lessonId": "pm04",
+      "title": "Collections и Folders: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Collections и Folders». Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым.",
+      "hint": "Укажите Collection Format v2.1, runtime и проверяемое правило.",
+      "solution": "Коллекция проходит schema и реальный Newman, а зависимости запросов явны.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Коллекция проходит schema и реальный Newman, а зависимости запросов явны.",
+        "Проверить лишь JSON syntax, не структуру Collection.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Коллекция проходит schema и реальный Newman, а зависимости запросов явны."
+      ]
+    },
+    {
+      "id": "pm04-task-2",
+      "lessonId": "pm04",
+      "title": "Collections и Folders: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.collectionVariables.set(\"suite\", \"banking\");\n```\nУсловия: Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым.",
+      "expected": "Коллекция проходит schema и реальный Newman, а зависимости запросов явны.",
+      "mistakes": [
+        "Проверить лишь JSON syntax, не структуру Collection."
+      ],
+      "hint": "Укажите Collection Format v2.1, runtime и проверяемое правило.",
+      "solution": "Collection группирует запросы, folders и scripts. Порядок и имена важны для runner/branching; v2.1 JSON экспорт проверяется официальной schema. Коллекция проходит schema и реальный Newman, а зависимости запросов явны. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm04-task-3",
+      "lessonId": "pm04",
+      "title": "Collections и Folders: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Проверить лишь JSON syntax, не структуру Collection.». Исправьте сценарий для условий: Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым.",
+      "expected": "Коллекция проходит schema и реальный Newman, а зависимости запросов явны.",
+      "mistakes": [
+        "Проверить лишь JSON syntax, не структуру Collection."
+      ],
+      "hint": "Укажите Collection Format v2.1, runtime и проверяемое правило.",
+      "solution": "Ошибка: Проверить лишь JSON syntax, не структуру Collection. Корректный expected: Коллекция проходит schema и реальный Newman, а зависимости запросов явны. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm04-task-4",
+      "lessonId": "pm04",
+      "title": "Collections и Folders: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Collections и Folders». Включите setup, целевые assertions и cleanup: Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым.",
+      "expected": "Коллекция проходит schema и реальный Newman, а зависимости запросов явны.",
+      "mistakes": [
+        "Проверить лишь JSON syntax, не структуру Collection."
+      ],
+      "hint": "Укажите Collection Format v2.1, runtime и проверяемое правило.",
+      "solution": "pm.collectionVariables.set(\"suite\", \"banking\");\n\nКоллекция проходит schema и реальный Newman, а зависимости запросов явны. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm04-task-5",
+      "lessonId": "pm04",
+      "title": "Collections и Folders: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Collections и Folders» и evidence для отчёта: Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Коллекция проходит schema и реальный Newman, а зависимости запросов явны.",
+      "mistakes": [
+        "Проверить лишь JSON syntax, не структуру Collection."
+      ],
+      "hint": "Укажите Collection Format v2.1, runtime и проверяемое правило.",
+      "solution": "Collection группирует запросы, folders и scripts. Порядок и имена важны для runner/branching; v2.1 JSON экспорт проверяется официальной schema. Коллекция проходит schema и реальный Newman, а зависимости запросов явны. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm04-task-6",
+      "lessonId": "pm04",
+      "title": "Collections и Folders: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Collections и Folders»?",
+      "hint": "Укажите Collection Format v2.1, runtime и проверяемое правило.",
+      "solution": "Проверить лишь JSON syntax, не структуру Collection. Правильная модель: Collection группирует запросы, folders и scripts. Порядок и имена важны для runner/branching; v2.1 JSON экспорт проверяется официальной schema.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Проверить лишь JSON syntax, не структуру Collection.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Проверить лишь JSON syntax, не структуру Collection."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm04-question-1",
+      "lessonId": "pm04",
+      "title": "Как объяснить Collection Format v2.1 в Postman?",
+      "level": "Junior",
+      "answer": "Collection группирует запросы, folders и scripts. Порядок и имена важны для runner/branching; v2.1 JSON экспорт проверяется официальной schema.",
+      "expanded": "Collection группирует запросы, folders и scripts. Порядок и имена важны для runner/branching; v2.1 JSON экспорт проверяется официальной schema. Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым.",
+      "example": "pm.collectionVariables.set(\"suite\", \"banking\");",
+      "keywords": [
+        "Collection Format v2.1",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверить лишь JSON syntax, не структуру Collection."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm04-question-2",
+      "lessonId": "pm04",
+      "title": "Как применить «Collections и Folders» к банку?",
+      "level": "Junior",
+      "answer": "Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым. Коллекция проходит schema и реальный Newman, а зависимости запросов явны.",
+      "expanded": "Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым. Коллекция проходит schema и реальный Newman, а зависимости запросов явны. Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым.",
+      "example": "pm.collectionVariables.set(\"suite\", \"banking\");",
+      "keywords": [
+        "Collection Format v2.1",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверить лишь JSON syntax, не структуру Collection."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm04-question-3",
+      "lessonId": "pm04",
+      "title": "Как прочитать script темы «Collections и Folders»?",
+      "level": "Middle",
+      "answer": "Collection группирует запросы, folders и scripts. Порядок и имена важны для runner/branching; v2.1 JSON экспорт проверяется официальной schema.\n\n```javascript\npm.collectionVariables.set(\"suite\", \"banking\");\n```",
+      "expanded": "Collection группирует запросы, folders и scripts. Порядок и имена важны для runner/branching; v2.1 JSON экспорт проверяется официальной schema.\n\n```javascript\npm.collectionVariables.set(\"suite\", \"banking\");\n``` Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым.",
+      "example": "pm.collectionVariables.set(\"suite\", \"banking\");",
+      "keywords": [
+        "Collection Format v2.1",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверить лишь JSON syntax, не структуру Collection."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm04-question-4",
+      "lessonId": "pm04",
+      "title": "Как диагностировать сбой в теме «Collections и Folders»?",
+      "level": "Middle",
+      "answer": "Проверить лишь JSON syntax, не структуру Collection. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Коллекция проходит schema и реальный Newman, а зависимости запросов явны.",
+      "expanded": "Проверить лишь JSON syntax, не структуру Collection. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Коллекция проходит schema и реальный Newman, а зависимости запросов явны. Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым.",
+      "example": "pm.collectionVariables.set(\"suite\", \"banking\");",
+      "keywords": [
+        "Collection Format v2.1",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверить лишь JSON syntax, не структуру Collection."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm04-question-5",
+      "lessonId": "pm04",
+      "title": "Как автоматизировать «Collections и Folders» безопасно?",
+      "level": "Middle+",
+      "answer": "Коллекция проходит schema и реальный Newman, а зависимости запросов явны. pm.collectionVariables.set(\"suite\", \"banking\"); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Коллекция проходит schema и реальный Newman, а зависимости запросов явны. pm.collectionVariables.set(\"suite\", \"banking\"); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым.",
+      "example": "pm.collectionVariables.set(\"suite\", \"banking\");",
+      "keywords": [
+        "Collection Format v2.1",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверить лишь JSON syntax, не структуру Collection."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm04-question-6",
+      "lessonId": "pm04",
+      "title": "Какие ограничения проверки «Collections и Folders»?",
+      "level": "Middle+",
+      "answer": "Collection группирует запросы, folders и scripts. Порядок и имена важны для runner/branching; v2.1 JSON экспорт проверяется официальной schema. Коллекция проходит schema и реальный Newman, а зависимости запросов явны. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Collection группирует запросы, folders и scripts. Порядок и имена важны для runner/branching; v2.1 JSON экспорт проверяется официальной schema. Коллекция проходит schema и реальный Newman, а зависимости запросов явны. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Разделите Setup, Banking invariants и Teardown; запуск только папки без Setup не должен объявляться независимым.",
+      "example": "pm.collectionVariables.set(\"suite\", \"banking\");",
+      "keywords": [
+        "Collection Format v2.1",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверить лишь JSON syntax, не структуру Collection."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

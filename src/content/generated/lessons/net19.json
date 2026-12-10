@@ -1,0 +1,192 @@
+{
+  "lesson": {
+    "id": "net19",
+    "title": "Версии HTTP",
+    "description": "HTTP/1.1, HTTP/2 и HTTP/3: семантика и различия transport/framing.",
+    "minutes": 26,
+    "moduleId": "m05",
+    "topicId": "topic-net19",
+    "topic": "Версии HTTP",
+    "markdown": "",
+    "markdownFile": "networking/net19.md"
+  },
+  "tasks": [
+    {
+      "id": "net19-task-1",
+      "lessonId": "net19",
+      "title": "HTTP/2 и HTTP/1.1",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "DevTools показывает HTTP/2, но ваш packet capture не содержит строк `GET /... HTTP/1.1`. Почему?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "HTTP/2 использует бинарное framing и compressed headers, не текстовую request line на wire как HTTP/1.1; семантика HTTP методов/статусов сохраняется.",
+      "criteria": [
+        "Framing различено.",
+        "Семантика сохранена.",
+        "Инструментальный trace интерпретирован корректно."
+      ]
+    },
+    {
+      "id": "net19-task-2",
+      "lessonId": "net19",
+      "title": "HTTP/3 transport",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Почему HTTP/3 связан с QUIC/UDP, но это не означает отсутствие надёжного stream delivery?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "QUIC реализует надёжные streams, loss recovery, multiplexing и security поверх UDP; свойства задаёт QUIC/HTTP/3, а не голый UDP.",
+      "criteria": [
+        "Уровни разведены.",
+        "Названы QUIC гарантии.",
+        "Нет обобщения UDP."
+      ]
+    },
+    {
+      "id": "net19-task-3",
+      "lessonId": "net19",
+      "title": "Connection reuse",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Почему второй HTTP/1.1 request может использовать существующее TCP connection?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Persistent connections позволяют reuse при совместимых условиях/настройке; кэширование DNS/TLS/connect может менять timing. Тест должен фиксировать версию, pool/client и connection policy.",
+      "criteria": [
+        "Reuse учтён.",
+        "Timing boundaries названы.",
+        "Изоляция теста описана."
+      ]
+    },
+    {
+      "id": "net19-task-4",
+      "lessonId": "net19",
+      "title": "Multiplexing",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "HTTP/2 multiplexes несколько streams. Можно ли из этого заключить, что приложения не видят очередей/задержек?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Нет. Multiplexing снижает некоторые ограничения HTTP/1.1, но транспорт congestion, серверные очереди, dependency latency и application scheduling остаются.",
+      "criteria": [
+        "Преимущество ограничено.",
+        "Разные типы очередей различены.",
+        "Есть измеримый путь."
+      ]
+    },
+    {
+      "id": "net19-task-5",
+      "lessonId": "net19",
+      "title": "Сравнить протоколы в тесте",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Как построить сравнение HTTP/1.1, HTTP/2 и HTTP/3 без ложного вывода по одному числу?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Зафиксировать network, payload, cache, concurrency, server/build, connection warmness, browser, sample distribution и protocol negotiation; сравнивать timing/error percentiles и функциональный результат.",
+      "criteria": [
+        "Контроль условий.",
+        "Распределения вместо единичного замера.",
+        "Функциональность не забыта."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "net19-question-1",
+      "lessonId": "net19",
+      "title": "Что изменилось в HTTP/2?",
+      "level": "Junior",
+      "answer": "HTTP/2 сохраняет HTTP semantics, но использует binary framing, multiplexed streams и HPACK header compression. TCP transport может связывать независимые streams через head-of-line blocking на уровне потока.",
+      "followups": [
+        "Что изменилось в HTTP/3?",
+        "Как DevTools показывает protocol?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net19-question-2",
+      "lessonId": "net19",
+      "title": "Что изменилось в HTTP/3?",
+      "level": "Junior",
+      "answer": "HTTP/3 отображает HTTP semantics на QUIC streams и использует QPACK; QUIC работает поверх UDP, но сам предоставляет надёжные потоки. Сверяю RFC и реальную negotiated protocol.",
+      "followups": [
+        "Что означает Alt-Svc?",
+        "Какие свойства у UDP?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net19-question-3",
+      "lessonId": "net19",
+      "title": "Зачем multiplexing?",
+      "level": "Middle",
+      "answer": "HTTP/2 multiplexing позволяет нескольким streams разделять соединение, снижая нужду в параллельных TCP connections. Это не убирает серверные очереди, congestion или app dependencies.",
+      "followups": [
+        "Как HOL выглядит в HTTP/2?",
+        "Почему HTTP/3 отличается?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net19-question-4",
+      "lessonId": "net19",
+      "title": "Как тестировать protocol fallback?",
+      "level": "Middle",
+      "answer": "Нужно контролировать поддержку client/server/network, фиксировать negotiated version/ALPN, ошибки и функциональный результат. Не предполагать, что конфиг клиента гарантирует выбранную версию.",
+      "followups": [
+        "Как получить ALPN evidence?",
+        "Как сравнить latency корректно?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net19-question-5",
+      "lessonId": "net19",
+      "title": "HTTP semantics across versions?",
+      "level": "Middle+",
+      "answer": "Методы, status codes и основные поля сохраняют семантику, а wire framing, compression, connection management и pseudo-fields различаются. DevTools abstraction не равна сырому packet representation.",
+      "followups": [
+        "Что такое `:authority`?",
+        "Почему нельзя искать строку HTTP/1 в HTTP/2?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    }
+  ]
+}

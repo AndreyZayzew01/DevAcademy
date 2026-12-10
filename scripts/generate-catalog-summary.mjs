@@ -1,5 +1,6 @@
 import {createServer} from 'vite'
 import {writeFileSync} from 'node:fs'
+import {writeLessonBundles} from './write-lesson-bundles.mjs'
 // Derived navigation data only. Authored IDs/content remain in the typed catalog.
 const server=await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'error'})
 try{
@@ -10,5 +11,6 @@ try{
   questions:questions.map(({id,lessonId,title,level})=>({id,lessonId,title,level})),
  }
  writeFileSync('src/content/catalog-summary.json',JSON.stringify(summary))
+ writeLessonBundles({lessons,tasks,questions})
  console.log(`Catalog summary: ${lessons.length} lessons, ${tasks.length} tasks, ${questions.length} questions; no lectures or solutions`)
 }finally{await server.close()}

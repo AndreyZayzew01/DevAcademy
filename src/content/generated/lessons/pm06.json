@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm06",
+    "moduleId": "m08",
+    "topicId": "pm-topic-6",
+    "topic": "Path и Query Parameters",
+    "title": "Path и Query Parameters",
+    "description": "Path идентифицирует ресурс, query задаёт выборку; encoding должен сохранять смысл значений. Повторяющиеся query keys не всегда эквивалентны одному объединённому значению.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm06.md"
+  },
+  "tasks": [
+    {
+      "id": "pm06-task-1",
+      "lessonId": "pm06",
+      "title": "Path и Query Parameters: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Path и Query Parameters». GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset.",
+      "hint": "Укажите Parameter serialization, runtime и проверяемое правило.",
+      "solution": "Нет пропусков и дубликатов при обходе контролируемого snapshot.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Нет пропусков и дубликатов при обходе контролируемого snapshot.",
+        "Проверять только длину первой страницы.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Нет пропусков и дубликатов при обходе контролируемого snapshot."
+      ]
+    },
+    {
+      "id": "pm06-task-2",
+      "lessonId": "pm06",
+      "title": "Path и Query Parameters: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5));\n```\nУсловия: GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset.",
+      "expected": "Нет пропусков и дубликатов при обходе контролируемого snapshot.",
+      "mistakes": [
+        "Проверять только длину первой страницы."
+      ],
+      "hint": "Укажите Parameter serialization, runtime и проверяемое правило.",
+      "solution": "Path идентифицирует ресурс, query задаёт выборку; encoding должен сохранять смысл значений. Повторяющиеся query keys не всегда эквивалентны одному объединённому значению. Нет пропусков и дубликатов при обходе контролируемого snapshot. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm06-task-3",
+      "lessonId": "pm06",
+      "title": "Path и Query Parameters: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Проверять только длину первой страницы.». Исправьте сценарий для условий: GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset.",
+      "expected": "Нет пропусков и дубликатов при обходе контролируемого snapshot.",
+      "mistakes": [
+        "Проверять только длину первой страницы."
+      ],
+      "hint": "Укажите Parameter serialization, runtime и проверяемое правило.",
+      "solution": "Ошибка: Проверять только длину первой страницы. Корректный expected: Нет пропусков и дубликатов при обходе контролируемого snapshot. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm06-task-4",
+      "lessonId": "pm06",
+      "title": "Path и Query Parameters: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Path и Query Parameters». Включите setup, целевые assertions и cleanup: GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset.",
+      "expected": "Нет пропусков и дубликатов при обходе контролируемого snapshot.",
+      "mistakes": [
+        "Проверять только длину первой страницы."
+      ],
+      "hint": "Укажите Parameter serialization, runtime и проверяемое правило.",
+      "solution": "pm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5));\n\nНет пропусков и дубликатов при обходе контролируемого snapshot. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm06-task-5",
+      "lessonId": "pm06",
+      "title": "Path и Query Parameters: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Path и Query Parameters» и evidence для отчёта: GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Нет пропусков и дубликатов при обходе контролируемого snapshot.",
+      "mistakes": [
+        "Проверять только длину первой страницы."
+      ],
+      "hint": "Укажите Parameter serialization, runtime и проверяемое правило.",
+      "solution": "Path идентифицирует ресурс, query задаёт выборку; encoding должен сохранять смысл значений. Повторяющиеся query keys не всегда эквивалентны одному объединённому значению. Нет пропусков и дубликатов при обходе контролируемого snapshot. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm06-task-6",
+      "lessonId": "pm06",
+      "title": "Path и Query Parameters: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Path и Query Parameters»?",
+      "hint": "Укажите Parameter serialization, runtime и проверяемое правило.",
+      "solution": "Проверять только длину первой страницы. Правильная модель: Path идентифицирует ресурс, query задаёт выборку; encoding должен сохранять смысл значений. Повторяющиеся query keys не всегда эквивалентны одному объединённому значению.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Проверять только длину первой страницы.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Проверять только длину первой страницы."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm06-question-1",
+      "lessonId": "pm06",
+      "title": "Как объяснить Parameter serialization в Postman?",
+      "level": "Junior",
+      "answer": "Path идентифицирует ресурс, query задаёт выборку; encoding должен сохранять смысл значений. Повторяющиеся query keys не всегда эквивалентны одному объединённому значению.",
+      "expanded": "Path идентифицирует ресурс, query задаёт выборку; encoding должен сохранять смысл значений. Повторяющиеся query keys не всегда эквивалентны одному объединённому значению. GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset.",
+      "example": "pm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5));",
+      "keywords": [
+        "Parameter serialization",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверять только длину первой страницы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm06-question-2",
+      "lessonId": "pm06",
+      "title": "Как применить «Path и Query Parameters» к банку?",
+      "level": "Junior",
+      "answer": "GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset. Нет пропусков и дубликатов при обходе контролируемого snapshot.",
+      "expanded": "GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset. Нет пропусков и дубликатов при обходе контролируемого snapshot. GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset.",
+      "example": "pm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5));",
+      "keywords": [
+        "Parameter serialization",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверять только длину первой страницы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm06-question-3",
+      "lessonId": "pm06",
+      "title": "Как прочитать script темы «Path и Query Parameters»?",
+      "level": "Middle",
+      "answer": "Path идентифицирует ресурс, query задаёт выборку; encoding должен сохранять смысл значений. Повторяющиеся query keys не всегда эквивалентны одному объединённому значению.\n\n```javascript\npm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5));\n```",
+      "expanded": "Path идентифицирует ресурс, query задаёт выборку; encoding должен сохранять смысл значений. Повторяющиеся query keys не всегда эквивалентны одному объединённому значению.\n\n```javascript\npm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5));\n``` GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset.",
+      "example": "pm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5));",
+      "keywords": [
+        "Parameter serialization",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверять только длину первой страницы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm06-question-4",
+      "lessonId": "pm06",
+      "title": "Как диагностировать сбой в теме «Path и Query Parameters»?",
+      "level": "Middle",
+      "answer": "Проверять только длину первой страницы. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Нет пропусков и дубликатов при обходе контролируемого snapshot.",
+      "expanded": "Проверять только длину первой страницы. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Нет пропусков и дубликатов при обходе контролируемого snapshot. GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset.",
+      "example": "pm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5));",
+      "keywords": [
+        "Parameter serialization",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверять только длину первой страницы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm06-question-5",
+      "lessonId": "pm06",
+      "title": "Как автоматизировать «Path и Query Parameters» безопасно?",
+      "level": "Middle+",
+      "answer": "Нет пропусков и дубликатов при обходе контролируемого snapshot. pm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5)); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Нет пропусков и дубликатов при обходе контролируемого snapshot. pm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5)); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset.",
+      "example": "pm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5));",
+      "keywords": [
+        "Parameter serialization",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверять только длину первой страницы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm06-question-6",
+      "lessonId": "pm06",
+      "title": "Какие ограничения проверки «Path и Query Parameters»?",
+      "level": "Middle+",
+      "answer": "Path идентифицирует ресурс, query задаёт выборку; encoding должен сохранять смысл значений. Повторяющиеся query keys не всегда эквивалентны одному объединённому значению. Нет пропусков и дубликатов при обходе контролируемого snapshot. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Path идентифицирует ресурс, query задаёт выборку; encoding должен сохранять смысл значений. Повторяющиеся query keys не всегда эквивалентны одному объединённому значению. Нет пропусков и дубликатов при обходе контролируемого snapshot. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. GET /tasks?offset=5&limit=5: сравните ID соседних страниц неизменного dataset.",
+      "example": "pm.test(\"Page limit\", () => pm.expect(pm.response.json().items.length).to.be.at.most(5));",
+      "keywords": [
+        "Parameter serialization",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Проверять только длину первой страницы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

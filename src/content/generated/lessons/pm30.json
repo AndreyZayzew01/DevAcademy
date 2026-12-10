@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm30",
+    "moduleId": "m08",
+    "topicId": "pm-topic-30",
+    "topic": "Комплексное тестирование Testing Bank API",
+    "title": "Комплексное тестирование Testing Bank API",
+    "description": "Полная практическая работа связывает требования, данные, контракт, роли, деньги, историю, replay, негативные проверки и отчёт. Количество зелёных assertions не равно полноте риска.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm30.md"
+  },
+  "tasks": [
+    {
+      "id": "pm30-task-1",
+      "lessonId": "pm30",
+      "title": "Комплексное тестирование Testing Bank API: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Комплексное тестирование Testing Bank API». Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям.",
+      "hint": "Укажите Risk-based banking suite, runtime и проверяемое правило.",
+      "solution": "Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression.",
+        "Переименовать повторный POST новым key и пропустить double debit.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression."
+      ]
+    },
+    {
+      "id": "pm30-task-2",
+      "lessonId": "pm30",
+      "title": "Комплексное тестирование Testing Bank API: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\")));\n```\nУсловия: Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям.",
+      "expected": "Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression.",
+      "mistakes": [
+        "Переименовать повторный POST новым key и пропустить double debit."
+      ],
+      "hint": "Укажите Risk-based banking suite, runtime и проверяемое правило.",
+      "solution": "Полная практическая работа связывает требования, данные, контракт, роли, деньги, историю, replay, негативные проверки и отчёт. Количество зелёных assertions не равно полноте риска. Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm30-task-3",
+      "lessonId": "pm30",
+      "title": "Комплексное тестирование Testing Bank API: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Переименовать повторный POST новым key и пропустить double debit.». Исправьте сценарий для условий: Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям.",
+      "expected": "Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression.",
+      "mistakes": [
+        "Переименовать повторный POST новым key и пропустить double debit."
+      ],
+      "hint": "Укажите Risk-based banking suite, runtime и проверяемое правило.",
+      "solution": "Ошибка: Переименовать повторный POST новым key и пропустить double debit. Корректный expected: Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm30-task-4",
+      "lessonId": "pm30",
+      "title": "Комплексное тестирование Testing Bank API: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Комплексное тестирование Testing Bank API». Включите setup, целевые assertions и cleanup: Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям.",
+      "expected": "Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression.",
+      "mistakes": [
+        "Переименовать повторный POST новым key и пропустить double debit."
+      ],
+      "hint": "Укажите Risk-based banking suite, runtime и проверяемое правило.",
+      "solution": "pm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\")));\n\nОтчёт связывает requirement, expected, actual evidence, дефект и Reference regression. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm30-task-5",
+      "lessonId": "pm30",
+      "title": "Комплексное тестирование Testing Bank API: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Комплексное тестирование Testing Bank API» и evidence для отчёта: Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression.",
+      "mistakes": [
+        "Переименовать повторный POST новым key и пропустить double debit."
+      ],
+      "hint": "Укажите Risk-based banking suite, runtime и проверяемое правило.",
+      "solution": "Полная практическая работа связывает требования, данные, контракт, роли, деньги, историю, replay, негативные проверки и отчёт. Количество зелёных assertions не равно полноте риска. Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm30-task-6",
+      "lessonId": "pm30",
+      "title": "Комплексное тестирование Testing Bank API: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Комплексное тестирование Testing Bank API»?",
+      "hint": "Укажите Risk-based banking suite, runtime и проверяемое правило.",
+      "solution": "Переименовать повторный POST новым key и пропустить double debit. Правильная модель: Полная практическая работа связывает требования, данные, контракт, роли, деньги, историю, replay, негативные проверки и отчёт. Количество зелёных assertions не равно полноте риска.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Переименовать повторный POST новым key и пропустить double debit.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Переименовать повторный POST новым key и пропустить double debit."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm30-question-1",
+      "lessonId": "pm30",
+      "title": "Как объяснить Risk-based banking suite в Postman?",
+      "level": "Junior",
+      "answer": "Полная практическая работа связывает требования, данные, контракт, роли, деньги, историю, replay, негативные проверки и отчёт. Количество зелёных assertions не равно полноте риска.",
+      "expanded": "Полная практическая работа связывает требования, данные, контракт, роли, деньги, историю, replay, негативные проверки и отчёт. Количество зелёных assertions не равно полноте риска. Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям.",
+      "example": "pm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\")));",
+      "keywords": [
+        "Risk-based banking suite",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Переименовать повторный POST новым key и пропустить double debit."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm30-question-2",
+      "lessonId": "pm30",
+      "title": "Как применить «Комплексное тестирование Testing Bank API» к банку?",
+      "level": "Junior",
+      "answer": "Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям. Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression.",
+      "expanded": "Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям. Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression. Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям.",
+      "example": "pm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\")));",
+      "keywords": [
+        "Risk-based banking suite",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Переименовать повторный POST новым key и пропустить double debit."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm30-question-3",
+      "lessonId": "pm30",
+      "title": "Как прочитать script темы «Комплексное тестирование Testing Bank API»?",
+      "level": "Middle",
+      "answer": "Полная практическая работа связывает требования, данные, контракт, роли, деньги, историю, replay, негативные проверки и отчёт. Количество зелёных assertions не равно полноте риска.\n\n```javascript\npm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\")));\n```",
+      "expanded": "Полная практическая работа связывает требования, данные, контракт, роли, деньги, историю, replay, негативные проверки и отчёт. Количество зелёных assertions не равно полноте риска.\n\n```javascript\npm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\")));\n``` Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям.",
+      "example": "pm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\")));",
+      "keywords": [
+        "Risk-based banking suite",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Переименовать повторный POST новым key и пропустить double debit."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm30-question-4",
+      "lessonId": "pm30",
+      "title": "Как диагностировать сбой в теме «Комплексное тестирование Testing Bank API»?",
+      "level": "Middle",
+      "answer": "Переименовать повторный POST новым key и пропустить double debit. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression.",
+      "expanded": "Переименовать повторный POST новым key и пропустить double debit. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression. Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям.",
+      "example": "pm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\")));",
+      "keywords": [
+        "Risk-based banking suite",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Переименовать повторный POST новым key и пропустить double debit."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm30-question-5",
+      "lessonId": "pm30",
+      "title": "Как автоматизировать «Комплексное тестирование Testing Bank API» безопасно?",
+      "level": "Middle+",
+      "answer": "Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression. pm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\"))); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression. pm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\"))); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям.",
+      "example": "pm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\")));",
+      "keywords": [
+        "Risk-based banking suite",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Переименовать повторный POST новым key и пропустить double debit."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm30-question-6",
+      "lessonId": "pm30",
+      "title": "Какие ограничения проверки «Комплексное тестирование Testing Bank API»?",
+      "level": "Middle+",
+      "answer": "Полная практическая работа связывает требования, данные, контракт, роли, деньги, историю, replay, негативные проверки и отчёт. Количество зелёных assertions не равно полноте риска. Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Полная практическая работа связывает требования, данные, контракт, роли, деньги, историю, replay, негативные проверки и отчёт. Количество зелёных assertions не равно полноте риска. Отчёт связывает requirement, expected, actual evidence, дефект и Reference regression. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Докажите один key→один эффект; negative rows не меняют балансы; отдельные права и pagination/jobs проверяются по их требованиям.",
+      "example": "pm.test(\"Same transfer\", () => pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"transferId\")));",
+      "keywords": [
+        "Risk-based banking suite",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Переименовать повторный POST новым key и пропустить double debit."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm20",
+    "moduleId": "m08",
+    "topicId": "pm-topic-20",
+    "topic": "Управление последовательностью запросов",
+    "title": "Управление последовательностью запросов",
+    "description": "setNextRequest меняет порядок в collection runner; одиночный Send не становится workflow. Циклы требуют счётчика/deadline/terminal stop.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm20.md"
+  },
+  "tasks": [
+    {
+      "id": "pm20-task-1",
+      "lessonId": "pm20",
+      "title": "Управление последовательностью запросов: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Управление последовательностью запросов». При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip.",
+      "hint": "Укажите Workflow control, runtime и проверяемое правило.",
+      "solution": "Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются.",
+        "Добавить retry self-loop без предела.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются."
+      ]
+    },
+    {
+      "id": "pm20-task-2",
+      "lessonId": "pm20",
+      "title": "Управление последовательностью запросов: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.execution.setNextRequest(\"Verify history\");\n```\nУсловия: При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip.",
+      "expected": "Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются.",
+      "mistakes": [
+        "Добавить retry self-loop без предела."
+      ],
+      "hint": "Укажите Workflow control, runtime и проверяемое правило.",
+      "solution": "setNextRequest меняет порядок в collection runner; одиночный Send не становится workflow. Циклы требуют счётчика/deadline/terminal stop. Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm20-task-3",
+      "lessonId": "pm20",
+      "title": "Управление последовательностью запросов: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Добавить retry self-loop без предела.». Исправьте сценарий для условий: При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip.",
+      "expected": "Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются.",
+      "mistakes": [
+        "Добавить retry self-loop без предела."
+      ],
+      "hint": "Укажите Workflow control, runtime и проверяемое правило.",
+      "solution": "Ошибка: Добавить retry self-loop без предела. Корректный expected: Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm20-task-4",
+      "lessonId": "pm20",
+      "title": "Управление последовательностью запросов: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Управление последовательностью запросов». Включите setup, целевые assertions и cleanup: При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip.",
+      "expected": "Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются.",
+      "mistakes": [
+        "Добавить retry self-loop без предела."
+      ],
+      "hint": "Укажите Workflow control, runtime и проверяемое правило.",
+      "solution": "pm.execution.setNextRequest(\"Verify history\");\n\nСледующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm20-task-5",
+      "lessonId": "pm20",
+      "title": "Управление последовательностью запросов: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Управление последовательностью запросов» и evidence для отчёта: При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются.",
+      "mistakes": [
+        "Добавить retry self-loop без предела."
+      ],
+      "hint": "Укажите Workflow control, runtime и проверяемое правило.",
+      "solution": "setNextRequest меняет порядок в collection runner; одиночный Send не становится workflow. Циклы требуют счётчика/deadline/terminal stop. Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm20-task-6",
+      "lessonId": "pm20",
+      "title": "Управление последовательностью запросов: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Управление последовательностью запросов»?",
+      "hint": "Укажите Workflow control, runtime и проверяемое правило.",
+      "solution": "Добавить retry self-loop без предела. Правильная модель: setNextRequest меняет порядок в collection runner; одиночный Send не становится workflow. Циклы требуют счётчика/deadline/terminal stop.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Добавить retry self-loop без предела.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Добавить retry self-loop без предела."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm20-question-1",
+      "lessonId": "pm20",
+      "title": "Как объяснить Workflow control в Postman?",
+      "level": "Junior",
+      "answer": "setNextRequest меняет порядок в collection runner; одиночный Send не становится workflow. Циклы требуют счётчика/deadline/terminal stop.",
+      "expanded": "setNextRequest меняет порядок в collection runner; одиночный Send не становится workflow. Циклы требуют счётчика/deadline/terminal stop. При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip.",
+      "example": "pm.execution.setNextRequest(\"Verify history\");",
+      "keywords": [
+        "Workflow control",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Добавить retry self-loop без предела."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm20-question-2",
+      "lessonId": "pm20",
+      "title": "Как применить «Управление последовательностью запросов» к банку?",
+      "level": "Junior",
+      "answer": "При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip. Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются.",
+      "expanded": "При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip. Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются. При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip.",
+      "example": "pm.execution.setNextRequest(\"Verify history\");",
+      "keywords": [
+        "Workflow control",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Добавить retry self-loop без предела."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm20-question-3",
+      "lessonId": "pm20",
+      "title": "Как прочитать script темы «Управление последовательностью запросов»?",
+      "level": "Middle",
+      "answer": "setNextRequest меняет порядок в collection runner; одиночный Send не становится workflow. Циклы требуют счётчика/deadline/terminal stop.\n\n```javascript\npm.execution.setNextRequest(\"Verify history\");\n```",
+      "expanded": "setNextRequest меняет порядок в collection runner; одиночный Send не становится workflow. Циклы требуют счётчика/deadline/terminal stop.\n\n```javascript\npm.execution.setNextRequest(\"Verify history\");\n``` При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip.",
+      "example": "pm.execution.setNextRequest(\"Verify history\");",
+      "keywords": [
+        "Workflow control",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Добавить retry self-loop без предела."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm20-question-4",
+      "lessonId": "pm20",
+      "title": "Как диагностировать сбой в теме «Управление последовательностью запросов»?",
+      "level": "Middle",
+      "answer": "Добавить retry self-loop без предела. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются.",
+      "expanded": "Добавить retry self-loop без предела. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются. При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip.",
+      "example": "pm.execution.setNextRequest(\"Verify history\");",
+      "keywords": [
+        "Workflow control",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Добавить retry self-loop без предела."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm20-question-5",
+      "lessonId": "pm20",
+      "title": "Как автоматизировать «Управление последовательностью запросов» безопасно?",
+      "level": "Middle+",
+      "answer": "Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются. pm.execution.setNextRequest(\"Verify history\"); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются. pm.execution.setNextRequest(\"Verify history\"); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip.",
+      "example": "pm.execution.setNextRequest(\"Verify history\");",
+      "keywords": [
+        "Workflow control",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Добавить retry self-loop без предела."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm20-question-6",
+      "lessonId": "pm20",
+      "title": "Какие ограничения проверки «Управление последовательностью запросов»?",
+      "level": "Middle+",
+      "answer": "setNextRequest меняет порядок в collection runner; одиночный Send не становится workflow. Циклы требуют счётчика/deadline/terminal stop. Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "setNextRequest меняет порядок в collection runner; одиночный Send не становится workflow. Циклы требуют счётчика/deadline/terminal stop. Следующий шаг определён однозначно, неизвестное имя и бесконечный цикл диагностируются. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. При success перейти Verify history, при достижении лимита остановить. В browser lab поддержаны только декларативные next/skip.",
+      "example": "pm.execution.setNextRequest(\"Verify history\");",
+      "keywords": [
+        "Workflow control",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Добавить retry self-loop без предела."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

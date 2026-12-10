@@ -1,0 +1,192 @@
+{
+  "lesson": {
+    "id": "net18",
+    "title": "HTTP-кэширование",
+    "description": "Freshness, Cache-Control, validators, ETag и conditional requests.",
+    "minutes": 29,
+    "moduleId": "m05",
+    "topicId": "topic-net18",
+    "topic": "HTTP-кэширование",
+    "markdown": "",
+    "markdownFile": "networking/net18.md"
+  },
+  "tasks": [
+    {
+      "id": "net18-task-1",
+      "lessonId": "net18",
+      "title": "Freshness или revalidation",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Cache entry имеет max-age=30 и age=20. Опишите чтение сейчас и через ещё 15 виртуальных секунд.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "В обычной модели первая запись свежая и может быть Cache Hit; после 15 секунд возраст 35, поэтому требуется validation/retrieval. Реальные cache directives и shared/private context уточняются.",
+      "criteria": [
+        "Возраст посчитан.",
+        "Freshness отличается от validation.",
+        "Контекст кэша назван."
+      ]
+    },
+    {
+      "id": "net18-task-2",
+      "lessonId": "net18",
+      "title": "ETag и 304",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Клиент посылает `If-None-Match: \"v1\"`, сервер возвращает 304. Что должен использовать клиент?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "При валидной сохранённой записи client использует локальное representation и обновляет freshness metadata по response. 304 сам по себе не содержит новую representation body.",
+      "criteria": [
+        "Локальное тело требуется.",
+        "304 не представлен как пустой ресурс.",
+        "Validator связывает версии."
+      ]
+    },
+    {
+      "id": "net18-task-3",
+      "lessonId": "net18",
+      "title": "no-cache и no-store",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Разведите Cache-Control no-cache и no-store в тесте приватного API ответа.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "no-cache допускает хранение, но требует validation перед повторным reuse; no-store запрещает хранить соответствующий request/response в cache. Проверить browser/proxy scope и не путать с запретом логирования.",
+      "criteria": [
+        "Директивы различены.",
+        "Проверен фактический cache.",
+        "Логи и cache не смешаны."
+      ]
+    },
+    {
+      "id": "net18-task-4",
+      "lessonId": "net18",
+      "title": "Vary",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "API отдаёт разный язык по Accept-Language, но CDN кэширует один вариант для всех. Какой аспект проверить?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Проверить `Vary: Accept-Language` и конфигурацию cache key/variant, а также credentials/private policy. Vary влияет на выбор representation variant для cache reuse.",
+      "criteria": [
+        "Ключ варианта указан.",
+        "Header и CDN policy сопоставлены.",
+        "Учтены приватные данные."
+      ]
+    },
+    {
+      "id": "net18-task-5",
+      "lessonId": "net18",
+      "title": "Изменился ресурс после hit",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "UI показал старый баланс из кэша, хотя сервер обновил ресурс. Какие validators и business риски рассмотреть?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Проверить freshness lifetime, ETag/Last-Modified conditional request, invalidation и private/shared cache directives. Для денежного баланса stale read может быть критичен; требование свежести определяет поведение.",
+      "criteria": [
+        "Проверены директивы и validator.",
+        "Критичность привязана к домену.",
+        "Назван oracle конечного значения."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "net18-question-1",
+      "lessonId": "net18",
+      "title": "Что такое freshness lifetime?",
+      "level": "Junior",
+      "answer": "Период, в котором cached response считается fresh по актуальным cache directives/age rules и может использоваться без validation. Конкретное вычисление зависит от headers и cache context.",
+      "followups": [
+        "Age vs max-age?",
+        "Что делает no-cache?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net18-question-2",
+      "lessonId": "net18",
+      "title": "Как работает ETag?",
+      "level": "Junior",
+      "answer": "ETag — validator для выбранного representation. Клиент может прислать If-None-Match; совпадение обычно позволяет серверу вернуть 304, чтобы переиспользовать сохранённое тело.",
+      "followups": [
+        "Weak vs strong ETag?",
+        "Что если body изменился?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net18-question-3",
+      "lessonId": "net18",
+      "title": "Что такое 304?",
+      "level": "Middle",
+      "answer": "304 сообщает, что conditional GET/HEAD representation не изменилось по validator; клиент использует уже сохранённое тело. Нужно проверить, что соответствующая cache entry доступна и metadata обновлена.",
+      "followups": [
+        "304 содержит тело?",
+        "Как проверить without cache?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net18-question-4",
+      "lessonId": "net18",
+      "title": "Чем no-cache отличается от no-store?",
+      "level": "Middle",
+      "answer": "no-cache требует validation прежде reuse, но допускает хранение; no-store запрещает cache хранение согласно directives. Проверяю browser, intermediary и приватный контекст.",
+      "followups": [
+        "Что такое private?",
+        "Влияет ли no-store на application logs?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net18-question-5",
+      "lessonId": "net18",
+      "title": "Что делает Vary?",
+      "level": "Middle+",
+      "answer": "Vary указывает, какие request headers выбирают representation variant для cache reuse. Если локаль меняется по Accept-Language, этот header может входить в cache key; конфигурацию надо проверять вместе с CDN.",
+      "followups": [
+        "Как проверить poisoning?",
+        "Что меняет Origin?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    }
+  ]
+}

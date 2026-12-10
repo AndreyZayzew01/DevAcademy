@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm25",
+    "moduleId": "m08",
+    "topicId": "pm-topic-25",
+    "topic": "Mock Servers",
+    "title": "Mock Servers",
+    "description": "Mock изолирует потребителя и даёт контролируемые ответы, но не проверяет реальный backend или TLS. Cloud mock может зависеть от аккаунта/тарифа; локальный fixture обозначается simulation.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm25.md"
+  },
+  "tasks": [
+    {
+      "id": "pm25-task-1",
+      "lessonId": "pm25",
+      "title": "Mock Servers: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Mock Servers». UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP.",
+      "hint": "Укажите Controlled responses, runtime и проверяемое правило.",
+      "solution": "В отчёте указан источник actual/synthetic и граница покрытия.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "В отчёте указан источник actual/synthetic и граница покрытия.",
+        "Выдать успешную mock-проверку за доступность настоящего банка.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "В отчёте указан источник actual/synthetic и граница покрытия."
+      ]
+    },
+    {
+      "id": "pm25-task-2",
+      "lessonId": "pm25",
+      "title": "Mock Servers: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\"));\n```\nУсловия: UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP.",
+      "expected": "В отчёте указан источник actual/synthetic и граница покрытия.",
+      "mistakes": [
+        "Выдать успешную mock-проверку за доступность настоящего банка."
+      ],
+      "hint": "Укажите Controlled responses, runtime и проверяемое правило.",
+      "solution": "Mock изолирует потребителя и даёт контролируемые ответы, но не проверяет реальный backend или TLS. Cloud mock может зависеть от аккаунта/тарифа; локальный fixture обозначается simulation. В отчёте указан источник actual/synthetic и граница покрытия. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm25-task-3",
+      "lessonId": "pm25",
+      "title": "Mock Servers: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Выдать успешную mock-проверку за доступность настоящего банка.». Исправьте сценарий для условий: UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP.",
+      "expected": "В отчёте указан источник actual/synthetic и граница покрытия.",
+      "mistakes": [
+        "Выдать успешную mock-проверку за доступность настоящего банка."
+      ],
+      "hint": "Укажите Controlled responses, runtime и проверяемое правило.",
+      "solution": "Ошибка: Выдать успешную mock-проверку за доступность настоящего банка. Корректный expected: В отчёте указан источник actual/synthetic и граница покрытия. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm25-task-4",
+      "lessonId": "pm25",
+      "title": "Mock Servers: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Mock Servers». Включите setup, целевые assertions и cleanup: UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP.",
+      "expected": "В отчёте указан источник actual/synthetic и граница покрытия.",
+      "mistakes": [
+        "Выдать успешную mock-проверку за доступность настоящего банка."
+      ],
+      "hint": "Укажите Controlled responses, runtime и проверяемое правило.",
+      "solution": "pm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\"));\n\nВ отчёте указан источник actual/synthetic и граница покрытия. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm25-task-5",
+      "lessonId": "pm25",
+      "title": "Mock Servers: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Mock Servers» и evidence для отчёта: UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "В отчёте указан источник actual/synthetic и граница покрытия.",
+      "mistakes": [
+        "Выдать успешную mock-проверку за доступность настоящего банка."
+      ],
+      "hint": "Укажите Controlled responses, runtime и проверяемое правило.",
+      "solution": "Mock изолирует потребителя и даёт контролируемые ответы, но не проверяет реальный backend или TLS. Cloud mock может зависеть от аккаунта/тарифа; локальный fixture обозначается simulation. В отчёте указан источник actual/synthetic и граница покрытия. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm25-task-6",
+      "lessonId": "pm25",
+      "title": "Mock Servers: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Mock Servers»?",
+      "hint": "Укажите Controlled responses, runtime и проверяемое правило.",
+      "solution": "Выдать успешную mock-проверку за доступность настоящего банка. Правильная модель: Mock изолирует потребителя и даёт контролируемые ответы, но не проверяет реальный backend или TLS. Cloud mock может зависеть от аккаунта/тарифа; локальный fixture обозначается simulation.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Выдать успешную mock-проверку за доступность настоящего банка.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Выдать успешную mock-проверку за доступность настоящего банка."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm25-question-1",
+      "lessonId": "pm25",
+      "title": "Как объяснить Controlled responses в Postman?",
+      "level": "Junior",
+      "answer": "Mock изолирует потребителя и даёт контролируемые ответы, но не проверяет реальный backend или TLS. Cloud mock может зависеть от аккаунта/тарифа; локальный fixture обозначается simulation.",
+      "expanded": "Mock изолирует потребителя и даёт контролируемые ответы, но не проверяет реальный backend или TLS. Cloud mock может зависеть от аккаунта/тарифа; локальный fixture обозначается simulation. UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP.",
+      "example": "pm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\"));",
+      "keywords": [
+        "Controlled responses",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Выдать успешную mock-проверку за доступность настоящего банка."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm25-question-2",
+      "lessonId": "pm25",
+      "title": "Как применить «Mock Servers» к банку?",
+      "level": "Junior",
+      "answer": "UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP. В отчёте указан источник actual/synthetic и граница покрытия.",
+      "expanded": "UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP. В отчёте указан источник actual/synthetic и граница покрытия. UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP.",
+      "example": "pm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\"));",
+      "keywords": [
+        "Controlled responses",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Выдать успешную mock-проверку за доступность настоящего банка."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm25-question-3",
+      "lessonId": "pm25",
+      "title": "Как прочитать script темы «Mock Servers»?",
+      "level": "Middle",
+      "answer": "Mock изолирует потребителя и даёт контролируемые ответы, но не проверяет реальный backend или TLS. Cloud mock может зависеть от аккаунта/тарифа; локальный fixture обозначается simulation.\n\n```javascript\npm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\"));\n```",
+      "expanded": "Mock изолирует потребителя и даёт контролируемые ответы, но не проверяет реальный backend или TLS. Cloud mock может зависеть от аккаунта/тарифа; локальный fixture обозначается simulation.\n\n```javascript\npm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\"));\n``` UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP.",
+      "example": "pm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\"));",
+      "keywords": [
+        "Controlled responses",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Выдать успешную mock-проверку за доступность настоящего банка."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm25-question-4",
+      "lessonId": "pm25",
+      "title": "Как диагностировать сбой в теме «Mock Servers»?",
+      "level": "Middle",
+      "answer": "Выдать успешную mock-проверку за доступность настоящего банка. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. В отчёте указан источник actual/synthetic и граница покрытия.",
+      "expanded": "Выдать успешную mock-проверку за доступность настоящего банка. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. В отчёте указан источник actual/synthetic и граница покрытия. UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP.",
+      "example": "pm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\"));",
+      "keywords": [
+        "Controlled responses",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Выдать успешную mock-проверку за доступность настоящего банка."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm25-question-5",
+      "lessonId": "pm25",
+      "title": "Как автоматизировать «Mock Servers» безопасно?",
+      "level": "Middle+",
+      "answer": "В отчёте указан источник actual/synthetic и граница покрытия. pm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "В отчёте указан источник actual/synthetic и граница покрытия. pm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP.",
+      "example": "pm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\"));",
+      "keywords": [
+        "Controlled responses",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Выдать успешную mock-проверку за доступность настоящего банка."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm25-question-6",
+      "lessonId": "pm25",
+      "title": "Какие ограничения проверки «Mock Servers»?",
+      "level": "Middle+",
+      "answer": "Mock изолирует потребителя и даёт контролируемые ответы, но не проверяет реальный backend или TLS. Cloud mock может зависеть от аккаунта/тарифа; локальный fixture обозначается simulation. В отчёте указан источник actual/synthetic и граница покрытия. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Mock изолирует потребителя и даёт контролируемые ответы, но не проверяет реальный backend или TLS. Cloud mock может зависеть от аккаунта/тарифа; локальный fixture обозначается simulation. В отчёте указан источник actual/synthetic и граница покрытия. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. UI error-state с synthetic 503 и live API regression — разные проверки. Не смешивайте mock response с фактическим HTTP.",
+      "example": "pm.test(\"Mock error shape\", () => pm.expect(pm.response.json().code).to.eql(\"TEMPORARY\"));",
+      "keywords": [
+        "Controlled responses",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Выдать успешную mock-проверку за доступность настоящего банка."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

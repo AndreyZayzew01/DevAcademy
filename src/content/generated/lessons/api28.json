@@ -1,0 +1,229 @@
+{
+  "lesson": {
+    "id": "api28",
+    "moduleId": "m06",
+    "topicId": "api-topic-28",
+    "topic": "API-автотесты на Playwright",
+    "title": "API-автотесты на Playwright",
+    "description": "APIRequestContext выполняет HTTP из тестового процесса; browser CORS не является его политикой доступа. Fixtures связывают lifetime клиента и данные.",
+    "minutes": 25,
+    "markdown": "",
+    "markdownFile": "api/api28.md"
+  },
+  "tasks": [
+    {
+      "id": "api28-task-1",
+      "lessonId": "api28",
+      "title": "API-автотесты на Playwright: Контракт",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Сформулируйте контракт проверки «API-автотесты на Playwright»: Эталон server/api-tests/transfers.spec.ts поднимает сервер на случайном loopback порту и отдельную SQLite. Запрос: POST /api/v1/transfers (APIRequestContext). Укажите preconditions и oracle.",
+      "hint": "Опирайтесь на APIRequestContext and fixtures и явно заданные условия, а не на один зелёный status.",
+      "solution": "APIRequestContext выполняет HTTP из тестового процесса; browser CORS не является его политикой доступа. Fixtures связывают lifetime клиента и данные. Ожидается: Конкурентный replay: status set 200/201, одинаковый ID и один расход средств. Перед действием подготовить отдельную lab session и зафиксировать исходные данные.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api28-task-2",
+      "lessonId": "api28",
+      "title": "API-автотесты на Playwright: Негативный случай",
+      "kind": "test-cases",
+      "level": "Junior",
+      "prompt": "Для темы «API-автотесты на Playwright» выберите одно нарушенное условие и спроектируйте негативный тест в условиях: Эталон server/api-tests/transfers.spec.ts поднимает сервер на случайном loopback порту и отдельную SQLite.",
+      "hint": "Опирайтесь на APIRequestContext and fixtures и явно заданные условия, а не на один зелёный status.",
+      "solution": "Опорный контракт: Конкурентный replay: status set 200/201, одинаковый ID и один расход средств. Не смешивать независимые нарушения. Проверить status/code и конечное состояние. Проверить только status 200 или использовать общий idempotency key между тестами. — это ошибка, которую тест должен исключить.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api28-task-3",
+      "lessonId": "api28",
+      "title": "API-автотесты на Playwright: Диагностика",
+      "kind": "bug-report",
+      "level": "Junior",
+      "prompt": "Коллега утверждает: «Проверить только status 200 или использовать общий idempotency key между тестами.». Покажите, чего не хватает для обоснованного вывода, и составьте шаблон evidence для POST /api/v1/transfers (APIRequestContext).",
+      "hint": "Опирайтесь на APIRequestContext and fixtures и явно заданные условия, а не на один зелёный status.",
+      "solution": "Уникальные keys, response.json, expect полей, state checks и dispose context. Сохранить build, actor/owner, request без secrets, response, before/after и минимальный reproduction; отделить факт, гипотезу и риск.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api28-task-4",
+      "lessonId": "api28",
+      "title": "API-автотесты на Playwright: Автоматизация",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите локальный API-автотест темы «API-автотесты на Playwright» с подготовкой данных, asserts и cleanup: Эталон server/api-tests/transfers.spec.ts поднимает сервер на случайном loopback порту и отдельную SQLite.",
+      "hint": "Опирайтесь на APIRequestContext and fixtures и явно заданные условия, а не на один зелёный status.",
+      "solution": "Уникальные keys, response.json, expect полей, state checks и dispose context. Использовать независимый APIRequestContext, уникальные данные/ключи и явные await. Assert ожидаемого результата: Конкурентный replay: status set 200/201, одинаковый ID и один расход средств. Код запускается локально, не в браузерном редакторе.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api28-task-5",
+      "lessonId": "api28",
+      "title": "API-автотесты на Playwright: Границы вывода",
+      "kind": "strategy",
+      "level": "Middle",
+      "prompt": "Выберите между schema-only, mock и настоящей интеграционной проверкой для сценария «API-автотесты на Playwright». Обоснуйте, что каждый подход докажет: Эталон server/api-tests/transfers.spec.ts поднимает сервер на случайном loopback порту и отдельную SQLite.",
+      "hint": "Опирайтесь на APIRequestContext and fixtures и явно заданные условия, а не на один зелёный status.",
+      "solution": "Schema проверяет representation, mock — поведение потребителя на контролируемом ответе, реальный HTTP — выбранную интеграционную границу. Уникальные keys, response.json, expect полей, state checks и dispose context. Допустим иной набор, если его oracle соответствует риску и остаточные ограничения явно названы.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api28-task-6",
+      "lessonId": "api28",
+      "title": "API-автотесты на Playwright: Ревью ответа",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Что является достаточным направлением проверки «API-автотесты на Playwright» в этом учебном контракте?",
+      "hint": "Опирайтесь на APIRequestContext and fixtures и явно заданные условия, а не на один зелёный status.",
+      "solution": "Конкурентный replay: status set 200/201, одинаковый ID и один расход средств.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ],
+      "options": [
+        "Конкурентный replay: status set 200/201, одинаковый ID и один расход средств.",
+        "Проверить только status 200 или использовать общий idempotency key между тестами.",
+        "Достаточно того, что страница была открыта."
+      ],
+      "correct": [
+        "Конкурентный replay: status set 200/201, одинаковый ID и один расход средств."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "api28-question-1",
+      "lessonId": "api28",
+      "title": "Как объяснить APIRequestContext and fixtures?",
+      "level": "Junior",
+      "answer": "APIRequestContext выполняет HTTP из тестового процесса; browser CORS не является его политикой доступа. Fixtures связывают lifetime клиента и данные. В условиях: Эталон server/api-tests/transfers.spec.ts поднимает сервер на случайном loopback порту и отдельную SQLite. Ожидается: Конкурентный replay: status set 200/201, одинаковый ID и один расход средств.",
+      "followups": [
+        "Как проявится ошибка «Проверить только status 200 или использовать общий idempotency key между тестами.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Проверить только status 200 или использовать общий idempotency key между тестами."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api28-question-2",
+      "lessonId": "api28",
+      "title": "Как проверить «API-автотесты на Playwright» практически?",
+      "level": "Junior",
+      "answer": "Уникальные keys, response.json, expect полей, state checks и dispose context. Запрос POST /api/v1/transfers (APIRequestContext). До запуска фиксируются данные/роль; после проверяется: Конкурентный replay: status set 200/201, одинаковый ID и один расход средств.",
+      "followups": [
+        "Как проявится ошибка «Проверить только status 200 или использовать общий idempotency key между тестами.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Проверить только status 200 или использовать общий idempotency key между тестами."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api28-question-3",
+      "lessonId": "api28",
+      "title": "Какая ошибка опасна в теме «API-автотесты на Playwright»?",
+      "level": "Middle",
+      "answer": "Проверить только status 200 или использовать общий idempotency key между тестами. Это недостаточное основание. Нужны контракт, изоляция и evidence. Уникальные keys, response.json, expect полей, state checks и dispose context.",
+      "followups": [
+        "Как проявится ошибка «Проверить только status 200 или использовать общий idempotency key между тестами.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Проверить только status 200 или использовать общий idempotency key между тестами."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api28-question-4",
+      "lessonId": "api28",
+      "title": "Как выбрать oracle для «API-автотесты на Playwright»?",
+      "level": "Middle",
+      "answer": "Конкурентный replay: status set 200/201, одинаковый ID и один расход средств. Объективная проверка должна сравнить наблюдаемый результат с договорённым правилом. Для неоднозначной архитектуры объясняются альтернативы и ограничения. Уникальные keys, response.json, expect полей, state checks и dispose context.",
+      "followups": [
+        "Как проявится ошибка «Проверить только status 200 или использовать общий idempotency key между тестами.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Проверить только status 200 или использовать общий idempotency key между тестами."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api28-question-5",
+      "lessonId": "api28",
+      "title": "Что изменится при автоматизации «API-автотесты на Playwright»?",
+      "level": "Middle+",
+      "answer": "Уникальные keys, response.json, expect полей, state checks и dispose context. Нужны bounded deadline, synthetic credentials, независимый setup/cleanup и диагностика ошибок; фиктивный status и просмотр решения не засчитываются как выполненная проверка.",
+      "followups": [
+        "Как проявится ошибка «Проверить только status 200 или использовать общий idempotency key между тестами.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Проверить только status 200 или использовать общий idempotency key между тестами."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api28-question-6",
+      "lessonId": "api28",
+      "title": "Как ограничить покрытие темы «API-автотесты на Playwright»?",
+      "level": "Middle+",
+      "answer": "APIRequestContext выполняет HTTP из тестового процесса; browser CORS не является его политикой доступа. Fixtures связывают lifetime клиента и данные. Schema, UI mock и live API проверяют разные границы. Для Эталон server/api-tests/transfers.spec.ts поднимает сервер на случайном loopback порту и отдельную SQLite. нужно явно выбрать ожидаемый эффект: Конкурентный replay: status set 200/201, одинаковый ID и один расход средств. Остаточные риски перечисляются в отчёте.",
+      "followups": [
+        "Как проявится ошибка «Проверить только status 200 или использовать общий idempotency key между тестами.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Проверить только status 200 или использовать общий idempotency key между тестами."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    }
+  ]
+}

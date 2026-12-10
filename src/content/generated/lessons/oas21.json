@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas21",
+    "moduleId": "m07",
+    "topicId": "oas-topic-21",
+    "topic": "Совместимость контрактов",
+    "title": "Совместимость контрактов",
+    "description": "Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas21.md"
+  },
+  "tasks": [
+    {
+      "id": "oas21-task-1",
+      "lessonId": "oas21",
+      "title": "Совместимость контрактов: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Совместимость контрактов»? Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer.",
+      "hint": "Сопоставьте Breaking change and consumers с конкретным запросом и проверяемым условием.",
+      "solution": "Diff — evidence изменений, решение совместимости аргументируется относительно consumers.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Diff — evidence изменений, решение совместимости аргументируется относительно consumers.",
+        "Помечать любое добавление поля гарантированно совместимым.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Diff — evidence изменений, решение совместимости аргументируется относительно consumers."
+      ]
+    },
+    {
+      "id": "oas21-task-2",
+      "lessonId": "oas21",
+      "title": "Совместимость контрактов: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Breaking change and consumers:\n\n```yaml\nrequired: [fromAccountId, toAccountId, amount, currency]\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Breaking change and consumers с конкретным запросом и проверяемым условием.",
+      "solution": "Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна. Diff — evidence изменений, решение совместимости аргументируется относительно consumers. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas21-task-3",
+      "lessonId": "oas21",
+      "title": "Совместимость контрактов: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Помечать любое добавление поля гарантированно совместимым.». Исправьте его решение для ситуации: Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer.",
+      "hint": "Сопоставьте Breaking change and consumers с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Помечать любое добавление поля гарантированно совместимым. Корректное направление: Diff — evidence изменений, решение совместимости аргументируется относительно consumers. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas21-task-4",
+      "lessonId": "oas21",
+      "title": "Совместимость контрактов: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Совместимость контрактов» для Testing Bank. Условия: Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Breaking change and consumers с конкретным запросом и проверяемым условием.",
+      "solution": "Diff — evidence изменений, решение совместимости аргументируется относительно consumers. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas21-task-5",
+      "lessonId": "oas21",
+      "title": "Совместимость контрактов: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Совместимость контрактов»: Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Breaking change and consumers с конкретным запросом и проверяемым условием.",
+      "solution": "Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна. Diff — evidence изменений, решение совместимости аргументируется относительно consumers. Допустимы разные реализации при явных условиях. Помечать любое добавление поля гарантированно совместимым. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas21-task-6",
+      "lessonId": "oas21",
+      "title": "Совместимость контрактов: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Совместимость контрактов»?",
+      "hint": "Сопоставьте Breaking change and consumers с конкретным запросом и проверяемым условием.",
+      "solution": "Помечать любое добавление поля гарантированно совместимым. Правильное объяснение: Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Помечать любое добавление поля гарантированно совместимым.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Помечать любое добавление поля гарантированно совместимым."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas21-question-1",
+      "lessonId": "oas21",
+      "title": "Что означает Breaking change and consumers в OpenAPI?",
+      "level": "Junior",
+      "answer": "Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна.",
+      "expanded": "Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна. Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна. Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer.",
+      "example": "required: [fromAccountId, toAccountId, amount, currency]",
+      "keywords": [
+        "Breaking change and consumers",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Помечать любое добавление поля гарантированно совместимым."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas21-question-2",
+      "lessonId": "oas21",
+      "title": "Как применить «Совместимость контрактов» к Testing Bank?",
+      "level": "Junior",
+      "answer": "Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer. Diff — evidence изменений, решение совместимости аргументируется относительно consumers.",
+      "expanded": "Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer. Diff — evidence изменений, решение совместимости аргументируется относительно consumers. Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна. Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer.",
+      "example": "required: [fromAccountId, toAccountId, amount, currency]",
+      "keywords": [
+        "Breaking change and consumers",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Помечать любое добавление поля гарантированно совместимым."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas21-question-3",
+      "lessonId": "oas21",
+      "title": "Как прочитать YAML темы «Совместимость контрактов»?",
+      "level": "Middle",
+      "answer": "Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна.\n\n```yaml\nrequired: [fromAccountId, toAccountId, amount, currency]\n```",
+      "expanded": "Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна.\n\n```yaml\nrequired: [fromAccountId, toAccountId, amount, currency]\n``` Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна. Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer.",
+      "example": "required: [fromAccountId, toAccountId, amount, currency]",
+      "keywords": [
+        "Breaking change and consumers",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Помечать любое добавление поля гарантированно совместимым."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas21-question-4",
+      "lessonId": "oas21",
+      "title": "Как автоматизировать «Совместимость контрактов»?",
+      "level": "Middle",
+      "answer": "Diff — evidence изменений, решение совместимости аргументируется относительно consumers. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Diff — evidence изменений, решение совместимости аргументируется относительно consumers. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна. Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer.",
+      "example": "required: [fromAccountId, toAccountId, amount, currency]",
+      "keywords": [
+        "Breaking change and consumers",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Помечать любое добавление поля гарантированно совместимым."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas21-question-5",
+      "lessonId": "oas21",
+      "title": "Какая ошибка опасна при изучении «Совместимость контрактов»?",
+      "level": "Middle+",
+      "answer": "Помечать любое добавление поля гарантированно совместимым. Корректный подход: Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна. Diff — evidence изменений, решение совместимости аргументируется относительно consumers.",
+      "expanded": "Помечать любое добавление поля гарантированно совместимым. Корректный подход: Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна. Diff — evidence изменений, решение совместимости аргументируется относительно consumers. Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна. Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer.",
+      "example": "required: [fromAccountId, toAccountId, amount, currency]",
+      "keywords": [
+        "Breaking change and consumers",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Помечать любое добавление поля гарантированно совместимым."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas21-question-6",
+      "lessonId": "oas21",
+      "title": "Как ограничить выводы по теме «Совместимость контрактов»?",
+      "level": "Middle+",
+      "answer": "Diff — evidence изменений, решение совместимости аргументируется относительно consumers. Формальные constraints не описывают весь бизнес-контракт. Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Diff — evidence изменений, решение совместимости аргументируется относительно consumers. Формальные constraints не описывают весь бизнес-контракт. Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Тип balance number→string и удаление операции могут ломать клиентов. Добавление response поля и расширение enum зависят от strict parsers/exhaustive switches. Request/response направленность важна. Новое required поле запроса ломает старого отправителя, который его не передаёт. Добавление необязательного ответа требует знания consumer.",
+      "example": "required: [fromAccountId, toAccountId, amount, currency]",
+      "keywords": [
+        "Breaking change and consumers",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Помечать любое добавление поля гарантированно совместимым."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

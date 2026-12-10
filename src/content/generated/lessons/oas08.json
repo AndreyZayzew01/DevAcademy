@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas08",
+    "moduleId": "m07",
+    "topicId": "oas-topic-8",
+    "topic": "Paths и Operations",
+    "title": "Paths и Operations",
+    "description": "Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas08.md"
+  },
+  "tasks": [
+    {
+      "id": "oas08-task-1",
+      "lessonId": "oas08",
+      "title": "Paths и Operations: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Paths и Operations»? GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests.",
+      "hint": "Сопоставьте Operation Object с конкретным запросом и проверяемым условием.",
+      "solution": "Каждая операция имеет собственные параметры/ответы и уникальный operationId.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Каждая операция имеет собственные параметры/ответы и уникальный operationId.",
+        "Идентифицировать операцию только path без метода.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Каждая операция имеет собственные параметры/ответы и уникальный operationId."
+      ]
+    },
+    {
+      "id": "oas08-task-2",
+      "lessonId": "oas08",
+      "title": "Paths и Operations: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Operation Object:\n\n```yaml\nget:\n  operationId: getAccount\n  tags: [Accounts]\n  responses:\n    \"200\": {description: OK}\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Operation Object с конкретным запросом и проверяемым условием.",
+      "solution": "Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции. Каждая операция имеет собственные параметры/ответы и уникальный operationId. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas08-task-3",
+      "lessonId": "oas08",
+      "title": "Paths и Operations: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Идентифицировать операцию только path без метода.». Исправьте его решение для ситуации: GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests.",
+      "hint": "Сопоставьте Operation Object с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Идентифицировать операцию только path без метода. Корректное направление: Каждая операция имеет собственные параметры/ответы и уникальный operationId. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas08-task-4",
+      "lessonId": "oas08",
+      "title": "Paths и Operations: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Paths и Operations» для Testing Bank. Условия: GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Operation Object с конкретным запросом и проверяемым условием.",
+      "solution": "Каждая операция имеет собственные параметры/ответы и уникальный operationId. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas08-task-5",
+      "lessonId": "oas08",
+      "title": "Paths и Operations: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Paths и Operations»: GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Operation Object с конкретным запросом и проверяемым условием.",
+      "solution": "Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции. Каждая операция имеет собственные параметры/ответы и уникальный operationId. Допустимы разные реализации при явных условиях. Идентифицировать операцию только path без метода. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas08-task-6",
+      "lessonId": "oas08",
+      "title": "Paths и Operations: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Paths и Operations»?",
+      "hint": "Сопоставьте Operation Object с конкретным запросом и проверяемым условием.",
+      "solution": "Идентифицировать операцию только path без метода. Правильное объяснение: Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Идентифицировать операцию только path без метода.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Идентифицировать операцию только path без метода."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas08-question-1",
+      "lessonId": "oas08",
+      "title": "Что означает Operation Object в OpenAPI?",
+      "level": "Junior",
+      "answer": "Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции.",
+      "expanded": "Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции. Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции. GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests.",
+      "example": "get:\n  operationId: getAccount\n  tags: [Accounts]\n  responses:\n    \"200\": {description: OK}",
+      "keywords": [
+        "Operation Object",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Идентифицировать операцию только path без метода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas08-question-2",
+      "lessonId": "oas08",
+      "title": "Как применить «Paths и Operations» к Testing Bank?",
+      "level": "Junior",
+      "answer": "GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests. Каждая операция имеет собственные параметры/ответы и уникальный operationId.",
+      "expanded": "GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests. Каждая операция имеет собственные параметры/ответы и уникальный operationId. Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции. GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests.",
+      "example": "get:\n  operationId: getAccount\n  tags: [Accounts]\n  responses:\n    \"200\": {description: OK}",
+      "keywords": [
+        "Operation Object",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Идентифицировать операцию только path без метода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas08-question-3",
+      "lessonId": "oas08",
+      "title": "Как прочитать YAML темы «Paths и Operations»?",
+      "level": "Middle",
+      "answer": "Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции.\n\n```yaml\nget:\n  operationId: getAccount\n  tags: [Accounts]\n  responses:\n    \"200\": {description: OK}\n```",
+      "expanded": "Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции.\n\n```yaml\nget:\n  operationId: getAccount\n  tags: [Accounts]\n  responses:\n    \"200\": {description: OK}\n``` Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции. GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests.",
+      "example": "get:\n  operationId: getAccount\n  tags: [Accounts]\n  responses:\n    \"200\": {description: OK}",
+      "keywords": [
+        "Operation Object",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Идентифицировать операцию только path без метода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas08-question-4",
+      "lessonId": "oas08",
+      "title": "Как автоматизировать «Paths и Operations»?",
+      "level": "Middle",
+      "answer": "Каждая операция имеет собственные параметры/ответы и уникальный operationId. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Каждая операция имеет собственные параметры/ответы и уникальный operationId. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции. GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests.",
+      "example": "get:\n  operationId: getAccount\n  tags: [Accounts]\n  responses:\n    \"200\": {description: OK}",
+      "keywords": [
+        "Operation Object",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Идентифицировать операцию только path без метода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas08-question-5",
+      "lessonId": "oas08",
+      "title": "Какая ошибка опасна при изучении «Paths и Operations»?",
+      "level": "Middle+",
+      "answer": "Идентифицировать операцию только path без метода. Корректный подход: Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции. Каждая операция имеет собственные параметры/ответы и уникальный operationId.",
+      "expanded": "Идентифицировать операцию только path без метода. Корректный подход: Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции. Каждая операция имеет собственные параметры/ответы и уникальный operationId. Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции. GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests.",
+      "example": "get:\n  operationId: getAccount\n  tags: [Accounts]\n  responses:\n    \"200\": {description: OK}",
+      "keywords": [
+        "Operation Object",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Идентифицировать операцию только path без метода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas08-question-6",
+      "lessonId": "oas08",
+      "title": "Как ограничить выводы по теме «Paths и Operations»?",
+      "level": "Middle+",
+      "answer": "Каждая операция имеет собственные параметры/ответы и уникальный operationId. Формальные constraints не описывают весь бизнес-контракт. GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Каждая операция имеет собственные параметры/ответы и уникальный operationId. Формальные constraints не описывают весь бизнес-контракт. GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Path задаёт шаблон URI; HTTP method выделяет операцию. operationId уникален в документе и полезен для связи тестов, генерации и трассировки. Tags группируют операции. GET и POST /transfers имеют разные contracts. Два одинаковых operationId могут сломать generator или привязки tests.",
+      "example": "get:\n  operationId: getAccount\n  tags: [Accounts]\n  responses:\n    \"200\": {description: OK}",
+      "keywords": [
+        "Operation Object",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Идентифицировать операцию только path без метода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

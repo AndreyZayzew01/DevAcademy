@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm03",
+    "moduleId": "m08",
+    "topicId": "pm-topic-3",
+    "topic": "Workspaces",
+    "title": "Workspaces",
+    "description": "Workspace организует работу и права команды. Public/shared workspace может раскрыть примеры, environments и результаты; визуальная маска не шифрует файл.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm03.md"
+  },
+  "tasks": [
+    {
+      "id": "pm03-task-1",
+      "lessonId": "pm03",
+      "title": "Workspaces: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Workspaces». Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные.",
+      "hint": "Укажите Local and shared workspace, runtime и проверяемое правило.",
+      "solution": "Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы.",
+        "Считать hidden value гарантией отсутствия секрета в export.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы."
+      ]
+    },
+    {
+      "id": "pm03-task-2",
+      "lessonId": "pm03",
+      "title": "Workspaces: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\n// Workspace permissions не заменяют API permissions.\n```\nУсловия: Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные.",
+      "expected": "Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы.",
+      "mistakes": [
+        "Считать hidden value гарантией отсутствия секрета в export."
+      ],
+      "hint": "Укажите Local and shared workspace, runtime и проверяемое правило.",
+      "solution": "Workspace организует работу и права команды. Public/shared workspace может раскрыть примеры, environments и результаты; визуальная маска не шифрует файл. Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm03-task-3",
+      "lessonId": "pm03",
+      "title": "Workspaces: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Считать hidden value гарантией отсутствия секрета в export.». Исправьте сценарий для условий: Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные.",
+      "expected": "Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы.",
+      "mistakes": [
+        "Считать hidden value гарантией отсутствия секрета в export."
+      ],
+      "hint": "Укажите Local and shared workspace, runtime и проверяемое правило.",
+      "solution": "Ошибка: Считать hidden value гарантией отсутствия секрета в export. Корректный expected: Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm03-task-4",
+      "lessonId": "pm03",
+      "title": "Workspaces: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Workspaces». Включите setup, целевые assertions и cleanup: Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные.",
+      "expected": "Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы.",
+      "mistakes": [
+        "Считать hidden value гарантией отсутствия секрета в export."
+      ],
+      "hint": "Укажите Local and shared workspace, runtime и проверяемое правило.",
+      "solution": "// Workspace permissions не заменяют API permissions.\n\nСинтетическая коллекция доступна коллегам, реальные secrets не опубликованы. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm03-task-5",
+      "lessonId": "pm03",
+      "title": "Workspaces: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Workspaces» и evidence для отчёта: Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы.",
+      "mistakes": [
+        "Считать hidden value гарантией отсутствия секрета в export."
+      ],
+      "hint": "Укажите Local and shared workspace, runtime и проверяемое правило.",
+      "solution": "Workspace организует работу и права команды. Public/shared workspace может раскрыть примеры, environments и результаты; визуальная маска не шифрует файл. Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm03-task-6",
+      "lessonId": "pm03",
+      "title": "Workspaces: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Workspaces»?",
+      "hint": "Укажите Local and shared workspace, runtime и проверяемое правило.",
+      "solution": "Считать hidden value гарантией отсутствия секрета в export. Правильная модель: Workspace организует работу и права команды. Public/shared workspace может раскрыть примеры, environments и результаты; визуальная маска не шифрует файл.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Считать hidden value гарантией отсутствия секрета в export.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Считать hidden value гарантией отсутствия секрета в export."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm03-question-1",
+      "lessonId": "pm03",
+      "title": "Как объяснить Local and shared workspace в Postman?",
+      "level": "Junior",
+      "answer": "Workspace организует работу и права команды. Public/shared workspace может раскрыть примеры, environments и результаты; визуальная маска не шифрует файл.",
+      "expanded": "Workspace организует работу и права команды. Public/shared workspace может раскрыть примеры, environments и результаты; визуальная маска не шифрует файл. Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные.",
+      "example": "// Workspace permissions не заменяют API permissions.",
+      "keywords": [
+        "Local and shared workspace",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать hidden value гарантией отсутствия секрета в export."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm03-question-2",
+      "lessonId": "pm03",
+      "title": "Как применить «Workspaces» к банку?",
+      "level": "Junior",
+      "answer": "Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные. Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы.",
+      "expanded": "Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные. Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы. Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные.",
+      "example": "// Workspace permissions не заменяют API permissions.",
+      "keywords": [
+        "Local and shared workspace",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать hidden value гарантией отсутствия секрета в export."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm03-question-3",
+      "lessonId": "pm03",
+      "title": "Как прочитать script темы «Workspaces»?",
+      "level": "Middle",
+      "answer": "Workspace организует работу и права команды. Public/shared workspace может раскрыть примеры, environments и результаты; визуальная маска не шифрует файл.\n\n```javascript\n// Workspace permissions не заменяют API permissions.\n```",
+      "expanded": "Workspace организует работу и права команды. Public/shared workspace может раскрыть примеры, environments и результаты; визуальная маска не шифрует файл.\n\n```javascript\n// Workspace permissions не заменяют API permissions.\n``` Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные.",
+      "example": "// Workspace permissions не заменяют API permissions.",
+      "keywords": [
+        "Local and shared workspace",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать hidden value гарантией отсутствия секрета в export."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm03-question-4",
+      "lessonId": "pm03",
+      "title": "Как диагностировать сбой в теме «Workspaces»?",
+      "level": "Middle",
+      "answer": "Считать hidden value гарантией отсутствия секрета в export. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы.",
+      "expanded": "Считать hidden value гарантией отсутствия секрета в export. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы. Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные.",
+      "example": "// Workspace permissions не заменяют API permissions.",
+      "keywords": [
+        "Local and shared workspace",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать hidden value гарантией отсутствия секрета в export."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm03-question-5",
+      "lessonId": "pm03",
+      "title": "Как автоматизировать «Workspaces» безопасно?",
+      "level": "Middle+",
+      "answer": "Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы. // Workspace permissions не заменяют API permissions. Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы. // Workspace permissions не заменяют API permissions. Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные.",
+      "example": "// Workspace permissions не заменяют API permissions.",
+      "keywords": [
+        "Local and shared workspace",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать hidden value гарантией отсутствия секрета в export."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm03-question-6",
+      "lessonId": "pm03",
+      "title": "Какие ограничения проверки «Workspaces»?",
+      "level": "Middle+",
+      "answer": "Workspace организует работу и права команды. Public/shared workspace может раскрыть примеры, environments и результаты; визуальная маска не шифрует файл. Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Workspace организует работу и права команды. Public/shared workspace может раскрыть примеры, environments и результаты; визуальная маска не шифрует файл. Синтетическая коллекция доступна коллегам, реальные secrets не опубликованы. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Команда делится коллекцией банка, но перед экспортом очищает accessToken/testKey и реальные персональные данные.",
+      "example": "// Workspace permissions не заменяют API permissions.",
+      "keywords": [
+        "Local and shared workspace",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать hidden value гарантией отсутствия секрета в export."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

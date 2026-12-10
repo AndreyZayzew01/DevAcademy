@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas17",
+    "moduleId": "m07",
+    "topicId": "oas-topic-17",
+    "topic": "Examples и Examples Objects",
+    "title": "Examples и Examples Objects",
+    "description": "Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas17.md"
+  },
+  "tasks": [
+    {
+      "id": "oas17-task-1",
+      "lessonId": "oas17",
+      "title": "Examples и Examples Objects: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Examples и Examples Objects»? TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров.",
+      "hint": "Сопоставьте Example vs default с конкретным запросом и проверяемым условием.",
+      "solution": "Пример валидируется выбранной schema; неверный тип диагностируется.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Пример валидируется выбранной schema; неверный тип диагностируется.",
+        "Считать example точным expected для каждого живого response.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Пример валидируется выбранной schema; неверный тип диагностируется."
+      ]
+    },
+    {
+      "id": "oas17-task-2",
+      "lessonId": "oas17",
+      "title": "Examples и Examples Objects: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Example vs default:\n\n```yaml\nexample:\n  fromAccountId: A001\n  toAccountId: B002\n  amount: 10000\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Example vs default с конкретным запросом и проверяемым условием.",
+      "solution": "Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть. Пример валидируется выбранной schema; неверный тип диагностируется. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas17-task-3",
+      "lessonId": "oas17",
+      "title": "Examples и Examples Objects: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Считать example точным expected для каждого живого response.». Исправьте его решение для ситуации: TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров.",
+      "hint": "Сопоставьте Example vs default с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Считать example точным expected для каждого живого response. Корректное направление: Пример валидируется выбранной schema; неверный тип диагностируется. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas17-task-4",
+      "lessonId": "oas17",
+      "title": "Examples и Examples Objects: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Examples и Examples Objects» для Testing Bank. Условия: TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Example vs default с конкретным запросом и проверяемым условием.",
+      "solution": "Пример валидируется выбранной schema; неверный тип диагностируется. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas17-task-5",
+      "lessonId": "oas17",
+      "title": "Examples и Examples Objects: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Examples и Examples Objects»: TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Example vs default с конкретным запросом и проверяемым условием.",
+      "solution": "Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть. Пример валидируется выбранной schema; неверный тип диагностируется. Допустимы разные реализации при явных условиях. Считать example точным expected для каждого живого response. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas17-task-6",
+      "lessonId": "oas17",
+      "title": "Examples и Examples Objects: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Examples и Examples Objects»?",
+      "hint": "Сопоставьте Example vs default с конкретным запросом и проверяемым условием.",
+      "solution": "Считать example точным expected для каждого живого response. Правильное объяснение: Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Считать example точным expected для каждого живого response.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Считать example точным expected для каждого живого response."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas17-question-1",
+      "lessonId": "oas17",
+      "title": "Что означает Example vs default в OpenAPI?",
+      "level": "Junior",
+      "answer": "Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть.",
+      "expanded": "Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть. Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть. TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров.",
+      "example": "example:\n  fromAccountId: A001\n  toAccountId: B002\n  amount: 10000",
+      "keywords": [
+        "Example vs default",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать example точным expected для каждого живого response."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas17-question-2",
+      "lessonId": "oas17",
+      "title": "Как применить «Examples и Examples Objects» к Testing Bank?",
+      "level": "Junior",
+      "answer": "TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров. Пример валидируется выбранной schema; неверный тип диагностируется.",
+      "expanded": "TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров. Пример валидируется выбранной schema; неверный тип диагностируется. Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть. TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров.",
+      "example": "example:\n  fromAccountId: A001\n  toAccountId: B002\n  amount: 10000",
+      "keywords": [
+        "Example vs default",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать example точным expected для каждого живого response."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas17-question-3",
+      "lessonId": "oas17",
+      "title": "Как прочитать YAML темы «Examples и Examples Objects»?",
+      "level": "Middle",
+      "answer": "Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть.\n\n```yaml\nexample:\n  fromAccountId: A001\n  toAccountId: B002\n  amount: 10000\n```",
+      "expanded": "Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть.\n\n```yaml\nexample:\n  fromAccountId: A001\n  toAccountId: B002\n  amount: 10000\n``` Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть. TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров.",
+      "example": "example:\n  fromAccountId: A001\n  toAccountId: B002\n  amount: 10000",
+      "keywords": [
+        "Example vs default",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать example точным expected для каждого живого response."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas17-question-4",
+      "lessonId": "oas17",
+      "title": "Как автоматизировать «Examples и Examples Objects»?",
+      "level": "Middle",
+      "answer": "Пример валидируется выбранной schema; неверный тип диагностируется. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Пример валидируется выбранной schema; неверный тип диагностируется. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть. TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров.",
+      "example": "example:\n  fromAccountId: A001\n  toAccountId: B002\n  amount: 10000",
+      "keywords": [
+        "Example vs default",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать example точным expected для каждого живого response."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas17-question-5",
+      "lessonId": "oas17",
+      "title": "Какая ошибка опасна при изучении «Examples и Examples Objects»?",
+      "level": "Middle+",
+      "answer": "Считать example точным expected для каждого живого response. Корректный подход: Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть. Пример валидируется выбранной schema; неверный тип диагностируется.",
+      "expanded": "Считать example точным expected для каждого живого response. Корректный подход: Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть. Пример валидируется выбранной schema; неверный тип диагностируется. Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть. TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров.",
+      "example": "example:\n  fromAccountId: A001\n  toAccountId: B002\n  amount: 10000",
+      "keywords": [
+        "Example vs default",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать example точным expected для каждого живого response."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas17-question-6",
+      "lessonId": "oas17",
+      "title": "Как ограничить выводы по теме «Examples и Examples Objects»?",
+      "level": "Middle+",
+      "answer": "Пример валидируется выбранной schema; неверный тип диагностируется. Формальные constraints не описывают весь бизнес-контракт. TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Пример валидируется выбранной schema; неверный тип диагностируется. Формальные constraints не описывают весь бизнес-контракт. TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Example иллюстрирует допустимые данные, default — отдельная аннотация с контекстом применения. Ни один сам по себе не заменяет constraints. Examples могут устареть. TransferInput example amount=\"10000\" против type integer должен быть найден runtime validator примеров.",
+      "example": "example:\n  fromAccountId: A001\n  toAccountId: B002\n  amount: 10000",
+      "keywords": [
+        "Example vs default",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать example точным expected для каждого живого response."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

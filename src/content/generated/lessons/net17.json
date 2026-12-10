@@ -1,0 +1,2263 @@
+{
+  "lesson": {
+    "id": "net17",
+    "title": "CORS и Same-Origin Policy",
+    "description": "Origin, browser enforcement, preflight и credentials.",
+    "minutes": 85,
+    "moduleId": "m05",
+    "topicId": "topic-net17",
+    "topic": "CORS и Same-Origin Policy",
+    "markdown": "",
+    "markdownFile": "networking/net17.md",
+    "learning": {
+      "version": 1,
+      "scope": "fundamental",
+      "objectives": [
+        "Разделять отправку запроса, серверный эффект и доступ к ответу.",
+        "Восстанавливать OPTIONS/actual и условия credentials.",
+        "Диагностировать error paths, exposure и cache.",
+        "Проектировать browser/API тесты с честной областью доказательства."
+      ],
+      "prerequisites": [
+        "net12",
+        "net15",
+        "net16"
+      ],
+      "skills": [
+        "cors-preflight",
+        "cors-response",
+        "cors-credentials",
+        "browser-cors-tests"
+      ],
+      "sources": [
+        {
+          "title": "WHATWG Fetch: CORS protocol",
+          "url": "https://fetch.spec.whatwg.org/#http-cors-protocol",
+          "kind": "standard",
+          "version": "Living Standard, проверено 2026-12-08"
+        },
+        {
+          "title": "RFC9110: Vary",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-vary",
+          "kind": "standard",
+          "version": "9110"
+        },
+        {
+          "title": "Playwright network",
+          "url": "https://playwright.dev/docs/network",
+          "kind": "implementation"
+        }
+      ],
+      "sectionFiles": {
+        "lecture": "expanded/m05/net17/lecture.md",
+        "advanced": "expanded/m05/net17/advanced.md",
+        "examples": "expanded/m05/net17/examples.md",
+        "summary": "expanded/m05/net17/summary.md"
+      },
+      "workedExamples": [
+        {
+          "id": "net17-v2-example-1",
+          "title": "Разные порты",
+          "sectionFile": "expanded/m05/net17/examples.md"
+        },
+        {
+          "id": "net17-v2-example-2",
+          "title": "Неразрешённый Authorization",
+          "sectionFile": "expanded/m05/net17/examples.md"
+        },
+        {
+          "id": "net17-v2-example-3",
+          "title": "POST с эффектом",
+          "sectionFile": "expanded/m05/net17/examples.md"
+        },
+        {
+          "id": "net17-v2-example-4",
+          "title": "Include без cookie",
+          "sectionFile": "expanded/m05/net17/examples.md"
+        },
+        {
+          "id": "net17-v2-example-5",
+          "title": "Exposure на401",
+          "sectionFile": "expanded/m05/net17/examples.md"
+        },
+        {
+          "id": "net17-v2-example-6",
+          "title": "Вариация shared cache",
+          "sectionFile": "expanded/m05/net17/examples.md"
+        },
+        {
+          "id": "net17-v2-example-7",
+          "title": "API и browser observers",
+          "sectionFile": "expanded/m05/net17/examples.md"
+        },
+        {
+          "id": "net17-v2-example-8",
+          "title": "Allowlist похожего домена",
+          "sectionFile": "expanded/m05/net17/examples.md"
+        }
+      ],
+      "checkpointTaskIds": [
+        "net17-v2-check-preflight",
+        "net17-v2-check-retry",
+        "net17-v2-check-exposure"
+      ],
+      "review": {
+        "status": "reviewed",
+        "at": "2026-12-08T04:05:12.000Z",
+        "notes": "Предметное read-only review всех новых текстов/задач/вопросов выполнено; замечание о единицах банковского кейса исправлено. Проверены разнообразие8 примеров/6 режимов, явные условия, критерии и источники. Chromium reference4/4 и5 учебных browser сценариев прошли. Локальный стенд не доказывает конфигурацию production gateway; Firefox/WebKit отдельно не проверялись."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "net17-task-1",
+      "lessonId": "net17",
+      "title": "CORS и серверная авторизация",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "curl получает ответ API, а browser JS — CORS error. Доказывает ли curl, что CORS настроен?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Нет. CORS — browser-enforced политика доступа script к cross-origin response; curl обычно не применяет её. Проверить Origin, preflight/response headers и browser console.",
+      "criteria": [
+        "Различены browser и CLI.",
+        "CORS не подменяет authorization.",
+        "Собраны browser evidence."
+      ]
+    },
+    {
+      "id": "net17-task-2",
+      "lessonId": "net17",
+      "title": "Почему появился preflight?",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Frontend отправляет cross-origin PUT с Authorization и application/json. Что браузер обычно проверит до реального запроса?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Отправит OPTIONS preflight с Origin, requested method PUT и requested headers; server response должен разрешить соответствующие параметры. Точный browser behavior задаёт Fetch/CORS rules.",
+      "criteria": [
+        "OPTIONS предваряет запрос.",
+        "Method/headers названы.",
+        "Уточнена browser policy."
+      ]
+    },
+    {
+      "id": "net17-task-3",
+      "lessonId": "net17",
+      "title": "Credentials и wildcard",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Можно ли вернуть `Access-Control-Allow-Origin: *` вместе с `Access-Control-Allow-Credentials: true` для credentialed browser request?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Нет: wildcard origin несовместим с credentialed CORS response. Сервер должен явно отражать/разрешать origin по безопасному allow-list и выставить credentials согласно политике.",
+      "criteria": [
+        "Несовместимость выявлена.",
+        "Нужен explicit origin.",
+        "Allow-list проверяется безопасно."
+      ]
+    },
+    {
+      "id": "net17-task-4",
+      "lessonId": "net17",
+      "title": "Preflight denied",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "OPTIONS разрешает Origin и method, но не `x-trace-id`. Где увидеть причину отказа и что ожидать от UI?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Проверить Access-Control-Allow-Headers против Access-Control-Request-Headers и browser console. Browser обычно не отправит actual preflighted request; UI должен показать сетевую ошибку согласно обработчику.",
+      "criteria": [
+        "Requested/allowed headers сравнены.",
+        "Actual request может не уйти.",
+        "Проверяется UI feedback."
+      ]
+    },
+    {
+      "id": "net17-task-5",
+      "lessonId": "net17",
+      "title": "Сохранить CORS error",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Составьте безопасный набор evidence для CORS defect.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Указать страницы origin, endpoint, method, requested headers, наличие credentials без их значений, OPTIONS/actual request status, response CORS headers, browser/version, console и proxy config revision.",
+      "criteria": [
+        "Origin и headers указаны.",
+        "Секреты не сохраняются.",
+        "Browser context включён."
+      ]
+    },
+    {
+      "id": "net17-v2-origin",
+      "lessonId": "net17",
+      "title": "Один сервер, разные origin",
+      "kind": "single",
+      "level": "Introduction",
+      "prompt": "Выберите адрес с тем же origin.\n\nУсловия: Обычные HTTP(S) URL, без sandbox/opaque origin.\n\nИсходные данные: Страница https://app.demo.test/a; кандидаты ниже.\n\nФормат результата: Один вариант.",
+      "hint": "Начните со схемы.",
+      "solution": "Совпадает https://app.demo.test:443/b: HTTPS, host и эффективный порт443 одинаковы; путь не участвует.\n\nПочему: Origin описывает браузерную границу, а не физический сервер.\n\n1. Выделить scheme/host/port.\n2. Нормализовать порт по умолчанию и сравнить три компонента.\n\nАльтернатива: Сравнить URL.origin стандартным URL parser. Условия выбора: Допустимо при известной среде, отдельно разобрав нормализацию.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Сопоставлены три компонента.",
+        "Учтён стандартный порт.",
+        "Путь исключён из сравнения.",
+        "Другой host не объявлен тем же origin.",
+        "Результат ограничен обычными HTTP(S) URL."
+      ],
+      "mistakes": [
+        "Считать все адреса одной машины same-origin."
+      ],
+      "options": [
+        "https://app.demo.test:443/b",
+        "http://app.demo.test/a",
+        "https://app.demo.test:8443/a",
+        "https://api.demo.test/a"
+      ],
+      "correct": [
+        "https://app.demo.test:443/b"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "guided",
+        "skills": [
+          "origin-comparison"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "Страница https://app.demo.test/a; кандидаты ниже.",
+        "preconditions": [
+          "Обычные HTTP(S) URL, без sandbox/opaque origin."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Один вариант.",
+        "hints": [
+          "Начните со схемы.",
+          "Путь /a или /b не участвует.",
+          "У HTTPS есть порт по умолчанию.",
+          "Явный443 и отсутствующий порт HTTPS обозначают один эффективный порт."
+        ],
+        "solutionSteps": [
+          "Выделить scheme/host/port.",
+          "Нормализовать порт по умолчанию и сравнить три компонента."
+        ],
+        "rationale": "Origin описывает браузерную границу, а не физический сервер.",
+        "alternatives": [
+          {
+            "approach": "Сравнить URL.origin стандартным URL parser.",
+            "when": "Допустимо при известной среде, отдельно разобрав нормализацию."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Страница https://app.demo.test/a; кандидаты ниже.",
+            "expected": "Совпадает https://app.demo.test:443/b: HTTPS, host и эффективный порт443 одинаковы; путь не участвует."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-preflight-inputs",
+      "lessonId": "net17",
+      "title": "Что требует разрешения до основного запроса?",
+      "kind": "multiple",
+      "level": "Junior",
+      "prompt": "Выберите сценарии, требующие preflight.\n\nУсловия: Cross-origin fetch, новый контекст без preflight cache; стандартные значения указанных headers, иных причин для preflight нет.\n\nИсходные данные: Четыре сценария ниже.\n\nФормат результата: Все подходящие варианты.",
+      "hint": "Не делите запросы только на GET и POST.",
+      "solution": "GET с X-Tenant и POST application/json требуют предварительного разрешения. Два остальных сценария при заданных условиях не требуют OPTIONS.\n\nПочему: Метод и safelisted headers рассматриваются вместе; GET не обещает отсутствие preflight.\n\n1. Проверить метод.\n2. Сопоставить имена и значения headers с safelist.\n\nАльтернатива: Наблюдение реального Chromium. Условия выбора: Нужен исходный origin и чистый контекст, а не только API client.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Отмечен GET с пользовательским полем.",
+        "Отмечен JSON Content-Type.",
+        "Учтён пустой preflight cache.",
+        "Не добавлены вымышленные headers.",
+        "Отсутствие OPTIONS не названо отсутствием CORS."
+      ],
+      "mistakes": [
+        "Объявлять любой POST простым."
+      ],
+      "options": [
+        "GET с X-Tenant: demo",
+        "POST с Content-Type: application/json",
+        "POST с Content-Type: text/plain без иных headers",
+        "GET без пользовательских headers"
+      ],
+      "correct": [
+        "GET с X-Tenant: demo",
+        "POST с Content-Type: application/json"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "guided",
+        "skills": [
+          "cors-preflight"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "Четыре сценария ниже.",
+        "preconditions": [
+          "Cross-origin fetch, новый контекст без preflight cache; стандартные значения указанных headers, иных причин для preflight нет."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Все подходящие варианты.",
+        "hints": [
+          "Не делите запросы только на GET и POST.",
+          "Пользовательское имя заголовка имеет значение.",
+          "JSON Content-Type отличается от text/plain.",
+          "X-Tenant и application/json не подходят под рассматриваемые safelisted сочетания."
+        ],
+        "solutionSteps": [
+          "Проверить метод.",
+          "Сопоставить имена и значения headers с safelist."
+        ],
+        "rationale": "Метод и safelisted headers рассматриваются вместе; GET не обещает отсутствие preflight.",
+        "alternatives": [
+          {
+            "approach": "Наблюдение реального Chromium.",
+            "when": "Нужен исходный origin и чистый контекст, а не только API client."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Четыре сценария ниже.",
+            "expected": "GET с X-Tenant и POST application/json требуют предварительного разрешения. Два остальных сценария при заданных условиях не требуют OPTIONS."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-include-empty",
+      "lessonId": "net17",
+      "title": "Include при пустом cookie jar",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Что получит JavaScript?\n\nУсловия: Другой origin; GET credentials:include, cookies отсутствуют; иных ограничений нет.\n\nИсходные данные: Ответ200 JSON, Allow-Origin: *, Allow-Credentials:true.\n\nФормат результата: Один вариант.",
+      "hint": "Сначала определите режим, а не содержимое Cookie.",
+      "solution": "Чтение не разрешено: wildcard несовместим с include в данной модели. Наличие cookie не меняет режим запроса; основной GET мог уйти.\n\nПочему: Проверка привязана к credentials mode, а не только к увиденному Cookie.\n\n1. Зафиксировать mode.\n2. Проверить Allow-Origin, не угадывая факт отправки по ошибке чтения.\n\nАльтернатива: Omit и публичный wildcard. Условия выбора: Только если контракт действительно публичный и не требует credentials.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Указана недоступность Response.",
+        "Учтён include.",
+        "Пустой jar не назван разрешением wildcard.",
+        "Разделены отправка и чтение.",
+        "Сохранены заданные условия."
+      ],
+      "mistakes": [
+        "Тестировать include только при наличии cookie."
+      ],
+      "options": [
+        "Обычный Response200, поскольку cookies нет",
+        "Fetch отклонится при CORS-проверке",
+        "Сервер обязательно не получит GET"
+      ],
+      "correct": [
+        "Fetch отклонится при CORS-проверке"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "guided",
+        "skills": [
+          "cors-credentials"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "Ответ200 JSON, Allow-Origin: *, Allow-Credentials:true.",
+        "preconditions": [
+          "Другой origin; GET credentials:include, cookies отсутствуют; иных ограничений нет."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Один вариант.",
+        "hints": [
+          "Сначала определите режим, а не содержимое Cookie.",
+          "Include остаётся include в пустом профиле.",
+          "Wildcard не разрешает credentialed чтение.",
+          "Не делайте из недоступного ответа вывод об отсутствии GET."
+        ],
+        "solutionSteps": [
+          "Зафиксировать mode.",
+          "Проверить Allow-Origin, не угадывая факт отправки по ошибке чтения."
+        ],
+        "rationale": "Проверка привязана к credentials mode, а не только к увиденному Cookie.",
+        "alternatives": [
+          {
+            "approach": "Omit и публичный wildcard.",
+            "when": "Только если контракт действительно публичный и не требует credentials."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Ответ200 JSON, Allow-Origin: *, Allow-Credentials:true.",
+            "expected": "Чтение не разрешено: wildcard несовместим с include в данной модели. Наличие cookie не меняет режим запроса; основной GET мог уйти."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-post-effect",
+      "lessonId": "net17",
+      "title": "POST не прочитан, документ создан",
+      "kind": "bug-report",
+      "level": "Junior+",
+      "prompt": "Составьте дефект интерфейса, предлагающего повторить «неуспешную» загрузку.\n\nУсловия: Публичная учебная загрузка принимает text/plain без дополнительных headers и credentials. Каждый принятый POST создаёт документ.\n\nИсходные данные: До=0; page fetch→TypeError; server log POST201; после=1; Allow-Origin отсутствует.\n\nФормат результата: Условия, воспроизведение, expected/actual, доказательства и риск повтора.",
+      "hint": "Сравните до/после.",
+      "solution": "POST выполнен, но его ответ скрыт странице. Ожидается обработка неопределённого для UI исхода без необоснованного повтора; фактически UI считает создание отсутствующим. Приложить masked request ID, POST201 и независимое состояние0→1. Отдельно исправить CORS ответа и стратегию восстановления результата.\n\nПочему: Ошибка чтения не является транзакционным откатом.\n\n1. Связать одну попытку с журналом и созданным документом.\n2. Отделить ошибку CORS от повторного бизнес-эффекта.\n\nАльтернатива: Идемпотентный ключ или отдельная проверка результата. Условия выбора: При существовании такого контракта и устойчивого идентификатора.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Приведены before/after.",
+        "POST связан с этой попыткой.",
+        "Описан скрытый ответ.",
+        "Назван риск дублирования.",
+        "Решение не обещает откат от CORS."
+      ],
+      "mistakes": [
+        "Повторять любой fetch после TypeError."
+      ],
+      "expected": "Условия, воспроизведение, expected/actual, доказательства и риск повтора.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "state-observation",
+          "network-uncertainty"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "До=0; page fetch→TypeError; server log POST201; после=1; Allow-Origin отсутствует.",
+        "preconditions": [
+          "Публичная учебная загрузка принимает text/plain без дополнительных headers и credentials. Каждый принятый POST создаёт документ."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Условия, воспроизведение, expected/actual, доказательства и риск повтора.",
+        "hints": [
+          "Сравните до/после.",
+          "Ищите основной запрос в журнале.",
+          "Факт201 и новый документ сильнее догадки по TypeError.",
+          "Не предлагайте безусловный retry без контракта идентификации операции."
+        ],
+        "solutionSteps": [
+          "Связать одну попытку с журналом и созданным документом.",
+          "Отделить ошибку CORS от повторного бизнес-эффекта."
+        ],
+        "rationale": "Ошибка чтения не является транзакционным откатом.",
+        "alternatives": [
+          {
+            "approach": "Идемпотентный ключ или отдельная проверка результата.",
+            "when": "При существовании такого контракта и устойчивого идентификатора."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "До=0; page fetch→TypeError; server log POST201; после=1; Allow-Origin отсутствует.",
+            "expected": "POST выполнен, но его ответ скрыт странице. Ожидается обработка неопределённого для UI исхода без необоснованного повтора; фактически UI считает создание отсутствующим. Приложить masked request ID, POST201 и независимое состояние0→1. Отдельно исправить CORS ответа и стратегию восстановления результата."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-actual-headers",
+      "lessonId": "net17",
+      "title": "Разрешение OPTIONS не пережило основной ответ",
+      "kind": "http",
+      "level": "Junior+",
+      "prompt": "Определите место нарушения и минимальную проверку исправления.\n\nУсловия: PUT JSON credentials:omit; preflight полностью разрешает origin, PUT, Content-Type; основной ответ422 сформирован gateway.\n\nИсходные данные: OPTIONS204; PUT422 JSON без Allow-Origin; page fetch отвергнут.\n\nФормат результата: Раздельный анализ двух ответов и ожидаемого browser result.",
+      "hint": "Сколько ответов проверяет браузер?",
+      "solution": "Разрешение preflight позволило PUT. Ошибка чтения относится к основному ответу422 без CORS. Gateway должен по согласованной allowlist добавить Allow-Origin на этот error path. После исправления fetch возвращает читаемый Response422, приложение обрабатывает ошибку валидации; менять422 на200 не требуется.\n\nПочему: Протокольная доступность ответа не равна бизнес-успеху.\n\n1. Подтвердить фактический PUT.\n2. Сопоставить headers именно422 и проверить чтение статуса/JSON.\n\nАльтернатива: Единая функция формирования CORS error headers. Условия выбора: Если не отражает произвольный Origin и используется всеми relevant слоями.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Разобран OPTIONS отдельно.",
+        "PUT не объявлен заблокированным.",
+        "Назван error path gateway.",
+        "422 сохранён по контракту.",
+        "Проверяется чтение JSON страницей."
+      ],
+      "mistakes": [
+        "Исправлять только OPTIONS или только HTTP-статус."
+      ],
+      "expected": "Раздельный анализ двух ответов и ожидаемого browser result.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "cors-response",
+          "http-errors"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "OPTIONS204; PUT422 JSON без Allow-Origin; page fetch отвергнут.",
+        "preconditions": [
+          "PUT JSON credentials:omit; preflight полностью разрешает origin, PUT, Content-Type; основной ответ422 сформирован gateway."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Раздельный анализ двух ответов и ожидаемого browser result.",
+        "hints": [
+          "Сколько ответов проверяет браузер?",
+          "422 пришёл после PUT.",
+          "Проверьте CORS основного error response.",
+          "После исправления HTTP422 может остаться корректным."
+        ],
+        "solutionSteps": [
+          "Подтвердить фактический PUT.",
+          "Сопоставить headers именно422 и проверить чтение статуса/JSON."
+        ],
+        "rationale": "Протокольная доступность ответа не равна бизнес-успеху.",
+        "alternatives": [
+          {
+            "approach": "Единая функция формирования CORS error headers.",
+            "when": "Если не отражает произвольный Origin и используется всеми relevant слоями."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "OPTIONS204; PUT422 JSON без Allow-Origin; page fetch отвергнут.",
+            "expected": "Разрешение preflight позволило PUT. Ошибка чтения относится к основному ответу422 без CORS. Gateway должен по согласованной allowlist добавить Allow-Origin на этот error path. После исправления fetch возвращает читаемый Response422, приложение обрабатывает ошибку валидации; менять422 на200 не требуется."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-exposure",
+      "lessonId": "net17",
+      "title": "JSON виден, идентификатор корреляции — нет",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите изменение, открывающее нужный заголовок без расширения прав на запрос.\n\nУсловия: CORS GET разрешён, JSON читается; ответ содержит X-Request-ID: demo; expose-list отсутствует.\n\nИсходные данные: response.headers.get(\"X-Request-ID\") возвращает null.\n\nФормат результата: Один вариант.",
+      "hint": "API уже вернул тело успешно.",
+      "solution": "Нужен Expose-Headers: X-Request-ID. Allow-Headers разрешает заголовок запроса, а не читабельность ответа.\n\nПочему: Доступ к телу и к пользовательским response headers проверяется отдельно.\n\n1. Определить направление заголовка.\n2. Проверить get конкретного поля после экспонирования.\n\nАльтернатива: Correlation ID в безопасном JSON-поле. Условия выбора: Если поле описано контрактом и не содержит секретов.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Выбрано response exposure.",
+        "Не добавлен request header.",
+        "Проверено значение demo.",
+        "JSON не объявлен недоступным.",
+        "Не обещан доступ к Set-Cookie."
+      ],
+      "mistakes": [
+        "Путать Allow-Headers и Expose-Headers."
+      ],
+      "options": [
+        "Access-Control-Expose-Headers: X-Request-ID",
+        "Access-Control-Allow-Headers: X-Request-ID",
+        "Content-Type: X-Request-ID"
+      ],
+      "correct": [
+        "Access-Control-Expose-Headers: X-Request-ID"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "response-exposure"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "response.headers.get(\"X-Request-ID\") возвращает null.",
+        "preconditions": [
+          "CORS GET разрешён, JSON читается; ответ содержит X-Request-ID: demo; expose-list отсутствует."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Один вариант.",
+        "hints": [
+          "API уже вернул тело успешно.",
+          "Идентификатор находится в ответе.",
+          "Allow-Headers описывает другое направление.",
+          "Название нужного механизма связано с exposure ответа."
+        ],
+        "solutionSteps": [
+          "Определить направление заголовка.",
+          "Проверить get конкретного поля после экспонирования."
+        ],
+        "rationale": "Доступ к телу и к пользовательским response headers проверяется отдельно.",
+        "alternatives": [
+          {
+            "approach": "Correlation ID в безопасном JSON-поле.",
+            "when": "Если поле описано контрактом и не содержит секретов."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "response.headers.get(\"X-Request-ID\") возвращает null.",
+            "expected": "Нужен Expose-Headers: X-Request-ID. Allow-Headers разрешает заголовок запроса, а не читабельность ответа."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-cookie-missing",
+      "lessonId": "net17",
+      "title": "CORS разрешён, но сессия не восстановилась",
+      "kind": "strategy",
+      "level": "Middle",
+      "prompt": "Предложите порядок проверки без преждевременного вывода о неисправности backend.\n\nУсловия: Cross-origin fetch credentials:include; точный Allow-Origin и ACACtrue; readable401; сервер не видит Cookie.\n\nИсходные данные: Cookie создана ранее; её Domain/Path/Secure/SameSite и browser policy пока не исследованы.\n\nФормат результата: Гипотезы, различающие наблюдения и границы доказательства.",
+      "hint": "Какое ограничение уже пройдено?",
+      "solution": "Читаемый401 показывает, что данный ответ прошёл CORS. Проверить существование/срок cookie, origin и адрес запроса, Domain/Path, Secure и SameSite в реальном контексте, затем browser restrictions. Сопоставить outgoing Cookie с серверным наблюдением. Include не гарантирует прохождение этих правил; после появления cookie отдельно проверить серверную валидацию сессии.\n\nПочему: Разрешение чтения и передача сессии — разные механизмы.\n\n1. Зафиксировать читаемый401 и отсутствие outgoing Cookie.\n2. Поочерёдно проверить cookie eligibility и серверную сессию.\n\nАльтернатива: Bearer-аутентификация. Условия выбора: Только при согласованной архитектуре, а не как локальное исправление теста.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Readable401 интерпретирован верно.",
+        "Cookie eligibility проверена отдельно.",
+        "Указан контекст браузера.",
+        "Секреты маскируются.",
+        "Не обещано, что include исправляет SameSite."
+      ],
+      "mistakes": [
+        "Менять CORS на wildcard ради401."
+      ],
+      "expected": "Гипотезы, различающие наблюдения и границы доказательства.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "cors-credentials",
+          "cookie-policy"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "Cookie создана ранее; её Domain/Path/Secure/SameSite и browser policy пока не исследованы.",
+        "preconditions": [
+          "Cross-origin fetch credentials:include; точный Allow-Origin и ACACtrue; readable401; сервер не видит Cookie."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Гипотезы, различающие наблюдения и границы доказательства.",
+        "hints": [
+          "Какое ограничение уже пройдено?",
+          "Посмотрите outgoing Cookie.",
+          "Include не отменяет атрибуты cookie.",
+          "Права и срок сессии проверяются после факта передачи."
+        ],
+        "solutionSteps": [
+          "Зафиксировать читаемый401 и отсутствие outgoing Cookie.",
+          "Поочерёдно проверить cookie eligibility и серверную сессию."
+        ],
+        "rationale": "Разрешение чтения и передача сессии — разные механизмы.",
+        "alternatives": [
+          {
+            "approach": "Bearer-аутентификация.",
+            "when": "Только при согласованной архитектуре, а не как локальное исправление теста."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Cookie создана ранее; её Domain/Path/Secure/SameSite и browser policy пока не исследованы.",
+            "expected": "Читаемый401 показывает, что данный ответ прошёл CORS. Проверить существование/срок cookie, origin и адрес запроса, Domain/Path, Secure и SameSite в реальном контексте, затем browser restrictions. Сопоставить outgoing Cookie с серверным наблюдением. Include не гарантирует прохождение этих правил; после появления cookie отдельно проверить серверную валидацию сессии."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-cli-evidence",
+      "lessonId": "net17",
+      "title": "Что доказал успешный API client?",
+      "kind": "theory",
+      "level": "Junior+",
+      "prompt": "Оцените вывод и предложите следующий различающий эксперимент.\n\nУсловия: CLI получает200; браузерная страница другого origin не получает читаемый ответ. Методы и контексты пока не сопоставлены.\n\nИсходные данные: Репорт: «Сервер исправен, баг только во frontend».\n\nФормат результата: Доказанное, недоказанное, следующий запрос и наблюдения.",
+      "hint": "CLI применяет политику браузера?",
+      "solution": "CLI доказал ответ на свой HTTP-запрос из своего контекста. Он не проверил SOP/CORS страницы. Сравнить URL, метод, headers, mode, OPTIONS/actual, gateway route; выполнить page fetch из нужного origin. Ошибка может быть в настройке UI, gateway или server response; до сравнения нельзя назначить владельца.\n\nПочему: Результат инструмента ограничен тем, что он реально исполняет.\n\n1. Восстановить условия обоих запросов.\n2. Выбрать browser experiment с журналом и доступностью ответа.\n\nАльтернатива: Mock для UI-обработки. Условия выбора: Когда отдельно нужна проверка интерфейса, а реальный gateway проверяется другим тестом.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Не обесценен CLI результат.",
+        "Названа его ограниченность.",
+        "Сравниваются условия.",
+        "Есть различающий эксперимент.",
+        "Виновник не назначен без данных."
+      ],
+      "mistakes": [
+        "Считать HTTP200 доказательством работы browser integration."
+      ],
+      "expected": "Доказанное, недоказанное, следующий запрос и наблюдения.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "evidence-scope"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "Репорт: «Сервер исправен, баг только во frontend».",
+        "preconditions": [
+          "CLI получает200; браузерная страница другого origin не получает читаемый ответ. Методы и контексты пока не сопоставлены."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Доказанное, недоказанное, следующий запрос и наблюдения.",
+        "hints": [
+          "CLI применяет политику браузера?",
+          "Сравните метод и origin.",
+          "200 относится к конкретному обмену.",
+          "Нужен page fetch и анализ OPTIONS/actual, а не ещё один CLI retry."
+        ],
+        "solutionSteps": [
+          "Восстановить условия обоих запросов.",
+          "Выбрать browser experiment с журналом и доступностью ответа."
+        ],
+        "rationale": "Результат инструмента ограничен тем, что он реально исполняет.",
+        "alternatives": [
+          {
+            "approach": "Mock для UI-обработки.",
+            "when": "Когда отдельно нужна проверка интерфейса, а реальный gateway проверяется другим тестом."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Репорт: «Сервер исправен, баг только во frontend».",
+            "expected": "CLI доказал ответ на свой HTTP-запрос из своего контекста. Он не проверил SOP/CORS страницы. Сравнить URL, метод, headers, mode, OPTIONS/actual, gateway route; выполнить page fetch из нужного origin. Ошибка может быть в настройке UI, gateway или server response; до сравнения нельзя назначить владельца."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-readable-401",
+      "lessonId": "net17",
+      "title": "HTTP-ошибка или отклонённый fetch?",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите ожидаемое поведение обычного fetch.\n\nУсловия: Сеть доступна, CORS основного ответа разрешён, иных ограничений нет.\n\nИсходные данные: Сервер отвечает401 JSON.\n\nФормат результата: Один вариант.",
+      "hint": "Доступность ответа уже задана.",
+      "solution": "Обычный fetch возвращает Response401 с ok=false. Приложение отдельно решает, как обработать HTTP-ошибку.\n\nПочему: HTTP-ошибка не тождественна сетевой ошибке fetch.\n\n1. Проверить доступность ответа.\n2. Отдельно проверить HTTP-статус/ok.\n\nАльтернатива: Wrapper, который бросает исключение при !ok. Условия выбора: Он должен быть явно определён; это поведение wrapper, не самого fetch.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Назван401.",
+        "Указан ok=false.",
+        "Не выдуман200.",
+        "Не обещан reject только от статуса.",
+        "Условия CORS сохранены."
+      ],
+      "mistakes": [
+        "Ловить все бизнес-ошибки только catch."
+      ],
+      "options": [
+        "Response со status401 и ok=false",
+        "Promise всегда отклоняется из-за401",
+        "Response автоматически становится200"
+      ],
+      "correct": [
+        "Response со status401 и ok=false"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "http-errors"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "Сервер отвечает401 JSON.",
+        "preconditions": [
+          "Сеть доступна, CORS основного ответа разрешён, иных ограничений нет."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Один вариант.",
+        "hints": [
+          "Доступность ответа уже задана.",
+          "Не приравнивайте4xx к отказу транспорта.",
+          "Посмотрите поле ok.",
+          "Promise может разрешиться с ошибочным HTTP-статусом."
+        ],
+        "solutionSteps": [
+          "Проверить доступность ответа.",
+          "Отдельно проверить HTTP-статус/ok."
+        ],
+        "rationale": "HTTP-ошибка не тождественна сетевой ошибке fetch.",
+        "alternatives": [
+          {
+            "approach": "Wrapper, который бросает исключение при !ok.",
+            "when": "Он должен быть явно определён; это поведение wrapper, не самого fetch."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Сервер отвечает401 JSON.",
+            "expected": "Обычный fetch возвращает Response401 с ok=false. Приложение отдельно решает, как обработать HTTP-ошибку."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-cache",
+      "lessonId": "net17",
+      "title": "Второй PUT без OPTIONS",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Оцените assertion «каждый PUT обязан предваряться OPTIONS» и предложите устойчивый тест.\n\nУсловия: Один контекст и URL, первый preflight успешно разрешил PUT и headers, разрешение ещё пригодно. Второй запрос имеет те же параметры.\n\nИсходные данные: Первый обмен OPTIONS→PUT200, второй PUT200 без OPTIONS.\n\nФормат результата: Причина, проверяемый контракт и условия отдельного preflight-теста.",
+      "hint": "Первый OPTIONS уже дал разрешение.",
+      "solution": "Assertion неверен при пригодном preflight cache. Проверять разрешение основного запроса и читаемость ответа. Для теста обязательного нового preflight создать контролируемый свежий context/URL и проверить разрешения. Не переносить Max-Age на кэш JSON и не задавать универсальный предел всем браузерам.\n\nПочему: Реализация оптимизации не нарушает CORS-контракт.\n\n1. Разделить кэш разрешения и представления.\n2. Управлять исходным состоянием теста.\n\nАльтернатива: Специальный тест Max-Age. Условия выбора: При явно фиксированной версии браузера и управляемом состоянии.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Признан пригодный cache.",
+        "Отказ от assertion об обязательном OPTIONS.",
+        "Сохранена проверка main response.",
+        "Разделены два кэша.",
+        "Указаны ограничения времени/браузера."
+      ],
+      "mistakes": [
+        "Отключать защиту браузера ради стабильности."
+      ],
+      "expected": "Причина, проверяемый контракт и условия отдельного preflight-теста.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "cors-cache"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "Первый обмен OPTIONS→PUT200, второй PUT200 без OPTIONS.",
+        "preconditions": [
+          "Один контекст и URL, первый preflight успешно разрешил PUT и headers, разрешение ещё пригодно. Второй запрос имеет те же параметры."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Причина, проверяемый контракт и условия отдельного preflight-теста.",
+        "hints": [
+          "Первый OPTIONS уже дал разрешение.",
+          "Есть отдельный preflight cache.",
+          "Ответ200 не доказывает повторный OPTIONS.",
+          "Для исследования preflight нужен управляемый свежий контекст."
+        ],
+        "solutionSteps": [
+          "Разделить кэш разрешения и представления.",
+          "Управлять исходным состоянием теста."
+        ],
+        "rationale": "Реализация оптимизации не нарушает CORS-контракт.",
+        "alternatives": [
+          {
+            "approach": "Специальный тест Max-Age.",
+            "when": "При явно фиксированной версии браузера и управляемом состоянии."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Первый обмен OPTIONS→PUT200, второй PUT200 без OPTIONS.",
+            "expected": "Assertion неверен при пригодном preflight cache. Проверять разрешение основного запроса и читаемость ответа. Для теста обязательного нового preflight создать контролируемый свежий context/URL и проверить разрешения. Не переносить Max-Age на кэш JSON и не задавать универсальный предел всем браузерам."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-allowlist",
+      "lessonId": "net17",
+      "title": "Проверка includes на доверие к origin",
+      "kind": "code-analysis",
+      "level": "Middle+",
+      "prompt": "Оцените три входа и предложите безопасное направление исправления.\n\nУсловия: Разрешён только https://app.demo.test. Middleware: if(origin.includes(\"app.demo.test\")) reflect(origin), credentials=true.\n\nИсходные данные: https://app.demo.test.attacker.test; http://app.demo.test; https://app.demo.test:8443.\n\nФормат результата: Вердикт по каждому origin, политика и негативные случаи.",
+      "hint": "Требование содержит один точный origin.",
+      "solution": "Все три origin вне данного списка: иной host, схема или порт. Includes принимает похожие строки без проверки точного источника. Использовать точный allowlist нормализованных допустимых origins, не отражать произвольный Origin. Риск чтения чувствительных данных объяснить с условиями credentials/доступа, не считать его доказанным только по строке.\n\nПочему: Сходство имени не создаёт доверие.\n\n1. Сравнить origin с согласованным значением.\n2. Проверить разрешённый позитивный и каждый негативный случай.\n\nАльтернатива: Явная политика разрешённых поддоменов. Условия выбора: Если продукт её требует и парсер проверяет все согласованные ограничения.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Разобраны три компонента.",
+        "Все три негативных случая объяснены.",
+        "Предложен точный allowlist.",
+        "Риск дан с условиями.",
+        "Авторизация объектов сохранена."
+      ],
+      "mistakes": [
+        "Использовать суффикс без проверки границы имени и схемы."
+      ],
+      "expected": "Вердикт по каждому origin, политика и негативные случаи.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "origin-allowlist"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "https://app.demo.test.attacker.test; http://app.demo.test; https://app.demo.test:8443.",
+        "preconditions": [
+          "Разрешён только https://app.demo.test. Middleware: if(origin.includes(\"app.demo.test\")) reflect(origin), credentials=true."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Вердикт по каждому origin, политика и негативные случаи.",
+        "hints": [
+          "Требование содержит один точный origin.",
+          "Host может лишь начинаться похоже.",
+          "Схема и эффективный порт тоже важны.",
+          "Не отражайте недоверенные origins с ACACtrue."
+        ],
+        "solutionSteps": [
+          "Сравнить origin с согласованным значением.",
+          "Проверить разрешённый позитивный и каждый негативный случай."
+        ],
+        "rationale": "Сходство имени не создаёт доверие.",
+        "alternatives": [
+          {
+            "approach": "Явная политика разрешённых поддоменов.",
+            "when": "Если продукт её требует и парсер проверяет все согласованные ограничения."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "https://app.demo.test.attacker.test; http://app.demo.test; https://app.demo.test:8443.",
+            "expected": "Все три origin вне данного списка: иной host, схема или порт. Includes принимает похожие строки без проверки точного источника. Использовать точный allowlist нормализованных допустимых origins, не отражать произвольный Origin. Риск чтения чувствительных данных объяснить с условиями credentials/доступа, не считать его доказанным только по строке."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-preflight-auth",
+      "lessonId": "net17",
+      "title": "Middleware требует сессию на OPTIONS",
+      "kind": "strategy",
+      "level": "Middle",
+      "prompt": "Предложите минимальную схему исправления и проверки безопасности.\n\nУсловия: Page fetch PUT credentials:include; сервер ожидает cookie на main endpoint. OPTIONS401 из auth middleware, main PUT отсутствует.\n\nИсходные данные: Разработчик предлагает отключить auth для всех методов /profile.\n\nФормат результата: Граница разрешения preflight и обязательные main-request проверки.",
+      "hint": "Какому методу вернулся401?",
+      "solution": "Выделить обработку CORS preflight согласно allowlist до требования пользовательской сессии. Основной PUT сохраняет session/ownership проверки. Проверить доверенный OPTIONS, main без сессии, чужой ресурс и недоверенный origin. Обычный preflight не обязан содержать cookie основного запроса; отключать auth на всех методах опасно.\n\nПочему: Разрешение обмена не выдаёт право изменить профиль.\n\n1. Локализовать401 на OPTIONS.\n2. Проверить независимую защиту основного endpoint после настройки.\n\nАльтернатива: Gateway CORS middleware. Условия выбора: При согласованном порядке обработки и сохранении серверной защиты.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Различены методы.",
+        "Сохранена авторизация PUT.",
+        "Проверен чужой объект.",
+        "Указан недоверенный origin.",
+        "OPTIONS не выполняет изменение."
+      ],
+      "mistakes": [
+        "Разрешить анонимную запись ради прохождения OPTIONS."
+      ],
+      "expected": "Граница разрешения preflight и обязательные main-request проверки.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "cors-preflight",
+          "security-validation"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "Разработчик предлагает отключить auth для всех методов /profile.",
+        "preconditions": [
+          "Page fetch PUT credentials:include; сервер ожидает cookie на main endpoint. OPTIONS401 из auth middleware, main PUT отсутствует."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Граница разрешения preflight и обязательные main-request проверки.",
+        "hints": [
+          "Какому методу вернулся401?",
+          "У preflight иной набор credentials.",
+          "Основной PUT всё равно требует права.",
+          "Изменение должно отделить OPTIONS от бизнес-операции, а не удалить auth целиком."
+        ],
+        "solutionSteps": [
+          "Локализовать401 на OPTIONS.",
+          "Проверить независимую защиту основного endpoint после настройки."
+        ],
+        "rationale": "Разрешение обмена не выдаёт право изменить профиль.",
+        "alternatives": [
+          {
+            "approach": "Gateway CORS middleware.",
+            "when": "При согласованном порядке обработки и сохранении серверной защиты."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Разработчик предлагает отключить auth для всех методов /profile.",
+            "expected": "Выделить обработку CORS preflight согласно allowlist до требования пользовательской сессии. Основной PUT сохраняет session/ownership проверки. Проверить доверенный OPTIONS, main без сессии, чужой ресурс и недоверенный origin. Обычный preflight не обязан содержать cookie основного запроса; отключать auth на всех методах опасно."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-csrf",
+      "lessonId": "net17",
+      "title": "Заблокированное чтение и нежелательное действие",
+      "kind": "theory",
+      "level": "Middle+",
+      "prompt": "Можно ли объявить защиту от CSRF достаточной? Составьте план проверки.\n\nУсловия: Cookie-аутентификация; POST формы способен изменить адрес. Cookie eligibility и CSRF controls пока не исследованы.\n\nИсходные данные: CORS не разрешает чтение ответа сторонней странице.\n\nФормат результата: Условия возможности действия и дополнительные controls.",
+      "hint": "Что защищает CORS в этом случае?",
+      "solution": "Нет достаточных данных. Проверить, отправит ли браузер cookie в конкретном site-контексте, примет ли endpoint такую форму и есть ли CSRF/control проверки. Недоступность ответа не доказывает невозможность действия. Отдельно проверить SameSite, принятый способ защиты и авторизацию. Не объявлять уязвимость до воспроизведения условий.\n\nПочему: CSRF относится к нежелательному эффекту, а не только чтению ответа.\n\n1. Восстановить условия отправки и принятия запроса.\n2. Наблюдать состояние и фактическую защиту.\n\nАльтернатива: Иной способ аутентификации. Условия выбора: Тогда анализировать его собственную модель угроз, не переносить cookie выводы автоматически.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Нет необоснованной гарантии.",
+        "Нет необоснованного объявления уязвимости.",
+        "Проверяется cookie eligibility.",
+        "Есть серверные controls.",
+        "Фиксируется состояние после действия."
+      ],
+      "mistakes": [
+        "Объявлять CORS единственной защитой от CSRF."
+      ],
+      "expected": "Условия возможности действия и дополнительные controls.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "csrf-model"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "CORS не разрешает чтение ответа сторонней странице.",
+        "preconditions": [
+          "Cookie-аутентификация; POST формы способен изменить адрес. Cookie eligibility и CSRF controls пока не исследованы."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Условия возможности действия и дополнительные controls.",
+        "hints": [
+          "Что защищает CORS в этом случае?",
+          "Запрос может быть отправляемым без читаемого ответа.",
+          "Cookie policy ещё неизвестна.",
+          "Нужен controlled state-changing сценарий с защитами, а не один Console error."
+        ],
+        "solutionSteps": [
+          "Восстановить условия отправки и принятия запроса.",
+          "Наблюдать состояние и фактическую защиту."
+        ],
+        "rationale": "CSRF относится к нежелательному эффекту, а не только чтению ответа.",
+        "alternatives": [
+          {
+            "approach": "Иной способ аутентификации.",
+            "when": "Тогда анализировать его собственную модель угроз, не переносить cookie выводы автоматически."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "CORS не разрешает чтение ответа сторонней странице.",
+            "expected": "Нет достаточных данных. Проверить, отправит ли браузер cookie в конкретном site-контексте, примет ли endpoint такую форму и есть ли CSRF/control проверки. Недоступность ответа не доказывает невозможность действия. Отдельно проверить SameSite, принятый способ защиты и авторизацию. Не объявлять уязвимость до воспроизведения условий."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-error-matrix",
+      "lessonId": "net17",
+      "title": "Матрица разрешённых и ошибочных ответов",
+      "kind": "test-cases",
+      "level": "Middle",
+      "prompt": "Составьте минимальную объяснённую матрицу проверок.\n\nУсловия: Доверенный UI origin A, недоверенный B; profile GET с include. По контракту A должен читать200/401/403, B не получает CORS-разрешения. Объектная авторизация обязательна.\n\nИсходные данные: Ветви: свой профиль, без сессии, чужой профиль.\n\nФормат результата: Кейсы с origin, actor, status, читаемостью и oracle доступа.",
+      "hint": "Начните с трёх серверных ветвей.",
+      "solution": "Для A: своя сессия/свой профиль→readable200; без сессии→readable401; чужой профиль→readable403 по заданному контракту. Для B проверить отсутствие CORS-разрешения на тех же ветвях, но серверный access oracle наблюдать отдельно: скрытый ответ не даёт права на ресурс. Указать mode, cookie context, error path и cleanup.\n\nПочему: Матрица отделяет browser policy от ownership и error handling.\n\n1. Разделить оси origin/actor.\n2. Определить независимые oracle статуса, чтения и доступа.\n\nАльтернатива: Риск-ориентированная выборка. Условия выбора: При явном указании пропущенных сочетаний и отдельном покрытии error paths.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Заданы обе группы origin.",
+        "Разобраны три actor-сценария.",
+        "Статус отделён от чтения.",
+        "Есть oracle прав.",
+        "Указаны подготовка и cleanup."
+      ],
+      "mistakes": [
+        "Проверять только200 доверенного клиента."
+      ],
+      "expected": "Кейсы с origin, actor, status, читаемостью и oracle доступа.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "cors-matrix"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "Ветви: свой профиль, без сессии, чужой профиль.",
+        "preconditions": [
+          "Доверенный UI origin A, недоверенный B; profile GET с include. По контракту A должен читать200/401/403, B не получает CORS-разрешения. Объектная авторизация обязательна."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Кейсы с origin, actor, status, читаемостью и oracle доступа.",
+        "hints": [
+          "Начните с трёх серверных ветвей.",
+          "Затем смените origin.",
+          "403 может быть читаемым для A.",
+          "Для B скрытость не заменяет server access check."
+        ],
+        "solutionSteps": [
+          "Разделить оси origin/actor.",
+          "Определить независимые oracle статуса, чтения и доступа."
+        ],
+        "rationale": "Матрица отделяет browser policy от ownership и error handling.",
+        "alternatives": [
+          {
+            "approach": "Риск-ориентированная выборка.",
+            "when": "При явном указании пропущенных сочетаний и отдельном покрытии error paths."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Ветви: свой профиль, без сессии, чужой профиль.",
+            "expected": "Для A: своя сессия/свой профиль→readable200; без сессии→readable401; чужой профиль→readable403 по заданному контракту. Для B проверить отсутствие CORS-разрешения на тех же ветвях, но серверный access oracle наблюдать отдельно: скрытый ответ не даёт права на ресурс. Указать mode, cookie context, error path и cleanup."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-browser-code",
+      "lessonId": "net17",
+      "title": "Напишите браузерную проверку CORS",
+      "kind": "playwright",
+      "level": "Middle",
+      "prompt": "Напишите тест browser fetch rejection и отсутствия основного PUT.\n\nУсловия: Два локальных origin; доверенный стенд examples/learning/cors-server.ts. Путь /preflight-denied запрещает preflight для PUT JSON. Нет proxy/mocking/web-security flags.\n\nИсходные данные: Доступны page, lab.apiOrigin и lab.events из tests/cors-protocol.spec.ts.\n\nФормат результата: Код page.evaluate с ожиданием завершения и assertions по журналу.",
+      "hint": "Запрос должен исходить из страницы.",
+      "solution": "Из страницы lab.pageOrigin выполнить fetch PUT JSON на /preflight-denied внутри page.evaluate, перехватить имя ошибки и дождаться promise. Ожидать TypeError; в lab.events для этого пути только OPTIONS, без PUT. Не использовать request.put вместо page fetch и не лечить заголовки через route.fulfill. Полный доверенный эталон находится в tests/cors-protocol.spec.ts; команда запуска описана в конспекте.\n\nПочему: Браузер и server events проверяют разные стороны одного обмена.\n\n1. Создать правильный browser context.\n2. Дождаться отказа fetch и сопоставить фактический журнал.\n\nАльтернатива: Отдельный API contract test. Условия выбора: Он дополняет browser test, но имеет другую область доказательства.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Использован page fetch.",
+        "Указан правильный origin.",
+        "Нет mock и отключения защиты.",
+        "Ожидается TypeError и только OPTIONS.",
+        "Текст кода не назван фактическим запуском."
+      ],
+      "mistakes": [
+        "Заменить проверку CORS request.put."
+      ],
+      "expected": "Код page.evaluate с ожиданием завершения и assertions по журналу.",
+      "learning": {
+        "version": 1,
+        "mode": "live-coding",
+        "skills": [
+          "browser-cors-tests"
+        ],
+        "technologies": [
+          "Playwright"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "Доступны page, lab.apiOrigin и lab.events из tests/cors-protocol.spec.ts.",
+        "preconditions": [
+          "Два локальных origin; доверенный стенд examples/learning/cors-server.ts. Путь /preflight-denied запрещает preflight для PUT JSON. Нет proxy/mocking/web-security flags."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Код page.evaluate с ожиданием завершения и assertions по журналу.",
+        "hints": [
+          "Запрос должен исходить из страницы.",
+          "APIRequestContext не подойдёт как единственный oracle.",
+          "Перехватите rejection внутри evaluate.",
+          "Сопоставьте завершённый fetch и список методов для конкретного пути."
+        ],
+        "solutionSteps": [
+          "Создать правильный browser context.",
+          "Дождаться отказа fetch и сопоставить фактический журнал."
+        ],
+        "rationale": "Браузер и server events проверяют разные стороны одного обмена.",
+        "alternatives": [
+          {
+            "approach": "Отдельный API contract test.",
+            "when": "Он дополняет browser test, но имеет другую область доказательства."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Доступны page, lab.apiOrigin и lab.events из tests/cors-protocol.spec.ts.",
+            "expected": "Из страницы lab.pageOrigin выполнить fetch PUT JSON на /preflight-denied внутри page.evaluate, перехватить имя ошибки и дождаться promise. Ожидать TypeError; в lab.events для этого пути только OPTIONS, без PUT. Не использовать request.put вместо page fetch и не лечить заголовки через route.fulfill. Полный доверенный эталон находится в tests/cors-protocol.spec.ts; команда запуска описана в конспекте."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-allowlist-code",
+      "lessonId": "net17",
+      "title": "Функция выбора разрешённого origin",
+      "kind": "code",
+      "level": "Junior+",
+      "prompt": "Напишите чистую функцию и явную таблицу expected.\n\nУсловия: Список содержит только канонический https://app.demo.test. Функция принимает unknown и возвращает этот origin при точном совпадении строки, иначе null; произвольные URL не нормализует.\n\nИсходные данные: undefined, null, число, null-строка, точный origin, похожий host, http, :8443.\n\nФормат результата: TypeScript без выполнения пользовательского кода, восемь строк вход→выход.",
+      "hint": "Не нужно поддерживать произвольный URL.",
+      "solution": "function allowedOrigin(value: unknown): string | null { return value === \"https://app.demo.test\" ? value : null; } Только точная строка возвращает себя; остальные указанные входы дают null. Принимается именно сериализованный Origin по узкому контракту; это не общий URL parser и не серверная авторизация.\n\nПочему: Узкая явная политика легче проверяется, чем includes.\n\n1. Проверить точное значение.\n2. Составить независимую таблицу позитивного и негативных входов.\n\nАльтернатива: Set канонических origin. Условия выбора: При нескольких явно согласованных клиентах; расширение списка отдельно проверяется.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Unknown не подвергается coercion.",
+        "Есть один точный позитивный вход.",
+        "Негативные входы дают null.",
+        "Нет includes/reflection.",
+        "Указано, что функция не авторизует пользователя."
+      ],
+      "mistakes": [
+        "Нормализовать произвольную строку вопреки узкому контракту."
+      ],
+      "expected": "TypeScript без выполнения пользовательского кода, восемь строк вход→выход.",
+      "learning": {
+        "version": 1,
+        "mode": "live-coding",
+        "skills": [
+          "origin-allowlist"
+        ],
+        "technologies": [
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "undefined, null, число, null-строка, точный origin, похожий host, http, :8443.",
+        "preconditions": [
+          "Список содержит только канонический https://app.demo.test. Функция принимает unknown и возвращает этот origin при точном совпадении строки, иначе null; произвольные URL не нормализует."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "TypeScript без выполнения пользовательского кода, восемь строк вход→выход.",
+        "hints": [
+          "Не нужно поддерживать произвольный URL.",
+          "Не приводите unknown к строке.",
+          "Сравнение должно быть точным.",
+          "Один разрешённый literal и null для остальных удовлетворяют данному контракту."
+        ],
+        "solutionSteps": [
+          "Проверить точное значение.",
+          "Составить независимую таблицу позитивного и негативных входов."
+        ],
+        "rationale": "Узкая явная политика легче проверяется, чем includes.",
+        "alternatives": [
+          {
+            "approach": "Set канонических origin.",
+            "when": "При нескольких явно согласованных клиентах; расширение списка отдельно проверяется."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "undefined, null, число, null-строка, точный origin, похожий host, http, :8443.",
+            "expected": "function allowedOrigin(value: unknown): string | null { return value === \"https://app.demo.test\" ? value : null; } Только точная строка возвращает себя; остальные указанные входы дают null. Принимается именно сериализованный Origin по узкому контракту; это не общий URL parser и не серверная авторизация."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-transfer-case",
+      "lessonId": "net17",
+      "title": "Накопительный кейс: неопределённый исход перевода",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте диагностику и безопасное восстановление UI, соединяя CORS, HTTP, состояние и идемпотентность.\n\nУсловия: Синтетическая подготовленная фикстура банковской модели, не стандартные seed-балансы API. Все суммы в целых копейках: успешный перевод amount=10000 уменьшает A100000→90000, увеличивает B50000→60000. Повтор с тем же idempotency key и payload не создаёт второй эффект. Сессия и права разрешены.\n\nИсходные данные: UI получил TypeError; server trace main POST201; балансы90000/60000 копеек и одна операция; CORS main response отсутствует.\n\nФормат результата: План, expected state после повтора, evidence и ограничения.",
+      "hint": "Состояние уже изменилось.",
+      "solution": "Зафиксировать уже выполненную операцию и скрытый ответ. Проверить main CORS error path. Восстановить результат существующего key; по заданному idempotency контракту повтор с тем же key/payload amount=10000 оставляет90000/60000 копеек и одну операцию. Новый key не эквивалентен retry. Отдельно проверить чужой ресурс, конфликт payload/key и неопределённый transport outcome. Не объявлять текстовый разбор запуском банка.\n\nПочему: Сетевое наблюдение, бизнес-эффект и дедупликация должны согласовываться.\n\n1. Привязать попытку к trace/key и состоянию.\n2. Обосновать безопасный повтор и проверить отсутствие нового эффекта.\n\nАльтернатива: Запрос статуса операции. Условия выбора: При существовании согласованного endpoint и идентификатора.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Состояние до/после согласовано.",
+        "Ключ повтора сохранён.",
+        "Назван CORS main response.",
+        "Есть независимая проверка истории.",
+        "Ограничен вывод о фактическом запуске."
+      ],
+      "mistakes": [
+        "Сгенерировать новый key после каждой fetch ошибки."
+      ],
+      "expected": "План, expected state после повтора, evidence и ограничения.",
+      "learning": {
+        "version": 1,
+        "mode": "cumulative",
+        "skills": [
+          "network-uncertainty",
+          "idempotency"
+        ],
+        "technologies": [
+          "Testing Bank"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16",
+          "api19"
+        ],
+        "input": "UI получил TypeError; server trace main POST201; балансы90000/60000 копеек и одна операция; CORS main response отсутствует.",
+        "preconditions": [
+          "Синтетическая подготовленная фикстура банковской модели, не стандартные seed-балансы API. Все суммы в целых копейках: успешный перевод amount=10000 уменьшает A100000→90000, увеличивает B50000→60000. Повтор с тем же idempotency key и payload не создаёт второй эффект. Сессия и права разрешены."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "План, expected state после повтора, evidence и ограничения.",
+        "hints": [
+          "Состояние уже изменилось.",
+          "Для восстановления важен исходный key.",
+          "Новый key может означать новую операцию.",
+          "Expected после согласованного повторного key/payload остаётся90000/60000 копеек и одна операция."
+        ],
+        "solutionSteps": [
+          "Привязать попытку к trace/key и состоянию.",
+          "Обосновать безопасный повтор и проверить отсутствие нового эффекта."
+        ],
+        "rationale": "Сетевое наблюдение, бизнес-эффект и дедупликация должны согласовываться.",
+        "alternatives": [
+          {
+            "approach": "Запрос статуса операции.",
+            "when": "При существовании согласованного endpoint и идентификатора."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "UI получил TypeError; server trace main POST201; балансы90000/60000 копеек и одна операция; CORS main response отсутствует.",
+            "expected": "Зафиксировать уже выполненную операцию и скрытый ответ. Проверить main CORS error path. Восстановить результат существующего key; по заданному idempotency контракту повтор с тем же key/payload amount=10000 оставляет90000/60000 копеек и одну операцию. Новый key не эквивалентен retry. Отдельно проверить чужой ресурс, конфликт payload/key и неопределённый transport outcome. Не объявлять текстовый разбор запуском банка."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-check-preflight",
+      "lessonId": "net17",
+      "title": "Контроль: чего не доказывает OPTIONS204?",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите ожидаемую последовательность.\n\nУсловия: Cross-origin PUT с Authorization; нет подходящего cache.\n\nИсходные данные: OPTIONS204, Allow-Origin корректен, Allow-Methods PUT, Allow-Headers только Content-Type.\n\nФормат результата: Один вариант.",
+      "hint": "Проверьте Allow-Headers.",
+      "solution": "Основной PUT не отправляется из-за отсутствующего разрешения Authorization;204 сам по себе недостаточен.\n\nПочему: Проверяются все требуемые разрешения.\n\n1. Сопоставить request header names.\n2. Определить, разрешён ли основной запрос.\n\nАльтернатива: Добавить явный разрешённый header. Условия выбора: Если этот клиент разрешён контрактом.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Сопоставлен Authorization.",
+        "Названо отсутствие main PUT.",
+        "204 не объявлен достаточным.",
+        "Указано отсутствие cache.",
+        "Нет выдуманного изменения метода."
+      ],
+      "mistakes": [
+        "Проверить толькоOPTIONS status."
+      ],
+      "options": [
+        "Только OPTIONS; Authorization не разрешён",
+        "OPTIONS и обязательно успешный PUT200",
+        "Запрос превратится в GET"
+      ],
+      "correct": [
+        "Только OPTIONS; Authorization не разрешён"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "checkpoint",
+        "skills": [
+          "cors-preflight"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "OPTIONS204, Allow-Origin корректен, Allow-Methods PUT, Allow-Headers только Content-Type.",
+        "preconditions": [
+          "Cross-origin PUT с Authorization; нет подходящего cache."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Один вариант.",
+        "hints": [
+          "Проверьте Allow-Headers.",
+          "Список не содержит Authorization.",
+          "Успешный статус не заменяет разрешения.",
+          "Для основного PUT не выполнено условие preflight."
+        ],
+        "solutionSteps": [
+          "Сопоставить request header names.",
+          "Определить, разрешён ли основной запрос."
+        ],
+        "rationale": "Проверяются все требуемые разрешения.",
+        "alternatives": [
+          {
+            "approach": "Добавить явный разрешённый header.",
+            "when": "Если этот клиент разрешён контрактом."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "OPTIONS204, Allow-Origin корректен, Allow-Methods PUT, Allow-Headers только Content-Type.",
+            "expected": "Основной PUT не отправляется из-за отсутствующего разрешения Authorization;204 сам по себе недостаточен."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-check-retry",
+      "lessonId": "net17",
+      "title": "Контроль: можно ли считать POST невыполненным?",
+      "kind": "strategy",
+      "level": "Middle",
+      "prompt": "Укажите предел вывода и следующий безопасный шаг.\n\nУсловия: POST text/plain мог уйти без preflight; page fetch отвергнут. Server trace и state ещё не получены; повтор не определён как идемпотентный.\n\nИсходные данные: UI показывает «ничего не изменилось».\n\nФормат результата: Обоснованный вывод, необходимые evidence, стратегия повтора.",
+      "hint": "Отсутствие читаемого ответа — не before/after.",
+      "solution": "Исход неизвестен: CORS/transport failure не доказывает отсутствие эффекта. Получить trace и состояние по безопасному идентификатору, исследовать main response и согласовать recovery. Не повторять автоматически неидемпотентную операцию с новым идентификатором.\n\nПочему: Неопределённость нельзя превратить в подтверждённый отказ.\n\n1. Отделить факт fetch failure от состояния.\n2. Выбрать безопасное наблюдение до повтора.\n\nАльтернатива: Гарантированный идемпотентный replay. Условия выбора: Только если такой контракт и исходный key уже существуют.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Исход назван неизвестным.",
+        "Не обещан rollback.",
+        "Запрошены trace/state.",
+        "Назван риск повтора.",
+        "Не меняются бизнес-данные ради диагностики."
+      ],
+      "mistakes": [
+        "Делать вывод об отсутствии эффекта по catch."
+      ],
+      "expected": "Обоснованный вывод, необходимые evidence, стратегия повтора.",
+      "learning": {
+        "version": 1,
+        "mode": "checkpoint",
+        "skills": [
+          "network-uncertainty"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "UI показывает «ничего не изменилось».",
+        "preconditions": [
+          "POST text/plain мог уйти без preflight; page fetch отвергнут. Server trace и state ещё не получены; повтор не определён как идемпотентный."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Обоснованный вывод, необходимые evidence, стратегия повтора.",
+        "hints": [
+          "Отсутствие читаемого ответа — не before/after.",
+          "POST мог быть отправлен.",
+          "Нужен independent state oracle.",
+          "Без контракта повтора новый POST создаёт риск дубля."
+        ],
+        "solutionSteps": [
+          "Отделить факт fetch failure от состояния.",
+          "Выбрать безопасное наблюдение до повтора."
+        ],
+        "rationale": "Неопределённость нельзя превратить в подтверждённый отказ.",
+        "alternatives": [
+          {
+            "approach": "Гарантированный идемпотентный replay.",
+            "when": "Только если такой контракт и исходный key уже существуют."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "UI показывает «ничего не изменилось».",
+            "expected": "Исход неизвестен: CORS/transport failure не доказывает отсутствие эффекта. Получить trace и состояние по безопасному идентификатору, исследовать main response и согласовать recovery. Не повторять автоматически неидемпотентную операцию с новым идентификатором."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-check-exposure",
+      "lessonId": "net17",
+      "title": "Контроль: что нужно для чтения X-Request-ID?",
+      "kind": "single",
+      "level": "Junior+",
+      "prompt": "Выберите достаточное направление исправления для этого поля.\n\nУсловия: Основной JSON-ответ уже доступен; X-Request-ID есть в Network. Credentials include, поле не safelisted.\n\nИсходные данные: JavaScript get возвращает null.\n\nФормат результата: Один вариант.",
+      "hint": "Тело уже читается.",
+      "solution": "Expose-Headers должен явно открыть X-Request-ID. Проверки прав и разрешение request headers имеют другую задачу.\n\nПочему: Доступность response metadata проверяется отдельно.\n\n1. Установить, какое направление проверяется.\n2. Сверить точное значение после изменения.\n\nАльтернатива: Correlation ID в контрактном JSON. Условия выбора: Когда продукт выбирает такой способ наблюдаемости.\n\n[Нормативная модель CORS](https://fetch.spec.whatwg.org/#http-cors-protocol)",
+      "criteria": [
+        "Использовано explicit exposure.",
+        "Credentials mode не проигнорирован.",
+        "Не отключены права.",
+        "Ожидается значение ID, а не только header в Network.",
+        "Не обещано открытие forbidden headers."
+      ],
+      "mistakes": [
+        "Открыть все права вместо нужного заголовка."
+      ],
+      "options": [
+        "Явно перечислить X-Request-ID в Expose-Headers",
+        "Добавить X-Request-ID только в Allow-Headers",
+        "Отключить проверку прав профиля"
+      ],
+      "correct": [
+        "Явно перечислить X-Request-ID в Expose-Headers"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "checkpoint",
+        "skills": [
+          "response-exposure"
+        ],
+        "technologies": [
+          "HTTP"
+        ],
+        "prerequisites": [
+          "net12",
+          "net15",
+          "net16"
+        ],
+        "input": "JavaScript get возвращает null.",
+        "preconditions": [
+          "Основной JSON-ответ уже доступен; X-Request-ID есть в Network. Credentials include, поле не safelisted."
+        ],
+        "constraints": [
+          "Сохранять заданный origin и контекст.",
+          "Не считать текстовый разбор или mock фактическим выполнением реального API."
+        ],
+        "output": "Один вариант.",
+        "hints": [
+          "Тело уже читается.",
+          "Поле принадлежит ответу.",
+          "Allow-Headers не открывает response fields.",
+          "Требуется explicit response exposure."
+        ],
+        "solutionSteps": [
+          "Установить, какое направление проверяется.",
+          "Сверить точное значение после изменения."
+        ],
+        "rationale": "Доступность response metadata проверяется отдельно.",
+        "alternatives": [
+          {
+            "approach": "Correlation ID в контрактном JSON.",
+            "when": "Когда продукт выбирает такой способ наблюдаемости."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "JavaScript get возвращает null.",
+            "expected": "Expose-Headers должен явно открыть X-Request-ID. Проверки прав и разрешение request headers имеют другую задачу."
+          }
+        ],
+        "relatedLessonIds": [
+          "net17",
+          "net16"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "net17-question-1",
+      "lessonId": "net17",
+      "title": "Что такое Same-Origin Policy?",
+      "level": "Junior",
+      "answer": "Browser security boundary, ограничивающая script доступ к cross-origin данным; origin включает scheme/host/effective port. CORS позволяет server явно дать browser разрешение на чтение определённых ответов.",
+      "followups": [
+        "Чем origin отличается от site?",
+        "CORS защищает ли сервер от curl?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net17-question-2",
+      "lessonId": "net17",
+      "title": "Когда бывает CORS preflight?",
+      "level": "Junior",
+      "answer": "Fetch выполняет OPTIONS preflight для запросов, не удовлетворяющих CORS safelisted ограничениям, сообщая origin, method и requested headers. Browser cache может влиять на видимость повторного preflight.",
+      "followups": [
+        "Что такое Access-Control-Max-Age?",
+        "Как проверить без кэша?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net17-question-3",
+      "lessonId": "net17",
+      "title": "CORS и credentials?",
+      "level": "Middle",
+      "answer": "При credentialed request server должен разрешить конкретный origin и явно разрешить credentials; wildcard origin не подходит. Cookies/credentials и SameSite являются отдельными условиями.",
+      "followups": [
+        "Почему `*` запрещён?",
+        "Что client fetch credentials задаёт?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net17-question-4",
+      "lessonId": "net17",
+      "title": "CORS error — backend ли?",
+      "level": "Middle",
+      "answer": "CORS error — browser не разрешает странице читать response по политике; сервер мог вернуть HTTP error, а OPTIONS мог не пройти. Проверяю Network и Console; curl не валидирует browser CORS.",
+      "followups": [
+        "Когда actual request не отправляется?",
+        "Как сохранить HAR безопасно?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net17-question-5",
+      "lessonId": "net17",
+      "title": "Как тестировать allow-list?",
+      "level": "Middle+",
+      "answer": "Проверяю разрешённый, запрещённый и похожий origin, scheme/port mismatch, methods, requested headers и credentials; валидирую отражаемые allow-origin значения против безопасного списка и cache variation.",
+      "followups": [
+        "Почему substring allowlist опасен?",
+        "Зачем Vary: Origin?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net17-v2-question-origin",
+      "lessonId": "net17",
+      "title": "Чем origin отличается от адреса сервера и сайта?",
+      "level": "Junior",
+      "answer": "Для обычных HTTP(S) URL origin определяется схемой, host и эффективным портом. Путь не участвует. Один IP или физический сервер не гарантирует один origin.",
+      "expanded": "Site используется другими механизмами, в том числе SameSite cookies. Cross-origin не всегда cross-site. Поэтому разбирать CORS и отправку cookies нужно по разным правилам и при явном контексте страницы.\n\nУглубление: Нормализация стандартного порта делает https://app.demo.test и явный:443 одним origin. Специальные opaque/sandbox origins нельзя объяснить только обычной тройкой HTTP URL; значение null не следует безусловно доверять.",
+      "example": "http://127.0.0.1:4100 и :4200 на одной машине — разные origin; /a и /b на одном HTTPS host без смены порта — одинаковые.",
+      "keywords": [
+        "origin-comparison"
+      ],
+      "followups": [
+        "Что изменит reverse proxy /api на origin страницы?"
+      ],
+      "mistakes": [
+        "Считать одинаковый IP доказательством same-origin."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "origin-comparison"
+        ],
+        "basic": "Для обычных HTTP(S) URL origin определяется схемой, host и эффективным портом. Путь не участвует. Один IP или физический сервер не гарантирует один origin.",
+        "middle": "Site используется другими механизмами, в том числе SameSite cookies. Cross-origin не всегда cross-site. Поэтому разбирать CORS и отправку cookies нужно по разным правилам и при явном контексте страницы.",
+        "advanced": "Нормализация стандартного порта делает https://app.demo.test и явный:443 одним origin. Специальные opaque/sandbox origins нельзя объяснить только обычной тройкой HTTP URL; значение null не следует безусловно доверять.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-question-sent-read",
+      "lessonId": "net17",
+      "title": "Может ли запрос выполниться после CORS-ошибки?",
+      "level": "Junior",
+      "answer": "Да. Браузер может отправить основной запрос, а затем запретить странице читать ответ. Это не откатывает серверную операцию. Для запроса с отклонённым preflight основной запрос, напротив, не отправляется.",
+      "expanded": "Нужны последовательность OPTIONS/actual, server trace и независимое состояние. Успешный эффект и ошибка page fetch совместимы. Retry без контракта может создать дубли, поэтому безопасное восстановление результата проектируется отдельно.\n\nУглубление: Текст TypeError сам по себе не различает CORS и другие сетевые ограничения. Даже отсутствие ответа в UI не позволяет заключить, был ли commit на сервере. Для операций с деньгами нужны исходный key и проверяемая история.",
+      "example": "Учебный POST text/plain создал документ, но ответ без Allow-Origin оказался недоступен странице. До0, после1 — это доказательство эффекта конкретной связанной операции.",
+      "keywords": [
+        "network-uncertainty"
+      ],
+      "followups": [
+        "Какие evidence нужны, прежде чем повторить перевод?"
+      ],
+      "mistakes": [
+        "Приравнять catch к rollback."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "network-uncertainty"
+        ],
+        "basic": "Да. Браузер может отправить основной запрос, а затем запретить странице читать ответ. Это не откатывает серверную операцию. Для запроса с отклонённым preflight основной запрос, напротив, не отправляется.",
+        "middle": "Нужны последовательность OPTIONS/actual, server trace и независимое состояние. Успешный эффект и ошибка page fetch совместимы. Retry без контракта может создать дубли, поэтому безопасное восстановление результата проектируется отдельно.",
+        "advanced": "Текст TypeError сам по себе не различает CORS и другие сетевые ограничения. Даже отсутствие ответа в UI не позволяет заключить, был ли commit на сервере. Для операций с деньгами нужны исходный key и проверяемая история.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-question-preflight",
+      "lessonId": "net17",
+      "title": "Когда браузеру нужен preflight и что он проверяет?",
+      "level": "Junior",
+      "answer": "Для определённых cross-origin сочетаний метода и headers браузер сначала запрашивает разрешение OPTIONS. Он сообщает origin, будущий метод и имена соответствующих заголовков. Успешный ответ должен разрешить необходимые параметры.",
+      "expanded": "PUT, GET с X-Tenant и POST application/json в чистом контексте требуют preflight по рассматриваемым условиям. Не любой POST требует OPTIONS и не любой GET обходится без него. Подходящее закэшированное разрешение может убрать новый OPTIONS.\n\nУглубление: Safelist включает ограничения значений, а не только имена. Успешный статус204 не заменяет Allow-Origin/Methods/Headers; Authorization требует явного разрешения. При запрете preflight бизнес-endpoint основного запроса в этой попытке не выполняется.",
+      "example": "PUT JSON с Authorization: OPTIONS204 разрешает только Content-Type — основной PUT не отправляется.",
+      "keywords": [
+        "cors-preflight"
+      ],
+      "followups": [
+        "Как построить стабильный тест, если preflight cache уже прогрет?"
+      ],
+      "mistakes": [
+        "Проверять только статус OPTIONS."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "cors-preflight"
+        ],
+        "basic": "Для определённых cross-origin сочетаний метода и headers браузер сначала запрашивает разрешение OPTIONS. Он сообщает origin, будущий метод и имена соответствующих заголовков. Успешный ответ должен разрешить необходимые параметры.",
+        "middle": "PUT, GET с X-Tenant и POST application/json в чистом контексте требуют preflight по рассматриваемым условиям. Не любой POST требует OPTIONS и не любой GET обходится без него. Подходящее закэшированное разрешение может убрать новый OPTIONS.",
+        "advanced": "Safelist включает ограничения значений, а не только имена. Успешный статус204 не заменяет Allow-Origin/Methods/Headers; Authorization требует явного разрешения. При запрете preflight бизнес-endpoint основного запроса в этой попытке не выполняется.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-question-credentials",
+      "lessonId": "net17",
+      "title": "Почему wildcard не работает с include даже без cookies?",
+      "level": "Middle",
+      "answer": "Проверка учитывает credentials mode запроса. При include wildcard Allow-Origin не разрешает чтение; нужен согласованный точный origin и Allow-Credentials true. Пустой cookie jar не меняет режим.",
+      "expanded": "Include не обещает фактическую отправку cookie: её дополнительно ограничивают атрибуты, срок и политика браузера. Поэтому тесты должны разделять CORS-чтение, eligibility cookie и проверку сессии сервером.\n\nУглубление: Вручную заданный Authorization рассматривайте отдельно от cookie mode. Omit не следует описывать как удаление любого явного bearer header. Для диагностики фиксируйте mode, реальные header names и границы каждого observer без записи секретов.",
+      "example": "После clearCookies GET include с Allow-Origin * всё равно отвергается браузером при CORS-проверке.",
+      "keywords": [
+        "cors-credentials"
+      ],
+      "followups": [
+        "Почему readable401 с include полезен для локализации проблемы?"
+      ],
+      "mistakes": [
+        "Вычислять credentials mode по наличию Cookie."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "cors-credentials"
+        ],
+        "basic": "Проверка учитывает credentials mode запроса. При include wildcard Allow-Origin не разрешает чтение; нужен согласованный точный origin и Allow-Credentials true. Пустой cookie jar не меняет режим.",
+        "middle": "Include не обещает фактическую отправку cookie: её дополнительно ограничивают атрибуты, срок и политика браузера. Поэтому тесты должны разделять CORS-чтение, eligibility cookie и проверку сессии сервером.",
+        "advanced": "Вручную заданный Authorization рассматривайте отдельно от cookie mode. Omit не следует описывать как удаление любого явного bearer header. Для диагностики фиксируйте mode, реальные header names и границы каждого observer без записи секретов.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-question-preflight-auth",
+      "lessonId": "net17",
+      "title": "Нужно ли требовать пользовательскую сессию на OPTIONS?",
+      "level": "Middle",
+      "answer": "Обычный cross-origin preflight не отправляет cookies основного запроса и его bearer-значение. Его задача — проверить разрешение обмена. Основной endpoint отдельно проверяет пользователя и права.",
+      "expanded": "Auth middleware перед CORS handler может дать401 на OPTIONS и остановить корректный будущий запрос. Настройка порядка обработки не должна превратиться в отключение авторизации для PUT/POST.\n\nУглубление: Нужно проверить доверенный/недоверенный origin, main без credentials, чужой объект и все error paths. Preflight не должен изменять бизнес-состояние. Не превращайте объяснение обычного механизма в обещание одинаковой enterprise TLS-конфигурации всех браузеров.",
+      "example": "OPTIONS /profile401, main PUT отсутствует; после корректной обработки OPTIONS основной PUT без сессии всё ещё должен отклоняться согласно контракту.",
+      "keywords": [
+        "cors-preflight",
+        "security-validation"
+      ],
+      "followups": [
+        "Как проверить, что исправление не открыло анонимную запись?"
+      ],
+      "mistakes": [
+        "Разрешить все методы ресурса без auth."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "cors-preflight",
+          "security-validation"
+        ],
+        "basic": "Обычный cross-origin preflight не отправляет cookies основного запроса и его bearer-значение. Его задача — проверить разрешение обмена. Основной endpoint отдельно проверяет пользователя и права.",
+        "middle": "Auth middleware перед CORS handler может дать401 на OPTIONS и остановить корректный будущий запрос. Настройка порядка обработки не должна превратиться в отключение авторизации для PUT/POST.",
+        "advanced": "Нужно проверить доверенный/недоверенный origin, main без credentials, чужой объект и все error paths. Preflight не должен изменять бизнес-состояние. Не превращайте объяснение обычного механизма в обещание одинаковой enterprise TLS-конфигурации всех браузеров.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-question-http-errors",
+      "lessonId": "net17",
+      "title": "Чем читаемый401 отличается от отклонённого fetch?",
+      "level": "Junior",
+      "answer": "Обычный fetch при доступном HTTP-ответе401 возвращает Response со status401 и ok=false. При провале CORS-чтения сценарий не получает такой обычный Response. Wrapper приложения может дополнительно бросать исключения при !ok.",
+      "expanded": "Проверяйте CORS и на401/403/422/500 от приложения и gateway. Сохранение error status не является дефектом, если он предусмотрен контрактом; важно, может ли доверенный клиент получить и обработать его.\n\nУглубление: Несколько слоёв способны сформировать ошибку с разной политикой headers. Сопоставьте trace и path ответа, проверяя, что добавление CORS на ошибках не отражает произвольный origin и не раскрывает лишние данные.",
+      "example": "OPTIONS разрешён, PUT422 без Allow-Origin: main request был, но UI не может прочитать422. Исправление headers должно дать readable422, а не искусственный200.",
+      "keywords": [
+        "http-errors"
+      ],
+      "followups": [
+        "Какая проверка отличит поведение fetch от wrapper библиотеки?"
+      ],
+      "mistakes": [
+        "Считать любой HTTP4xx rejection самого fetch."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "http-errors"
+        ],
+        "basic": "Обычный fetch при доступном HTTP-ответе401 возвращает Response со status401 и ok=false. При провале CORS-чтения сценарий не получает такой обычный Response. Wrapper приложения может дополнительно бросать исключения при !ok.",
+        "middle": "Проверяйте CORS и на401/403/422/500 от приложения и gateway. Сохранение error status не является дефектом, если он предусмотрен контрактом; важно, может ли доверенный клиент получить и обработать его.",
+        "advanced": "Несколько слоёв способны сформировать ошибку с разной политикой headers. Сопоставьте trace и path ответа, проверяя, что добавление CORS на ошибках не отражает произвольный origin и не раскрывает лишние данные.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-question-no-cors",
+      "lessonId": "net17",
+      "title": "Почему mode:no-cors не исправляет API-интеграцию?",
+      "level": "Junior",
+      "answer": "No-cors не даёт читать произвольный ответ другого origin. В таком обмене сценарий может получить opaque Response, у которого status0 и недоступное тело. Это не обход политики ради JSON.",
+      "expanded": "Режим также ограничивает формирование запроса. Подмена метода/headers ради него меняет проверяемый API-контракт. Статус0 opaque ответа нельзя трактовать как HTTP-код сервера или доказательство отсутствия операции.\n\nУглубление: Для доказательства работы интеграции нужны правильный режим, origin и доступный контрактный ответ. Успешное завершение promise с opaque объектом не подтверждает бизнес-результат, поэтому не делайте такой тест зелёным по одному отсутствию исключения.",
+      "example": "Учебный /public читается обычным CORS GET как200 JSON, а при no-cors отдаёт сценарию opaque/status0/пустое доступное тело.",
+      "keywords": [
+        "cors-response"
+      ],
+      "followups": [
+        "Как отдельно проверить реальный эффект запроса с opaque ответом?"
+      ],
+      "mistakes": [
+        "Назвать no-cors отключением CORS."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "cors-response"
+        ],
+        "basic": "No-cors не даёт читать произвольный ответ другого origin. В таком обмене сценарий может получить opaque Response, у которого status0 и недоступное тело. Это не обход политики ради JSON.",
+        "middle": "Режим также ограничивает формирование запроса. Подмена метода/headers ради него меняет проверяемый API-контракт. Статус0 opaque ответа нельзя трактовать как HTTP-код сервера или доказательство отсутствия операции.",
+        "advanced": "Для доказательства работы интеграции нужны правильный режим, origin и доступный контрактный ответ. Успешное завершение promise с opaque объектом не подтверждает бизнес-результат, поэтому не делайте такой тест зелёным по одному отсутствию исключения.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-question-exposure",
+      "lessonId": "net17",
+      "title": "Зачем нужны Allow-Headers и Expose-Headers?",
+      "level": "Junior",
+      "answer": "Allow-Headers относится к разрешённым заголовкам запроса при CORS. Expose-Headers открывает определённые заголовки ответа для JavaScript. Видимый в DevTools header не обязательно доступен Response.headers.",
+      "expanded": "Если JSON читается, а X-Request-ID возвращает null, проверьте response exposure. Поле Set-Cookie имеет отдельное ограничение доступа; перечисление в Expose-Headers не превращает его в обычный читаемый header.\n\nУглубление: При credentials include не полагайтесь на wildcard для открытия нужных пользовательских полей. Тест проверяет exact correlation ID, отсутствие утечки служебных headers и доступность error-response идентификатора для поддержки.",
+      "example": "Для X-Request-ID: demo-123 после explicit exposure response.headers.get возвращает demo-123; один Allow-Headers с этим именем задачу не решает.",
+      "keywords": [
+        "response-exposure"
+      ],
+      "followups": [
+        "Как проверить принятие cookie без чтения Set-Cookie через page fetch?"
+      ],
+      "mistakes": [
+        "Лечить response header отсутствующим request header."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "response-exposure"
+        ],
+        "basic": "Allow-Headers относится к разрешённым заголовкам запроса при CORS. Expose-Headers открывает определённые заголовки ответа для JavaScript. Видимый в DevTools header не обязательно доступен Response.headers.",
+        "middle": "Если JSON читается, а X-Request-ID возвращает null, проверьте response exposure. Поле Set-Cookie имеет отдельное ограничение доступа; перечисление в Expose-Headers не превращает его в обычный читаемый header.",
+        "advanced": "При credentials include не полагайтесь на wildcard для открытия нужных пользовательских полей. Тест проверяет exact correlation ID, отсутствие утечки служебных headers и доступность error-response идентификатора для поддержки.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-question-caches",
+      "lessonId": "net17",
+      "title": "Какие два кэша мешают диагностировать CORS?",
+      "level": "Middle",
+      "answer": "Preflight cache хранит подходящие разрешения на обмен. HTTP cache хранит представления. Поэтому отсутствие повторного OPTIONS и устаревший JSON имеют разные причины.",
+      "expanded": "Для origin-dependent Allow-Origin проверьте вариацию ответа и кэширование. При двух разрешённых origins исследуйте прогрев в обоих порядках. Для персональных данных Vary сам по себе не заменяет подходящую политику приватности.\n\nУглубление: Время хранения preflight зависит и от ограничений реализации. Не пишите универсальное ожидание ровно N секунд для всех браузеров. Для стабильного сценария задайте исходный cache state и фиксируйте версию браузера, observer и проверяемую гарантию.",
+      "example": "A прогревает shared cache ответом с Allow-Origin A; B получает тот же вариант. Сначала проверяем headers/cache evidence, а не токен пользователя B.",
+      "keywords": [
+        "cors-cache"
+      ],
+      "followups": [
+        "Почему Access-Control-Max-Age не заменяет Cache-Control JSON?"
+      ],
+      "mistakes": [
+        "Называть любое кэширование preflight cache."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "cors-cache"
+        ],
+        "basic": "Preflight cache хранит подходящие разрешения на обмен. HTTP cache хранит представления. Поэтому отсутствие повторного OPTIONS и устаревший JSON имеют разные причины.",
+        "middle": "Для origin-dependent Allow-Origin проверьте вариацию ответа и кэширование. При двух разрешённых origins исследуйте прогрев в обоих порядках. Для персональных данных Vary сам по себе не заменяет подходящую политику приватности.",
+        "advanced": "Время хранения preflight зависит и от ограничений реализации. Не пишите универсальное ожидание ровно N секунд для всех браузеров. Для стабильного сценария задайте исходный cache state и фиксируйте версию браузера, observer и проверяемую гарантию.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-question-csrf",
+      "lessonId": "net17",
+      "title": "Заменяет ли CORS авторизацию и защиту от CSRF?",
+      "level": "Middle",
+      "answer": "Нет. CORS не определяет права пользователя на объект и не гарантирует невозможность нежелательного действия. Некоторые запросы могут отправляться без читаемого для сторонней страницы ответа.",
+      "expanded": "Для cookie-сценария проверьте, отправится ли cookie в данном контексте, что принимает endpoint и какие CSRF controls применены. Отдельно исследуйте ownership. Заблокированное чтение не доказывает ни безопасность, ни воспроизводимую уязвимость.\n\nУглубление: Нужна модель угроз конкретного механизма аутентификации. Не переносите автоматически выводы cookie-аутентификации на вручную заданный bearer. Определите attacker capabilities, наблюдаемый effect и положительные/отрицательные проверки защит.",
+      "example": "Чужой origin не может читать JSON, но проверяемая форма всё ещё может вызвать изменение, если отправка credentials и отсутствие нужной защиты позволяют это.",
+      "keywords": [
+        "csrf-model",
+        "security-validation"
+      ],
+      "followups": [
+        "Каких сведений не хватает, чтобы подтвердить этот риск?"
+      ],
+      "mistakes": [
+        "Объявлять отсутствие Allow-Origin достаточным CSRF control."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "csrf-model",
+          "security-validation"
+        ],
+        "basic": "Нет. CORS не определяет права пользователя на объект и не гарантирует невозможность нежелательного действия. Некоторые запросы могут отправляться без читаемого для сторонней страницы ответа.",
+        "middle": "Для cookie-сценария проверьте, отправится ли cookie в данном контексте, что принимает endpoint и какие CSRF controls применены. Отдельно исследуйте ownership. Заблокированное чтение не доказывает ни безопасность, ни воспроизводимую уязвимость.",
+        "advanced": "Нужна модель угроз конкретного механизма аутентификации. Не переносите автоматически выводы cookie-аутентификации на вручную заданный bearer. Определите attacker capabilities, наблюдаемый effect и положительные/отрицательные проверки защит.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-question-automation",
+      "lessonId": "net17",
+      "title": "Как автоматизировать проверку реального CORS?",
+      "level": "Middle",
+      "answer": "Запрос должен выполняться из страницы нужного origin в настоящем браузере. APIRequestContext полезен для HTTP-контракта, но не воспроизводит обычную SOP/CORS обработку page fetch.",
+      "expanded": "Сопоставьте browser outcome и серверные OPTIONS/actual events, управляйте cookies и cache, маскируйте секреты. Не отключайте web security и не подставляйте разрешающие headers через mock в тесте реального gateway.\n\nУглубление: Разделите contract suite, browser integration и UI mocks по области доказательства. Для отказа preflight создайте свежий контекст, дождитесь завершения fetch и проверьте журнал контролируемого сервера без фиксированного sleep. Remote gateway требует собственной среды.",
+      "example": "В tests/cors-protocol.spec.ts два loopback origin доказывают, что один endpoint получает только OPTIONS, а другой OPTIONS и PUT, но скрывает main response.",
+      "keywords": [
+        "browser-cors-tests",
+        "evidence-scope"
+      ],
+      "followups": [
+        "Какой результат остаётся недоказанным после локального стенда?"
+      ],
+      "mistakes": [
+        "Выдать успешный request.get или route.fulfill за реальную CORS проверку."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "browser-cors-tests",
+          "evidence-scope"
+        ],
+        "basic": "Запрос должен выполняться из страницы нужного origin в настоящем браузере. APIRequestContext полезен для HTTP-контракта, но не воспроизводит обычную SOP/CORS обработку page fetch.",
+        "middle": "Сопоставьте browser outcome и серверные OPTIONS/actual events, управляйте cookies и cache, маскируйте секреты. Не отключайте web security и не подставляйте разрешающие headers через mock в тесте реального gateway.",
+        "advanced": "Разделите contract suite, browser integration и UI mocks по области доказательства. Для отказа preflight создайте свежий контекст, дождитесь завершения fetch и проверьте журнал контролируемого сервера без фиксированного sleep. Remote gateway требует собственной среды.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    },
+    {
+      "id": "net17-v2-question-allowlist",
+      "lessonId": "net17",
+      "title": "Как проверить доверенный список origins?",
+      "level": "Middle+",
+      "answer": "Начните с согласованной политики: точные origins или явно заданные правила. Проверяйте scheme, host, эффективный port; совпавшая подстрока не даёт доверия.",
+      "expanded": "Добавьте похожий домен, другой протокол/порт, null, отсутствие Origin и точный позитивный случай. Разрешение для чувствительного credentialed ответа должно быть обосновано. Серверная аутентификация и права остаются отдельными проверками.\n\nУглубление: Безусловное отражение Origin с ACACtrue создаёт риск при выполнении остальных условий доступа. Чтобы заявить фактическую утечку, воспроизведите browser credentials context и доступные данные в контролируемой среде; один header ещё не доказывает полный exploit.",
+      "example": "Includes app.demo.test пропускает https://app.demo.test.attacker.test, хотя продукт разрешил только https://app.demo.test.",
+      "keywords": [
+        "origin-allowlist"
+      ],
+      "followups": [
+        "Когда wildcard допустим для публичного ресурса?"
+      ],
+      "mistakes": [
+        "Сравнивать только похожее имя и игнорировать контекст credentials."
+      ],
+      "criteria": [
+        "Точно объяснён механизм в заданном контексте.",
+        "Разделены отправка запроса, HTTP-ответ и чтение страницей.",
+        "Приведён воспроизводимый пример.",
+        "Назван observer и предел доказательства.",
+        "Допущения и условия альтернативы указаны явно."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "origin-allowlist"
+        ],
+        "basic": "Начните с согласованной политики: точные origins или явно заданные правила. Проверяйте scheme, host, эффективный port; совпавшая подстрока не даёт доверия.",
+        "middle": "Добавьте похожий домен, другой протокол/порт, null, отсутствие Origin и точный позитивный случай. Разрешение для чувствительного credentialed ответа должно быть обосновано. Серверная аутентификация и права остаются отдельными проверками.",
+        "advanced": "Безусловное отражение Origin с ACACtrue создаёт риск при выполнении остальных условий доступа. Чтобы заявить фактическую утечку, воспроизведите browser credentials context и доступные данные в контролируемой среде; один header ещё не доказывает полный exploit.",
+        "relatedLessonIds": [
+          "net17",
+          "net15",
+          "net16"
+        ]
+      }
+    }
+  ]
+}

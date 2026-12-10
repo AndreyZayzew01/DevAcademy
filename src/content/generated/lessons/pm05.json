@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm05",
+    "moduleId": "m08",
+    "topicId": "pm-topic-5",
+    "topic": "Создание HTTP-запросов",
+    "title": "Создание HTTP-запросов",
+    "description": "Запрос определяется методом, URL, метаданными и телом. Одиночный Send выполняет один запрос и не воспроизводит весь workflow коллекции.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm05.md"
+  },
+  "tasks": [
+    {
+      "id": "pm05-task-1",
+      "lessonId": "pm05",
+      "title": "Создание HTTP-запросов: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Создание HTTP-запросов». Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда.",
+      "hint": "Укажите HTTP Request, runtime и проверяемое правило.",
+      "solution": "Actual URL соответствует local environment; ответ проверен по контракту.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Actual URL соответствует local environment; ответ проверен по контракту.",
+        "Путать сохранённый пример response с настоящим запросом.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Actual URL соответствует local environment; ответ проверен по контракту."
+      ]
+    },
+    {
+      "id": "pm05-task-2",
+      "lessonId": "pm05",
+      "title": "Создание HTTP-запросов: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"Accounts\", () => pm.response.to.have.status(200));\n```\nУсловия: Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда.",
+      "expected": "Actual URL соответствует local environment; ответ проверен по контракту.",
+      "mistakes": [
+        "Путать сохранённый пример response с настоящим запросом."
+      ],
+      "hint": "Укажите HTTP Request, runtime и проверяемое правило.",
+      "solution": "Запрос определяется методом, URL, метаданными и телом. Одиночный Send выполняет один запрос и не воспроизводит весь workflow коллекции. Actual URL соответствует local environment; ответ проверен по контракту. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm05-task-3",
+      "lessonId": "pm05",
+      "title": "Создание HTTP-запросов: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Путать сохранённый пример response с настоящим запросом.». Исправьте сценарий для условий: Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда.",
+      "expected": "Actual URL соответствует local environment; ответ проверен по контракту.",
+      "mistakes": [
+        "Путать сохранённый пример response с настоящим запросом."
+      ],
+      "hint": "Укажите HTTP Request, runtime и проверяемое правило.",
+      "solution": "Ошибка: Путать сохранённый пример response с настоящим запросом. Корректный expected: Actual URL соответствует local environment; ответ проверен по контракту. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm05-task-4",
+      "lessonId": "pm05",
+      "title": "Создание HTTP-запросов: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Создание HTTP-запросов». Включите setup, целевые assertions и cleanup: Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда.",
+      "expected": "Actual URL соответствует local environment; ответ проверен по контракту.",
+      "mistakes": [
+        "Путать сохранённый пример response с настоящим запросом."
+      ],
+      "hint": "Укажите HTTP Request, runtime и проверяемое правило.",
+      "solution": "pm.test(\"Accounts\", () => pm.response.to.have.status(200));\n\nActual URL соответствует local environment; ответ проверен по контракту. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm05-task-5",
+      "lessonId": "pm05",
+      "title": "Создание HTTP-запросов: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Создание HTTP-запросов» и evidence для отчёта: Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Actual URL соответствует local environment; ответ проверен по контракту.",
+      "mistakes": [
+        "Путать сохранённый пример response с настоящим запросом."
+      ],
+      "hint": "Укажите HTTP Request, runtime и проверяемое правило.",
+      "solution": "Запрос определяется методом, URL, метаданными и телом. Одиночный Send выполняет один запрос и не воспроизводит весь workflow коллекции. Actual URL соответствует local environment; ответ проверен по контракту. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm05-task-6",
+      "lessonId": "pm05",
+      "title": "Создание HTTP-запросов: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Создание HTTP-запросов»?",
+      "hint": "Укажите HTTP Request, runtime и проверяемое правило.",
+      "solution": "Путать сохранённый пример response с настоящим запросом. Правильная модель: Запрос определяется методом, URL, метаданными и телом. Одиночный Send выполняет один запрос и не воспроизводит весь workflow коллекции.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Путать сохранённый пример response с настоящим запросом.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Путать сохранённый пример response с настоящим запросом."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm05-question-1",
+      "lessonId": "pm05",
+      "title": "Как объяснить HTTP Request в Postman?",
+      "level": "Junior",
+      "answer": "Запрос определяется методом, URL, метаданными и телом. Одиночный Send выполняет один запрос и не воспроизводит весь workflow коллекции.",
+      "expanded": "Запрос определяется методом, URL, метаданными и телом. Одиночный Send выполняет один запрос и не воспроизводит весь workflow коллекции. Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда.",
+      "example": "pm.test(\"Accounts\", () => pm.response.to.have.status(200));",
+      "keywords": [
+        "HTTP Request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Путать сохранённый пример response с настоящим запросом."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm05-question-2",
+      "lessonId": "pm05",
+      "title": "Как применить «Создание HTTP-запросов» к банку?",
+      "level": "Junior",
+      "answer": "Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда. Actual URL соответствует local environment; ответ проверен по контракту.",
+      "expanded": "Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда. Actual URL соответствует local environment; ответ проверен по контракту. Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда.",
+      "example": "pm.test(\"Accounts\", () => pm.response.to.have.status(200));",
+      "keywords": [
+        "HTTP Request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Путать сохранённый пример response с настоящим запросом."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm05-question-3",
+      "lessonId": "pm05",
+      "title": "Как прочитать script темы «Создание HTTP-запросов»?",
+      "level": "Middle",
+      "answer": "Запрос определяется методом, URL, метаданными и телом. Одиночный Send выполняет один запрос и не воспроизводит весь workflow коллекции.\n\n```javascript\npm.test(\"Accounts\", () => pm.response.to.have.status(200));\n```",
+      "expanded": "Запрос определяется методом, URL, метаданными и телом. Одиночный Send выполняет один запрос и не воспроизводит весь workflow коллекции.\n\n```javascript\npm.test(\"Accounts\", () => pm.response.to.have.status(200));\n``` Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда.",
+      "example": "pm.test(\"Accounts\", () => pm.response.to.have.status(200));",
+      "keywords": [
+        "HTTP Request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Путать сохранённый пример response с настоящим запросом."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm05-question-4",
+      "lessonId": "pm05",
+      "title": "Как диагностировать сбой в теме «Создание HTTP-запросов»?",
+      "level": "Middle",
+      "answer": "Путать сохранённый пример response с настоящим запросом. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Actual URL соответствует local environment; ответ проверен по контракту.",
+      "expanded": "Путать сохранённый пример response с настоящим запросом. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Actual URL соответствует local environment; ответ проверен по контракту. Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда.",
+      "example": "pm.test(\"Accounts\", () => pm.response.to.have.status(200));",
+      "keywords": [
+        "HTTP Request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Путать сохранённый пример response с настоящим запросом."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm05-question-5",
+      "lessonId": "pm05",
+      "title": "Как автоматизировать «Создание HTTP-запросов» безопасно?",
+      "level": "Middle+",
+      "answer": "Actual URL соответствует local environment; ответ проверен по контракту. pm.test(\"Accounts\", () => pm.response.to.have.status(200)); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Actual URL соответствует local environment; ответ проверен по контракту. pm.test(\"Accounts\", () => pm.response.to.have.status(200)); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда.",
+      "example": "pm.test(\"Accounts\", () => pm.response.to.have.status(200));",
+      "keywords": [
+        "HTTP Request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Путать сохранённый пример response с настоящим запросом."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm05-question-6",
+      "lessonId": "pm05",
+      "title": "Какие ограничения проверки «Создание HTTP-запросов»?",
+      "level": "Middle+",
+      "answer": "Запрос определяется методом, URL, метаданными и телом. Одиночный Send выполняет один запрос и не воспроизводит весь workflow коллекции. Actual URL соответствует local environment; ответ проверен по контракту. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Запрос определяется методом, URL, метаданными и телом. Одиночный Send выполняет один запрос и не воспроизводит весь workflow коллекции. Actual URL соответствует local environment; ответ проверен по контракту. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Войдите alice через POST /auth/login, затем GET /accounts с bearer token; сохранившийся чужой environment может направить вызов не туда.",
+      "example": "pm.test(\"Accounts\", () => pm.response.to.have.status(200));",
+      "keywords": [
+        "HTTP Request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Путать сохранённый пример response с настоящим запросом."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

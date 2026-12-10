@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm12",
+    "moduleId": "m08",
+    "topicId": "pm-topic-12",
+    "topic": "Pre-request Scripts",
+    "title": "Pre-request Scripts",
+    "description": "Pre-request выполняется до отправки и может подготовить данные/headers. Collection/folder/request scripts образуют порядок; side effects должны быть видимы и ограничены.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm12.md"
+  },
+  "tasks": [
+    {
+      "id": "pm12-task-1",
+      "lessonId": "pm12",
+      "title": "Pre-request Scripts: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Pre-request Scripts». Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя.",
+      "hint": "Укажите Setup before request, runtime и проверяемое правило.",
+      "solution": "Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input.",
+        "Coerce любую строку и затем заявить тест неправильного типа.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input."
+      ]
+    },
+    {
+      "id": "pm12-task-2",
+      "lessonId": "pm12",
+      "title": "Pre-request Scripts: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\nconst amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount);\n```\nУсловия: Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя.",
+      "expected": "Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input.",
+      "mistakes": [
+        "Coerce любую строку и затем заявить тест неправильного типа."
+      ],
+      "hint": "Укажите Setup before request, runtime и проверяемое правило.",
+      "solution": "Pre-request выполняется до отправки и может подготовить данные/headers. Collection/folder/request scripts образуют порядок; side effects должны быть видимы и ограничены. Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm12-task-3",
+      "lessonId": "pm12",
+      "title": "Pre-request Scripts: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Coerce любую строку и затем заявить тест неправильного типа.». Исправьте сценарий для условий: Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя.",
+      "expected": "Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input.",
+      "mistakes": [
+        "Coerce любую строку и затем заявить тест неправильного типа."
+      ],
+      "hint": "Укажите Setup before request, runtime и проверяемое правило.",
+      "solution": "Ошибка: Coerce любую строку и затем заявить тест неправильного типа. Корректный expected: Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm12-task-4",
+      "lessonId": "pm12",
+      "title": "Pre-request Scripts: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Pre-request Scripts». Включите setup, целевые assertions и cleanup: Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя.",
+      "expected": "Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input.",
+      "mistakes": [
+        "Coerce любую строку и затем заявить тест неправильного типа."
+      ],
+      "hint": "Укажите Setup before request, runtime и проверяемое правило.",
+      "solution": "const amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount);\n\nТестовый класс и преобразование данных согласованы; setup не скрывает invalid input. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm12-task-5",
+      "lessonId": "pm12",
+      "title": "Pre-request Scripts: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Pre-request Scripts» и evidence для отчёта: Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input.",
+      "mistakes": [
+        "Coerce любую строку и затем заявить тест неправильного типа."
+      ],
+      "hint": "Укажите Setup before request, runtime и проверяемое правило.",
+      "solution": "Pre-request выполняется до отправки и может подготовить данные/headers. Collection/folder/request scripts образуют порядок; side effects должны быть видимы и ограничены. Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm12-task-6",
+      "lessonId": "pm12",
+      "title": "Pre-request Scripts: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Pre-request Scripts»?",
+      "hint": "Укажите Setup before request, runtime и проверяемое правило.",
+      "solution": "Coerce любую строку и затем заявить тест неправильного типа. Правильная модель: Pre-request выполняется до отправки и может подготовить данные/headers. Collection/folder/request scripts образуют порядок; side effects должны быть видимы и ограничены.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Coerce любую строку и затем заявить тест неправильного типа.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Coerce любую строку и затем заявить тест неправильного типа."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm12-question-1",
+      "lessonId": "pm12",
+      "title": "Как объяснить Setup before request в Postman?",
+      "level": "Junior",
+      "answer": "Pre-request выполняется до отправки и может подготовить данные/headers. Collection/folder/request scripts образуют порядок; side effects должны быть видимы и ограничены.",
+      "expanded": "Pre-request выполняется до отправки и может подготовить данные/headers. Collection/folder/request scripts образуют порядок; side effects должны быть видимы и ограничены. Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя.",
+      "example": "const amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount);",
+      "keywords": [
+        "Setup before request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Coerce любую строку и затем заявить тест неправильного типа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm12-question-2",
+      "lessonId": "pm12",
+      "title": "Как применить «Pre-request Scripts» к банку?",
+      "level": "Junior",
+      "answer": "Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя. Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input.",
+      "expanded": "Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя. Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input. Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя.",
+      "example": "const amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount);",
+      "keywords": [
+        "Setup before request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Coerce любую строку и затем заявить тест неправильного типа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm12-question-3",
+      "lessonId": "pm12",
+      "title": "Как прочитать script темы «Pre-request Scripts»?",
+      "level": "Middle",
+      "answer": "Pre-request выполняется до отправки и может подготовить данные/headers. Collection/folder/request scripts образуют порядок; side effects должны быть видимы и ограничены.\n\n```javascript\nconst amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount);\n```",
+      "expanded": "Pre-request выполняется до отправки и может подготовить данные/headers. Collection/folder/request scripts образуют порядок; side effects должны быть видимы и ограничены.\n\n```javascript\nconst amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount);\n``` Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя.",
+      "example": "const amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount);",
+      "keywords": [
+        "Setup before request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Coerce любую строку и затем заявить тест неправильного типа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm12-question-4",
+      "lessonId": "pm12",
+      "title": "Как диагностировать сбой в теме «Pre-request Scripts»?",
+      "level": "Middle",
+      "answer": "Coerce любую строку и затем заявить тест неправильного типа. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input.",
+      "expanded": "Coerce любую строку и затем заявить тест неправильного типа. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input. Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя.",
+      "example": "const amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount);",
+      "keywords": [
+        "Setup before request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Coerce любую строку и затем заявить тест неправильного типа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm12-question-5",
+      "lessonId": "pm12",
+      "title": "Как автоматизировать «Pre-request Scripts» безопасно?",
+      "level": "Middle+",
+      "answer": "Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input. const amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input. const amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя.",
+      "example": "const amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount);",
+      "keywords": [
+        "Setup before request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Coerce любую строку и затем заявить тест неправильного типа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm12-question-6",
+      "lessonId": "pm12",
+      "title": "Какие ограничения проверки «Pre-request Scripts»?",
+      "level": "Middle+",
+      "answer": "Pre-request выполняется до отправки и может подготовить данные/headers. Collection/folder/request scripts образуют порядок; side effects должны быть видимы и ограничены. Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Pre-request выполняется до отправки и может подготовить данные/headers. Collection/folder/request scripts образуют порядок; side effects должны быть видимы и ограничены. Тестовый класс и преобразование данных согласованы; setup не скрывает invalid input. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Значение amount из CSV приводится к Number осознанно. Для проверки неверного типа coercion применять нельзя.",
+      "example": "const amount = Number(pm.iterationData.get(\"amount\"));\npm.environment.set(\"amount\", amount);",
+      "keywords": [
+        "Setup before request",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Coerce любую строку и затем заявить тест неправильного типа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

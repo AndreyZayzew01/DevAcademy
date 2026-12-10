@@ -1,0 +1,2536 @@
+{
+  "lesson": {
+    "id": "pm09",
+    "moduleId": "m08",
+    "topicId": "pm-topic-9",
+    "topic": "Variables и области видимости",
+    "title": "Variables и области видимости",
+    "description": "Для обычного разрешения значение берётся из самой узкой доступной области: global, collection, environment, data, local. Disabled переменная не участвует.",
+    "minutes": 90,
+    "markdown": "",
+    "markdownFile": "postman/pm09.md",
+    "learning": {
+      "version": 1,
+      "scope": "fundamental",
+      "objectives": [
+        "Определять scope и источник итогового значения.",
+        "Различать disabled,missing, пустоту и невалидное значение.",
+        "Объяснять lifecycle draft/data/local в конкретном исполнителе.",
+        "Писать адресные проверки и ограничивать вывод источником evidence."
+      ],
+      "prerequisites": [
+        "pm07",
+        "pm08"
+      ],
+      "skills": [
+        "postman-variable-resolution",
+        "runtime-evidence"
+      ],
+      "sources": [
+        {
+          "title": "Postman scopes and values",
+          "url": "https://learning.postman.com/docs/use/send-requests/variables/variables/",
+          "kind": "implementation",
+          "version": "Latest v12, проверено 2026-12-09"
+        },
+        {
+          "title": "Postman Sandbox variables",
+          "url": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/postman-sandbox-reference/pm-variables/",
+          "kind": "implementation",
+          "version": "Latest v12"
+        },
+        {
+          "title": "Postman data files",
+          "url": "https://learning.postman.com/docs/tests-and-scripts/running-collections/test-data/working-with-data-files/",
+          "kind": "implementation",
+          "version": "Latest v12"
+        },
+        {
+          "title": "Newman overview",
+          "url": "https://learning.postman.com/docs/reference/newman-cli/command-line-integration-with-newman/",
+          "kind": "implementation",
+          "version": "Учебные fixtures используют Newman6.2.3/Collection2.1"
+        }
+      ],
+      "sectionFiles": {
+        "lecture": "expanded/m08/pm09/lecture.md",
+        "advanced": "expanded/m08/pm09/advanced.md",
+        "examples": "expanded/m08/pm09/examples.md",
+        "summary": "expanded/m08/pm09/summary.md"
+      },
+      "workedExamples": [
+        {
+          "id": "pm09-v2-example-1",
+          "title": "Data перекрывает среду",
+          "sectionFile": "expanded/m08/pm09/examples.md"
+        },
+        {
+          "id": "pm09-v2-example-2",
+          "title": "Disabled и пустота",
+          "sectionFile": "expanded/m08/pm09/examples.md"
+        },
+        {
+          "id": "pm09-v2-example-3",
+          "title": "Unset и fallback",
+          "sectionFile": "expanded/m08/pm09/examples.md"
+        },
+        {
+          "id": "pm09-v2-example-4",
+          "title": "Прямое чтение области",
+          "sectionFile": "expanded/m08/pm09/examples.md"
+        },
+        {
+          "id": "pm09-v2-example-5",
+          "title": "Missing до HTTP",
+          "sectionFile": "expanded/m08/pm09/examples.md"
+        },
+        {
+          "id": "pm09-v2-example-6",
+          "title": "Run и Inspector draft",
+          "sectionFile": "expanded/m08/pm09/examples.md"
+        },
+        {
+          "id": "pm09-v2-example-7",
+          "title": "Однопроходный template",
+          "sectionFile": "expanded/m08/pm09/examples.md"
+        },
+        {
+          "id": "pm09-v2-example-8",
+          "title": "Fixture и Runtime",
+          "sectionFile": "expanded/m08/pm09/examples.md"
+        }
+      ],
+      "checkpointTaskIds": [
+        "pm09-v2-check-source",
+        "pm09-v2-check-bug",
+        "pm09-v2-check-lifecycle"
+      ],
+      "review": {
+        "status": "reviewed",
+        "at": "2026-12-09T03:52:17.2911372Z",
+        "notes": "Авторская C6 expansion:4 раздела,8 разных разборов,20 новых задач и 12 вопросов. Независимое предметное review не оставило блокеров после исправления JS примера. UI direct/mobile/dark/checkpoint/reload прошёл. Модель Browser Runner отделена от полного Sandbox; настоящий Newman/CLI этим изменением не запускался. Старые pm09 IDs сохраняются в исходном каталоге."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "pm09-task-1",
+      "lessonId": "pm09",
+      "title": "Variables и области видимости: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Variables и области видимости». CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret.",
+      "hint": "Укажите Variable precedence, runtime и проверяемое правило.",
+      "solution": "Resolved scope/value объяснены, missing не заменён молча пустой строкой.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Resolved scope/value объяснены, missing не заменён молча пустой строкой.",
+        "Думать, что environment всегда имеет самый высокий приоритет.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Resolved scope/value объяснены, missing не заменён молча пустой строкой."
+      ]
+    },
+    {
+      "id": "pm09-task-2",
+      "lessonId": "pm09",
+      "title": "Variables и области видимости: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.variables.get(\"baseUrl\");\n```\nУсловия: CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret.",
+      "expected": "Resolved scope/value объяснены, missing не заменён молча пустой строкой.",
+      "mistakes": [
+        "Думать, что environment всегда имеет самый высокий приоритет."
+      ],
+      "hint": "Укажите Variable precedence, runtime и проверяемое правило.",
+      "solution": "Для обычного разрешения значение берётся из самой узкой доступной области: global, collection, environment, data, local. Disabled переменная не участвует. Resolved scope/value объяснены, missing не заменён молча пустой строкой. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm09-task-3",
+      "lessonId": "pm09",
+      "title": "Variables и области видимости: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Думать, что environment всегда имеет самый высокий приоритет.». Исправьте сценарий для условий: CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret.",
+      "expected": "Resolved scope/value объяснены, missing не заменён молча пустой строкой.",
+      "mistakes": [
+        "Думать, что environment всегда имеет самый высокий приоритет."
+      ],
+      "hint": "Укажите Variable precedence, runtime и проверяемое правило.",
+      "solution": "Ошибка: Думать, что environment всегда имеет самый высокий приоритет. Корректный expected: Resolved scope/value объяснены, missing не заменён молча пустой строкой. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm09-task-4",
+      "lessonId": "pm09",
+      "title": "Variables и области видимости: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Variables и области видимости». Включите setup, целевые assertions и cleanup: CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret.",
+      "expected": "Resolved scope/value объяснены, missing не заменён молча пустой строкой.",
+      "mistakes": [
+        "Думать, что environment всегда имеет самый высокий приоритет."
+      ],
+      "hint": "Укажите Variable precedence, runtime и проверяемое правило.",
+      "solution": "pm.variables.get(\"baseUrl\");\n\nResolved scope/value объяснены, missing не заменён молча пустой строкой. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm09-task-5",
+      "lessonId": "pm09",
+      "title": "Variables и области видимости: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Variables и области видимости» и evidence для отчёта: CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Resolved scope/value объяснены, missing не заменён молча пустой строкой.",
+      "mistakes": [
+        "Думать, что environment всегда имеет самый высокий приоритет."
+      ],
+      "hint": "Укажите Variable precedence, runtime и проверяемое правило.",
+      "solution": "Для обычного разрешения значение берётся из самой узкой доступной области: global, collection, environment, data, local. Disabled переменная не участвует. Resolved scope/value объяснены, missing не заменён молча пустой строкой. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm09-task-6",
+      "lessonId": "pm09",
+      "title": "Variables и области видимости: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Variables и области видимости»?",
+      "hint": "Укажите Variable precedence, runtime и проверяемое правило.",
+      "solution": "Думать, что environment всегда имеет самый высокий приоритет. Правильная модель: Для обычного разрешения значение берётся из самой узкой доступной области: global, collection, environment, data, local. Disabled переменная не участвует.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Думать, что environment всегда имеет самый высокий приоритет.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Думать, что environment всегда имеет самый высокий приоритет."
+      ]
+    },
+    {
+      "id": "pm09-v2-precedence",
+      "lessonId": "pm09",
+      "title": "Источник итогового адреса",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой scope выбран для baseUrl?\n\nУсловия: collection baseUrl=R,environment baseUrl=B,data baseUrl=R,local отсутствует.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Один вариант.",
+      "hint": "Соберите все кандидаты.",
+      "solution": "Data уже environment и collection; выбран R из data. Активная среда не гарантирует победу environment.\n\nАльтернатива: Удалить baseUrl из dataset можно, если строки не должны менять инфраструктуру.",
+      "criteria": [
+        "Выбран data.",
+        "Значение отличено от источника.",
+        "Нет универсального приоритета environment."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "options": [
+        "data",
+        "environment",
+        "collection"
+      ],
+      "correct": [
+        "data"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "guided",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "collection baseUrl=R,environment baseUrl=B,data baseUrl=R,local отсутствует.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "collection baseUrl=R,environment baseUrl=B,data baseUrl=R,local отсутствует."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Один вариант.",
+        "hints": [
+          "Соберите все кандидаты.",
+          "Сравните области, не значения.",
+          "Data правее environment в precedence.",
+          "Источник data, даже если значение совпало с collection."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Data уже environment и collection; выбран R из data. Активная среда не гарантирует победу environment."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Удалить baseUrl из dataset можно, если строки не должны менять инфраструктуру.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "collection baseUrl=R,environment baseUrl=B,data baseUrl=R,local отсутствует.",
+            "expected": "Data уже environment и collection; выбран R из data. Активная среда не гарантирует победу environment."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-disabled",
+      "lessonId": "pm09",
+      "title": "Выключенная запись",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Что возвращает учебный resolver?\n\nУсловия: environment x=env;data x=row;local x=temp,enabled=false.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Один вариант.",
+      "hint": "Сначала учитывается enabled.",
+      "solution": "Disabled local исключён;data побеждает environment. Выключенная запись не является пустым override.\n\nАльтернатива: Включение local изменило бы контекст; это отдельный эксперимент.",
+      "criteria": [
+        "Исключён local.",
+        "Выбран data.",
+        "Disabled не смешан с пустотой."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "options": [
+        "scope=data,value=row",
+        "scope=local,value=temp",
+        "missing x"
+      ],
+      "correct": [
+        "scope=data,value=row"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "guided",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "environment x=env;data x=row;local x=temp,enabled=false.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "environment x=env;data x=row;local x=temp,enabled=false."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Один вариант.",
+        "hints": [
+          "Сначала учитывается enabled.",
+          "Local не участвует.",
+          "Остались environment и data.",
+          "Выбирается data со значением row."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Disabled local исключён;data побеждает environment. Выключенная запись не является пустым override."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Включение local изменило бы контекст; это отдельный эксперимент.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "environment x=env;data x=row;local x=temp,enabled=false.",
+            "expected": "Disabled local исключён;data побеждает environment. Выключенная запись не является пустым override."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-empty",
+      "lessonId": "pm09",
+      "title": "Пустота и отсутствие",
+      "kind": "test-cases",
+      "level": "Middle",
+      "prompt": "Составьте результаты substitute и отдельные проверки обязательного непустого значения.\n\nУсловия: Шаблон {{x}}. Вариант A: все области пусты. B:environment x=\"\". C:environment x=\"0\".\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Таблица result/missing/валидность.",
+      "hint": "Presence и validity независимы.",
+      "solution": "A:result={{x}},missing=[x]. B:result пустая строка,missing=[]. C:result=\"0\",missing=[]. B не missing, но не проходит nonempty. Валидность 0 определяется предметным контрактом; не объявлять его отсутствием.\n\nАльтернатива: Для числового параметра отдельно проверить преобразование, диапазон и тип.",
+      "criteria": [
+        "Три точных результата.",
+        "Missing не смешан с nonempty.",
+        "Нет придуманного запрета 0."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Таблица result/missing/валидность.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Шаблон {{x}}. Вариант A: все области пусты. B:environment x=\"\". C:environment x=\"0\".",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Шаблон {{x}}. Вариант A: все области пусты. B:environment x=\"\". C:environment x=\"0\"."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Таблица result/missing/валидность.",
+        "hints": [
+          "Presence и validity независимы.",
+          "Пустая запись существует.",
+          "Строка 0 непустая.",
+          "Сравните undefined и пустой текст отдельно."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "A:result={{x}},missing=[x]. B:result пустая строка,missing=[]. C:result=\"0\",missing=[]. B не missing, но не проходит nonempty. Валидность 0 определяется предметным контрактом; не объявлять его отсутствием."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Для числового параметра отдельно проверить преобразование, диапазон и тип.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Шаблон {{x}}. Вариант A: все области пусты. B:environment x=\"\". C:environment x=\"0\".",
+            "expected": "A:result={{x}},missing=[x]. B:result пустая строка,missing=[]. C:result=\"0\",missing=[]. B не missing, но не проходит nonempty. Валидность 0 определяется предметным контрактом; не объявлять его отсутствием."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-unset",
+      "lessonId": "pm09",
+      "title": "Удаление раскрывает fallback",
+      "kind": "output",
+      "level": "Middle",
+      "prompt": "Предскажите два результата и риск чтения объекта от Alice.\n\nУсловия: local accountId=A003,environment accountId=A001,collection accountId=B002. Сначала удалить local, затем environment.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Два scope/value и отдельный вывод о доступе.",
+      "hint": "Удаляется одна запись.",
+      "solution": "После удаления local:environment/A001. После environment:collection/B002. Имя не исчезло. Alice B002 получает 404 по контракту банка; это HTTP authorization, не missing variable.\n\nАльтернатива: Имя runtimeAccountId без default полезно, когда fallback недопустим.",
+      "criteria": [
+        "Верные fallback.",
+        "Нет глобального удаления.",
+        "Scope отделён от доступа."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Два scope/value и отдельный вывод о доступе.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "local accountId=A003,environment accountId=A001,collection accountId=B002. Сначала удалить local, затем environment.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "local accountId=A003,environment accountId=A001,collection accountId=B002. Сначала удалить local, затем environment."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Два scope/value и отдельный вывод о доступе.",
+        "hints": [
+          "Удаляется одна запись.",
+          "Широкие значения остаются.",
+          "Collection всё ещё доступна.",
+          "Чужой объект отличается от отсутствующей переменной."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "После удаления local:environment/A001. После environment:collection/B002. Имя не исчезло. Alice B002 получает 404 по контракту банка; это HTTP authorization, не missing variable."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Имя runtimeAccountId без default полезно, когда fallback недопустим.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "local accountId=A003,environment accountId=A001,collection accountId=B002. Сначала удалить local, затем environment.",
+            "expected": "После удаления local:environment/A001. После environment:collection/B002. Имя не исчезло. Alice B002 получает 404 по контракту банка; это HTTP authorization, не missing variable."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-explicit-read",
+      "lessonId": "pm09",
+      "title": "Проверяется другая область",
+      "kind": "code-analysis",
+      "level": "Middle",
+      "prompt": "Что доказывает зелёный assertion и чего не доказывает?\n\nУсловия: Sandbox-разбор:environment limit=\"10\",data limit=\"2\";request ?limit={{limit}}. Assertion читает pm.environment.get(\"limit\") и сравнивает с\"10\".\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Конфигурация/request/oracle, исправленный план.",
+      "hint": "Get конкретной области не resolver.",
+      "solution": "Он проверяет environment10, но итоговая подстановка берёт data2. При намеренной строке limit2 expected запроса 2; сверить resolved/отправленный URL и pagination. Не менять expected так, чтобы он всегда совпадал с прочитанной областью.\n\nАльтернатива: Явный environment assertion полезен как отдельный config test.",
+      "criteria": [
+        "Чтение отличено от разрешения.",
+        "Expected2 для данной строки.",
+        "Нет самоподтверждающего oracle."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Конфигурация/request/oracle, исправленный план.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Sandbox-разбор:environment limit=\"10\",data limit=\"2\";request ?limit={{limit}}. Assertion читает pm.environment.get(\"limit\") и сравнивает с\"10\".",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Sandbox-разбор:environment limit=\"10\",data limit=\"2\";request ?limit={{limit}}. Assertion читает pm.environment.get(\"limit\") и сравнивает с\"10\"."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Конфигурация/request/oracle, исправленный план.",
+        "hints": [
+          "Get конкретной области не resolver.",
+          "Data уже environment.",
+          "Название assertion должно отражать объект.",
+          "Нужен независимый expected строки."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Он проверяет environment10, но итоговая подстановка берёт data2. При намеренной строке limit2 expected запроса 2; сверить resolved/отправленный URL и pagination. Не менять expected так, чтобы он всегда совпадал с прочитанной областью."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Явный environment assertion полезен как отдельный config test.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Sandbox-разбор:environment limit=\"10\",data limit=\"2\";request ?limit={{limit}}. Assertion читает pm.environment.get(\"limit\") и сравнивает с\"10\".",
+            "expected": "Он проверяет environment10, но итоговая подстановка берёт data2. При намеренной строке limit2 expected запроса 2; сверить resolved/отправленный URL и pagination. Не менять expected так, чтобы он всегда совпадал с прочитанной областью."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-set-local",
+      "lessonId": "pm09",
+      "title": "Куда пишет pm.variables.set",
+      "kind": "code-analysis",
+      "level": "Middle",
+      "prompt": "Предскажите оба чтения и изменение environment.\n\nУсловия: Sandbox-разбор:environment x=\"env\"; код pm.variables.set(\"x\",\"temp\"); затем pm.variables.get(\"x\") и pm.environment.get(\"x\").\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Два значения, целевая область записи, граница run.",
+      "hint": "Get и set не симметричны по поиску.",
+      "solution": "Общее чтение temp из local; прямое environment чтение env. Environment не изменено. Local временный для request/collection run, а не новое сохранённое значение среды.\n\nАльтернатива: pm.environment.set нужен для намеренной записи в выбранную среду, с иным lifecycle.",
+      "criteria": [
+        "temp/env.",
+        "Environment сохранён.",
+        "Названа временная область."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Два значения, целевая область записи, граница run.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Sandbox-разбор:environment x=\"env\"; код pm.variables.set(\"x\",\"temp\"); затем pm.variables.get(\"x\") и pm.environment.get(\"x\").",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Sandbox-разбор:environment x=\"env\"; код pm.variables.set(\"x\",\"temp\"); затем pm.variables.get(\"x\") и pm.environment.get(\"x\")."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Два значения, целевая область записи, граница run.",
+        "hints": [
+          "Get и set не симметричны по поиску.",
+          "Set создаёт local.",
+          "Прямое environment обходит precedence.",
+          "Разделите две записи с одним именем."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Общее чтение temp из local; прямое environment чтение env. Environment не изменено. Local временный для request/collection run, а не новое сохранённое значение среды."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "pm.environment.set нужен для намеренной записи в выбранную среду, с иным lifecycle.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Sandbox-разбор:environment x=\"env\"; код pm.variables.set(\"x\",\"temp\"); затем pm.variables.get(\"x\") и pm.environment.get(\"x\").",
+            "expected": "Общее чтение temp из local; прямое environment чтение env. Environment не изменено. Local временный для request/collection run, а не новое сохранённое значение среды."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-local-value",
+      "lessonId": "pm09",
+      "title": "Local value или local scope?",
+      "kind": "contract",
+      "level": "Middle",
+      "prompt": "Разберите смешение двух терминов.\n\nУсловия: Postman v12: пользователь изменил личное local value environment baseUrl. Коллега считает, что значение исчезнет по завершении run.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Определения, пример, проверка сохранения.",
+      "hint": "Одинаковое слово не одинаковый объект.",
+      "solution": "Local value environment — личное значение сохранённой переменной; это не temporary local scope. Конец run сам по себе не превращает environment в отсутствующее. Проверить конкретный инструмент и shared/local values; на платформе Inspector draft — отдельный snapshot.\n\nАльтернатива: Temporary override создаётся через local scope для другой задачи.",
+      "criteria": [
+        "Различены термины.",
+        "Нет ложного очистки environment.",
+        "Ограничена версия/модель."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Определения, пример, проверка сохранения.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Postman v12: пользователь изменил личное local value environment baseUrl. Коллега считает, что значение исчезнет по завершении run.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Postman v12: пользователь изменил личное local value environment baseUrl. Коллега считает, что значение исчезнет по завершении run."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Определения, пример, проверка сохранения.",
+        "hints": [
+          "Одинаковое слово не одинаковый объект.",
+          "Указан environment scope.",
+          "Local value описывает значение, не временную область.",
+          "Проверяйте сохранённую конфигурацию отдельно."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Local value environment — личное значение сохранённой переменной; это не temporary local scope. Конец run сам по себе не превращает environment в отсутствующее. Проверить конкретный инструмент и shared/local values; на платформе Inspector draft — отдельный snapshot."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Temporary override создаётся через local scope для другой задачи.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Postman v12: пользователь изменил личное local value environment baseUrl. Коллега считает, что значение исчезнет по завершении run.",
+            "expected": "Local value environment — личное значение сохранённой переменной; это не temporary local scope. Конец run сам по себе не превращает environment в отсутствующее. Проверить конкретный инструмент и shared/local values; на платформе Inspector draft — отдельный snapshot."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-origin",
+      "lessonId": "pm09",
+      "title": "Dataset изменил цель mutation",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте предотвращение неверной цели до POST.\n\nУсловия: Environment baseUrl=R;dataset строки содержат amount и baseUrl=B. Требование: суммы варьируются, сервер остаётся Reference.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Диагностика, валидация dataset,preflight,oracle.",
+      "hint": "Посмотрите на имена dataset.",
+      "solution": "Data перекрывает environment. Удалить инфраструктурное поле из допустимой схемы dataset либо отклонить строку; зафиксировать resolved origin и сравнить с выбранным Reference до mutation. Не исправлять только environment и не отправлять пробный POST в B для диагностики.\n\nАльтернатива: Если строки намеренно выбирают сервер, нужен явный allowlist origin и независимые sessions.",
+      "criteria": [
+        "Причина data shadowing.",
+        "Ограничена схема строк.",
+        "Нет mutation до проверки origin."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Диагностика, валидация dataset,preflight,oracle.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Environment baseUrl=R;dataset строки содержат amount и baseUrl=B. Требование: суммы варьируются, сервер остаётся Reference.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Environment baseUrl=R;dataset строки содержат amount и baseUrl=B. Требование: суммы варьируются, сервер остаётся Reference."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Диагностика, валидация dataset,preflight,oracle.",
+        "hints": [
+          "Посмотрите на имена dataset.",
+          "Data перекрывает среду.",
+          "Бизнес-вход и инфраструктура разные каналы.",
+          "Проверить origin до POST."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Data перекрывает environment. Удалить инфраструктурное поле из допустимой схемы dataset либо отклонить строку; зафиксировать resolved origin и сравнить с выбранным Reference до mutation. Не исправлять только environment и не отправлять пробный POST в B для диагностики."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Если строки намеренно выбирают сервер, нужен явный allowlist origin и независимые sessions.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Environment baseUrl=R;dataset строки содержат amount и baseUrl=B. Требование: суммы варьируются, сервер остаётся Reference.",
+            "expected": "Data перекрывает environment. Удалить инфраструктурное поле из допустимой схемы dataset либо отклонить строку; зафиксировать resolved origin и сравнить с выбранным Reference до mutation. Не исправлять только environment и не отправлять пробный POST в B для диагностики."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-nested",
+      "lessonId": "pm09",
+      "title": "Однопроходная подстановка",
+      "kind": "output",
+      "level": "Middle+",
+      "prompt": "Предскажите result/missing и безопасную переносимую политику.\n\nУсловия: Учебный substitute:environment a={{b}},b=ready; шаблон {{a}}.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Результат, предел helper, политика остаточных шаблонов.",
+      "hint": "Посмотрите String.replace в helper.",
+      "solution": "Result={{b}},missing=[]:a существует, замена однопроходная. Это не обещание рекурсии полного Runtime. Хранить конечные значения либо отклонять остаточные шаблоны до HTTP; рекурсивному resolver нужны цикл/depth правила.\n\nАльтернатива: Отдельный рекурсивный resolver возможен при явных escaping/cycle/depth правилах.",
+      "criteria": [
+        "Точный result/missing.",
+        "Названа однопроходность.",
+        "Нет бесконечной рекурсии."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Результат, предел helper, политика остаточных шаблонов.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Учебный substitute:environment a={{b}},b=ready; шаблон {{a}}.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Учебный substitute:environment a={{b}},b=ready; шаблон {{a}}."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Результат, предел helper, политика остаточных шаблонов.",
+        "hints": [
+          "Посмотрите String.replace в helper.",
+          "Замещённый текст не сканируется новым проходом.",
+          "Missing собирается для исходного совпадения.",
+          "Проверьте остаточный шаблон отдельно."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Result={{b}},missing=[]:a существует, замена однопроходная. Это не обещание рекурсии полного Runtime. Хранить конечные значения либо отклонять остаточные шаблоны до HTTP; рекурсивному resolver нужны цикл/depth правила."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Отдельный рекурсивный resolver возможен при явных escaping/cycle/depth правилах.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Учебный substitute:environment a={{b}},b=ready; шаблон {{a}}.",
+            "expected": "Result={{b}},missing=[]:a существует, замена однопроходная. Это не обещание рекурсии полного Runtime. Хранить конечные значения либо отклонять остаточные шаблоны до HTTP; рекурсивному resolver нужны цикл/depth правила."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-mask",
+      "lessonId": "pm09",
+      "title": "Secret не равно шифрование",
+      "kind": "bug-report",
+      "level": "Middle+",
+      "prompt": "Оформите риск и проверку очистки.\n\nУсловия: Inspector показывает accessToken маской, но экспортированный raw report содержит Authorization:Bearer synthetic-token. Коллега считает артефакт безопасным.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Evidence без значения токена, границы маски,regression.",
+      "hint": "Где именно работает маска?",
+      "solution": "Маска UI не удаляет credential из файла. Сохранить имя поля/scope/stage, само значение вырезать; проверить headers,body,console и raw report. Не утверждать шифрование localStorage по secret flag. Проверить очищенный export и отсутствие токена по known synthetic marker.\n\nАльтернатива: Специализированное хранилище секретов требует отдельного контракта; флаг secret его не реализует.",
+      "criteria": [
+        "Нет секрета в evidence.",
+        "Маска отделена от хранения.",
+        "Есть проверка очищенного артефакта."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Evidence без значения токена, границы маски,regression.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Inspector показывает accessToken маской, но экспортированный raw report содержит Authorization:Bearer synthetic-token. Коллега считает артефакт безопасным.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Inspector показывает accessToken маской, но экспортированный raw report содержит Authorization:Bearer synthetic-token. Коллега считает артефакт безопасным."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Evidence без значения токена, границы маски,regression.",
+        "hints": [
+          "Где именно работает маска?",
+          "Файл — другой канал.",
+          "Значение не нужно для отчёта.",
+          "Проверьте все поля и known marker."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Маска UI не удаляет credential из файла. Сохранить имя поля/scope/stage, само значение вырезать; проверить headers,body,console и raw report. Не утверждать шифрование localStorage по secret flag. Проверить очищенный export и отсутствие токена по known synthetic marker."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Специализированное хранилище секретов требует отдельного контракта; флаг secret его не реализует.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Inspector показывает accessToken маской, но экспортированный raw report содержит Authorization:Bearer synthetic-token. Коллега считает артефакт безопасным.",
+            "expected": "Маска UI не удаляет credential из файла. Сохранить имя поля/scope/stage, само значение вырезать; проверить headers,body,console и raw report. Не утверждать шифрование localStorage по secret flag. Проверить очищенный export и отсутствие токена по known synthetic marker."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-runtime",
+      "lessonId": "pm09",
+      "title": "Inspector не runtime Runner",
+      "kind": "debug",
+      "level": "Middle+",
+      "prompt": "Предскажите источник Runner и объясните reload Inspector.\n\nУсловия: Inspector scopeDraft сохранил global x=g,local x=l. Browser Runner получает collection x=c,environment x=e,data x=d и не имеет metadata set.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Два объекта, источник,value, границы сохранения.",
+      "hint": "Проверьте параметры runTrainingCollection.",
+      "solution": "Runner строит global=[],local=[] и получает data d, поэтому source=data,value=d. Inspector snapshot может остаться в профиле после reload; это не передача draft в runtime. Новый run не наследует прежний local автоматически.\n\nАльтернатива: Явный импорт draft в runtime был бы отдельной функцией с контрактом, здесь его нет.",
+      "criteria": [
+        "Выбран data/d.",
+        "Draft отделён от runtime.",
+        "Нет ложного общего lifecycle."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Два объекта, источник,value, границы сохранения.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Inspector scopeDraft сохранил global x=g,local x=l. Browser Runner получает collection x=c,environment x=e,data x=d и не имеет metadata set.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Inspector scopeDraft сохранил global x=g,local x=l. Browser Runner получает collection x=c,environment x=e,data x=d и не имеет metadata set."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Два объекта, источник,value, границы сохранения.",
+        "hints": [
+          "Проверьте параметры runTrainingCollection.",
+          "ScopeDraft не аргумент Runner.",
+          "Global/local создаются заново.",
+          "Data передаётся явно."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Runner строит global=[],local=[] и получает data d, поэтому source=data,value=d. Inspector snapshot может остаться в профиле после reload; это не передача draft в runtime. Новый run не наследует прежний local автоматически."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Явный импорт draft в runtime был бы отдельной функцией с контрактом, здесь его нет.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Inspector scopeDraft сохранил global x=g,local x=l. Browser Runner получает collection x=c,environment x=e,data x=d и не имеет metadata set.",
+            "expected": "Runner строит global=[],local=[] и получает data d, поэтому source=data,value=d. Inspector snapshot может остаться в профиле после reload; это не передача draft в runtime. Новый run не наследует прежний local автоматически."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-evidence",
+      "lessonId": "pm09",
+      "title": "Три исполнителя",
+      "kind": "test-cases",
+      "level": "Middle+",
+      "prompt": "Сопоставьте допустимые выводы и контрольный эксперимент.\n\nУсловия: Коллекция имеет throw в event и status200 metadata. Simulation получает fixture200;browser real получает HTTP200; внешний Newman ещё не запускался.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Матрица source/network/scripts/assertions/limits.",
+      "hint": "Сеть и JS независимы.",
+      "solution": "Simulation:fixture, без сети/JS. Browser real:HTTP+metadata, без JS. Из этих результатов нельзя сказать, что throw прошёл или Newman выполнен. Для скрипта нужен отдельный доверенный Runtime run и factual report с script error. Импорт готового файла не новый браузерный run.\n\nАльтернатива: Оставить только поддержанную metadata можно при достаточном декларативном покрытии.",
+      "criteria": [
+        "Три источника раздельно.",
+        "Нет ложного JS-run.",
+        "Контрольный эксперимент честно будущий."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Матрица source/network/scripts/assertions/limits.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Коллекция имеет throw в event и status200 metadata. Simulation получает fixture200;browser real получает HTTP200; внешний Newman ещё не запускался.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Коллекция имеет throw в event и status200 metadata. Simulation получает fixture200;browser real получает HTTP200; внешний Newman ещё не запускался."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Матрица source/network/scripts/assertions/limits.",
+        "hints": [
+          "Сеть и JS независимы.",
+          "Metadata не event script.",
+          "Newman не запускался.",
+          "Назовите источник каждого evidence."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Simulation:fixture, без сети/JS. Browser real:HTTP+metadata, без JS. Из этих результатов нельзя сказать, что throw прошёл или Newman выполнен. Для скрипта нужен отдельный доверенный Runtime run и factual report с script error. Импорт готового файла не новый браузерный run."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Оставить только поддержанную metadata можно при достаточном декларативном покрытии.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Коллекция имеет throw в event и status200 metadata. Simulation получает fixture200;browser real получает HTTP200; внешний Newman ещё не запускался.",
+            "expected": "Simulation:fixture, без сети/JS. Browser real:HTTP+metadata, без JS. Из этих результатов нельзя сказать, что throw прошёл или Newman выполнен. Для скрипта нужен отдельный доверенный Runtime run и factual report с script error. Импорт готового файла не новый браузерный run."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-code-matrix",
+      "lessonId": "pm09",
+      "title": "Live Coding: проверить resolver",
+      "kind": "unit-test",
+      "level": "Middle",
+      "prompt": "Напишите тест enabled/disabled и missing, не изменяя production helper. Режим без подсказок.\n\nУсловия: Доверенный проект предоставляет resolveVariable,substitute,Scope,Variable из src/domain/postman.ts и assert. Record всех пяти scopes;environment x=env,data x=row,disabled local x=temp.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Тест с assertions и команда собственного файла.",
+      "hint": "Создайте все пять arrays.",
+      "solution": "const values:Record<Scope,Variable[]>={global:[],collection:[],environment:[{key:\"x\",value:\"env\",enabled:true,secret:false}],data:[{key:\"x\",value:\"row\",enabled:true,secret:false}],local:[{key:\"x\",value:\"temp\",enabled:false,secret:false}]}; assert.equal(resolveVariable(\"x\",values).scope,\"data\"); values.local[0].enabled=true;assert.equal(resolveVariable(\"x\",values).value,\"temp\");assert.deepEqual(substitute(\"{{missing}}\",values),{result:\"{{missing}}\",missing:[\"missing\"]});\nОформить в существующем Vitest окружении; для собственного файла npm test -- <путь>. Это проверка helper, не Sandbox.\n\nАльтернатива: Параметризованная таблица покрывает больше случаев при независимых expected.",
+      "criteria": [
+        "Есть data→local переход.",
+        "Проверены result/missing.",
+        "Тест не назван Sandbox."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Тест с assertions и команда собственного файла.",
+      "learning": {
+        "version": 1,
+        "mode": "live-coding",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Доверенный проект предоставляет resolveVariable,substitute,Scope,Variable из src/domain/postman.ts и assert. Record всех пяти scopes;environment x=env,data x=row,disabled local x=temp.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Доверенный проект предоставляет resolveVariable,substitute,Scope,Variable из src/domain/postman.ts и assert. Record всех пяти scopes;environment x=env,data x=row,disabled local x=temp."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Тест с assertions и команда собственного файла.",
+        "hints": [
+          "Создайте все пять arrays.",
+          "Сначала выключен local.",
+          "Затем включите ту же запись.",
+          "Сравните result и missing независимо."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "const values:Record<Scope,Variable[]>={global:[],collection:[],environment:[{key:\"x\",value:\"env\",enabled:true,secret:false}],data:[{key:\"x\",value:\"row\",enabled:true,secret:false}],local:[{key:\"x\",value:\"temp\",enabled:false,secret:false}]}; assert.equal(resolveVariable(\"x\",values).scope,\"data\"); values.local[0].enabled=true;assert.equal(resolveVariable(\"x\",values).value,\"temp\");assert.deepEqual(substitute(\"{{missing}}\",values),{result:\"{{missing}}\",missing:[\"missing\"]});\nОформить в существующем Vitest окружении; для собственного файла npm test -- <путь>. Это проверка helper, не Sandbox."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Параметризованная таблица покрывает больше случаев при независимых expected.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Доверенный проект предоставляет resolveVariable,substitute,Scope,Variable из src/domain/postman.ts и assert. Record всех пяти scopes;environment x=env,data x=row,disabled local x=temp.",
+            "expected": "const values:Record<Scope,Variable[]>={global:[],collection:[],environment:[{key:\"x\",value:\"env\",enabled:true,secret:false}],data:[{key:\"x\",value:\"row\",enabled:true,secret:false}],local:[{key:\"x\",value:\"temp\",enabled:false,secret:false}]}; assert.equal(resolveVariable(\"x\",values).scope,\"data\"); values.local[0].enabled=true;assert.equal(resolveVariable(\"x\",values).value,\"temp\");assert.deepEqual(substitute(\"{{missing}}\",values),{result:\"{{missing}}\",missing:[\"missing\"]});\nОформить в существующем Vitest окружении; для собственного файла npm test -- <путь>. Это проверка helper, не Sandbox."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-code-preflight",
+      "lessonId": "pm09",
+      "title": "Live Coding: preflight URL",
+      "kind": "code",
+      "level": "Middle",
+      "prompt": "Напишите проверку resolved baseUrl до mutation и объясните механизм запрета отправки выбранного Runtime.\n\nУсловия: Локальный JavaScript preflight с URL API; resolved baseUrl передаётся аргументом. expectedOrigin=http://127.0.0.1:4010; конечный URL без templates. Платформа код не запускает.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Код валидации,negative cases, отдельное условие остановки request.",
+      "hint": "Presence отдельно от пустоты.",
+      "solution": "function preflight(raw){if(raw===undefined)throw new Error(\"baseUrl missing\");if(typeof raw!==\"string\"||raw.trim()===\"\")throw new Error(\"baseUrl empty\");if(raw.includes(\"{{\"))throw new Error(\"baseUrl unresolved\");const url=new URL(raw);if(url.origin!==\"http://127.0.0.1:4010\")throw new Error(\"Unexpected origin\");return url}\nПроверки обнаруживают нарушение, но нельзя предполагать, что любое исключение отменяет request во всех runners. Согласовать явный skip/stop в поддержанном Runtime или внешний preflight до запуска; тестировать, что POST действительно не отправлен.\n\nАльтернатива: Внешний orchestrator может не запускать коллекцию до успешного config validation.",
+      "criteria": [
+        "Точные проверки URL.",
+        "Нет startsWith bypass.",
+        "Остановка отделена от диагностики."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Код валидации,negative cases, отдельное условие остановки request.",
+      "learning": {
+        "version": 1,
+        "mode": "live-coding",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Локальный JavaScript preflight с URL API; resolved baseUrl передаётся аргументом. expectedOrigin=http://127.0.0.1:4010; конечный URL без templates. Платформа код не запускает.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Локальный JavaScript preflight с URL API; resolved baseUrl передаётся аргументом. expectedOrigin=http://127.0.0.1:4010; конечный URL без templates. Платформа код не запускает."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Код валидации,negative cases, отдельное условие остановки request.",
+        "hints": [
+          "Presence отдельно от пустоты.",
+          "Проверьте остаточный template.",
+          "Сравните origin, не startsWith.",
+          "Assertion failure не универсальная гарантия отмены HTTP."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "function preflight(raw){if(raw===undefined)throw new Error(\"baseUrl missing\");if(typeof raw!==\"string\"||raw.trim()===\"\")throw new Error(\"baseUrl empty\");if(raw.includes(\"{{\"))throw new Error(\"baseUrl unresolved\");const url=new URL(raw);if(url.origin!==\"http://127.0.0.1:4010\")throw new Error(\"Unexpected origin\");return url}\nПроверки обнаруживают нарушение, но нельзя предполагать, что любое исключение отменяет request во всех runners. Согласовать явный skip/stop в поддержанном Runtime или внешний preflight до запуска; тестировать, что POST действительно не отправлен."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Внешний orchestrator может не запускать коллекцию до успешного config validation.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Локальный JavaScript preflight с URL API; resolved baseUrl передаётся аргументом. expectedOrigin=http://127.0.0.1:4010; конечный URL без templates. Платформа код не запускает.",
+            "expected": "function preflight(raw){if(raw===undefined)throw new Error(\"baseUrl missing\");if(typeof raw!==\"string\"||raw.trim()===\"\")throw new Error(\"baseUrl empty\");if(raw.includes(\"{{\"))throw new Error(\"baseUrl unresolved\");const url=new URL(raw);if(url.origin!==\"http://127.0.0.1:4010\")throw new Error(\"Unexpected origin\");return url}\nПроверки обнаруживают нарушение, но нельзя предполагать, что любое исключение отменяет request во всех runners. Согласовать явный skip/stop в поддержанном Runtime или внешний preflight до запуска; тестировать, что POST действительно не отправлен."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-code-cleanup",
+      "lessonId": "pm09",
+      "title": "Live Coding: удаление временного имени",
+      "kind": "code-analysis",
+      "level": "Middle",
+      "prompt": "Допишите проверку результата и предложите имя без опасного fallback.\n\nУсловия: Sandbox:environment accountId=A001;local accountId=A003. Код pm.variables.unset(\"accountId\");pm.variables.get(\"accountId\").\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Script assertion, объяснение и вариант дизайна.",
+      "hint": "Unset действует в local.",
+      "solution": "pm.variables.unset(\"accountId\");pm.test(\"Environment fallback after local unset\",()=>pm.expect(pm.variables.get(\"accountId\")).to.eql(\"A001\"));\nДля сценария без fallback использовать runtimeAccountId только в local и проверять отсутствие после unset. Не удалять чужую environment запись без необходимости.\n\nАльтернатива: Явное pm.environment.get допустимо, когда тест намеренно читает среду, а не итоговый scope.",
+      "criteria": [
+        "После unset A001.",
+        "Явный scope удаления.",
+        "Дизайн без побочного удаления среды."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Script assertion, объяснение и вариант дизайна.",
+      "learning": {
+        "version": 1,
+        "mode": "live-coding",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Sandbox:environment accountId=A001;local accountId=A003. Код pm.variables.unset(\"accountId\");pm.variables.get(\"accountId\").",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Sandbox:environment accountId=A001;local accountId=A003. Код pm.variables.unset(\"accountId\");pm.variables.get(\"accountId\")."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Script assertion, объяснение и вариант дизайна.",
+        "hints": [
+          "Unset действует в local.",
+          "Environment остаётся.",
+          "Assertion должен ждать fallback.",
+          "Отдельное имя устраняет коллизию."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "pm.variables.unset(\"accountId\");pm.test(\"Environment fallback after local unset\",()=>pm.expect(pm.variables.get(\"accountId\")).to.eql(\"A001\"));\nДля сценария без fallback использовать runtimeAccountId только в local и проверять отсутствие после unset. Не удалять чужую environment запись без необходимости."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Явное pm.environment.get допустимо, когда тест намеренно читает среду, а не итоговый scope.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Sandbox:environment accountId=A001;local accountId=A003. Код pm.variables.unset(\"accountId\");pm.variables.get(\"accountId\").",
+            "expected": "pm.variables.unset(\"accountId\");pm.test(\"Environment fallback after local unset\",()=>pm.expect(pm.variables.get(\"accountId\")).to.eql(\"A001\"));\nДля сценария без fallback использовать runtimeAccountId только в local и проверять отсутствие после unset. Не удалять чужую environment запись без необходимости."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-cumulative-login",
+      "lessonId": "pm09",
+      "title": "Накопительный кейс: login и stale token",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимый сценарий ошибки prerequisite.\n\nУсловия: Browser Runner:environment accessToken=old;login вернул 401;metadata extraction должна получить accessToken; следующий accounts читает {{accessToken}}. Требование: не использовать старый token.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Setup,stages, ожидаемая остановка,fallback oracle,cleanup.",
+      "hint": "Environment не исчезает после login error.",
+      "solution": "Не давать старому token роль допустимого fallback: убрать его из runtime input или использовать отдельное имя runtimeAccessToken. После HTTP>=400 extraction не выполняется; В этой Browser-модели failed metadata assertion останавливает цепочку; HTTP>=400 при extract вызывает dependency error и также stop. Явно проверить эту остановку; не переносить её на произвольный Sandbox pm.test. Проверить, что accounts не ушёл со stale token,source report и requestsExecuted. Новый run начинает local пустым.\n\nАльтернатива: Внешний Runtime имеет собственный control flow; проверить совместимость отдельно.",
+      "criteria": [
+        "Stale token исключён.",
+        "Явная остановка/ветвь.",
+        "Есть network/stage evidence."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Setup,stages, ожидаемая остановка,fallback oracle,cleanup.",
+      "learning": {
+        "version": 1,
+        "mode": "cumulative",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm08",
+          "api19"
+        ],
+        "input": "Browser Runner:environment accessToken=old;login вернул 401;metadata extraction должна получить accessToken; следующий accounts читает {{accessToken}}. Требование: не использовать старый token.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Browser Runner:environment accessToken=old;login вернул 401;metadata extraction должна получить accessToken; следующий accounts читает {{accessToken}}. Требование: не использовать старый token."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Setup,stages, ожидаемая остановка,fallback oracle,cleanup.",
+        "hints": [
+          "Environment не исчезает после login error.",
+          "Extraction и assertion разные стадии.",
+          "Fallback может скрыть ошибку.",
+          "Проверяйте фактическое отсутствие нежелательного request."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Не давать старому token роль допустимого fallback: убрать его из runtime input или использовать отдельное имя runtimeAccessToken. После HTTP>=400 extraction не выполняется; В этой Browser-модели failed metadata assertion останавливает цепочку; HTTP>=400 при extract вызывает dependency error и также stop. Явно проверить эту остановку; не переносить её на произвольный Sandbox pm.test. Проверить, что accounts не ушёл со stale token,source report и requestsExecuted. Новый run начинает local пустым."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Внешний Runtime имеет собственный control flow; проверить совместимость отдельно.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Browser Runner:environment accessToken=old;login вернул 401;metadata extraction должна получить accessToken; следующий accounts читает {{accessToken}}. Требование: не использовать старый token.",
+            "expected": "Не давать старому token роль допустимого fallback: убрать его из runtime input или использовать отдельное имя runtimeAccessToken. После HTTP>=400 extraction не выполняется; В этой Browser-модели failed metadata assertion останавливает цепочку; HTTP>=400 при extract вызывает dependency error и также stop. Явно проверить эту остановку; не переносить её на произвольный Sandbox pm.test. Проверить, что accounts не ушёл со stale token,source report и requestsExecuted. Новый run начинает local пустым."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-cumulative-dataset",
+      "lessonId": "pm09",
+      "title": "Накопительный кейс: независимые строки",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте lifecycle и oracle, не смешивая data strings и JSON amount.\n\nУсловия: Две строки data:caseId=ok,amount=\"10000\";caseId=bad,amount=\"0\". Отдельная bank session на строку,baseUrl только environment,local хранит извлечённый transferId.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Таблица row/setup/body/status/state/cleanup/source.",
+      "hint": "Data представлено строками.",
+      "solution": "Проверить schema строки, явно преобразовать amount в число для numeric JSON; не исправлять negative0 до 10000. Для ok:201 и обе дельты 10000;bad:422 без эффекта. Новые runtime/session на строки,local transferId не переносить;cleanup только своей session. Проверять реальный Runtime отчёт отдельно от Browser metadata.\n\nАльтернатива: JSON dataset может задать типизированные значения во внешнем runner; проверить фактическую сериализацию отдельно.",
+      "criteria": [
+        "Сохранён смысл positive/negative.",
+        "Оба state oracle.",
+        "Изоляция и честный runtime."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Таблица row/setup/body/status/state/cleanup/source.",
+      "learning": {
+        "version": 1,
+        "mode": "cumulative",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm08",
+          "api19"
+        ],
+        "input": "Две строки data:caseId=ok,amount=\"10000\";caseId=bad,amount=\"0\". Отдельная bank session на строку,baseUrl только environment,local хранит извлечённый transferId.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Две строки data:caseId=ok,amount=\"10000\";caseId=bad,amount=\"0\". Отдельная bank session на строку,baseUrl только environment,local хранит извлечённый transferId."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Таблица row/setup/body/status/state/cleanup/source.",
+        "hints": [
+          "Data представлено строками.",
+          "JSON body должен сохранить задуманный тип.",
+          "Негативное значение нельзя нормализовать до успеха.",
+          "Изолируйте session и local по строкам."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Проверить schema строки, явно преобразовать amount в число для numeric JSON; не исправлять negative0 до 10000. Для ok:201 и обе дельты 10000;bad:422 без эффекта. Новые runtime/session на строки,local transferId не переносить;cleanup только своей session. Проверять реальный Runtime отчёт отдельно от Browser metadata."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "JSON dataset может задать типизированные значения во внешнем runner; проверить фактическую сериализацию отдельно.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Две строки data:caseId=ok,amount=\"10000\";caseId=bad,amount=\"0\". Отдельная bank session на строку,baseUrl только environment,local хранит извлечённый transferId.",
+            "expected": "Проверить schema строки, явно преобразовать amount в число для numeric JSON; не исправлять negative0 до 10000. Для ok:201 и обе дельты 10000;bad:422 без эффекта. Новые runtime/session на строки,local transferId не переносить;cleanup только своей session. Проверять реальный Runtime отчёт отдельно от Browser metadata."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-check-source",
+      "lessonId": "pm09",
+      "title": "Контроль: источник после clear",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой источник выбран?\n\nУсловия: collection x=c,environment x=e,data x=d,local x=l. Удалён только local.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Один вариант.",
+      "hint": "Удалена одна запись.",
+      "solution": "Data остаётся и имеет приоритет над environment. Clear local не удаляет другие scopes.\n\nАльтернатива: Удаление data меняет исходные условия и даст другой результат.",
+      "criteria": [
+        "Выбран data/d.",
+        "Clear ограничен областью.",
+        "Fallback объяснён."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "options": [
+        "data/d",
+        "environment/e",
+        "missing"
+      ],
+      "correct": [
+        "data/d"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "checkpoint",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "collection x=c,environment x=e,data x=d,local x=l. Удалён только local.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "collection x=c,environment x=e,data x=d,local x=l. Удалён только local."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Один вариант.",
+        "hints": [
+          "Удалена одна запись.",
+          "Data присутствует.",
+          "Он уже environment.",
+          "Итог data/d."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Data остаётся и имеет приоритет над environment. Clear local не удаляет другие scopes."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Удаление data меняет исходные условия и даст другой результат.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "collection x=c,environment x=e,data x=d,local x=l. Удалён только local.",
+            "expected": "Data остаётся и имеет приоритет над environment. Clear local не удаляет другие scopes."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-check-bug",
+      "lessonId": "pm09",
+      "title": "Контроль: wrong origin",
+      "kind": "bug-report",
+      "level": "Middle",
+      "prompt": "Оформите дефект test setup и regression.\n\nУсловия: Требование Reference R;environment R,data B,local отсутствует. Browser request фактически отправлен в B; тест проверял только environment.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Expected/actual, кандидаты, исправление, проверка до mutation.",
+      "hint": "Сравните expected цель и actual.",
+      "solution": "Expected resolved origin R;actual B из data. Environment assertion не проверяет итог. Ограничить dataset бизнес-полями, добавить resolved-origin preflight и отсутствие POST при нарушении. Evidence содержит URL/source/run без токенов; не объявлять дефект сервера без оснований.\n\nАльтернатива: Намеренное переключение по строкам требует нового требования, не молчаливого исправления expected.",
+      "criteria": [
+        "Причина и точный scope.",
+        "Config defect отделён от server.",
+        "Regression/evidence без секретов."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Expected/actual, кандидаты, исправление, проверка до mutation.",
+      "learning": {
+        "version": 1,
+        "mode": "checkpoint",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Требование Reference R;environment R,data B,local отсутствует. Browser request фактически отправлен в B; тест проверял только environment.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Требование Reference R;environment R,data B,local отсутствует. Browser request фактически отправлен в B; тест проверял только environment."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Expected/actual, кандидаты, исправление, проверка до mutation.",
+        "hints": [
+          "Сравните expected цель и actual.",
+          "Найдите data override.",
+          "Сервер мог корректно ответить на неверную цель.",
+          "Regression должен предотвращать mutation."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Expected resolved origin R;actual B из data. Environment assertion не проверяет итог. Ограничить dataset бизнес-полями, добавить resolved-origin preflight и отсутствие POST при нарушении. Evidence содержит URL/source/run без токенов; не объявлять дефект сервера без оснований."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Намеренное переключение по строкам требует нового требования, не молчаливого исправления expected.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Требование Reference R;environment R,data B,local отсутствует. Browser request фактически отправлен в B; тест проверял только environment.",
+            "expected": "Expected resolved origin R;actual B из data. Environment assertion не проверяет итог. Ограничить dataset бизнес-полями, добавить resolved-origin preflight и отсутствие POST при нарушении. Evidence содержит URL/source/run без токенов; не объявлять дефект сервера без оснований."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-check-lifecycle",
+      "lessonId": "pm09",
+      "title": "Контроль: token следующего run",
+      "kind": "strategy",
+      "level": "Middle",
+      "prompt": "Предскажите запрос accounts и объясните безопасное восстановление.\n\nУсловия: Первый Browser Runner извлёк local accessToken; второй вызов без login получает пустые collection/environment/data. Inspector сохранил token в scopeDraft.\n\nУчебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.\n\nФормат: Runtime состояние,expected stage,setup, границы evidence.",
+      "hint": "Новый вызов — новый runtime.",
+      "solution": "Новый runtime local=[];Inspector draft не передаётся. {{accessToken}} unresolved,accounts не должен уйти по этой ветви. Повторить login в новой нужной session, извлечь token, проверить source/counts. Не публиковать значение и не назвать сохранённый draft доказательством авторизации.\n\nАльтернатива: Явный валидный environment token изменил бы предусловия; его срок/session нужно проверять.",
+      "criteria": [
+        "Предсказан unresolved до HTTP.",
+        "Различены draft/runtime.",
+        "Есть безопасный setup и evidence."
+      ],
+      "mistakes": [
+        "Проверять environment вместо resolved значения.",
+        "Путать сохранённый draft с runtime и текст скрипта с исполнением."
+      ],
+      "expected": "Runtime состояние,expected stage,setup, границы evidence.",
+      "learning": {
+        "version": 1,
+        "mode": "checkpoint",
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "technologies": [
+          "Postman",
+          "TypeScript"
+        ],
+        "prerequisites": [
+          "pm07"
+        ],
+        "input": "Первый Browser Runner извлёк local accessToken; второй вызов без login получает пустые collection/environment/data. Inspector сохранил token в scopeDraft.",
+        "preconditions": [
+          "Учебный Inspector/resolver src/domain/postman.ts, если не указано иное. Все неуказанные области пусты, указанные записи enabled=true, имена уникальны внутри scope. R=http://127.0.0.1:4010, B=http://127.0.0.1:4011. Данные synthetic; ответ сохраняется текстом, JavaScript здесь не исполняется.",
+          "Первый Browser Runner извлёк local accessToken; второй вызов без login получает пустые collection/environment/data. Inspector сохранил token в scopeDraft."
+        ],
+        "constraints": [
+          "Сохранять указанный runtime и выбранную область.",
+          "Секреты не публиковать; текст не выдавать за выполненный скрипт."
+        ],
+        "output": "Runtime состояние,expected stage,setup, границы evidence.",
+        "hints": [
+          "Новый вызов — новый runtime.",
+          "ScopeDraft отдельный.",
+          "Token нет во входных scopes.",
+          "Нужен login, а не копия старого секрета."
+        ],
+        "solutionSteps": [
+          "Зафиксировать runtime, области и исходные кандидаты.",
+          "Новый runtime local=[];Inspector draft не передаётся. {{accessToken}} unresolved,accounts не должен уйти по этой ветви. Повторить login в новой нужной session, извлечь token, проверить source/counts. Не публиковать значение и не назвать сохранённый draft доказательством авторизации."
+        ],
+        "rationale": "Проверяемый выбор значения требует учитывать scope, наличие,lifecycle и источник доказательства.",
+        "alternatives": [
+          {
+            "approach": "Явный валидный environment token изменил бы предусловия; его срок/session нужно проверять.",
+            "when": "Только при оговорённых в альтернативе условиях."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Первый Browser Runner извлёк local accessToken; второй вызов без login получает пустые collection/environment/data. Inspector сохранил token в scopeDraft.",
+            "expected": "Новый runtime local=[];Inspector draft не передаётся. {{accessToken}} unresolved,accounts не должен уйти по этой ветви. Повторить login в новой нужной session, извлечь token, проверить source/counts. Не публиковать значение и не назвать сохранённый draft доказательством авторизации."
+          }
+        ],
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10",
+          "api19"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm09-question-1",
+      "lessonId": "pm09",
+      "title": "Как объяснить Variable precedence в Postman?",
+      "level": "Junior",
+      "answer": "Для обычного разрешения значение берётся из самой узкой доступной области: global, collection, environment, data, local. Disabled переменная не участвует.",
+      "expanded": "Для обычного разрешения значение берётся из самой узкой доступной области: global, collection, environment, data, local. Disabled переменная не участвует. CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret.",
+      "example": "pm.variables.get(\"baseUrl\");",
+      "keywords": [
+        "Variable precedence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Думать, что environment всегда имеет самый высокий приоритет."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm09-question-2",
+      "lessonId": "pm09",
+      "title": "Как применить «Variables и области видимости» к банку?",
+      "level": "Junior",
+      "answer": "CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret. Resolved scope/value объяснены, missing не заменён молча пустой строкой.",
+      "expanded": "CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret. Resolved scope/value объяснены, missing не заменён молча пустой строкой. CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret.",
+      "example": "pm.variables.get(\"baseUrl\");",
+      "keywords": [
+        "Variable precedence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Думать, что environment всегда имеет самый высокий приоритет."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm09-question-3",
+      "lessonId": "pm09",
+      "title": "Как прочитать script темы «Variables и области видимости»?",
+      "level": "Middle",
+      "answer": "Для обычного разрешения значение берётся из самой узкой доступной области: global, collection, environment, data, local. Disabled переменная не участвует.\n\n```javascript\npm.variables.get(\"baseUrl\");\n```",
+      "expanded": "Для обычного разрешения значение берётся из самой узкой доступной области: global, collection, environment, data, local. Disabled переменная не участвует.\n\n```javascript\npm.variables.get(\"baseUrl\");\n``` CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret.",
+      "example": "pm.variables.get(\"baseUrl\");",
+      "keywords": [
+        "Variable precedence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Думать, что environment всегда имеет самый высокий приоритет."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm09-question-4",
+      "lessonId": "pm09",
+      "title": "Как диагностировать сбой в теме «Variables и области видимости»?",
+      "level": "Middle",
+      "answer": "Думать, что environment всегда имеет самый высокий приоритет. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Resolved scope/value объяснены, missing не заменён молча пустой строкой.",
+      "expanded": "Думать, что environment всегда имеет самый высокий приоритет. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Resolved scope/value объяснены, missing не заменён молча пустой строкой. CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret.",
+      "example": "pm.variables.get(\"baseUrl\");",
+      "keywords": [
+        "Variable precedence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Думать, что environment всегда имеет самый высокий приоритет."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm09-question-5",
+      "lessonId": "pm09",
+      "title": "Как автоматизировать «Variables и области видимости» безопасно?",
+      "level": "Middle+",
+      "answer": "Resolved scope/value объяснены, missing не заменён молча пустой строкой. pm.variables.get(\"baseUrl\"); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Resolved scope/value объяснены, missing не заменён молча пустой строкой. pm.variables.get(\"baseUrl\"); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret.",
+      "example": "pm.variables.get(\"baseUrl\");",
+      "keywords": [
+        "Variable precedence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Думать, что environment всегда имеет самый высокий приоритет."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm09-question-6",
+      "lessonId": "pm09",
+      "title": "Какие ограничения проверки «Variables и области видимости»?",
+      "level": "Middle+",
+      "answer": "Для обычного разрешения значение берётся из самой узкой доступной области: global, collection, environment, data, local. Disabled переменная не участвует. Resolved scope/value объяснены, missing не заменён молча пустой строкой. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Для обычного разрешения значение берётся из самой узкой доступной области: global, collection, environment, data, local. Disabled переменная не участвует. Resolved scope/value объяснены, missing не заменён молча пустой строкой. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. CSV baseUrl перекрыл environment; local baseUrl перекрывает оба. Inspector должен показать источник и скрыть secret.",
+      "example": "pm.variables.get(\"baseUrl\");",
+      "keywords": [
+        "Variable precedence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Думать, что environment всегда имеет самый высокий приоритет."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm09-v2-question-precedence",
+      "lessonId": "pm09",
+      "title": "Почему environment не всегда побеждает?",
+      "level": "Junior",
+      "answer": "Более узкие data/local способны перекрыть одноимённую среду.",
+      "expanded": "В учебном resolver нужно выписать кандидатов,enabled и источник, а не только текущее значение environment.\n\nУглубление: Совпадающие значения не доказывают одинаковый источник; условия эксперимента должны различать scope.",
+      "example": "Environment=B,data=R:resolved R из data, несмотря на выбранную среду.",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "Более узкие data/local способны перекрыть одноимённую среду.",
+        "middle": "В учебном resolver нужно выписать кандидатов,enabled и источник, а не только текущее значение environment.",
+        "advanced": "Совпадающие значения не доказывают одинаковый источник; условия эксперимента должны различать scope.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-question-get-set",
+      "lessonId": "pm09",
+      "title": "Чем pm.variables.get отличается от set?",
+      "level": "Middle",
+      "answer": "Get разрешает имя по областям,set создаёт local значение.",
+      "expanded": "Set не перезаписывает найденную environment запись; прямое environment.get может вернуть другое значение.\n\nУглубление: Различайте временный override и намеренное сохранение конфигурации. В браузерной платформе эти scripts не исполняются.",
+      "example": "Environment x=env;variables.set x=temp: общее get=temp,environment.get=env.",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "Get разрешает имя по областям,set создаёт local значение.",
+        "middle": "Set не перезаписывает найденную environment запись; прямое environment.get может вернуть другое значение.",
+        "advanced": "Различайте временный override и намеренное сохранение конфигурации. В браузерной платформе эти scripts не исполняются.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-question-presence",
+      "lessonId": "pm09",
+      "title": "Пустая переменная является missing?",
+      "level": "Junior",
+      "answer": "Нет: существование и валидность значения различаются.",
+      "expanded": "Учебный substitute сохраняет шаблон при отсутствии и добавляет имя в missing; существующая пустая строка заменяет шаблон без missing.\n\nУглубление: Непустота,URL, тип JSON и бизнес-диапазон — отдельные проверки;truthy не заменяет предметный контракт.",
+      "example": "x отсутствует:{{x}},missing[x];x=\"\": пустой result,missing[].",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "Нет: существование и валидность значения различаются.",
+        "middle": "Учебный substitute сохраняет шаблон при отсутствии и добавляет имя в missing; существующая пустая строка заменяет шаблон без missing.",
+        "advanced": "Непустота,URL, тип JSON и бизнес-диапазон — отдельные проверки;truthy не заменяет предметный контракт.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-question-clear",
+      "lessonId": "pm09",
+      "title": "Почему после unset появился старый token?",
+      "level": "Junior",
+      "answer": "Удаление local раскрывает более широкий fallback.",
+      "expanded": "Environment/collection запись не удаляется автоматически. Negative auth test может случайно использовать старую авторизацию.\n\nУглубление: Проверяйте итоговый header/helper и все источники; для отсутствия auth может быть нужен No Auth, а не очистка одного поля.",
+      "example": "Local token удалён;environment token old становится выбранным.",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "Удаление local раскрывает более широкий fallback.",
+        "middle": "Environment/collection запись не удаляется автоматически. Negative auth test может случайно использовать старую авторизацию.",
+        "advanced": "Проверяйте итоговый header/helper и все источники; для отсутствия auth может быть нужен No Auth, а не очистка одного поля.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-question-values",
+      "lessonId": "pm09",
+      "title": "Чем local scope отличается от local value?",
+      "level": "Middle",
+      "answer": "Local scope временный;local value Postman v12 может быть личным значением сохранённой environment переменной.",
+      "expanded": "Одноимённые слова описывают разные измерения: область и вариант значения.\n\nУглубление: Не переносите UI-термины разных версий без проверки. Inspector scopeDraft платформы — собственный сохранённый снимок.",
+      "example": "Личный environment baseUrl не становится temporary local scope из-за слова local.",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "Local scope временный;local value Postman v12 может быть личным значением сохранённой environment переменной.",
+        "middle": "Одноимённые слова описывают разные измерения: область и вариант значения.",
+        "advanced": "Не переносите UI-термины разных версий без проверки. Inspector scopeDraft платформы — собственный сохранённый снимок.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-question-runtime",
+      "lessonId": "pm09",
+      "title": "Передаётся ли scopeDraft в Browser Runner?",
+      "level": "Middle+",
+      "answer": "Само сохранение Inspector draft не означает передачу в runtime.",
+      "expanded": "runTrainingCollection создаёт global/local пустыми, читает collection, клонирует environment и принимает data row.\n\nУглубление: Draft может пережить reload, но новый run не наследует прежний runtime token. Авторитетный источник зависит от рассматриваемого объекта.",
+      "example": "В draft local x=l,Runner data x=d: выбран d, не l.",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "Само сохранение Inspector draft не означает передачу в runtime.",
+        "middle": "runTrainingCollection создаёт global/local пустыми, читает collection, клонирует environment и принимает data row.",
+        "advanced": "Draft может пережить reload, но новый run не наследует прежний runtime token. Авторитетный источник зависит от рассматриваемого объекта.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-question-iterations",
+      "lessonId": "pm09",
+      "title": "Когда local исчезает в учебном Runner?",
+      "level": "Middle",
+      "answer": "При новом вызове создаётся новый пустой local; внутри одного вызова его используют следующие шаги.",
+      "expanded": "Workflow set/extract изменяют local до clear или завершения вызова; нет автоматической очистки между каждым request.\n\nУглубление: Полный Postman Runtime имеет свои границы request/collection run; не выводите все режимы настоящего инструмента из helper.",
+      "example": "Login извлёк token;accounts того же вызова читает его; новый запуск без setup его не получает.",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "При новом вызове создаётся новый пустой local; внутри одного вызова его используют следующие шаги.",
+        "middle": "Workflow set/extract изменяют local до clear или завершения вызова; нет автоматической очистки между каждым request.",
+        "advanced": "Полный Postman Runtime имеет свои границы request/collection run; не выводите все режимы настоящего инструмента из helper.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-question-nested",
+      "lessonId": "pm09",
+      "title": "Выполняет ли helper рекурсивные templates?",
+      "level": "Middle+",
+      "answer": "Нет, учебный substitute выполняет один проход.",
+      "expanded": "Если a={{b}}, замена {{a}} вернёт {{b}};missing пуст, поскольку исходный a существует.\n\nУглубление: Для переносимости использовать конечные значения или явный отказ остаточных шаблонов. Рекурсивный resolver требует правил циклов, глубины и escaping.",
+      "example": "a={{b}},b=ready:result {{b}}, не ready.",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "Нет, учебный substitute выполняет один проход.",
+        "middle": "Если a={{b}}, замена {{a}} вернёт {{b}};missing пуст, поскольку исходный a существует.",
+        "advanced": "Для переносимости использовать конечные значения или явный отказ остаточных шаблонов. Рекурсивный resolver требует правил циклов, глубины и escaping.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-question-secrets",
+      "lessonId": "pm09",
+      "title": "Достаточно ли secret=true для безопасного отчёта?",
+      "level": "Middle",
+      "answer": "Нет: маска отображения не доказывает очистку файла или шифрование хранения.",
+      "expanded": "Токен может попасть в raw headers,console,body или Newman JSON; нужна очистка каждого артефакта.\n\nУглубление: Сохраняйте scope/stage и факт наличия, а не credential. Проверяйте known synthetic marker после очистки и не публикуйте исходный файл.",
+      "example": "Inspector masked, но Authorization в raw JSON содержит token: утечка остаётся.",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "Нет: маска отображения не доказывает очистку файла или шифрование хранения.",
+        "middle": "Токен может попасть в raw headers,console,body или Newman JSON; нужна очистка каждого артефакта.",
+        "advanced": "Сохраняйте scope/stage и факт наличия, а не credential. Проверяйте known synthetic marker после очистки и не публикуйте исходный файл.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-question-origin",
+      "lessonId": "pm09",
+      "title": "Как проверить среду до mutation?",
+      "level": "Middle",
+      "answer": "Проверить resolved origin по ожидаемому для конкретного эксперимента адресу.",
+      "expanded": "Environment field сам по себе не является итоговым URL:dataset способен перекрыть baseUrl.\n\nУглубление: Валидация должна сопровождаться гарантией неотправки POST выбранным orchestrator/runtime; упавший произвольный assertion не универсальная отмена.",
+      "example": "Dataset baseUrl=B при ожидаемом R отклонён до отправки.",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "Проверить resolved origin по ожидаемому для конкретного эксперимента адресу.",
+        "middle": "Environment field сам по себе не является итоговым URL:dataset способен перекрыть baseUrl.",
+        "advanced": "Валидация должна сопровождаться гарантией неотправки POST выбранным orchestrator/runtime; упавший произвольный assertion не универсальная отмена.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-question-evidence",
+      "lessonId": "pm09",
+      "title": "Что доказывает зелёный browser report?",
+      "level": "Middle",
+      "answer": "Только выполненный им тип проверки при данных условиях.",
+      "expanded": "Simulation использует fixture;browser real отправляет HTTP и выполняет metadata, но оба не исполняют JavaScript events.\n\nУглубление: Внешний Newman запускается отдельно. Импорт отчёта не новый run и не доказательство происхождения артефакта. Нулевые assertions не подтверждают полноценный тест.",
+      "example": "Throw в event может не затронуть зелёный metadata status200 результат.",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "Только выполненный им тип проверки при данных условиях.",
+        "middle": "Simulation использует fixture;browser real отправляет HTTP и выполняет metadata, но оба не исполняют JavaScript events.",
+        "advanced": "Внешний Newman запускается отдельно. Импорт отчёта не новый run и не доказательство происхождения артефакта. Нулевые assertions не подтверждают полноценный тест.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    },
+    {
+      "id": "pm09-v2-question-design",
+      "lessonId": "pm09",
+      "title": "Как выбрать scope для инфраструктуры и строки?",
+      "level": "Middle+",
+      "answer": "По владельцу и жизненному циклу данных, а не правилу всё environment.",
+      "expanded": "Environment подходит выбранной цели,data — бизнес-строке,local — временному результату;collection — общему несекретному default.\n\nУглубление: Коллизии имён создают скрытые зависимости. При намеренном выборе серверов из dataset нужна явная схема и allowlist, иначе запретить инфраструктурные поля.",
+      "example": "amount варьируется в data,baseUrl сохраняется в environment,runtimeTransferId только local.",
+      "keywords": [
+        "scope",
+        "resolved value",
+        "lifecycle",
+        "runtime"
+      ],
+      "followups": [
+        "Какие наблюдения различат два возможных источника значения?",
+        "Как изменится вывод после нового run или другого Runtime?"
+      ],
+      "mistakes": [
+        "Проверять редактор среды вместо итоговой отправки.",
+        "Считать структурный разбор скрипта исполнением."
+      ],
+      "criteria": [
+        "Точно назван объект и механизм.",
+        "Разобран конкретный пример.",
+        "Указана граница модели и проверяемое evidence."
+      ],
+      "rubric": [
+        "Базовый уровень: верное понятие.",
+        "Middle: механизм и предметный пример.",
+        "Middle+: условия альтернативы и предел доказательства."
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "postman-variable-resolution",
+          "runtime-evidence"
+        ],
+        "basic": "По владельцу и жизненному циклу данных, а не правилу всё environment.",
+        "middle": "Environment подходит выбранной цели,data — бизнес-строке,local — временному результату;collection — общему несекретному default.",
+        "advanced": "Коллизии имён создают скрытые зависимости. При намеренном выборе серверов из dataset нужна явная схема и allowlist, иначе запретить инфраструктурные поля.",
+        "relatedLessonIds": [
+          "pm09",
+          "pm08",
+          "pm10"
+        ]
+      }
+    }
+  ]
+}

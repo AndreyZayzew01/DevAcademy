@@ -1,0 +1,2471 @@
+{
+  "lesson": {
+    "id": "oas12",
+    "moduleId": "m07",
+    "topicId": "oas-topic-12",
+    "topic": "Schemas",
+    "title": "Schemas",
+    "description": "Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость.",
+    "minutes": 100,
+    "markdown": "",
+    "markdownFile": "openapi/oas12.md",
+    "learning": {
+      "version": 1,
+      "scope": "fundamental",
+      "objectives": [
+        "Разделять instance, OpenAPI document и HTTP exchange validation.",
+        "Проектировать адресные fixtures типов, наличия, границ и композиции.",
+        "Объяснять влияние dialect, resolver, format и модифицирующих опций.",
+        "Сопоставлять schema oracle с независимым business oracle."
+      ],
+      "prerequisites": [
+        "oas11",
+        "oas13"
+      ],
+      "skills": [
+        "schema-contract-reasoning",
+        "schema-authoring",
+        "schema-testing",
+        "schema-business-oracle"
+      ],
+      "sources": [
+        {
+          "title": "JSON Schema Validation2020-12",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+          "kind": "standard",
+          "version": "2020-12"
+        },
+        {
+          "title": "JSON Schema Core2020-12",
+          "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+          "kind": "standard",
+          "version": "2020-12"
+        },
+        {
+          "title": "OpenAPI Schema Object",
+          "url": "https://spec.openapis.org/oas/v3.1.1.html#schema-object",
+          "kind": "standard",
+          "version": "3.1.1"
+        },
+        {
+          "title": "Ajv versions and keywords",
+          "url": "https://ajv.js.org/json-schema.html",
+          "kind": "implementation",
+          "version": "Ajv8 / Ajv2020"
+        },
+        {
+          "title": "Ajv modifying data",
+          "url": "https://ajv.js.org/guide/modifying-data.html",
+          "kind": "implementation"
+        },
+        {
+          "title": "Ajv format validation",
+          "url": "https://ajv.js.org/guide/formats.html",
+          "kind": "implementation"
+        }
+      ],
+      "sectionFiles": {
+        "lecture": "expanded/m07/oas12/lecture.md",
+        "advanced": "expanded/m07/oas12/advanced.md",
+        "examples": "expanded/m07/oas12/examples.md",
+        "summary": "expanded/m07/oas12/summary.md"
+      },
+      "workedExamples": [
+        {
+          "id": "oas12-v2-example-1",
+          "title": "Адресные ошибки суммы",
+          "sectionFile": "expanded/m07/oas12/examples.md"
+        },
+        {
+          "id": "oas12-v2-example-2",
+          "title": "Presence и null",
+          "sectionFile": "expanded/m07/oas12/examples.md"
+        },
+        {
+          "id": "oas12-v2-example-3",
+          "title": "Пересечение oneOf",
+          "sectionFile": "expanded/m07/oas12/examples.md"
+        },
+        {
+          "id": "oas12-v2-example-4",
+          "title": "Закрытие allOf",
+          "sectionFile": "expanded/m07/oas12/examples.md"
+        },
+        {
+          "id": "oas12-v2-example-5",
+          "title": "Format/default и runners",
+          "sectionFile": "expanded/m07/oas12/examples.md"
+        },
+        {
+          "id": "oas12-v2-example-6",
+          "title": "Offline schema resource",
+          "sectionFile": "expanded/m07/oas12/examples.md"
+        },
+        {
+          "id": "oas12-v2-example-7",
+          "title": "UniqueItems и бизнес-ID",
+          "sectionFile": "expanded/m07/oas12/examples.md"
+        },
+        {
+          "id": "oas12-v2-example-8",
+          "title": "Schema pass и неверный перевод",
+          "sectionFile": "expanded/m07/oas12/examples.md"
+        }
+      ],
+      "checkpointTaskIds": [
+        "oas12-v2-check-pipeline",
+        "oas12-v2-check-oneof",
+        "oas12-v2-check-oracle"
+      ],
+      "review": {
+        "status": "reviewed",
+        "at": "2026-12-09T03:50:09.000Z",
+        "notes": "Независимое предметное review всех4 разделов,8 разборов,20 новых задач и12 вопросов не выявило конкретных дефектов; проверены типы/null/enum, композиция, closure, refs, format/default/config и границы business oracle. Focused content tests2/2; reviewer отдельно подтвердил3/3 доверенных Node examples. Старые6 задач/6 вопросов сохраняются отдельно при подключении. Публикация и UI проверяются отдельно; локальный runner не является полной OAS/HTTP проверкой или запуском ответа пользователя."
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "oas12-task-1",
+      "lessonId": "oas12",
+      "title": "Schemas: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Schemas»? Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным.",
+      "hint": "Сопоставьте JSON Schema constraints с конкретным запросом и проверяемым условием.",
+      "solution": "Schema violations отделены от неверной бизнес-суммы.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Schema violations отделены от неверной бизнес-суммы.",
+        "Приравнять schema-valid к business-correct.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Schema violations отделены от неверной бизнес-суммы."
+      ]
+    },
+    {
+      "id": "oas12-task-2",
+      "lessonId": "oas12",
+      "title": "Schemas: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте JSON Schema constraints:\n\n```yaml\ntype: integer\nminimum: 0\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте JSON Schema constraints с конкретным запросом и проверяемым условием.",
+      "solution": "Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость. Schema violations отделены от неверной бизнес-суммы. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas12-task-3",
+      "lessonId": "oas12",
+      "title": "Schemas: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Приравнять schema-valid к business-correct.». Исправьте его решение для ситуации: Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным.",
+      "hint": "Сопоставьте JSON Schema constraints с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Приравнять schema-valid к business-correct. Корректное направление: Schema violations отделены от неверной бизнес-суммы. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas12-task-4",
+      "lessonId": "oas12",
+      "title": "Schemas: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Schemas» для Testing Bank. Условия: Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте JSON Schema constraints с конкретным запросом и проверяемым условием.",
+      "solution": "Schema violations отделены от неверной бизнес-суммы. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas12-task-5",
+      "lessonId": "oas12",
+      "title": "Schemas: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Schemas»: Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте JSON Schema constraints с конкретным запросом и проверяемым условием.",
+      "solution": "Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость. Schema violations отделены от неверной бизнес-суммы. Допустимы разные реализации при явных условиях. Приравнять schema-valid к business-correct. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas12-task-6",
+      "lessonId": "oas12",
+      "title": "Schemas: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Schemas»?",
+      "hint": "Сопоставьте JSON Schema constraints с конкретным запросом и проверяемым условием.",
+      "solution": "Приравнять schema-valid к business-correct. Правильное объяснение: Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Приравнять schema-valid к business-correct.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Приравнять schema-valid к business-correct."
+      ]
+    },
+    {
+      "id": "oas12-v2-type-coercion",
+      "lessonId": "oas12",
+      "title": "Строка суммы не становится числом",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Каков результат проверки исходного значения?\n\nУсловия: Draft2020-12, схема {\"type\":\"integer\",\"minimum\":10000}; coerceTypes:false. Проверяем JSON-значение \"10000\", то есть строку.\n\nФормат результата: Один вывод о типе и изменении данных.",
+      "hint": "Назовите JSON-тип входа.",
+      "solution": "Невалидно: type требует integer, а получена string. При coerceTypes:false проверка не исправляет исходный JSON. minimum не заменяет проверку типа.\n\nПочему: Скрытое преобразование может замаскировать дефект сериализации.\n\nАльтернатива: Нормализовать строку отдельным шагом. Условия выбора: Контракт явно допускает строковый ввод, а исходный payload сохраняется отдельно.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "Выбран отказ по типу.",
+        "Сохранено исходное значение.",
+        "Не приписано преобразование minimum."
+      ],
+      "mistakes": [
+        "Приравнять числовой текст к JSON number."
+      ],
+      "options": [
+        "Невалидно; исходная строка остаётся строкой",
+        "Валидно; строка автоматически преобразована",
+        "Валидно, потому что minimum сравнивает строку как число"
+      ],
+      "correct": [
+        "Невалидно; исходная строка остаётся строкой"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "guided",
+        "skills": [
+          "schema-types"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Draft2020-12, схема {\"type\":\"integer\",\"minimum\":10000}; coerceTypes:false. Проверяем JSON-значение \"10000\", то есть строку.",
+        "preconditions": [
+          "Draft2020-12, схема {\"type\":\"integer\",\"minimum\":10000}; coerceTypes:false. Проверяем JSON-значение \"10000\", то есть строку."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Один вывод о типе и изменении данных.",
+        "hints": [
+          "Назовите JSON-тип входа.",
+          "Кавычки определяют строку.",
+          "Автоматическое преобразование выключено.",
+          "type:integer не допускает строку независимо от её цифр."
+        ],
+        "solutionSteps": [
+          "Невалидно: type требует integer, а получена string. При coerceTypes:false проверка не исправляет исходный JSON. minimum не заменяет проверку типа.",
+          "Проверить границы вывода: Скрытое преобразование может замаскировать дефект сериализации."
+        ],
+        "rationale": "Скрытое преобразование может замаскировать дефект сериализации.",
+        "alternatives": [
+          {
+            "approach": "Нормализовать строку отдельным шагом.",
+            "when": "Контракт явно допускает строковый ввод, а исходный payload сохраняется отдельно."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Draft2020-12, схема {\"type\":\"integer\",\"minimum\":10000}; coerceTypes:false. Проверяем JSON-значение \"10000\", то есть строку.",
+            "expected": "Невалидно: type требует integer, а получена string. При coerceTypes:false проверка не исправляет исходный JSON. minimum не заменяет проверку типа."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-integer-boundaries",
+      "lessonId": "oas12",
+      "title": "Открытая верхняя граница суммы",
+      "kind": "multiple",
+      "level": "Junior",
+      "prompt": "Выберите все допустимые JSON-значения.\n\nУсловия: Сумма в целых копейках: {\"type\":\"integer\",\"minimum\":100,\"exclusiveMaximum\":200}. Преобразований нет.\n\nФормат результата: Множество допустимых значений.",
+      "hint": "Сначала примените integer.",
+      "solution": "Допустимы100 и199. 99 ниже включённого минимума;200 совпадает с исключённым максимумом;150.5 нарушает integer, хотя попадает в интервал.\n\nПочему: Проверка границы без домена пропускает дробные значения.\n\nАльтернатива: maximum:199. Условия выбора: Домен зафиксирован как integer; для number ограничения неэквивалентны.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "Выбраны100 и199.",
+        "Исключена дробь.",
+        "Различены minimum и exclusiveMaximum."
+      ],
+      "mistakes": [
+        "Игнорировать дискретность копеек."
+      ],
+      "options": [
+        "99",
+        "100",
+        "199",
+        "200",
+        "150.5"
+      ],
+      "correct": [
+        "100",
+        "199"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "guided",
+        "skills": [
+          "schema-boundaries"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Сумма в целых копейках: {\"type\":\"integer\",\"minimum\":100,\"exclusiveMaximum\":200}. Преобразований нет.",
+        "preconditions": [
+          "Сумма в целых копейках: {\"type\":\"integer\",\"minimum\":100,\"exclusiveMaximum\":200}. Преобразований нет."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Множество допустимых значений.",
+        "hints": [
+          "Сначала примените integer.",
+          "minimum включает край.",
+          "exclusiveMaximum исключает200.",
+          "Отдельно проверьте тип150.5 и нижнюю границу99."
+        ],
+        "solutionSteps": [
+          "Допустимы100 и199. 99 ниже включённого минимума;200 совпадает с исключённым максимумом;150.5 нарушает integer, хотя попадает в интервал.",
+          "Проверить границы вывода: Проверка границы без домена пропускает дробные значения."
+        ],
+        "rationale": "Проверка границы без домена пропускает дробные значения.",
+        "alternatives": [
+          {
+            "approach": "maximum:199.",
+            "when": "Домен зафиксирован как integer; для number ограничения неэквивалентны."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Сумма в целых копейках: {\"type\":\"integer\",\"minimum\":100,\"exclusiveMaximum\":200}. Преобразований нет.",
+            "expected": "Допустимы100 и199. 99 ниже включённого минимума;200 совпадает с исключённым максимумом;150.5 нарушает integer, хотя попадает в интервал."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-presence-null",
+      "lessonId": "oas12",
+      "title": "Отсутствие поля, null и пустая строка",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Проходит ли объект именно эту схему?\n\nУсловия: Схема {\"type\":\"object\",\"required\":[\"memo\"],\"properties\":{\"memo\":{\"type\":[\"string\",\"null\"],\"minLength\":1}}}. Вход {\"memo\":null}.\n\nФормат результата: Один вывод с причиной.",
+      "hint": "Проверьте наличие ключа.",
+      "solution": "Да. required требует присутствие; type разрешает null. minLength ограничивает строки. Для сравнения {} нарушает required, а {\"memo\":\"\"} нарушает minLength.\n\nПочему: Три состояния требуют разных адресных тестов.\n\nАльтернатива: Оставить только type:string. Условия выбора: Договорённость требует непустой текст вместо явного отсутствия значения.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "Получен положительный результат.",
+        "required не смешан с nullability.",
+        "Указана область minLength."
+      ],
+      "mistakes": [
+        "Считать required проверкой содержимого."
+      ],
+      "options": [
+        "Да: поле присутствует, null разрешён, minLength относится к строкам",
+        "Нет: required запрещает null",
+        "Нет: minLength:1 запрещает null"
+      ],
+      "correct": [
+        "Да: поле присутствует, null разрешён, minLength относится к строкам"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "guided",
+        "skills": [
+          "schema-presence"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Схема {\"type\":\"object\",\"required\":[\"memo\"],\"properties\":{\"memo\":{\"type\":[\"string\",\"null\"],\"minLength\":1}}}. Вход {\"memo\":null}.",
+        "preconditions": [
+          "Схема {\"type\":\"object\",\"required\":[\"memo\"],\"properties\":{\"memo\":{\"type\":[\"string\",\"null\"],\"minLength\":1}}}. Вход {\"memo\":null}."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Один вывод с причиной.",
+        "hints": [
+          "Проверьте наличие ключа.",
+          "Посмотрите список типов.",
+          "minLength не ограничивает null.",
+          "Пустая строка и null — разные экземпляры."
+        ],
+        "solutionSteps": [
+          "Да. required требует присутствие; type разрешает null. minLength ограничивает строки. Для сравнения {} нарушает required, а {\"memo\":\"\"} нарушает minLength.",
+          "Проверить границы вывода: Три состояния требуют разных адресных тестов."
+        ],
+        "rationale": "Три состояния требуют разных адресных тестов.",
+        "alternatives": [
+          {
+            "approach": "Оставить только type:string.",
+            "when": "Договорённость требует непустой текст вместо явного отсутствия значения."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Схема {\"type\":\"object\",\"required\":[\"memo\"],\"properties\":{\"memo\":{\"type\":[\"string\",\"null\"],\"minLength\":1}}}. Вход {\"memo\":null}.",
+            "expected": "Да. required требует присутствие; type разрешает null. minLength ограничивает строки. Для сравнения {} нарушает required, а {\"memo\":\"\"} нарушает minLength."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-anchored-id",
+      "lessonId": "oas12",
+      "title": "Идентификатор: проверить всю строку",
+      "kind": "test-cases",
+      "level": "Middle",
+      "prompt": "Найдите дефект, исправьте схему и составьте таблицу результатов.\n\nУсловия: ID: латинская A и ровно три ASCII-цифры. Коллега написал {\"type\":\"string\",\"pattern\":\"A[0-9]{3}\"}. Входы A123, xA123y, A12, A１２３.\n\nФормат результата: Схема и четыре строки с причинами.",
+      "hint": "Сравните строку и подстроку.",
+      "solution": "Без якорей xA123y принимается по подстроке. Исправить pattern:\"^A[0-9]{3}$\". A123 проходит, остальные нет: лишние символы, недостаточная длина, не ASCII-цифры.\n\nПочему: Область совпадения pattern требуется задать явно.\n\nАльтернатива: pattern:^A[0-9]+$ и minLength/maxLength:4. Условия выбора: Команда разделяет лексическое ограничение и длину; проверена их композиция.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "Найден xA123y.",
+        "Есть оба якоря.",
+        "Unicode-цифры отклонены по договорённости."
+      ],
+      "mistakes": [
+        "Считать pattern автоматически привязанным ко всей строке."
+      ],
+      "expected": "Схема и четыре строки с причинами.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "schema-pattern"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "ID: латинская A и ровно три ASCII-цифры. Коллега написал {\"type\":\"string\",\"pattern\":\"A[0-9]{3}\"}. Входы A123, xA123y, A12, A１２３.",
+        "preconditions": [
+          "ID: латинская A и ровно три ASCII-цифры. Коллега написал {\"type\":\"string\",\"pattern\":\"A[0-9]{3}\"}. Входы A123, xA123y, A12, A１２３."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Схема и четыре строки с причинами.",
+        "hints": [
+          "Сравните строку и подстроку.",
+          "pattern не обязан охватывать весь ввод.",
+          "Зафиксируйте начало и конец.",
+          "Используйте ^A[0-9]{3}$; отдельно проверьте полноширинные цифры."
+        ],
+        "solutionSteps": [
+          "Без якорей xA123y принимается по подстроке. Исправить pattern:\"^A[0-9]{3}$\". A123 проходит, остальные нет: лишние символы, недостаточная длина, не ASCII-цифры.",
+          "Проверить границы вывода: Область совпадения pattern требуется задать явно."
+        ],
+        "rationale": "Область совпадения pattern требуется задать явно.",
+        "alternatives": [
+          {
+            "approach": "pattern:^A[0-9]+$ и minLength/maxLength:4.",
+            "when": "Команда разделяет лексическое ограничение и длину; проверена их композиция."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "ID: латинская A и ровно три ASCII-цифры. Коллега написал {\"type\":\"string\",\"pattern\":\"A[0-9]{3}\"}. Входы A123, xA123y, A12, A１２３.",
+            "expected": "Без якорей xA123y принимается по подстроке. Исправить pattern:\"^A[0-9]{3}$\". A123 проходит, остальные нет: лишние символы, недостаточная длина, не ASCII-цифры."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-array-uniqueness",
+      "lessonId": "oas12",
+      "title": "Уникальные элементы и уникальные ID",
+      "kind": "strategy",
+      "level": "Middle",
+      "prompt": "Определите границу uniqueItems и предложите нужную проверку.\n\nУсловия: Массив objects имеет uniqueItems:true. Вход [{\"id\":\"T1\",\"amount\":100},{\"id\":\"T1\",\"amount\":200}]. Бизнес-правило запрещает повтор id.\n\nФормат результата: Вывод по схеме, oracle ID и два контрпримера.",
+      "hint": "Что сравнивает uniqueItems?",
+      "solution": "Разные amount делают объекты разными элементами: uniqueItems не обеспечивает уникальность проекции id. Сравнить размер Set(ids) с длиной массива. Две точные копии одного объекта нарушают uniqueItems; разные id с одинаковой amount не нарушают правило ID.\n\nПочему: Уникальность целого значения и ключа сущности — разные отношения.\n\nАльтернатива: Object с ID в ключах вместо массива. Условия выбора: Wire-контракт можно изменить; повторные ключи исключаются до потери информации при JSON.parse.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "Нет ложного отказа по uniqueItems.",
+        "Отдельно проверены ID.",
+        "Есть точная копия и разные ID."
+      ],
+      "mistakes": [
+        "Обещать uniqueItems уникальность выбранного поля."
+      ],
+      "expected": "Вывод по схеме, oracle ID и два контрпримера.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "schema-arrays"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Массив objects имеет uniqueItems:true. Вход [{\"id\":\"T1\",\"amount\":100},{\"id\":\"T1\",\"amount\":200}]. Бизнес-правило запрещает повтор id.",
+        "preconditions": [
+          "Массив objects имеет uniqueItems:true. Вход [{\"id\":\"T1\",\"amount\":100},{\"id\":\"T1\",\"amount\":200}]. Бизнес-правило запрещает повтор id."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Вывод по схеме, oracle ID и два контрпримера.",
+        "hints": [
+          "Что сравнивает uniqueItems?",
+          "У объектов различается amount.",
+          "Извлеките только id.",
+          "Сравните размер множества ID с длиной массива."
+        ],
+        "solutionSteps": [
+          "Разные amount делают объекты разными элементами: uniqueItems не обеспечивает уникальность проекции id. Сравнить размер Set(ids) с длиной массива. Две точные копии одного объекта нарушают uniqueItems; разные id с одинаковой amount не нарушают правило ID.",
+          "Проверить границы вывода: Уникальность целого значения и ключа сущности — разные отношения."
+        ],
+        "rationale": "Уникальность целого значения и ключа сущности — разные отношения.",
+        "alternatives": [
+          {
+            "approach": "Object с ID в ключах вместо массива.",
+            "when": "Wire-контракт можно изменить; повторные ключи исключаются до потери информации при JSON.parse."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Массив objects имеет uniqueItems:true. Вход [{\"id\":\"T1\",\"amount\":100},{\"id\":\"T1\",\"amount\":200}]. Бизнес-правило запрещает повтор id.",
+            "expected": "Разные amount делают объекты разными элементами: uniqueItems не обеспечивает уникальность проекции id. Сравнить размер Set(ids) с длиной массива. Две точные копии одного объекта нарушают uniqueItems; разные id с одинаковой amount не нарушают правило ID."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-dependent-fields",
+      "lessonId": "oas12",
+      "title": "Парные поля подписи",
+      "kind": "contract",
+      "level": "Middle",
+      "prompt": "Составьте схему и тесты всех комбинаций наличия; отдельно проверьте null.\n\nУсловия: signature и algorithm необязательны, но при наличии одного обязательно второе. Оба string,minLength:1, null запрещён. Другие поля разрешены.\n\nФормат результата: Схема и таблица expected.",
+      "hint": "Нужна зависимость наличия.",
+      "solution": "type:object; properties задают type:string,minLength:1 обоим полям. dependentRequired:{signature:[\"algorithm\"],algorithm:[\"signature\"]}. {} и пара непустых строк проходят; каждое одиночное поле нет. null отвергается type даже при наличии пары.\n\nПочему: Одна зависимость не обеспечивает обратное направление.\n\nАльтернатива: anyOf: отсутствие обоих либо required обоих. Условия выбора: Нужен старый dialect; одиночные поля явно запрещены в первой ветви.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "Есть обе зависимости.",
+        "Пустой объект разрешён.",
+        "Null и пустая строка проверены."
+      ],
+      "mistakes": [
+        "Забыть обратное направление зависимости."
+      ],
+      "expected": "Схема и таблица expected.",
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "schema-dependencies"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "signature и algorithm необязательны, но при наличии одного обязательно второе. Оба string,minLength:1, null запрещён. Другие поля разрешены.",
+        "preconditions": [
+          "signature и algorithm необязательны, но при наличии одного обязательно второе. Оба string,minLength:1, null запрещён. Другие поля разрешены."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Схема и таблица expected.",
+        "hints": [
+          "Нужна зависимость наличия.",
+          "dependentRequired активен при наличии ключа.",
+          "Опишите оба направления.",
+          "Добавьте type/minLength независимо от зависимости."
+        ],
+        "solutionSteps": [
+          "type:object; properties задают type:string,minLength:1 обоим полям. dependentRequired:{signature:[\"algorithm\"],algorithm:[\"signature\"]}. {} и пара непустых строк проходят; каждое одиночное поле нет. null отвергается type даже при наличии пары.",
+          "Проверить границы вывода: Одна зависимость не обеспечивает обратное направление."
+        ],
+        "rationale": "Одна зависимость не обеспечивает обратное направление.",
+        "alternatives": [
+          {
+            "approach": "anyOf: отсутствие обоих либо required обоих.",
+            "when": "Нужен старый dialect; одиночные поля явно запрещены в первой ветви."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "signature и algorithm необязательны, но при наличии одного обязательно второе. Оба string,minLength:1, null запрещён. Другие поля разрешены.",
+            "expected": "type:object; properties задают type:string,minLength:1 обоим полям. dependentRequired:{signature:[\"algorithm\"],algorithm:[\"signature\"]}. {} и пара непустых строк проходят; каждое одиночное поле нет. null отвергается type даже при наличии пары."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-branch-overlap",
+      "lessonId": "oas12",
+      "title": "Ровно одна ветвь: пересечение",
+      "kind": "multiple",
+      "level": "Middle",
+      "prompt": "Выберите все значения, которые проходят oneOf.\n\nУсловия: oneOf:[{type:\"number\",minimum:0},{type:\"integer\"}]. Иных ограничений и преобразований нет.\n\nФормат результата: Множество значений с ровно одним совпадением.",
+      "hint": "Посчитайте совпадения.",
+      "solution": "2.5 проходит первую ветвь, -2 вторую. 2 проходит обе и нарушает oneOf; \"2\" не проходит ни одну. При anyOf число2 проходит.\n\nПочему: oneOf считает успешные ветви, а не выбирает первую.\n\nАльтернатива: anyOf с теми же ветвями. Условия выбора: Пересечение допустимо и исключительность не требуется.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-core).",
+      "criteria": [
+        "Выбраны2.5 и-2.",
+        "Исключено пересечение2.",
+        "Нет конверсии строки."
+      ],
+      "mistakes": [
+        "Считать oneOf обычным логическим ИЛИ."
+      ],
+      "options": [
+        "2",
+        "2.5",
+        "-2",
+        "\"2\""
+      ],
+      "correct": [
+        "2.5",
+        "-2"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "schema-composition"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "oneOf:[{type:\"number\",minimum:0},{type:\"integer\"}]. Иных ограничений и преобразований нет.",
+        "preconditions": [
+          "oneOf:[{type:\"number\",minimum:0},{type:\"integer\"}]. Иных ограничений и преобразований нет."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Множество значений с ровно одним совпадением.",
+        "hints": [
+          "Посчитайте совпадения.",
+          "oneOf требует ровно одно.",
+          "Положительный integer удовлетворяет обеим ветвям.",
+          "Дробь2.5 и отрицательное целое-2 дают одно совпадение."
+        ],
+        "solutionSteps": [
+          "2.5 проходит первую ветвь, -2 вторую. 2 проходит обе и нарушает oneOf; \"2\" не проходит ни одну. При anyOf число2 проходит.",
+          "Проверить границы вывода: oneOf считает успешные ветви, а не выбирает первую."
+        ],
+        "rationale": "oneOf считает успешные ветви, а не выбирает первую.",
+        "alternatives": [
+          {
+            "approach": "anyOf с теми же ветвями.",
+            "when": "Пересечение допустимо и исключительность не требуется."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "oneOf:[{type:\"number\",minimum:0},{type:\"integer\"}]. Иных ограничений и преобразований нет.",
+            "expected": "2.5 проходит первую ветвь, -2 вторую. 2 проходит обе и нарушает oneOf; \"2\" не проходит ни одну. При anyOf число2 проходит."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-enum-null",
+      "lessonId": "oas12",
+      "title": "Тип допускает null, enum — нет",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Каков результат и исправление, если договорённость требует разрешить null?\n\nУсловия: Схема {\"type\":[\"string\",\"null\"],\"enum\":[\"pending\",\"done\"]}. Вход null.\n\nФормат результата: Результат и точное изменение ограничения.",
+      "hint": "type — один шаг.",
+      "solution": "Отказ: null не входит в enum. Все ограничения действуют совместно. enum:[\"pending\",\"done\",null] с исходным type допускает нужные три значения.\n\nПочему: Типы не переопределяют конечное множество значений.\n\nАльтернатива: anyOf:[{enum:[\"pending\",\"done\"]},{type:\"null\"}]. Условия выбора: Нужно явно разделить две группы допустимых значений в документации.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "Получен отказ.",
+        "Добавлен настоящий null.",
+        "Неизвестные строки по-прежнему запрещены."
+      ],
+      "mistakes": [
+        "Позволять type обходить enum."
+      ],
+      "options": [
+        "Отказ; добавить null в enum",
+        "Успех; type отменяет enum",
+        "Отказ; удалить type и оставить enum"
+      ],
+      "correct": [
+        "Отказ; добавить null в enum"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "independent",
+        "skills": [
+          "schema-enum"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Схема {\"type\":[\"string\",\"null\"],\"enum\":[\"pending\",\"done\"]}. Вход null.",
+        "preconditions": [
+          "Схема {\"type\":[\"string\",\"null\"],\"enum\":[\"pending\",\"done\"]}. Вход null."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Результат и точное изменение ограничения.",
+        "hints": [
+          "type — один шаг.",
+          "Проверьте enum.",
+          "В enum пока только строки.",
+          "Добавьте JSON null, не строку \"null\"."
+        ],
+        "solutionSteps": [
+          "Отказ: null не входит в enum. Все ограничения действуют совместно. enum:[\"pending\",\"done\",null] с исходным type допускает нужные три значения.",
+          "Проверить границы вывода: Типы не переопределяют конечное множество значений."
+        ],
+        "rationale": "Типы не переопределяют конечное множество значений.",
+        "alternatives": [
+          {
+            "approach": "anyOf:[{enum:[\"pending\",\"done\"]},{type:\"null\"}].",
+            "when": "Нужно явно разделить две группы допустимых значений в документации."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Схема {\"type\":[\"string\",\"null\"],\"enum\":[\"pending\",\"done\"]}. Вход null.",
+            "expected": "Отказ: null не входит в enum. Все ограничения действуют совместно. enum:[\"pending\",\"done\",null] с исходным type допускает нужные три значения."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-compose-closure",
+      "lessonId": "oas12",
+      "title": "Закрытая база ломает расширение",
+      "kind": "contract",
+      "level": "Middle+",
+      "prompt": "Объясните отказ и закройте результат композиции. Проверьте добавленный debug.\n\nУсловия: Draft2020-12, корень type:object. allOf: база properties.id:type:string,required:[id],additionalProperties:false; расширение properties.amount:type:integer,required:[amount]. Вход {id:\"T1\",amount:100}.\n\nФормат результата: Исправленная схема и два expected.",
+      "hint": "Где находится additionalProperties?",
+      "solution": "Закрытая база видит amount как лишнее: additionalProperties учитывает объявления того же schema object. Убрать закрытие базы; оставить allOf открытых ветвей, на корне type:object задать unevaluatedProperties:false. id+amount проходит; debug отвергается validator с поддержкой2020-12.\n\nПочему: allOf не сливает properties как наследование.\n\nАльтернатива: Одна плоская properties-схема с additionalProperties:false. Условия выбора: Переиспользование независимых ветвей не требуется.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-core).",
+      "criteria": [
+        "Найден отказ базы.",
+        "Нет идеи автоматического merge.",
+        "Проверены пара и debug."
+      ],
+      "mistakes": [
+        "Принимать allOf за наследование."
+      ],
+      "expected": "Исправленная схема и два expected.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "schema-evaluation"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Draft2020-12, корень type:object. allOf: база properties.id:type:string,required:[id],additionalProperties:false; расширение properties.amount:type:integer,required:[amount]. Вход {id:\"T1\",amount:100}.",
+        "preconditions": [
+          "Draft2020-12, корень type:object. allOf: база properties.id:type:string,required:[id],additionalProperties:false; расширение properties.amount:type:integer,required:[amount]. Вход {id:\"T1\",amount:100}."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Исправленная схема и два expected.",
+        "hints": [
+          "Где находится additionalProperties?",
+          "База объявляет только id.",
+          "Закрывайте результат композиции.",
+          "unevaluatedProperties:false учитывает оценённые allOf поля."
+        ],
+        "solutionSteps": [
+          "Закрытая база видит amount как лишнее: additionalProperties учитывает объявления того же schema object. Убрать закрытие базы; оставить allOf открытых ветвей, на корне type:object задать unevaluatedProperties:false. id+amount проходит; debug отвергается validator с поддержкой2020-12.",
+          "Проверить границы вывода: allOf не сливает properties как наследование."
+        ],
+        "rationale": "allOf не сливает properties как наследование.",
+        "alternatives": [
+          {
+            "approach": "Одна плоская properties-схема с additionalProperties:false.",
+            "when": "Переиспользование независимых ветвей не требуется."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Draft2020-12, корень type:object. allOf: база properties.id:type:string,required:[id],additionalProperties:false; расширение properties.amount:type:integer,required:[amount]. Вход {id:\"T1\",amount:100}.",
+            "expected": "Закрытая база видит amount как лишнее: additionalProperties учитывает объявления того же schema object. Убрать закрытие базы; оставить allOf открытых ветвей, на корне type:object задать unevaluatedProperties:false. id+amount проходит; debug отвергается validator с поддержкой2020-12."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-reference-base",
+      "lessonId": "oas12",
+      "title": "Относительная ссылка и базовый URI",
+      "kind": "contract",
+      "level": "Middle+",
+      "prompt": "Назовите разрешённый URI и отделите missing resource от invalid instance. Сделайте тест воспроизводимым.\n\nУсловия: Автономная схема $id:\"https://schemas.example.test/order.json\", $ref:\"money.json#/$defs/Amount\". Offline registry содержит https://schemas.example.test/money.json с $defs.Amount; сеть запрещена.\n\nФормат результата: URI и диагностический план без HTTP запроса.",
+      "hint": "База берётся из $id.",
+      "solution": "URI https://schemas.example.test/money.json#/$defs/Amount. Зарегистрировать доверенный ресурс до compile. Отсутствие ресурса — ошибка подготовки/разрешения схемы, а не отрицательная проверка суммы. Фиксировать версии ресурсов и запрещённый network fallback; $id не обещает HTTP загрузку.\n\nПочему: Идентификация схемы и проверка данных — разные этапы.\n\nАльтернатива: Локальный #/$defs/Amount в одном ресурсе. Условия выбора: Небольшая схема не нуждается в отдельной поставке money ресурса.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-core).",
+      "criteria": [
+        "Полный URI и fragment верны.",
+        "Compile error не назван invalid data.",
+        "Есть registry и версии."
+      ],
+      "mistakes": [
+        "Считать $id доступным HTTP endpoint."
+      ],
+      "expected": "URI и диагностический план без HTTP запроса.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "schema-references"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Автономная схема $id:\"https://schemas.example.test/order.json\", $ref:\"money.json#/$defs/Amount\". Offline registry содержит https://schemas.example.test/money.json с $defs.Amount; сеть запрещена.",
+        "preconditions": [
+          "Автономная схема $id:\"https://schemas.example.test/order.json\", $ref:\"money.json#/$defs/Amount\". Offline registry содержит https://schemas.example.test/money.json с $defs.Amount; сеть запрещена."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "URI и диагностический план без HTTP запроса.",
+        "hints": [
+          "База берётся из $id.",
+          "money.json относителен каталогу order.json.",
+          "Отделите compile от validate.",
+          "Зарегистрируйте ресурс по URI до compile."
+        ],
+        "solutionSteps": [
+          "URI https://schemas.example.test/money.json#/$defs/Amount. Зарегистрировать доверенный ресурс до compile. Отсутствие ресурса — ошибка подготовки/разрешения схемы, а не отрицательная проверка суммы. Фиксировать версии ресурсов и запрещённый network fallback; $id не обещает HTTP загрузку.",
+          "Проверить границы вывода: Идентификация схемы и проверка данных — разные этапы."
+        ],
+        "rationale": "Идентификация схемы и проверка данных — разные этапы.",
+        "alternatives": [
+          {
+            "approach": "Локальный #/$defs/Amount в одном ресурсе.",
+            "when": "Небольшая схема не нуждается в отдельной поставке money ресурса."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Автономная схема $id:\"https://schemas.example.test/order.json\", $ref:\"money.json#/$defs/Amount\". Offline registry содержит https://schemas.example.test/money.json с $defs.Amount; сеть запрещена.",
+            "expected": "URI https://schemas.example.test/money.json#/$defs/Amount. Зарегистрировать доверенный ресурс до compile. Отсутствие ресурса — ошибка подготовки/разрешения схемы, а не отрицательная проверка суммы. Фиксировать версии ресурсов и запрещённый network fallback; $id не обещает HTTP загрузку."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-format-default",
+      "lessonId": "oas12",
+      "title": "Разные настройки дают разные отчёты",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Сравните результат и мутацию. Что сохранить в evidence?\n\nУсловия: Схема object с properties.email:{type:string,format:email},currency:{type:string,default:RUB}; required нет. Fixture {email:\"bad\"}. A: Ajv2020,validateFormats:false,useDefaults:false. B: Ajv2020+ajv-formats,validateFormats:true,useDefaults:true.\n\nФормат результата: Два отчёта с настройками и исходным fixture.",
+      "hint": "Сравните validateFormats и plugin.",
+      "solution": "A принимает объект без вставки currency. B отвергает bad по email format; useDefaults разрешает модификацию, поэтому исходный response сохранить до validate, проверять копию. Не обещать порядок вставок при failed validation: объект после вызова наблюдать отдельно. Фиксировать версии Ajv/plugin и опции.\n\nПочему: Аннотация стандарта и включённое поведение реализации имеют разные основания.\n\nАльтернатива: Отключить модифицирующие опции контрактного runner. Условия выбора: Проверяется точный HTTP payload, а нормализация тестируется отдельно.\n\n[Первоисточник](https://ajv.js.org/guide/modifying-data.html).",
+      "criteria": [
+        "A принят без изменения.",
+        "B отвергнут по format.",
+        "Не выдуман порядок мутации при ошибке."
+      ],
+      "mistakes": [
+        "Обобщить один default/format на все validators."
+      ],
+      "expected": "Два отчёта с настройками и исходным fixture.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "schema-validator-config"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1",
+          "Ajv"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Схема object с properties.email:{type:string,format:email},currency:{type:string,default:RUB}; required нет. Fixture {email:\"bad\"}. A: Ajv2020,validateFormats:false,useDefaults:false. B: Ajv2020+ajv-formats,validateFormats:true,useDefaults:true.",
+        "preconditions": [
+          "Схема object с properties.email:{type:string,format:email},currency:{type:string,default:RUB}; required нет. Fixture {email:\"bad\"}. A: Ajv2020,validateFormats:false,useDefaults:false. B: Ajv2020+ajv-formats,validateFormats:true,useDefaults:true."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Два отчёта с настройками и исходным fixture.",
+        "hints": [
+          "Сравните validateFormats и plugin.",
+          "default сам по себе не вставка.",
+          "B разрешает модификацию.",
+          "Сохраните оригинал и отдельно наблюдайте копию после validate."
+        ],
+        "solutionSteps": [
+          "A принимает объект без вставки currency. B отвергает bad по email format; useDefaults разрешает модификацию, поэтому исходный response сохранить до validate, проверять копию. Не обещать порядок вставок при failed validation: объект после вызова наблюдать отдельно. Фиксировать версии Ajv/plugin и опции.",
+          "Проверить границы вывода: Аннотация стандарта и включённое поведение реализации имеют разные основания."
+        ],
+        "rationale": "Аннотация стандарта и включённое поведение реализации имеют разные основания.",
+        "alternatives": [
+          {
+            "approach": "Отключить модифицирующие опции контрактного runner.",
+            "when": "Проверяется точный HTTP payload, а нормализация тестируется отдельно."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Схема object с properties.email:{type:string,format:email},currency:{type:string,default:RUB}; required нет. Fixture {email:\"bad\"}. A: Ajv2020,validateFormats:false,useDefaults:false. B: Ajv2020+ajv-formats,validateFormats:true,useDefaults:true.",
+            "expected": "A принимает объект без вставки currency. B отвергает bad по email format; useDefaults разрешает модификацию, поэтому исходный response сохранить до validate, проверять копию. Не обещать порядок вставок при failed validation: объект после вызова наблюдать отдельно. Фиксировать версии Ajv/plugin и опции."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-consumer-compatibility",
+      "lessonId": "oas12",
+      "title": "Новое поле и старый потребитель",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Оцените совместимость и предложите два условных пути rollout.\n\nУсловия: Старый reader Account:{type:object,properties:{id:{type:string}},required:[id],additionalProperties:false}. Новый producer добавляет region. Семантика id прежняя.\n\nФормат результата: Контрпример и условия выбора перехода.",
+      "hint": "Примените старую схему к новому response.",
+      "solution": "{id:\"A1\",region:\"ru\"} нарушает старую закрытую схему. Путь1: сначала обновить consumer на согласованное чтение дополнительных полей и проверить его реальный decoder, затем producer. Путь2: сохранить прежнее представление в старой версии и выпустить новое отдельно. Выбор зависит от контроля consumer и политики неизвестных полей.\n\nПочему: Совместимость зависит от конкретного reader, а не названия изменения.\n\nАльтернатива: Толерантное чтение неизвестных полей. Условия выбора: Бизнес/security политика это допускает и реальный decoder поддерживает.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "Есть нарушающий payload.",
+        "Названа сторона consumer.",
+        "Есть условия rollout и версий."
+      ],
+      "mistakes": [
+        "Называть любое additive изменение безопасным."
+      ],
+      "expected": "Контрпример и условия выбора перехода.",
+      "learning": {
+        "version": 1,
+        "mode": "advanced",
+        "skills": [
+          "schema-compatibility"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Старый reader Account:{type:object,properties:{id:{type:string}},required:[id],additionalProperties:false}. Новый producer добавляет region. Семантика id прежняя.",
+        "preconditions": [
+          "Старый reader Account:{type:object,properties:{id:{type:string}},required:[id],additionalProperties:false}. Новый producer добавляет region. Семантика id прежняя."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Контрпример и условия выбора перехода.",
+        "hints": [
+          "Примените старую схему к новому response.",
+          "Reader закрывает свойства.",
+          "Измените порядок rollout либо версионирование.",
+          "Приведите точный payload с region и отказ reader."
+        ],
+        "solutionSteps": [
+          "{id:\"A1\",region:\"ru\"} нарушает старую закрытую схему. Путь1: сначала обновить consumer на согласованное чтение дополнительных полей и проверить его реальный decoder, затем producer. Путь2: сохранить прежнее представление в старой версии и выпустить новое отдельно. Выбор зависит от контроля consumer и политики неизвестных полей.",
+          "Проверить границы вывода: Совместимость зависит от конкретного reader, а не названия изменения."
+        ],
+        "rationale": "Совместимость зависит от конкретного reader, а не названия изменения.",
+        "alternatives": [
+          {
+            "approach": "Толерантное чтение неизвестных полей.",
+            "when": "Бизнес/security политика это допускает и реальный decoder поддерживает."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Старый reader Account:{type:object,properties:{id:{type:string}},required:[id],additionalProperties:false}. Новый producer добавляет region. Семантика id прежняя.",
+            "expected": "{id:\"A1\",region:\"ru\"} нарушает старую закрытую схему. Путь1: сначала обновить consumer на согласованное чтение дополнительных полей и проверить его реальный decoder, затем producer. Путь2: сохранить прежнее представление в старой версии и выпустить новое отдельно. Выбор зависит от контроля consumer и политики неизвестных полей."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-write-schema",
+      "lessonId": "oas12",
+      "title": "Написать схему учебного перевода",
+      "kind": "code",
+      "level": "Middle",
+      "prompt": "Напишите JSON schema object и пять адресных fixtures с expected. Ответ автоматически не исполняется.\n\nУсловия: Автономный JSON Schema2020-12 ресурс. Только from,to,amount,memo. from/to обязательные непустые строки, amount обязательный integer>=100, memo необязательный string|null; строка максимум140 символов. Равенство from/to проверяется отдельно.\n\nФормат результата: Схема; positive, absent, null, wrong-type и extra fixtures.",
+      "hint": "Начните с object и required.",
+      "solution": "{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"required\":[\"from\",\"to\",\"amount\"],\"properties\":{\"from\":{\"type\":\"string\",\"minLength\":1},\"to\":{\"type\":\"string\",\"minLength\":1},\"amount\":{\"type\":\"integer\",\"minimum\":100},\"memo\":{\"type\":[\"string\",\"null\"],\"maxLength\":140}},\"additionalProperties\":false}. Positive:{from:\"A\",to:\"B\",amount:100,memo:null}; четыре negatives: отсутствующий amount, amount:null, amount:\"100\", лишний debug. from!==to данной схемой не доказано.\n\nПочему: Схема объединяет ограничения формы без всей бизнес-модели.\n\nАльтернатива: Переиспользовать $defs.AccountId для from/to. Условия выбора: Правило ID действительно одинаково и используется многократно.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "Все ограничения выражены.",
+        "Пять fixtures адресны.",
+        "Не обещана проверка from!==to.",
+        "Самооценка по смыслу, не точному тексту JSON."
+      ],
+      "mistakes": [
+        "Сделать memo обязательным или разрешить amount:string."
+      ],
+      "expected": "Схема; positive, absent, null, wrong-type и extra fixtures.",
+      "learning": {
+        "version": 1,
+        "mode": "live-coding",
+        "skills": [
+          "schema-authoring"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1",
+          "Ajv"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Автономный JSON Schema2020-12 ресурс. Только from,to,amount,memo. from/to обязательные непустые строки, amount обязательный integer>=100, memo необязательный string|null; строка максимум140 символов. Равенство from/to проверяется отдельно.",
+        "preconditions": [
+          "Автономный JSON Schema2020-12 ресурс. Только from,to,amount,memo. from/to обязательные непустые строки, amount обязательный integer>=100, memo необязательный string|null; строка максимум140 символов. Равенство from/to проверяется отдельно."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Схема; positive, absent, null, wrong-type и extra fixtures.",
+        "hints": [
+          "Начните с object и required.",
+          "properties ограничивают присутствующие поля.",
+          "Null разрешён только memo.",
+          "Закройте объект; отсутствие суммы и строковую сумму проверяйте отдельно."
+        ],
+        "solutionSteps": [
+          "{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"required\":[\"from\",\"to\",\"amount\"],\"properties\":{\"from\":{\"type\":\"string\",\"minLength\":1},\"to\":{\"type\":\"string\",\"minLength\":1},\"amount\":{\"type\":\"integer\",\"minimum\":100},\"memo\":{\"type\":[\"string\",\"null\"],\"maxLength\":140}},\"additionalProperties\":false}. Positive:{from:\"A\",to:\"B\",amount:100,memo:null}; четыре negatives: отсутствующий amount, amount:null, amount:\"100\", лишний debug. from!==to данной схемой не доказано.",
+          "Проверить границы вывода: Схема объединяет ограничения формы без всей бизнес-модели."
+        ],
+        "rationale": "Схема объединяет ограничения формы без всей бизнес-модели.",
+        "alternatives": [
+          {
+            "approach": "Переиспользовать $defs.AccountId для from/to.",
+            "when": "Правило ID действительно одинаково и используется многократно."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Автономный JSON Schema2020-12 ресурс. Только from,to,amount,memo. from/to обязательные непустые строки, amount обязательный integer>=100, memo необязательный string|null; строка максимум140 символов. Равенство from/to проверяется отдельно.",
+            "expected": "{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"required\":[\"from\",\"to\",\"amount\"],\"properties\":{\"from\":{\"type\":\"string\",\"minLength\":1},\"to\":{\"type\":\"string\",\"minLength\":1},\"amount\":{\"type\":\"integer\",\"minimum\":100},\"memo\":{\"type\":[\"string\",\"null\"],\"maxLength\":140}},\"additionalProperties\":false}. Positive:{from:\"A\",to:\"B\",amount:100,memo:null}; четыре negatives: отсутствующий amount, amount:null, amount:\"100\", лишний debug. from!==to данной схемой не доказано."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-write-validator-tests",
+      "lessonId": "oas12",
+      "title": "Написать тест неизменности ответа",
+      "kind": "unit-test",
+      "level": "Middle",
+      "prompt": "Напишите тесты валидности и неизменности. Отделите compile от validate; укажите следующий шаг для HTTP.\n\nУсловия: Node node:test/assert и Ajv2020 доступны. Доверенная схема object: required amount, properties.amount integer>=100, additionalProperties:false. strict:true,coerceTypes:false,useDefaults:false,removeAdditional:false. Fixtures {amount:100}, {amount:\"100\"}, {amount:100,debug:true}.\n\nФормат результата: Node-тест и граница доказательства.",
+      "hint": "Compile предшествует fixtures.",
+      "solution": "import {test} from \"node:test\"; import assert from \"node:assert/strict\"; import Ajv2020 from \"ajv/dist/2020.js\"; const ajv=new Ajv2020({strict:true,coerceTypes:false,useDefaults:false,removeAdditional:false}); const check=ajv.compile({type:\"object\",required:[\"amount\"],properties:{amount:{type:\"integer\",minimum:100}},additionalProperties:false}); test(\"fixtures\",()=>{for(const [data,expected] of [[{amount:100},true],[{amount:\"100\"},false],[{amount:100,debug:true},false]]){const before=structuredClone(data);assert.equal(check(data),expected);assert.deepEqual(data,before)}}); Для HTTP нужны операция/status/media selection и business asserts. Пример доверенного runner: examples/learning/schema.node.ts. Собственный ответ требует отдельного доверенного запуска.\n\nПочему: Boolean недостаточен, если runner может менять payload.\n\nАльтернатива: Тестовый фреймворк проекта. Условия выбора: Он даёт эквивалентные asserts с зафиксированным runner.\n\n[Первоисточник](https://ajv.js.org/guide/modifying-data.html).",
+      "criteria": [
+        "Есть positive и два negative.",
+        "Проверяется неизменность.",
+        "Выключены модифицирующие опции.",
+        "Data test не назван HTTP test."
+      ],
+      "mistakes": [
+        "Преобразовать строку до проверки wire-контракта."
+      ],
+      "expected": "Node-тест и граница доказательства.",
+      "learning": {
+        "version": 1,
+        "mode": "live-coding",
+        "skills": [
+          "schema-testing"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1",
+          "Ajv"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Node node:test/assert и Ajv2020 доступны. Доверенная схема object: required amount, properties.amount integer>=100, additionalProperties:false. strict:true,coerceTypes:false,useDefaults:false,removeAdditional:false. Fixtures {amount:100}, {amount:\"100\"}, {amount:100,debug:true}.",
+        "preconditions": [
+          "Node node:test/assert и Ajv2020 доступны. Доверенная схема object: required amount, properties.amount integer>=100, additionalProperties:false. strict:true,coerceTypes:false,useDefaults:false,removeAdditional:false. Fixtures {amount:100}, {amount:\"100\"}, {amount:100,debug:true}."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Node-тест и граница доказательства.",
+        "hints": [
+          "Compile предшествует fixtures.",
+          "Снимок нужен до validate.",
+          "Проверяйте Boolean и deep equality.",
+          "Не исправляйте wrong-type fixture перед проверкой."
+        ],
+        "solutionSteps": [
+          "import {test} from \"node:test\"; import assert from \"node:assert/strict\"; import Ajv2020 from \"ajv/dist/2020.js\"; const ajv=new Ajv2020({strict:true,coerceTypes:false,useDefaults:false,removeAdditional:false}); const check=ajv.compile({type:\"object\",required:[\"amount\"],properties:{amount:{type:\"integer\",minimum:100}},additionalProperties:false}); test(\"fixtures\",()=>{for(const [data,expected] of [[{amount:100},true],[{amount:\"100\"},false],[{amount:100,debug:true},false]]){const before=structuredClone(data);assert.equal(check(data),expected);assert.deepEqual(data,before)}}); Для HTTP нужны операция/status/media selection и business asserts. Пример доверенного runner: examples/learning/schema.node.ts. Собственный ответ требует отдельного доверенного запуска.",
+          "Проверить границы вывода: Boolean недостаточен, если runner может менять payload."
+        ],
+        "rationale": "Boolean недостаточен, если runner может менять payload.",
+        "alternatives": [
+          {
+            "approach": "Тестовый фреймворк проекта.",
+            "when": "Он даёт эквивалентные asserts с зафиксированным runner."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Node node:test/assert и Ajv2020 доступны. Доверенная схема object: required amount, properties.amount integer>=100, additionalProperties:false. strict:true,coerceTypes:false,useDefaults:false,removeAdditional:false. Fixtures {amount:100}, {amount:\"100\"}, {amount:100,debug:true}.",
+            "expected": "import {test} from \"node:test\"; import assert from \"node:assert/strict\"; import Ajv2020 from \"ajv/dist/2020.js\"; const ajv=new Ajv2020({strict:true,coerceTypes:false,useDefaults:false,removeAdditional:false}); const check=ajv.compile({type:\"object\",required:[\"amount\"],properties:{amount:{type:\"integer\",minimum:100}},additionalProperties:false}); test(\"fixtures\",()=>{for(const [data,expected] of [[{amount:100},true],[{amount:\"100\"},false],[{amount:100,debug:true},false]]){const before=structuredClone(data);assert.equal(check(data),expected);assert.deepEqual(data,before)}}); Для HTTP нужны операция/status/media selection и business asserts. Пример доверенного runner: examples/learning/schema.node.ts. Собственный ответ требует отдельного доверенного запуска."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-payment-contract",
+      "lessonId": "oas12",
+      "title": "Контракт и бухгалтерский инвариант",
+      "kind": "api-test",
+      "level": "Middle+",
+      "prompt": "Разделите транспортный, схемный и бизнес-результат. Спроектируйте отчёт и regression.\n\nУсловия: Вымышленный fresh стенд: A=1000,B=300 коп., комиссия0, перевод100. Ответ201 {id:\"T1\",amount:100}; schema требует id:string,amount:integer>=100. После операции A=900,B=350, других операций нет.\n\nФормат результата: Expected/actual трёх уровней и отдельные asserts.",
+      "hint": "Посчитайте баланс B.",
+      "solution": "201 и JSON response могут пройти выбранную schema. Expected A=900,B=400, сумма1300; actual B=350 и сумма1250 нарушают инвариант. Сохранить request/response, baseline/final snapshots, operation ID и версии. Проверять status/media/schema отдельно от обеих дельт и сохранения суммы.\n\nПочему: Форма response не доказывает эффект операции.\n\nАльтернатива: Проверить ledger и проекцию отдельно. Условия выбора: Контракт асинхронен; заданы deadline и допустимые промежуточные состояния.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "Обе дельты и сумма вычислены.",
+        "Schema pass отделён от business fail.",
+        "Есть изоляция и operation ID."
+      ],
+      "mistakes": [
+        "Закончить тест после schema-valid response."
+      ],
+      "expected": "Expected/actual трёх уровней и отдельные asserts.",
+      "learning": {
+        "version": 1,
+        "mode": "cumulative",
+        "skills": [
+          "schema-business-oracle"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Вымышленный fresh стенд: A=1000,B=300 коп., комиссия0, перевод100. Ответ201 {id:\"T1\",amount:100}; schema требует id:string,amount:integer>=100. После операции A=900,B=350, других операций нет.",
+        "preconditions": [
+          "Вымышленный fresh стенд: A=1000,B=300 коп., комиссия0, перевод100. Ответ201 {id:\"T1\",amount:100}; schema требует id:string,amount:integer>=100. После операции A=900,B=350, других операций нет."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Expected/actual трёх уровней и отдельные asserts.",
+        "hints": [
+          "Посчитайте баланс B.",
+          "Сумма до и после должна совпасть.",
+          "Response schema не знает двух счетов.",
+          "Expected B=400, actual350 требуют отдельного business assert."
+        ],
+        "solutionSteps": [
+          "201 и JSON response могут пройти выбранную schema. Expected A=900,B=400, сумма1300; actual B=350 и сумма1250 нарушают инвариант. Сохранить request/response, baseline/final snapshots, operation ID и версии. Проверять status/media/schema отдельно от обеих дельт и сохранения суммы.",
+          "Проверить границы вывода: Форма response не доказывает эффект операции."
+        ],
+        "rationale": "Форма response не доказывает эффект операции.",
+        "alternatives": [
+          {
+            "approach": "Проверить ledger и проекцию отдельно.",
+            "when": "Контракт асинхронен; заданы deadline и допустимые промежуточные состояния."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Вымышленный fresh стенд: A=1000,B=300 коп., комиссия0, перевод100. Ответ201 {id:\"T1\",amount:100}; schema требует id:string,amount:integer>=100. После операции A=900,B=350, других операций нет.",
+            "expected": "201 и JSON response могут пройти выбранную schema. Expected A=900,B=400, сумма1300; actual B=350 и сумма1250 нарушают инвариант. Сохранить request/response, baseline/final snapshots, operation ID и версии. Проверять status/media/schema отдельно от обеих дельт и сохранения суммы."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-patch-null",
+      "lessonId": "oas12",
+      "title": "PATCH: пропуск, очистка и пустой текст",
+      "kind": "contract",
+      "level": "Middle+",
+      "prompt": "Составьте схему и переходы из memo=\"старый\"; отделите структуру от применения патча.\n\nУсловия: Учебный PATCH: memo необязателен; отсутствие сохраняет текст, null очищает, непустая string заменяет. {} — допустимый no-op. Другие поля запрещены. Это договорённость API, не универсальное правило PATCH.\n\nФормат результата: Схема, три перехода, negative пустой строки.",
+      "hint": "required для memo не нужен.",
+      "solution": "type:object,properties:{memo:{type:[\"string\",\"null\"],minLength:1}},additionalProperties:false; required нет. {} сохраняет \"старый\"; {memo:null} очищает; {memo:\"новый\"} заменяет; {memo:\"\"} нарушает minLength. Схема проверяет формы, код выполняет переход; итог подтверждается чтением ресурса.\n\nПочему: Допустимость формы и смысл изменения принадлежат разным этапам.\n\nАльтернатива: Явная команда {operation:\"clear\"}. Условия выбора: API проектируется заново и изменение wire-контракта согласовано.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "No-op разрешён.",
+        "Null разрешён без пустой строки.",
+        "Есть oracle состояния."
+      ],
+      "mistakes": [
+        "Приписать null встроенную семантику очистки JSON Schema."
+      ],
+      "expected": "Схема, три перехода, negative пустой строки.",
+      "learning": {
+        "version": 1,
+        "mode": "cumulative",
+        "skills": [
+          "schema-presence"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Учебный PATCH: memo необязателен; отсутствие сохраняет текст, null очищает, непустая string заменяет. {} — допустимый no-op. Другие поля запрещены. Это договорённость API, не универсальное правило PATCH.",
+        "preconditions": [
+          "Учебный PATCH: memo необязателен; отсутствие сохраняет текст, null очищает, непустая string заменяет. {} — допустимый no-op. Другие поля запрещены. Это договорённость API, не универсальное правило PATCH."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Схема, три перехода, negative пустой строки.",
+        "hints": [
+          "required для memo не нужен.",
+          "Null и string имеют разные эффекты.",
+          "minLength ограничивает только строку.",
+          "Читайте итоговое состояние после fresh сценария."
+        ],
+        "solutionSteps": [
+          "type:object,properties:{memo:{type:[\"string\",\"null\"],minLength:1}},additionalProperties:false; required нет. {} сохраняет \"старый\"; {memo:null} очищает; {memo:\"новый\"} заменяет; {memo:\"\"} нарушает minLength. Схема проверяет формы, код выполняет переход; итог подтверждается чтением ресурса.",
+          "Проверить границы вывода: Допустимость формы и смысл изменения принадлежат разным этапам."
+        ],
+        "rationale": "Допустимость формы и смысл изменения принадлежат разным этапам.",
+        "alternatives": [
+          {
+            "approach": "Явная команда {operation:\"clear\"}.",
+            "when": "API проектируется заново и изменение wire-контракта согласовано."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Учебный PATCH: memo необязателен; отсутствие сохраняет текст, null очищает, непустая string заменяет. {} — допустимый no-op. Другие поля запрещены. Это договорённость API, не универсальное правило PATCH.",
+            "expected": "type:object,properties:{memo:{type:[\"string\",\"null\"],minLength:1}},additionalProperties:false; required нет. {} сохраняет \"старый\"; {memo:null} очищает; {memo:\"новый\"} заменяет; {memo:\"\"} нарушает minLength. Схема проверяет формы, код выполняет переход; итог подтверждается чтением ресурса."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-incident-triage",
+      "lessonId": "oas12",
+      "title": "CI зелёный, клиент падает",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спланируйте расследование и защиту. Отделите установленное от гипотез.\n\nУсловия: CI: amount:number,coerceTypes:true. Production consumer: amount:integer без coercion. Wire response {amount:\"100\"}. Исходный CI payload не сохранён, только valid:true; версии артефактов неизвестны.\n\nФормат результата: Evidence, гипотезы и критерий закрытия.",
+      "hint": "Сравните schemas и options.",
+      "solution": "Установлены разные declared schema/config и строковый wire type. Точную мутацию CI без версии/исходного объекта не утверждать. Воспроизвести сохранённый raw JSON на фиксированных версиях schema/validator/options; отдельно consumer rejection и CI-путь. Разделить raw-validation/normalization. Закрытие: согласованный versioned fixture проверяется обеими сторонами, есть consumer regression.\n\nПочему: Зелёный отчёт без воспроизводимого артефакта не устанавливает причину.\n\nАльтернатива: Нормализация до доменной модели. Условия выбора: Wire schema согласованно разрешает строку и обе стороны проверяют это отдельно.\n\n[Первоисточник](https://ajv.js.org/guide/modifying-data.html).",
+      "criteria": [
+        "Не придуманы версия и мутация.",
+        "Сохранён raw payload.",
+        "Различия type/config описаны.",
+        "Закрытие измеримо."
+      ],
+      "mistakes": [
+        "Объявить исправление по повторному зелёному CI."
+      ],
+      "expected": "Evidence, гипотезы и критерий закрытия.",
+      "learning": {
+        "version": 1,
+        "mode": "cumulative",
+        "skills": [
+          "schema-validator-config"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1",
+          "Ajv"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "CI: amount:number,coerceTypes:true. Production consumer: amount:integer без coercion. Wire response {amount:\"100\"}. Исходный CI payload не сохранён, только valid:true; версии артефактов неизвестны.",
+        "preconditions": [
+          "CI: amount:number,coerceTypes:true. Production consumer: amount:integer без coercion. Wire response {amount:\"100\"}. Исходный CI payload не сохранён, только valid:true; версии артефактов неизвестны."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Evidence, гипотезы и критерий закрытия.",
+        "hints": [
+          "Сравните schemas и options.",
+          "Есть ли исходный тип в CI evidence?",
+          "Нужен versioned raw fixture.",
+          "Разделите wire validation и нормализацию; добавьте consumer regression."
+        ],
+        "solutionSteps": [
+          "Установлены разные declared schema/config и строковый wire type. Точную мутацию CI без версии/исходного объекта не утверждать. Воспроизвести сохранённый raw JSON на фиксированных версиях schema/validator/options; отдельно consumer rejection и CI-путь. Разделить raw-validation/normalization. Закрытие: согласованный versioned fixture проверяется обеими сторонами, есть consumer regression.",
+          "Проверить границы вывода: Зелёный отчёт без воспроизводимого артефакта не устанавливает причину."
+        ],
+        "rationale": "Зелёный отчёт без воспроизводимого артефакта не устанавливает причину.",
+        "alternatives": [
+          {
+            "approach": "Нормализация до доменной модели.",
+            "when": "Wire schema согласованно разрешает строку и обе стороны проверяют это отдельно."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "CI: amount:number,coerceTypes:true. Production consumer: amount:integer без coercion. Wire response {amount:\"100\"}. Исходный CI payload не сохранён, только valid:true; версии артефактов неизвестны.",
+            "expected": "Установлены разные declared schema/config и строковый wire type. Точную мутацию CI без версии/исходного объекта не утверждать. Воспроизвести сохранённый raw JSON на фиксированных версиях schema/validator/options; отдельно consumer rejection и CI-путь. Разделить raw-validation/normalization. Закрытие: согласованный versioned fixture проверяется обеими сторонами, есть consumer regression."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-check-pipeline",
+      "lessonId": "oas12",
+      "title": "Контроль: данные и документ OpenAPI",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Что доказано этим запуском?\n\nУсловия: Ajv2020 с доверенной схемой Amount принял число100. В документе OpenAPI некорректный Operation Object; HTTP response selection не выполнялся.\n\nФормат результата: Один ограниченный вывод.",
+      "hint": "Что передали validate?",
+      "solution": "Подтверждено только соответствие экземпляра100 выбранной схеме при данной конфигурации. Структура OAS, разрешение объектов и выбор schema по HTTP остаются отдельными проверками.\n\nПочему: Instance validation имеет меньшую область, чем document/exchange validation.\n\nАльтернатива: Добавить OAS document и exchange validators. Условия выбора: Нужна проверка полного контракта и явно подтверждена поддержка dialect/constructs.\n\n[Первоисточник](https://spec.openapis.org/oas/v3.1.1.html#schema-object).",
+      "criteria": [
+        "Вывод ограничен экземпляром.",
+        "Нет OAS document pass.",
+        "Не обещан HTTP dispatch."
+      ],
+      "mistakes": [
+        "Назвать data test полной валидацией OpenAPI."
+      ],
+      "options": [
+        "Только соответствие числа100 выбранной схеме Amount при данных настройках",
+        "Валидность всего документа OpenAPI",
+        "Правильность выбора operation и response schema"
+      ],
+      "correct": [
+        "Только соответствие числа100 выбранной схеме Amount при данных настройках"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "checkpoint",
+        "skills": [
+          "schema-scope"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Ajv2020 с доверенной схемой Amount принял число100. В документе OpenAPI некорректный Operation Object; HTTP response selection не выполнялся.",
+        "preconditions": [
+          "Ajv2020 с доверенной схемой Amount принял число100. В документе OpenAPI некорректный Operation Object; HTTP response selection не выполнялся."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Один ограниченный вывод.",
+        "hints": [
+          "Что передали validate?",
+          "Число, а не OAS документ.",
+          "Operation Object не проверялся.",
+          "Назовите только Amount и настройки."
+        ],
+        "solutionSteps": [
+          "Подтверждено только соответствие экземпляра100 выбранной схеме при данной конфигурации. Структура OAS, разрешение объектов и выбор schema по HTTP остаются отдельными проверками.",
+          "Проверить границы вывода: Instance validation имеет меньшую область, чем document/exchange validation."
+        ],
+        "rationale": "Instance validation имеет меньшую область, чем document/exchange validation.",
+        "alternatives": [
+          {
+            "approach": "Добавить OAS document и exchange validators.",
+            "when": "Нужна проверка полного контракта и явно подтверждена поддержка dialect/constructs."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Ajv2020 с доверенной схемой Amount принял число100. В документе OpenAPI некорректный Operation Object; HTTP response selection не выполнялся.",
+            "expected": "Подтверждено только соответствие экземпляра100 выбранной схеме при данной конфигурации. Структура OAS, разрешение объектов и выбор schema по HTTP остаются отдельными проверками."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-check-oneof",
+      "lessonId": "oas12",
+      "title": "Контроль: дискриминирующие ветви",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Выберите один вариант, перечисляющий все и только допустимые объекты из заданных четырёх.\n\nУсловия: Корень type:object. oneOf:[{properties:{kind:{const:\"card\"}},required:[\"kind\"]},{properties:{kind:{const:\"cash\"}},required:[\"kind\"]}]. Дополнительные поля разрешены. Проверяем четыре объекта: {\"kind\":\"card\"}, {\"kind\":\"cash\",\"amount\":10}, {}, {\"kind\":\"wire\"}.\n\nФормат результата: Один полный набор объектов с ровно одной успешной ветвью.",
+      "hint": "Проверьте required обеих ветвей.",
+      "solution": "card и cash+amount проходят одну ветвь. {} нарушает required обеих, wire не совпадает ни с одним const. amount разрешён без закрытия объекта. discriminator для этого результата не нужен.\n\nПочему: required+const исключают успех отсутствующего ключа и пересечение вариантов.\n\nАльтернатива: Единая enum-схема kind. Условия выбора: Других различий форм вариантов нет; oneOf не нужен.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-core).",
+      "criteria": [
+        "Выбран полный набор из двух объектов.",
+        "{} исключён по required.",
+        "Не выдуман запрет amount."
+      ],
+      "mistakes": [
+        "Надеяться на properties.const без required."
+      ],
+      "options": [
+        "Только {\"kind\":\"card\"} и {\"kind\":\"cash\",\"amount\":10}",
+        "Только {\"kind\":\"card\"}",
+        "Только {\"kind\":\"card\"}, {\"kind\":\"cash\",\"amount\":10} и {}",
+        "Все четыре объекта"
+      ],
+      "correct": [
+        "Только {\"kind\":\"card\"} и {\"kind\":\"cash\",\"amount\":10}"
+      ],
+      "learning": {
+        "version": 1,
+        "mode": "checkpoint",
+        "skills": [
+          "schema-composition"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Корень type:object. oneOf:[{properties:{kind:{const:\"card\"}},required:[\"kind\"]},{properties:{kind:{const:\"cash\"}},required:[\"kind\"]}]. Дополнительные поля разрешены. Проверяем четыре объекта: {\"kind\":\"card\"}, {\"kind\":\"cash\",\"amount\":10}, {}, {\"kind\":\"wire\"}.",
+        "preconditions": [
+          "Корень type:object. oneOf:[{properties:{kind:{const:\"card\"}},required:[\"kind\"]},{properties:{kind:{const:\"cash\"}},required:[\"kind\"]}]. Дополнительные поля разрешены. Проверяем четыре объекта: {\"kind\":\"card\"}, {\"kind\":\"cash\",\"amount\":10}, {}, {\"kind\":\"wire\"}."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Один полный набор объектов с ровно одной успешной ветвью.",
+        "hints": [
+          "Проверьте required обеих ветвей.",
+          "const различает kind.",
+          "Лишние поля не запрещены.",
+          "card и cash дают одно совпадение; {} и wire — ноль."
+        ],
+        "solutionSteps": [
+          "card и cash+amount проходят одну ветвь. {} нарушает required обеих, wire не совпадает ни с одним const. amount разрешён без закрытия объекта. discriminator для этого результата не нужен.",
+          "Проверить границы вывода: required+const исключают успех отсутствующего ключа и пересечение вариантов."
+        ],
+        "rationale": "required+const исключают успех отсутствующего ключа и пересечение вариантов.",
+        "alternatives": [
+          {
+            "approach": "Единая enum-схема kind.",
+            "when": "Других различий форм вариантов нет; oneOf не нужен."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Корень type:object. oneOf:[{properties:{kind:{const:\"card\"}},required:[\"kind\"]},{properties:{kind:{const:\"cash\"}},required:[\"kind\"]}]. Дополнительные поля разрешены. Проверяем четыре объекта: {\"kind\":\"card\"}, {\"kind\":\"cash\",\"amount\":10}, {}, {\"kind\":\"wire\"}.",
+            "expected": "card и cash+amount проходят одну ветвь. {} нарушает required обеих, wire не совпадает ни с одним const. amount разрешён без закрытия объекта. discriminator для этого результата не нужен."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-check-oracle",
+      "lessonId": "oas12",
+      "title": "Контроль: безопасный вывод по балансу",
+      "kind": "test-cases",
+      "level": "Middle",
+      "prompt": "Назовите schema/business asserts и контрпример только schema-pass. Ограничьте вывод без baseline.\n\nУсловия: Response schema object: required balance, properties.balance integer>=0,additionalProperties:false. Ответ {balance:900}. Baseline1000, согласованное списание100, параллельных операций нет.\n\nФормат результата: Два assert, контрпример, ограничение.",
+      "hint": "Откуда берётся900?",
+      "solution": "Schema принимает900; business ожидает1000-100=900. balance:800 проходит type/minimum, но нарушает дельту. Без baseline можно подтвердить форму и неотрицательность, но не списание100. Нужны snapshot/изоляция либо ledger oracle.\n\nПочему: Бизнес-вывод зависит от исходного состояния.\n\nАльтернатива: Ledger по correlation ID. Условия выбора: Общий баланс нельзя изолировать, но история операций достоверна.\n\n[Первоисточник](https://json-schema.org/draft/2020-12/json-schema-validation).",
+      "criteria": [
+        "Expected900 вычислен.",
+        "Контрпример schema-valid.",
+        "Названа граница неизвестного baseline."
+      ],
+      "mistakes": [
+        "Выводить дельту из minimum:0."
+      ],
+      "expected": "Два assert, контрпример, ограничение.",
+      "learning": {
+        "version": 1,
+        "mode": "checkpoint",
+        "skills": [
+          "schema-business-oracle"
+        ],
+        "technologies": [
+          "JSON Schema 2020-12",
+          "OpenAPI 3.1.1"
+        ],
+        "prerequisites": [
+          "oas11",
+          "oas13"
+        ],
+        "input": "Response schema object: required balance, properties.balance integer>=0,additionalProperties:false. Ответ {balance:900}. Baseline1000, согласованное списание100, параллельных операций нет.",
+        "preconditions": [
+          "Response schema object: required balance, properties.balance integer>=0,additionalProperties:false. Ответ {balance:900}. Baseline1000, согласованное списание100, параллельных операций нет."
+        ],
+        "constraints": [
+          "Сохранять указанный dialect, типы и конфигурацию validator.",
+          "Текстовый ответ не является исполнением пользовательского кода или полной проверкой OpenAPI документа."
+        ],
+        "output": "Два assert, контрпример, ограничение.",
+        "hints": [
+          "Откуда берётся900?",
+          "minimum не фиксирует дельту.",
+          "Выберите другое неотрицательное целое.",
+          "800 проходит schema, но неверно для baseline1000/debit100."
+        ],
+        "solutionSteps": [
+          "Schema принимает900; business ожидает1000-100=900. balance:800 проходит type/minimum, но нарушает дельту. Без baseline можно подтвердить форму и неотрицательность, но не списание100. Нужны snapshot/изоляция либо ledger oracle.",
+          "Проверить границы вывода: Бизнес-вывод зависит от исходного состояния."
+        ],
+        "rationale": "Бизнес-вывод зависит от исходного состояния.",
+        "alternatives": [
+          {
+            "approach": "Ledger по correlation ID.",
+            "when": "Общий баланс нельзя изолировать, но история операций достоверна."
+          }
+        ],
+        "scenarios": [
+          {
+            "input": "Response schema object: required balance, properties.balance integer>=0,additionalProperties:false. Ответ {balance:900}. Baseline1000, согласованное списание100, параллельных операций нет.",
+            "expected": "Schema принимает900; business ожидает1000-100=900. balance:800 проходит type/minimum, но нарушает дельту. Без baseline можно подтвердить форму и неотрицательность, но не списание100. Нужны snapshot/изоляция либо ledger oracle."
+          }
+        ],
+        "relatedLessonIds": [
+          "oas11",
+          "oas13",
+          "oas14",
+          "oas12"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas12-question-1",
+      "lessonId": "oas12",
+      "title": "Что означает JSON Schema constraints в OpenAPI?",
+      "level": "Junior",
+      "answer": "Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость.",
+      "expanded": "Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость. Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость. Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным.",
+      "example": "type: integer\nminimum: 0",
+      "keywords": [
+        "JSON Schema constraints",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Приравнять schema-valid к business-correct."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas12-question-2",
+      "lessonId": "oas12",
+      "title": "Как применить «Schemas» к Testing Bank?",
+      "level": "Junior",
+      "answer": "Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным. Schema violations отделены от неверной бизнес-суммы.",
+      "expanded": "Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным. Schema violations отделены от неверной бизнес-суммы. Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость. Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным.",
+      "example": "type: integer\nminimum: 0",
+      "keywords": [
+        "JSON Schema constraints",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Приравнять schema-valid к business-correct."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas12-question-3",
+      "lessonId": "oas12",
+      "title": "Как прочитать YAML темы «Schemas»?",
+      "level": "Middle",
+      "answer": "Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость.\n\n```yaml\ntype: integer\nminimum: 0\n```",
+      "expanded": "Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость.\n\n```yaml\ntype: integer\nminimum: 0\n``` Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость. Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным.",
+      "example": "type: integer\nminimum: 0",
+      "keywords": [
+        "JSON Schema constraints",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Приравнять schema-valid к business-correct."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas12-question-4",
+      "lessonId": "oas12",
+      "title": "Как автоматизировать «Schemas»?",
+      "level": "Middle",
+      "answer": "Schema violations отделены от неверной бизнес-суммы. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Schema violations отделены от неверной бизнес-суммы. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость. Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным.",
+      "example": "type: integer\nminimum: 0",
+      "keywords": [
+        "JSON Schema constraints",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Приравнять schema-valid к business-correct."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas12-question-5",
+      "lessonId": "oas12",
+      "title": "Какая ошибка опасна при изучении «Schemas»?",
+      "level": "Middle+",
+      "answer": "Приравнять schema-valid к business-correct. Корректный подход: Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость. Schema violations отделены от неверной бизнес-суммы.",
+      "expanded": "Приравнять schema-valid к business-correct. Корректный подход: Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость. Schema violations отделены от неверной бизнес-суммы. Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость. Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным.",
+      "example": "type: integer\nminimum: 0",
+      "keywords": [
+        "JSON Schema constraints",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Приравнять schema-valid к business-correct."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas12-question-6",
+      "lessonId": "oas12",
+      "title": "Как ограничить выводы по теме «Schemas»?",
+      "level": "Middle+",
+      "answer": "Schema violations отделены от неверной бизнес-суммы. Формальные constraints не описывают весь бизнес-контракт. Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Schema violations отделены от неверной бизнес-суммы. Формальные constraints не описывают весь бизнес-контракт. Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Schema ограничивает форму и допустимые значения representation: type, enum, minimum, pattern, additionalProperties. Отсутствие запрета дополнительных полей не означает их автоматическую недопустимость. Account balance=-1 нарушает minimum, balance=900000 при ошибочном расчёте может быть структурно валидным.",
+      "example": "type: integer\nminimum: 0",
+      "keywords": [
+        "JSON Schema constraints",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Приравнять schema-valid к business-correct."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas12-v2-question-scope",
+      "lessonId": "oas12",
+      "title": "Что именно доказывает JSON Schema validation?",
+      "level": "Junior",
+      "answer": "Проверяется экземпляр данных относительно выбранной схемы и конфигурации. Это не доказательство всей бизнес-логики.",
+      "expanded": "Разделите проверку OpenAPI документа, выбор schema для фактического HTTP exchange и instance validation. Синтаксически правильный OAS документ может описывать неверное бизнес-правило.\n\nУглубление: В evidence фиксируют dialect, версии схем/validator/options, исходный payload и observer. Неподдержанная конструкция означает ограничение проверки, а не успешный результат.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "balance:800 проходит integer>=0, хотя при1000-100 ожидалось900.",
+      "followups": [
+        "Как доказать, что выбрана схема именно этого status/media type?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "Проверяется экземпляр данных относительно выбранной схемы и конфигурации. Это не доказательство всей бизнес-логики.",
+        "middle": "Разделите проверку OpenAPI документа, выбор schema для фактического HTTP exchange и instance validation. Синтаксически правильный OAS документ может описывать неверное бизнес-правило.",
+        "advanced": "В evidence фиксируют dialect, версии схем/validator/options, исходный payload и observer. Неподдержанная конструкция означает ограничение проверки, а не успешный результат.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-question-presence",
+      "lessonId": "oas12",
+      "title": "Чем различаются required, null и пустая строка?",
+      "level": "Junior",
+      "answer": "required требует наличие имени свойства. null — JSON значение отдельного типа; пустая строка — строка длины0.",
+      "expanded": "Для object задают required на родителе, type/null и minLength на свойстве. properties само не делает поле обязательным.\n\nУглубление: Нельзя переносить semantic null из PATCH в любую схему: очистка задаётся API договорённостью и проверяется итоговым состоянием. OAS3.1 использует type:null/union, а не универсальную магию nullable.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "При required memo и type:[string,null],minLength:1 объект {memo:null} проходит, {} и {memo:\"\"} нет.",
+      "followups": [
+        "Что изменится, если удалить required?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "required требует наличие имени свойства. null — JSON значение отдельного типа; пустая строка — строка длины0.",
+        "middle": "Для object задают required на родителе, type/null и minLength на свойстве. properties само не делает поле обязательным.",
+        "advanced": "Нельзя переносить semantic null из PATCH в любую схему: очистка задаётся API договорённостью и проверяется итоговым состоянием. OAS3.1 использует type:null/union, а не универсальную магию nullable.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-question-domain",
+      "lessonId": "oas12",
+      "title": "Зачем одновременно type и minimum?",
+      "level": "Junior",
+      "answer": "Числовое ограничение не заменяет область типов. Для суммы в копейках обычно нужен integer и согласованный минимум.",
+      "expanded": "Тестируйте отсутствие, строку, null, дробь и границы отдельно, сохраняя остальные поля валидными. integer в JSON Schema описывает математически целые числа, а не вид записи литерала.\n\nУглубление: Конверсия данных — выбранная опция инструмента. Для контрактного HTTP теста она способна скрыть строковый wire type; фиксируйте raw JSON до нормализации.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "type:integer,minimum:100 отвергает \"100\" и99; математически100.0 — целое значение.",
+      "followups": [
+        "Почему minimum:100 без type может принять строку?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "Числовое ограничение не заменяет область типов. Для суммы в копейках обычно нужен integer и согласованный минимум.",
+        "middle": "Тестируйте отсутствие, строку, null, дробь и границы отдельно, сохраняя остальные поля валидными. integer в JSON Schema описывает математически целые числа, а не вид записи литерала.",
+        "advanced": "Конверсия данных — выбранная опция инструмента. Для контрактного HTTP теста она способна скрыть строковый wire type; фиксируйте raw JSON до нормализации.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-question-patterns",
+      "lessonId": "oas12",
+      "title": "Как построить проверку строкового ID?",
+      "level": "Middle",
+      "answer": "Нужно согласовать алфавит, длину и область совпадения шаблона. pattern без якорей ищет подходящую часть строки.",
+      "expanded": "Добавьте адресные fixtures: правильный ID, префикс/суффикс, недостаточная длина и похожие символы другого алфавита. Не объявляйте визуальную похожесть равенством.\n\nУглубление: Длина JSON Schema измеряется символами Unicode в смысле спецификации, а не пользовательскими графемами; для сложной нормализации нужна отдельная политика. Регулярное выражение не доказывает существование сущности.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "Для ^A[0-9]{3}$ A123 допустим, xA123y и A１２３ нет.",
+      "followups": [
+        "Какая отдельная проверка нужна, чтобы ID существовал в БД?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "Нужно согласовать алфавит, длину и область совпадения шаблона. pattern без якорей ищет подходящую часть строки.",
+        "middle": "Добавьте адресные fixtures: правильный ID, префикс/суффикс, недостаточная длина и похожие символы другого алфавита. Не объявляйте визуальную похожесть равенством.",
+        "advanced": "Длина JSON Schema измеряется символами Unicode в смысле спецификации, а не пользовательскими графемами; для сложной нормализации нужна отдельная политика. Регулярное выражение не доказывает существование сущности.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-question-composition",
+      "lessonId": "oas12",
+      "title": "Когда выбирать allOf, anyOf и oneOf?",
+      "level": "Middle",
+      "answer": "allOf требует все ветви, anyOf хотя бы одну, oneOf ровно одну. Это проверки, а не слияние объектов.",
+      "expanded": "Для oneOf посчитайте совпадения каждой ветви на одном входе; пересечение делает результат отрицательным. Для вариантов вида kind используйте required+const.\n\nУглубление: discriminator инструмента не заменяет JSON Schema ограничения вариантов. Если различие только в enum и структура одинакова, составная схема может быть лишней.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "oneOf[number>=0,integer] отвергает2, но принимает2.5 и-2.",
+      "followups": [
+        "Как отсутствие required может сделать обе ветви успешными для {}?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "allOf требует все ветви, anyOf хотя бы одну, oneOf ровно одну. Это проверки, а не слияние объектов.",
+        "middle": "Для oneOf посчитайте совпадения каждой ветви на одном входе; пересечение делает результат отрицательным. Для вариантов вида kind используйте required+const.",
+        "advanced": "discriminator инструмента не заменяет JSON Schema ограничения вариантов. Если различие только в enum и структура одинакова, составная схема может быть лишней.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-question-closure",
+      "lessonId": "oas12",
+      "title": "Почему additionalProperties ломает allOf расширение?",
+      "level": "Middle",
+      "answer": "additionalProperties учитывает properties/patternProperties того же schema object. Он не собирает поля всех соседних ветвей allOf.",
+      "expanded": "Открытая база id плюс открытое расширение amount могут закрываться unevaluatedProperties:false на общем уровне в dialect2020-12. Проверяйте валидный объект и неизвестный debug.\n\nУглубление: Это зависит от оценки подсхем; сложные anyOf/if случаи требуют фактического supported validator. Для простой DTO плоская схема часто понятнее композиции.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "Закрытая база с одним id считает amount лишним даже внутри allOf.",
+      "followups": [
+        "Когда лучше отказаться от композиции в пользу одного properties?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "additionalProperties учитывает properties/patternProperties того же schema object. Он не собирает поля всех соседних ветвей allOf.",
+        "middle": "Открытая база id плюс открытое расширение amount могут закрываться unevaluatedProperties:false на общем уровне в dialect2020-12. Проверяйте валидный объект и неизвестный debug.",
+        "advanced": "Это зависит от оценки подсхем; сложные anyOf/if случаи требуют фактического supported validator. Для простой DTO плоская схема часто понятнее композиции.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-question-refs",
+      "lessonId": "oas12",
+      "title": "Что делают $id, $defs и $ref?",
+      "level": "Middle",
+      "answer": "$defs хранит переиспользуемые подсхемы, $ref применяет целевую схему, $id задаёт URI идентичности/базы ресурса.",
+      "expanded": "Относительную ссылку разрешают относительно базы; ресурсы можно заранее регистрировать offline. URI не требует автоматического сетевого скачивания.\n\nУглубление: В Schema Object OAS3.1 действуют правила schema dialect; не переносите ограничения Reference Object на $ref внутри JSON Schema. Соседние schema keywords в2020-12 продолжают применяться.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "order.json с базой https://schemas.example.test/order.json и ref money.json#/$defs/Amount указывает на соседний money ресурс.",
+      "followups": [
+        "Как различить unresolved reference и отклонённый payload?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "$defs хранит переиспользуемые подсхемы, $ref применяет целевую схему, $id задаёт URI идентичности/базы ресурса.",
+        "middle": "Относительную ссылку разрешают относительно базы; ресурсы можно заранее регистрировать offline. URI не требует автоматического сетевого скачивания.",
+        "advanced": "В Schema Object OAS3.1 действуют правила schema dialect; не переносите ограничения Reference Object на $ref внутри JSON Schema. Соседние schema keywords в2020-12 продолжают применяться.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-question-defaults",
+      "lessonId": "oas12",
+      "title": "Изменяет ли default проверяемые данные?",
+      "level": "Middle",
+      "answer": "В JSON Schema default — аннотация, не обязательная вставка значения в объект.",
+      "expanded": "Ajv useDefaults может вставлять значения как дополнительное поведение реализации. coerceTypes и removeAdditional также способны менять данные; для raw contract проверки их часто выключают.\n\nУглубление: Сохраняйте оригинал до вызова и проверяйте копию. Ошибка validate не гарантирует rollback модификаций; порядок и результат зависят от конфигурации и контекста схемы.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "properties.currency default:RUB при useDefaults:false не добавляет currency в {}.",
+      "followups": [
+        "Как тестировать отсутствие скрытого исправления невалидного ответа?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "В JSON Schema default — аннотация, не обязательная вставка значения в объект.",
+        "middle": "Ajv useDefaults может вставлять значения как дополнительное поведение реализации. coerceTypes и removeAdditional также способны менять данные; для raw contract проверки их часто выключают.",
+        "advanced": "Сохраняйте оригинал до вызова и проверяйте копию. Ошибка validate не гарантирует rollback модификаций; порядок и результат зависят от конфигурации и контекста схемы.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-question-formats",
+      "lessonId": "oas12",
+      "title": "Почему один runner принимает неверный email, другой нет?",
+      "level": "Middle",
+      "answer": "Поведение format зависит от vocabulary и конфигурации; format annotation не всегда assertion.",
+      "expanded": "Ajv требует явно подключённых реализаций форматов, например ajv-formats, и включённой проверки. Фиксируйте plugin/version/options; неизвестный format может быть ошибкой подготовки в strict режиме.\n\nУглубление: Формат не подтверждает владение mailbox и не заменяет бизнес-подтверждение адреса. По одному valid:true нельзя восстановить, какие форматы реально проверялись.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "При validateFormats:false строка bad может пройти type:string,format:email; с зарегистрированным email и проверкой — нет.",
+      "followups": [
+        "Какие сведения включить в отчёт, кроме текста schema?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "Поведение format зависит от vocabulary и конфигурации; format annotation не всегда assertion.",
+        "middle": "Ajv требует явно подключённых реализаций форматов, например ajv-formats, и включённой проверки. Фиксируйте plugin/version/options; неизвестный format может быть ошибкой подготовки в strict режиме.",
+        "advanced": "Формат не подтверждает владение mailbox и не заменяет бизнес-подтверждение адреса. По одному valid:true нельзя восстановить, какие форматы реально проверялись.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-question-arrays",
+      "lessonId": "oas12",
+      "title": "Достаточно ли uniqueItems для уникальности id?",
+      "level": "Middle",
+      "answer": "Нет: uniqueItems проверяет уникальность целых JSON-элементов массива.",
+      "expanded": "Разные объекты с одинаковым id могут различаться остальными полями. Нужна отдельная проверка проекции ID либо другой согласованный wire-контракт.\n\nУглубление: Отдельно задают items, minItems/maxItems и при необходимости contains/minContains; они решают другие задачи. Не переносите индексные структуры draft-07 механически в2020-12: для кортежного префикса есть prefixItems.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "[{id:T1,amount:100},{id:T1,amount:200}] содержит разные элементы, но повторяет бизнес-ID.",
+      "followups": [
+        "Какой negative fixture различает равенство объекта и ID?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "Нет: uniqueItems проверяет уникальность целых JSON-элементов массива.",
+        "middle": "Разные объекты с одинаковым id могут различаться остальными полями. Нужна отдельная проверка проекции ID либо другой согласованный wire-контракт.",
+        "advanced": "Отдельно задают items, minItems/maxItems и при необходимости contains/minContains; они решают другие задачи. Не переносите индексные структуры draft-07 механически в2020-12: для кортежного префикса есть prefixItems.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-question-compatibility",
+      "lessonId": "oas12",
+      "title": "Безопасно ли добавить поле в response?",
+      "level": "Middle+",
+      "answer": "Зависит от реального consumer. Закрытая старая schema с additionalProperties:false может отвергнуть новое поле.",
+      "expanded": "Проверьте новую форму старым reader/decoder. Планируйте consumer-first rollout или версионированное представление, указывая кто контролирует потребителей.\n\nУглубление: Разделяйте совместимость producer/consumer и безопасность неизвестных полей. Толерантность не универсальный ответ для security sensitive входа; проверяют конкретное направление обмена.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "Старый Account только с id отвергает {id:A1,region:ru}, хотя новая producer schema принимает.",
+      "followups": [
+        "Что проверить кроме формальной JSON Schema consumer?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "Зависит от реального consumer. Закрытая старая schema с additionalProperties:false может отвергнуть новое поле.",
+        "middle": "Проверьте новую форму старым reader/decoder. Планируйте consumer-first rollout или версионированное представление, указывая кто контролирует потребителей.",
+        "advanced": "Разделяйте совместимость producer/consumer и безопасность неизвестных полей. Толерантность не универсальный ответ для security sensitive входа; проверяют конкретное направление обмена.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    },
+    {
+      "id": "oas12-v2-question-strategy",
+      "lessonId": "oas12",
+      "title": "Как спроектировать надёжную контрактную проверку?",
+      "level": "Middle+",
+      "answer": "Сначала зафиксировать согласованный контракт и версию, затем выбрать операцию/status/media/schema, проверить исходные данные и отдельно бизнес-эффект.",
+      "expanded": "Положительный baseline и адресные negative fixtures показывают, что проверяется именно нужное ограничение. Ошибки compile/schema refs и ошибки instance должны иметь разные статусы.\n\nУглубление: Граница: доверенные Node examples не доказывают HTTP dispatch, полноту OAS validator или выполнение пользовательского ответа. Для production нужны поддерживаемые constructs, real exchange evidence и измеримый business oracle.\n\nИсточники: [JSON Schema2020-12](https://json-schema.org/draft/2020-12/json-schema-validation), [Core](https://json-schema.org/draft/2020-12/json-schema-core), [OAS3.1.1 Schema Object](https://spec.openapis.org/oas/v3.1.1.html#schema-object), [Ajv](https://ajv.js.org/json-schema.html).",
+      "example": "После перевода100 schema-valid response проверяется вместе с A:-100,B:+100,комиссией0 и изолированным baseline.",
+      "followups": [
+        "Как не замаскировать schema failure опцией removeAdditional?"
+      ],
+      "mistakes": [
+        "Смешивать возможности схемы, настройки инструмента и бизнес-правило."
+      ],
+      "criteria": [
+        "Понятие определено с областью применимости.",
+        "Есть пример и ожидаемый результат.",
+        "Названы настройки/версия, влияющие на вывод.",
+        "Отдельно названа недоказанная гарантия."
+      ],
+      "rubric": [
+        "Точность механизма",
+        "Явность условий",
+        "Различающий пример",
+        "Проверяемость вывода",
+        "Границы и альтернатива"
+      ],
+      "learning": {
+        "version": 1,
+        "skills": [
+          "schema-contract-reasoning"
+        ],
+        "basic": "Сначала зафиксировать согласованный контракт и версию, затем выбрать операцию/status/media/schema, проверить исходные данные и отдельно бизнес-эффект.",
+        "middle": "Положительный baseline и адресные negative fixtures показывают, что проверяется именно нужное ограничение. Ошибки compile/schema refs и ошибки instance должны иметь разные статусы.",
+        "advanced": "Граница: доверенные Node examples не доказывают HTTP dispatch, полноту OAS validator или выполнение пользовательского ответа. Для production нужны поддерживаемые constructs, real exchange evidence и измеримый business oracle.",
+        "relatedLessonIds": [
+          "oas11",
+          "oas12",
+          "oas13",
+          "oas14"
+        ]
+      }
+    }
+  ]
+}

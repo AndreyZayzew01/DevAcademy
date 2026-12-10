@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm16",
+    "moduleId": "m08",
+    "topicId": "pm-topic-16",
+    "topic": "Проверка HTTP-ответов",
+    "title": "Проверка HTTP-ответов",
+    "description": "Проверки status/headers/schema/values независимы. Duration threshold относится к конкретному окружению и измерению; один быстрый response не доказывает performance SLA.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm16.md"
+  },
+  "tasks": [
+    {
+      "id": "pm16-task-1",
+      "lessonId": "pm16",
+      "title": "Проверка HTTP-ответов: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Проверка HTTP-ответов». Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам.",
+      "hint": "Укажите Transport, representation, business oracle, runtime и проверяемое правило.",
+      "solution": "HTTP assertion дополнен state checks с известными preconditions.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "HTTP assertion дополнен state checks с известными preconditions.",
+        "Доверять status=completed без чтения состояния.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "HTTP assertion дополнен state checks с известными preconditions."
+      ]
+    },
+    {
+      "id": "pm16-task-2",
+      "lessonId": "pm16",
+      "title": "Проверка HTTP-ответов: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\"));\n```\nУсловия: Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам.",
+      "expected": "HTTP assertion дополнен state checks с известными preconditions.",
+      "mistakes": [
+        "Доверять status=completed без чтения состояния."
+      ],
+      "hint": "Укажите Transport, representation, business oracle, runtime и проверяемое правило.",
+      "solution": "Проверки status/headers/schema/values независимы. Duration threshold относится к конкретному окружению и измерению; один быстрый response не доказывает performance SLA. HTTP assertion дополнен state checks с известными preconditions. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm16-task-3",
+      "lessonId": "pm16",
+      "title": "Проверка HTTP-ответов: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Доверять status=completed без чтения состояния.». Исправьте сценарий для условий: Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам.",
+      "expected": "HTTP assertion дополнен state checks с известными preconditions.",
+      "mistakes": [
+        "Доверять status=completed без чтения состояния."
+      ],
+      "hint": "Укажите Transport, representation, business oracle, runtime и проверяемое правило.",
+      "solution": "Ошибка: Доверять status=completed без чтения состояния. Корректный expected: HTTP assertion дополнен state checks с известными preconditions. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm16-task-4",
+      "lessonId": "pm16",
+      "title": "Проверка HTTP-ответов: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Проверка HTTP-ответов». Включите setup, целевые assertions и cleanup: Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам.",
+      "expected": "HTTP assertion дополнен state checks с известными preconditions.",
+      "mistakes": [
+        "Доверять status=completed без чтения состояния."
+      ],
+      "hint": "Укажите Transport, representation, business oracle, runtime и проверяемое правило.",
+      "solution": "pm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\"));\n\nHTTP assertion дополнен state checks с известными preconditions. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm16-task-5",
+      "lessonId": "pm16",
+      "title": "Проверка HTTP-ответов: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Проверка HTTP-ответов» и evidence для отчёта: Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "HTTP assertion дополнен state checks с известными preconditions.",
+      "mistakes": [
+        "Доверять status=completed без чтения состояния."
+      ],
+      "hint": "Укажите Transport, representation, business oracle, runtime и проверяемое правило.",
+      "solution": "Проверки status/headers/schema/values независимы. Duration threshold относится к конкретному окружению и измерению; один быстрый response не доказывает performance SLA. HTTP assertion дополнен state checks с известными preconditions. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm16-task-6",
+      "lessonId": "pm16",
+      "title": "Проверка HTTP-ответов: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Проверка HTTP-ответов»?",
+      "hint": "Укажите Transport, representation, business oracle, runtime и проверяемое правило.",
+      "solution": "Доверять status=completed без чтения состояния. Правильная модель: Проверки status/headers/schema/values независимы. Duration threshold относится к конкретному окружению и измерению; один быстрый response не доказывает performance SLA.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Доверять status=completed без чтения состояния.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Доверять status=completed без чтения состояния."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm16-question-1",
+      "lessonId": "pm16",
+      "title": "Как объяснить Transport, representation, business oracle в Postman?",
+      "level": "Junior",
+      "answer": "Проверки status/headers/schema/values независимы. Duration threshold относится к конкретному окружению и измерению; один быстрый response не доказывает performance SLA.",
+      "expanded": "Проверки status/headers/schema/values независимы. Duration threshold относится к конкретному окружению и измерению; один быстрый response не доказывает performance SLA. Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам.",
+      "example": "pm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\"));",
+      "keywords": [
+        "Transport, representation, business oracle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Доверять status=completed без чтения состояния."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm16-question-2",
+      "lessonId": "pm16",
+      "title": "Как применить «Проверка HTTP-ответов» к банку?",
+      "level": "Junior",
+      "answer": "Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам. HTTP assertion дополнен state checks с известными preconditions.",
+      "expanded": "Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам. HTTP assertion дополнен state checks с известными preconditions. Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам.",
+      "example": "pm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\"));",
+      "keywords": [
+        "Transport, representation, business oracle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Доверять status=completed без чтения состояния."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm16-question-3",
+      "lessonId": "pm16",
+      "title": "Как прочитать script темы «Проверка HTTP-ответов»?",
+      "level": "Middle",
+      "answer": "Проверки status/headers/schema/values независимы. Duration threshold относится к конкретному окружению и измерению; один быстрый response не доказывает performance SLA.\n\n```javascript\npm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\"));\n```",
+      "expanded": "Проверки status/headers/schema/values независимы. Duration threshold относится к конкретному окружению и измерению; один быстрый response не доказывает performance SLA.\n\n```javascript\npm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\"));\n``` Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам.",
+      "example": "pm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\"));",
+      "keywords": [
+        "Transport, representation, business oracle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Доверять status=completed без чтения состояния."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm16-question-4",
+      "lessonId": "pm16",
+      "title": "Как диагностировать сбой в теме «Проверка HTTP-ответов»?",
+      "level": "Middle",
+      "answer": "Доверять status=completed без чтения состояния. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. HTTP assertion дополнен state checks с известными preconditions.",
+      "expanded": "Доверять status=completed без чтения состояния. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. HTTP assertion дополнен state checks с известными preconditions. Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам.",
+      "example": "pm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\"));",
+      "keywords": [
+        "Transport, representation, business oracle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Доверять status=completed без чтения состояния."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm16-question-5",
+      "lessonId": "pm16",
+      "title": "Как автоматизировать «Проверка HTTP-ответов» безопасно?",
+      "level": "Middle+",
+      "answer": "HTTP assertion дополнен state checks с известными preconditions. pm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "HTTP assertion дополнен state checks с известными preconditions. pm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам.",
+      "example": "pm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\"));",
+      "keywords": [
+        "Transport, representation, business oracle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Доверять status=completed без чтения состояния."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm16-question-6",
+      "lessonId": "pm16",
+      "title": "Какие ограничения проверки «Проверка HTTP-ответов»?",
+      "level": "Middle+",
+      "answer": "Проверки status/headers/schema/values независимы. Duration threshold относится к конкретному окружению и измерению; один быстрый response не доказывает performance SLA. HTTP assertion дополнен state checks с известными preconditions. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Проверки status/headers/schema/values независимы. Duration threshold относится к конкретному окружению и измерению; один быстрый response не доказывает performance SLA. HTTP assertion дополнен state checks с известными preconditions. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Transfer 201 completed должен соответствовать правильным amount/currency и конечным балансам.",
+      "example": "pm.test(\"Currency\", () => pm.expect(pm.response.json().currency).to.eql(\"RUB\"));",
+      "keywords": [
+        "Transport, representation, business oracle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Доверять status=completed без чтения состояния."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

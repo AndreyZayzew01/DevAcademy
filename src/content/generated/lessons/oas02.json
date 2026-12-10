@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas02",
+    "moduleId": "m07",
+    "topicId": "oas-topic-2",
+    "topic": "Swagger и OpenAPI",
+    "title": "Swagger и OpenAPI",
+    "description": "OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas02.md"
+  },
+  "tasks": [
+    {
+      "id": "oas02-task-1",
+      "lessonId": "oas02",
+      "title": "Swagger и OpenAPI: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Swagger и OpenAPI»? Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document.",
+      "hint": "Сопоставьте Specification vs tooling с конкретным запросом и проверяемым условием.",
+      "solution": "Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение.",
+        "Называть Swagger UI работающим сервером.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение."
+      ]
+    },
+    {
+      "id": "oas02-task-2",
+      "lessonId": "oas02",
+      "title": "Swagger и OpenAPI: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Specification vs tooling:\n\n```yaml\nopenapi: 3.1.1\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Specification vs tooling с конкретным запросом и проверяемым условием.",
+      "solution": "OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend. Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas02-task-3",
+      "lessonId": "oas02",
+      "title": "Swagger и OpenAPI: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Называть Swagger UI работающим сервером.». Исправьте его решение для ситуации: Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document.",
+      "hint": "Сопоставьте Specification vs tooling с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Называть Swagger UI работающим сервером. Корректное направление: Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas02-task-4",
+      "lessonId": "oas02",
+      "title": "Swagger и OpenAPI: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Swagger и OpenAPI» для Testing Bank. Условия: Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Specification vs tooling с конкретным запросом и проверяемым условием.",
+      "solution": "Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas02-task-5",
+      "lessonId": "oas02",
+      "title": "Swagger и OpenAPI: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Swagger и OpenAPI»: Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Specification vs tooling с конкретным запросом и проверяемым условием.",
+      "solution": "OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend. Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение. Допустимы разные реализации при явных условиях. Называть Swagger UI работающим сервером. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas02-task-6",
+      "lessonId": "oas02",
+      "title": "Swagger и OpenAPI: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Swagger и OpenAPI»?",
+      "hint": "Сопоставьте Specification vs tooling с конкретным запросом и проверяемым условием.",
+      "solution": "Называть Swagger UI работающим сервером. Правильное объяснение: OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Называть Swagger UI работающим сервером.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Называть Swagger UI работающим сервером."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas02-question-1",
+      "lessonId": "oas02",
+      "title": "Что означает Specification vs tooling в OpenAPI?",
+      "level": "Junior",
+      "answer": "OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend.",
+      "expanded": "OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend. OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend. Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document.",
+      "example": "openapi: 3.1.1",
+      "keywords": [
+        "Specification vs tooling",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Называть Swagger UI работающим сервером."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas02-question-2",
+      "lessonId": "oas02",
+      "title": "Как применить «Swagger и OpenAPI» к Testing Bank?",
+      "level": "Junior",
+      "answer": "Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document. Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение.",
+      "expanded": "Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document. Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение. OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend. Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document.",
+      "example": "openapi: 3.1.1",
+      "keywords": [
+        "Specification vs tooling",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Называть Swagger UI работающим сервером."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas02-question-3",
+      "lessonId": "oas02",
+      "title": "Как прочитать YAML темы «Swagger и OpenAPI»?",
+      "level": "Middle",
+      "answer": "OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend.\n\n```yaml\nopenapi: 3.1.1\n```",
+      "expanded": "OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend.\n\n```yaml\nopenapi: 3.1.1\n``` OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend. Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document.",
+      "example": "openapi: 3.1.1",
+      "keywords": [
+        "Specification vs tooling",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Называть Swagger UI работающим сервером."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas02-question-4",
+      "lessonId": "oas02",
+      "title": "Как автоматизировать «Swagger и OpenAPI»?",
+      "level": "Middle",
+      "answer": "Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend. Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document.",
+      "example": "openapi: 3.1.1",
+      "keywords": [
+        "Specification vs tooling",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Называть Swagger UI работающим сервером."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas02-question-5",
+      "lessonId": "oas02",
+      "title": "Какая ошибка опасна при изучении «Swagger и OpenAPI»?",
+      "level": "Middle+",
+      "answer": "Называть Swagger UI работающим сервером. Корректный подход: OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend. Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение.",
+      "expanded": "Называть Swagger UI работающим сервером. Корректный подход: OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend. Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение. OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend. Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document.",
+      "example": "openapi: 3.1.1",
+      "keywords": [
+        "Specification vs tooling",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Называть Swagger UI работающим сервером."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas02-question-6",
+      "lessonId": "oas02",
+      "title": "Как ограничить выводы по теме «Swagger и OpenAPI»?",
+      "level": "Middle+",
+      "answer": "Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение. Формальные constraints не описывают весь бизнес-контракт. Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Файл описывает API, сервер выполняет операции, validator проверяет документ/сообщение. Формальные constraints не описывают весь бизнес-контракт. Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document. При неоднозначности нужны owner, consumer context и уточняющие вопросы. OpenAPI — спецификация, OpenAPI document — конкретный файл, Swagger UI — визуализация, Editor — редактор, generator — инструмент генерации. UI сам не создаёт backend. Зелёная документация и кнопка Try it out не доказывают доступность сервера. Сравните браузерную ошибку подключения и validation document.",
+      "example": "openapi: 3.1.1",
+      "keywords": [
+        "Specification vs tooling",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Называть Swagger UI работающим сервером."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

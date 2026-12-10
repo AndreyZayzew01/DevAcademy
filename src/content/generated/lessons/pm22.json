@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm22",
+    "moduleId": "m08",
+    "topicId": "pm-topic-22",
+    "topic": "Data-driven Testing",
+    "title": "Data-driven Testing",
+    "description": "CSV обычно даёт строки, JSON сохраняет исходную типовую структуру. Данные, код и expected должны быть согласованы; ошибочные rows не должны загрязнять следующие iteration.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm22.md"
+  },
+  "tasks": [
+    {
+      "id": "pm22-task-1",
+      "lessonId": "pm22",
+      "title": "Data-driven Testing: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Data-driven Testing». amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа.",
+      "hint": "Укажите JSON and CSV datasets, runtime и проверяемое правило.",
+      "solution": "Каждая строка имеет конкретный expected и independent setup/teardown.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Каждая строка имеет конкретный expected и independent setup/teardown.",
+        "Исправить невалидный payload в pre-request и потерять негативный тест.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Каждая строка имеет конкретный expected и independent setup/teardown."
+      ]
+    },
+    {
+      "id": "pm22-task-2",
+      "lessonId": "pm22",
+      "title": "Data-driven Testing: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\nconst expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus));\n```\nУсловия: amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа.",
+      "expected": "Каждая строка имеет конкретный expected и independent setup/teardown.",
+      "mistakes": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест."
+      ],
+      "hint": "Укажите JSON and CSV datasets, runtime и проверяемое правило.",
+      "solution": "CSV обычно даёт строки, JSON сохраняет исходную типовую структуру. Данные, код и expected должны быть согласованы; ошибочные rows не должны загрязнять следующие iteration. Каждая строка имеет конкретный expected и independent setup/teardown. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm22-task-3",
+      "lessonId": "pm22",
+      "title": "Data-driven Testing: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Исправить невалидный payload в pre-request и потерять негативный тест.». Исправьте сценарий для условий: amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа.",
+      "expected": "Каждая строка имеет конкретный expected и independent setup/teardown.",
+      "mistakes": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест."
+      ],
+      "hint": "Укажите JSON and CSV datasets, runtime и проверяемое правило.",
+      "solution": "Ошибка: Исправить невалидный payload в pre-request и потерять негативный тест. Корректный expected: Каждая строка имеет конкретный expected и independent setup/teardown. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm22-task-4",
+      "lessonId": "pm22",
+      "title": "Data-driven Testing: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Data-driven Testing». Включите setup, целевые assertions и cleanup: amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа.",
+      "expected": "Каждая строка имеет конкретный expected и independent setup/teardown.",
+      "mistakes": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест."
+      ],
+      "hint": "Укажите JSON and CSV datasets, runtime и проверяемое правило.",
+      "solution": "const expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus));\n\nКаждая строка имеет конкретный expected и independent setup/teardown. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm22-task-5",
+      "lessonId": "pm22",
+      "title": "Data-driven Testing: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Data-driven Testing» и evidence для отчёта: amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Каждая строка имеет конкретный expected и independent setup/teardown.",
+      "mistakes": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест."
+      ],
+      "hint": "Укажите JSON and CSV datasets, runtime и проверяемое правило.",
+      "solution": "CSV обычно даёт строки, JSON сохраняет исходную типовую структуру. Данные, код и expected должны быть согласованы; ошибочные rows не должны загрязнять следующие iteration. Каждая строка имеет конкретный expected и independent setup/teardown. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm22-task-6",
+      "lessonId": "pm22",
+      "title": "Data-driven Testing: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Data-driven Testing»?",
+      "hint": "Укажите JSON and CSV datasets, runtime и проверяемое правило.",
+      "solution": "Исправить невалидный payload в pre-request и потерять негативный тест. Правильная модель: CSV обычно даёт строки, JSON сохраняет исходную типовую структуру. Данные, код и expected должны быть согласованы; ошибочные rows не должны загрязнять следующие iteration.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm22-question-1",
+      "lessonId": "pm22",
+      "title": "Как объяснить JSON and CSV datasets в Postman?",
+      "level": "Junior",
+      "answer": "CSV обычно даёт строки, JSON сохраняет исходную типовую структуру. Данные, код и expected должны быть согласованы; ошибочные rows не должны загрязнять следующие iteration.",
+      "expanded": "CSV обычно даёт строки, JSON сохраняет исходную типовую структуру. Данные, код и expected должны быть согласованы; ошибочные rows не должны загрязнять следующие iteration. amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа.",
+      "example": "const expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus));",
+      "keywords": [
+        "JSON and CSV datasets",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm22-question-2",
+      "lessonId": "pm22",
+      "title": "Как применить «Data-driven Testing» к банку?",
+      "level": "Junior",
+      "answer": "amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа. Каждая строка имеет конкретный expected и independent setup/teardown.",
+      "expanded": "amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа. Каждая строка имеет конкретный expected и independent setup/teardown. amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа.",
+      "example": "const expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus));",
+      "keywords": [
+        "JSON and CSV datasets",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm22-question-3",
+      "lessonId": "pm22",
+      "title": "Как прочитать script темы «Data-driven Testing»?",
+      "level": "Middle",
+      "answer": "CSV обычно даёт строки, JSON сохраняет исходную типовую структуру. Данные, код и expected должны быть согласованы; ошибочные rows не должны загрязнять следующие iteration.\n\n```javascript\nconst expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus));\n```",
+      "expanded": "CSV обычно даёт строки, JSON сохраняет исходную типовую структуру. Данные, код и expected должны быть согласованы; ошибочные rows не должны загрязнять следующие iteration.\n\n```javascript\nconst expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus));\n``` amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа.",
+      "example": "const expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus));",
+      "keywords": [
+        "JSON and CSV datasets",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm22-question-4",
+      "lessonId": "pm22",
+      "title": "Как диагностировать сбой в теме «Data-driven Testing»?",
+      "level": "Middle",
+      "answer": "Исправить невалидный payload в pre-request и потерять негативный тест. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Каждая строка имеет конкретный expected и independent setup/teardown.",
+      "expanded": "Исправить невалидный payload в pre-request и потерять негативный тест. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Каждая строка имеет конкретный expected и independent setup/teardown. amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа.",
+      "example": "const expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus));",
+      "keywords": [
+        "JSON and CSV datasets",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm22-question-5",
+      "lessonId": "pm22",
+      "title": "Как автоматизировать «Data-driven Testing» безопасно?",
+      "level": "Middle+",
+      "answer": "Каждая строка имеет конкретный expected и independent setup/teardown. const expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus)); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Каждая строка имеет конкретный expected и independent setup/teardown. const expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus)); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа.",
+      "example": "const expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus));",
+      "keywords": [
+        "JSON and CSV datasets",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm22-question-6",
+      "lessonId": "pm22",
+      "title": "Какие ограничения проверки «Data-driven Testing»?",
+      "level": "Middle+",
+      "answer": "CSV обычно даёт строки, JSON сохраняет исходную типовую структуру. Данные, код и expected должны быть согласованы; ошибочные rows не должны загрязнять следующие iteration. Каждая строка имеет конкретный expected и independent setup/teardown. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "CSV обычно даёт строки, JSON сохраняет исходную типовую структуру. Данные, код и expected должны быть согласованы; ошибочные rows не должны загрязнять следующие iteration. Каждая строка имеет конкретный expected и independent setup/teardown. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. amount 9999/10000/15000000/15000001 и string/null/missing проверяются отдельными payload rows без автоматического исправления типа.",
+      "example": "const expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));\npm.test(\"Row status\", () => pm.expect(pm.response.code).to.eql(expectedStatus));",
+      "keywords": [
+        "JSON and CSV datasets",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Исправить невалидный payload в pre-request и потерять негативный тест."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "lesson": {
+    "id": "net25",
+    "title": "Сетевое взаимодействие в автотестах",
+    "description": "Fetch, API checks и перехват/ожидание сети в Playwright.",
+    "minutes": 32,
+    "moduleId": "m05",
+    "topicId": "topic-net25",
+    "topic": "Сетевое взаимодействие в автотестах",
+    "markdown": "",
+    "markdownFile": "networking/net25.md"
+  },
+  "tasks": [
+    {
+      "id": "net25-task-1",
+      "lessonId": "net25",
+      "title": "Fetch HTTP error vs network error",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Напишите алгоритм для Fetch: отдельно обработать HTTP 404 и rejected network request.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Fetch обычно resolve с Response даже для 404/500; проверить `response.ok/status`, разобрать безопасное body согласно content type. Network failure/rejected promise ловить отдельно; timeout/abort и diagnostics добавить по контракту.",
+      "criteria": [
+        "HTTP status не смешан с rejection.",
+        "Body parsing условный.",
+        "Abort/network failure обработан."
+      ]
+    },
+    {
+      "id": "net25-task-2",
+      "lessonId": "net25",
+      "title": "Playwright waitForResponse",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Кнопка сохраняет настройки и запускает `PUT /api/settings`. Где поставить ожидание и что проверить?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Сначала создать `const responsePromise = page.waitForResponse(predicate)` для method/url, затем кликнуть, затем await promise; проверить status и отдельно visible UI/конечное состояние.",
+      "criteria": [
+        "Promise установлен до click.",
+        "Фильтр request специфичен.",
+        "HTTP и UI assertions отдельны."
+      ]
+    },
+    {
+      "id": "net25-task-3",
+      "lessonId": "net25",
+      "title": "route.fulfill",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "UI error-state тест использует Playwright `page.route`. Что это доказывает и чего не покрывает?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Проверяет реакцию UI на смоделированный request/response и route matching. Не проверяет реальный backend, TLS, gateway или contract интеграции; нужен отдельный настоящий API/integration test где оправдано.",
+      "criteria": [
+        "Mock boundary объяснена.",
+        "UI behavior проверен.",
+        "Остаток покрытия назван."
+      ]
+    },
+    {
+      "id": "net25-task-4",
+      "lessonId": "net25",
+      "title": "Защита от flaky wait",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Почему `waitForTimeout(1000)` хуже ожидания ответа или состояния?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Фиксированная пауза может быть слишком короткой на медленном окружении и тратить время на быстром. Ждать наблюдаемое состояние с bounded timeout и диагностикой последнего значения.",
+      "criteria": [
+        "Нет arbitrary sleep.",
+        "Указан observable condition.",
+        "Timeout bounded."
+      ]
+    },
+    {
+      "id": "net25-task-5",
+      "lessonId": "net25",
+      "title": "APIRequestContext",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Как проверить API через Playwright и не спутать его с browser CORS?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Использовать APIRequestContext с явным baseURL/credentials/test data для прямой API проверки; он не моделирует browser Same-Origin/CORS enforcement как page script. UI cross-origin сценарий нужен отдельно в browser.",
+      "criteria": [
+        "API context выбран.",
+        "CORS различён.",
+        "Data isolation описана."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "net25-question-1",
+      "lessonId": "net25",
+      "title": "Как Fetch обрабатывает 404?",
+      "level": "Junior",
+      "answer": "Fetch обычно возвращает fulfilled Response для HTTP 404; `response.ok` false и доступен status/body. Rejected promise относится к network/abort/type failure, поэтому нужны отдельные ветви обработки.",
+      "followups": [
+        "Как не распарсить пустое body?",
+        "Как передать credentials?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net25-question-2",
+      "lessonId": "net25",
+      "title": "Зачем waitForResponse до клика?",
+      "level": "Junior",
+      "answer": "Promise ожидания запускаю до действия, чтобы не пропустить быстрый ответ. Predicate должен ограничивать method/URL и при необходимости postData; после этого проверяю status и UI state отдельно.",
+      "followups": [
+        "Как избежать ложного совпадения?",
+        "Что если request не ушёл?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net25-question-3",
+      "lessonId": "net25",
+      "title": "Что проверяет page.route?",
+      "level": "Middle",
+      "answer": "Route intercept может изменить/fulfill/abort browser request, поэтому проверяет UI реакции при заданном сетевом сценарии. Это mock behavior, не подтверждение backend availability или end-to-end contract.",
+      "followups": [
+        "Когда mock оправдан?",
+        "Как отдельно проверить API?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net25-question-4",
+      "lessonId": "net25",
+      "title": "APIRequestContext vs page request?",
+      "level": "Middle",
+      "answer": "APIRequestContext делает прямые HTTP requests из тестового API client; page `fetch` исполняется в browser security context и подчиняется CORS/SOP. Разные contexts отвечают на разные testing questions.",
+      "followups": [
+        "Когда нужен CORS E2E?",
+        "Как поделиться storage state?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net25-question-5",
+      "lessonId": "net25",
+      "title": "Как сделать network test устойчивым?",
+      "level": "Middle+",
+      "answer": "Изолировать test data, ждать наблюдаемый response/UI state с deadline, фильтровать нужный запрос, сохранять redacted diagnostics и не зависеть от фиксированных sleeps или чужого теста.",
+      "followups": [
+        "Как очистить route?",
+        "Что логировать при timeout?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    }
+  ]
+}

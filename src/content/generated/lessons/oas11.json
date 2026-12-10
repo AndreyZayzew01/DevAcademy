@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas11",
+    "moduleId": "m07",
+    "topicId": "oas-topic-11",
+    "topic": "Responses",
+    "title": "Responses",
+    "description": "Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas11.md"
+  },
+  "tasks": [
+    {
+      "id": "oas11-task-1",
+      "lessonId": "oas11",
+      "title": "Responses: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Responses»? 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом.",
+      "hint": "Сопоставьте Status and representation с конкретным запросом и проверяемым условием.",
+      "solution": "Проверены status, выбранный media type, required headers и response body.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Проверены status, выбранный media type, required headers и response body.",
+        "Всегда выбирать схему первого 200 независимо от фактического статуса.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Проверены status, выбранный media type, required headers и response body."
+      ]
+    },
+    {
+      "id": "oas11-task-2",
+      "lessonId": "oas11",
+      "title": "Responses: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Status and representation:\n\n```yaml\nresponses:\n  \"201\":\n    description: Created\n    content:\n      application/json:\n        schema: {$ref: \"#/components/schemas/Transfer\"}\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Status and representation с конкретным запросом и проверяемым условием.",
+      "solution": "Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers. Проверены status, выбранный media type, required headers и response body. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas11-task-3",
+      "lessonId": "oas11",
+      "title": "Responses: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Всегда выбирать схему первого 200 независимо от фактического статуса.». Исправьте его решение для ситуации: 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом.",
+      "hint": "Сопоставьте Status and representation с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Всегда выбирать схему первого 200 независимо от фактического статуса. Корректное направление: Проверены status, выбранный media type, required headers и response body. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas11-task-4",
+      "lessonId": "oas11",
+      "title": "Responses: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Responses» для Testing Bank. Условия: 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Status and representation с конкретным запросом и проверяемым условием.",
+      "solution": "Проверены status, выбранный media type, required headers и response body. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas11-task-5",
+      "lessonId": "oas11",
+      "title": "Responses: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Responses»: 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Status and representation с конкретным запросом и проверяемым условием.",
+      "solution": "Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers. Проверены status, выбранный media type, required headers и response body. Допустимы разные реализации при явных условиях. Всегда выбирать схему первого 200 независимо от фактического статуса. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas11-task-6",
+      "lessonId": "oas11",
+      "title": "Responses: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Responses»?",
+      "hint": "Сопоставьте Status and representation с конкретным запросом и проверяемым условием.",
+      "solution": "Всегда выбирать схему первого 200 независимо от фактического статуса. Правильное объяснение: Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Всегда выбирать схему первого 200 независимо от фактического статуса.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Всегда выбирать схему первого 200 независимо от фактического статуса."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas11-question-1",
+      "lessonId": "oas11",
+      "title": "Что означает Status and representation в OpenAPI?",
+      "level": "Junior",
+      "answer": "Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers.",
+      "expanded": "Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers. Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers. 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом.",
+      "example": "responses:\n  \"201\":\n    description: Created\n    content:\n      application/json:\n        schema: {$ref: \"#/components/schemas/Transfer\"}",
+      "keywords": [
+        "Status and representation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Всегда выбирать схему первого 200 независимо от фактического статуса."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas11-question-2",
+      "lessonId": "oas11",
+      "title": "Как применить «Responses» к Testing Bank?",
+      "level": "Junior",
+      "answer": "201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом. Проверены status, выбранный media type, required headers и response body.",
+      "expanded": "201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом. Проверены status, выбранный media type, required headers и response body. Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers. 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом.",
+      "example": "responses:\n  \"201\":\n    description: Created\n    content:\n      application/json:\n        schema: {$ref: \"#/components/schemas/Transfer\"}",
+      "keywords": [
+        "Status and representation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Всегда выбирать схему первого 200 независимо от фактического статуса."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas11-question-3",
+      "lessonId": "oas11",
+      "title": "Как прочитать YAML темы «Responses»?",
+      "level": "Middle",
+      "answer": "Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers.\n\n```yaml\nresponses:\n  \"201\":\n    description: Created\n    content:\n      application/json:\n        schema: {$ref: \"#/components/schemas/Transfer\"}\n```",
+      "expanded": "Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers.\n\n```yaml\nresponses:\n  \"201\":\n    description: Created\n    content:\n      application/json:\n        schema: {$ref: \"#/components/schemas/Transfer\"}\n``` Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers. 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом.",
+      "example": "responses:\n  \"201\":\n    description: Created\n    content:\n      application/json:\n        schema: {$ref: \"#/components/schemas/Transfer\"}",
+      "keywords": [
+        "Status and representation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Всегда выбирать схему первого 200 независимо от фактического статуса."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas11-question-4",
+      "lessonId": "oas11",
+      "title": "Как автоматизировать «Responses»?",
+      "level": "Middle",
+      "answer": "Проверены status, выбранный media type, required headers и response body. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Проверены status, выбранный media type, required headers и response body. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers. 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом.",
+      "example": "responses:\n  \"201\":\n    description: Created\n    content:\n      application/json:\n        schema: {$ref: \"#/components/schemas/Transfer\"}",
+      "keywords": [
+        "Status and representation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Всегда выбирать схему первого 200 независимо от фактического статуса."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas11-question-5",
+      "lessonId": "oas11",
+      "title": "Какая ошибка опасна при изучении «Responses»?",
+      "level": "Middle+",
+      "answer": "Всегда выбирать схему первого 200 независимо от фактического статуса. Корректный подход: Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers. Проверены status, выбранный media type, required headers и response body.",
+      "expanded": "Всегда выбирать схему первого 200 независимо от фактического статуса. Корректный подход: Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers. Проверены status, выбранный media type, required headers и response body. Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers. 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом.",
+      "example": "responses:\n  \"201\":\n    description: Created\n    content:\n      application/json:\n        schema: {$ref: \"#/components/schemas/Transfer\"}",
+      "keywords": [
+        "Status and representation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Всегда выбирать схему первого 200 независимо от фактического статуса."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas11-question-6",
+      "lessonId": "oas11",
+      "title": "Как ограничить выводы по теме «Responses»?",
+      "level": "Middle+",
+      "answer": "Проверены status, выбранный media type, required headers и response body. Формальные constraints не описывают весь бизнес-контракт. 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Проверены status, выбранный media type, required headers и response body. Формальные constraints не описывают весь бизнес-контракт. 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Response выбирается по точному status, затем class range и default при наличии. Content описывает media types и schemas; Header Object задаёт ожидаемые response headers. 201 first transfer и 200 replay — два описания с общей Transfer schema. Неописанный 299 нельзя считать тем же контрактом.",
+      "example": "responses:\n  \"201\":\n    description: Created\n    content:\n      application/json:\n        schema: {$ref: \"#/components/schemas/Transfer\"}",
+      "keywords": [
+        "Status and representation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Всегда выбирать схему первого 200 независимо от фактического статуса."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm27",
+    "moduleId": "m08",
+    "topicId": "pm-topic-27",
+    "topic": "Newman",
+    "title": "Newman",
+    "description": "Newman 6.2.3 выполняет v2.1 коллекции с Postman Runtime/Sandbox. Exit code и JSON/JUnit reports позволяют CI обнаружить реальные failures. v3 и новые App APIs не считаются автоматически совместимыми.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm27.md"
+  },
+  "tasks": [
+    {
+      "id": "pm27-task-1",
+      "lessonId": "pm27",
+      "title": "Newman: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Newman». Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта.",
+      "hint": "Укажите Collection v2.1 CLI runner, runtime и проверяемое правило.",
+      "solution": "При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение.",
+        "Подавить exit code и показать зелёный CI при failed assertions.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение."
+      ]
+    },
+    {
+      "id": "pm27-task-2",
+      "lessonId": "pm27",
+      "title": "Newman: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\n// npm run postman:banking\n```\nУсловия: Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта.",
+      "expected": "При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение.",
+      "mistakes": [
+        "Подавить exit code и показать зелёный CI при failed assertions."
+      ],
+      "hint": "Укажите Collection v2.1 CLI runner, runtime и проверяемое правило.",
+      "solution": "Newman 6.2.3 выполняет v2.1 коллекции с Postman Runtime/Sandbox. Exit code и JSON/JUnit reports позволяют CI обнаружить реальные failures. v3 и новые App APIs не считаются автоматически совместимыми. При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm27-task-3",
+      "lessonId": "pm27",
+      "title": "Newman: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Подавить exit code и показать зелёный CI при failed assertions.». Исправьте сценарий для условий: Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта.",
+      "expected": "При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение.",
+      "mistakes": [
+        "Подавить exit code и показать зелёный CI при failed assertions."
+      ],
+      "hint": "Укажите Collection v2.1 CLI runner, runtime и проверяемое правило.",
+      "solution": "Ошибка: Подавить exit code и показать зелёный CI при failed assertions. Корректный expected: При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm27-task-4",
+      "lessonId": "pm27",
+      "title": "Newman: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Newman». Включите setup, целевые assertions и cleanup: Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта.",
+      "expected": "При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение.",
+      "mistakes": [
+        "Подавить exit code и показать зелёный CI при failed assertions."
+      ],
+      "hint": "Укажите Collection v2.1 CLI runner, runtime и проверяемое правило.",
+      "solution": "// npm run postman:banking\n\nПри реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm27-task-5",
+      "lessonId": "pm27",
+      "title": "Newman: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Newman» и evidence для отчёта: Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение.",
+      "mistakes": [
+        "Подавить exit code и показать зелёный CI при failed assertions."
+      ],
+      "hint": "Укажите Collection v2.1 CLI runner, runtime и проверяемое правило.",
+      "solution": "Newman 6.2.3 выполняет v2.1 коллекции с Postman Runtime/Sandbox. Exit code и JSON/JUnit reports позволяют CI обнаружить реальные failures. v3 и новые App APIs не считаются автоматически совместимыми. При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm27-task-6",
+      "lessonId": "pm27",
+      "title": "Newman: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Newman»?",
+      "hint": "Укажите Collection v2.1 CLI runner, runtime и проверяемое правило.",
+      "solution": "Подавить exit code и показать зелёный CI при failed assertions. Правильная модель: Newman 6.2.3 выполняет v2.1 коллекции с Postman Runtime/Sandbox. Exit code и JSON/JUnit reports позволяют CI обнаружить реальные failures. v3 и новые App APIs не считаются автоматически совместимыми.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Подавить exit code и показать зелёный CI при failed assertions.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Подавить exit code и показать зелёный CI при failed assertions."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm27-question-1",
+      "lessonId": "pm27",
+      "title": "Как объяснить Collection v2.1 CLI runner в Postman?",
+      "level": "Junior",
+      "answer": "Newman 6.2.3 выполняет v2.1 коллекции с Postman Runtime/Sandbox. Exit code и JSON/JUnit reports позволяют CI обнаружить реальные failures. v3 и новые App APIs не считаются автоматически совместимыми.",
+      "expanded": "Newman 6.2.3 выполняет v2.1 коллекции с Postman Runtime/Sandbox. Exit code и JSON/JUnit reports позволяют CI обнаружить реальные failures. v3 и новые App APIs не считаются автоматически совместимыми. Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта.",
+      "example": "// npm run postman:banking",
+      "keywords": [
+        "Collection v2.1 CLI runner",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подавить exit code и показать зелёный CI при failed assertions."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm27-question-2",
+      "lessonId": "pm27",
+      "title": "Как применить «Newman» к банку?",
+      "level": "Junior",
+      "answer": "Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта. При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение.",
+      "expanded": "Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта. При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение. Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта.",
+      "example": "// npm run postman:banking",
+      "keywords": [
+        "Collection v2.1 CLI runner",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подавить exit code и показать зелёный CI при failed assertions."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm27-question-3",
+      "lessonId": "pm27",
+      "title": "Как прочитать script темы «Newman»?",
+      "level": "Middle",
+      "answer": "Newman 6.2.3 выполняет v2.1 коллекции с Postman Runtime/Sandbox. Exit code и JSON/JUnit reports позволяют CI обнаружить реальные failures. v3 и новые App APIs не считаются автоматически совместимыми.\n\n```javascript\n// npm run postman:banking\n```",
+      "expanded": "Newman 6.2.3 выполняет v2.1 коллекции с Postman Runtime/Sandbox. Exit code и JSON/JUnit reports позволяют CI обнаружить реальные failures. v3 и новые App APIs не считаются автоматически совместимыми.\n\n```javascript\n// npm run postman:banking\n``` Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта.",
+      "example": "// npm run postman:banking",
+      "keywords": [
+        "Collection v2.1 CLI runner",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подавить exit code и показать зелёный CI при failed assertions."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm27-question-4",
+      "lessonId": "pm27",
+      "title": "Как диагностировать сбой в теме «Newman»?",
+      "level": "Middle",
+      "answer": "Подавить exit code и показать зелёный CI при failed assertions. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение.",
+      "expanded": "Подавить exit code и показать зелёный CI при failed assertions. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение. Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта.",
+      "example": "// npm run postman:banking",
+      "keywords": [
+        "Collection v2.1 CLI runner",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подавить exit code и показать зелёный CI при failed assertions."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm27-question-5",
+      "lessonId": "pm27",
+      "title": "Как автоматизировать «Newman» безопасно?",
+      "level": "Middle+",
+      "answer": "При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение. // npm run postman:banking Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение. // npm run postman:banking Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта.",
+      "example": "// npm run postman:banking",
+      "keywords": [
+        "Collection v2.1 CLI runner",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подавить exit code и показать зелёный CI при failed assertions."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm27-question-6",
+      "lessonId": "pm27",
+      "title": "Какие ограничения проверки «Newman»?",
+      "level": "Middle+",
+      "answer": "Newman 6.2.3 выполняет v2.1 коллекции с Postman Runtime/Sandbox. Exit code и JSON/JUnit reports позволяют CI обнаружить реальные failures. v3 и новые App APIs не считаются автоматически совместимыми. При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Newman 6.2.3 выполняет v2.1 коллекции с Postman Runtime/Sandbox. Exit code и JSON/JUnit reports позволяют CI обнаружить реальные failures. v3 и новые App APIs не считаются автоматически совместимыми. При реальном дефекте обычный newman run возвращает nonzero; negative harness явно отличает ожидаемое падение. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Наш Reference banking run: 13 requests/21 assertions без ошибок; Bug Hunt та же suite обнаруживает нарушения эффекта.",
+      "example": "// npm run postman:banking",
+      "keywords": [
+        "Collection v2.1 CLI runner",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подавить exit code и показать зелёный CI при failed assertions."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "lesson": {
+    "id": "net20",
+    "title": "WebSocket",
+    "description": "Handshake, full-duplex сообщения, закрытие, reconnect и ограничения гарантии.",
+    "minutes": 26,
+    "moduleId": "m05",
+    "topicId": "topic-net20",
+    "topic": "WebSocket",
+    "markdown": "",
+    "markdownFile": "networking/net20.md"
+  },
+  "tasks": [
+    {
+      "id": "net20-task-1",
+      "lessonId": "net20",
+      "title": "Full duplex",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Почему WebSocket удобен для интерактивного чата, и какие проверки остаются при установившемся канале?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "WebSocket обеспечивает full-duplex message exchange после handshake. Проверить auth, subprotocol, ordering semantics приложения, reconnect/cursor, heartbeat/idle timeout, size limits и duplicate handling.",
+      "criteria": [
+        "Handshake отделён от application protocol.",
+        "Покрыты обе стороны.",
+        "Остаточные гарантии названы."
+      ]
+    },
+    {
+      "id": "net20-task-2",
+      "lessonId": "net20",
+      "title": "Close code",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Клиент видит close code 1006 в событии браузера. Можно ли считать его значением, отправленным peer?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "1006 — reserved abnormal closure indication в API/протоколе и не передаётся как обычный close frame status; расследовать транспортный разрыв и логи обеих сторон.",
+      "criteria": [
+        "Reserved статус трактован осторожно.",
+        "Разрыв не приписан peer без данных.",
+        "Собраны correlation details."
+      ]
+    },
+    {
+      "id": "net20-task-3",
+      "lessonId": "net20",
+      "title": "Reconnect и дубль",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "После reconnect чат показал последнее сообщение дважды. Какие cursor/id проверки нужны?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Проверить last acknowledged message ID, серверную replay window и дедупликацию UI; reconnect может повторно доставить событие. Договориться о at-least-once/exactly-once semantics вместо ожидания магической exactly-once сети.",
+      "criteria": [
+        "Состояние cursor есть.",
+        "Повтор отделён от нового события.",
+        "Модель доставки уточнена."
+      ]
+    },
+    {
+      "id": "net20-task-4",
+      "lessonId": "net20",
+      "title": "Подмена WebSocket message",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "DevTools показывает handshake 101. Что ещё подтвердит рабочий бизнес-сценарий?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Подтверждение upgrade не доказывает дальнейшую авторизацию сообщений, server processing или UI state. Обменять synthetic message, проверить ack/result и конечное состояние, reconnect и ошибки.",
+      "criteria": [
+        "101 отделён от операции.",
+        "Проверен message exchange.",
+        "Есть конечный оракул."
+      ]
+    },
+    {
+      "id": "net20-task-5",
+      "lessonId": "net20",
+      "title": "WebSocket security",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Назовите важные проверки доступа для WebSocket endpoint.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Проверить Origin policy, authentication при handshake, authorization каждой операции/message, CSWSH mitigations, size/rate limits и безопасную обработку disconnect.",
+      "criteria": [
+        "Origin и identity раздельны.",
+        "Authorization на message-level учтена.",
+        "Есть abuse limits."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "net20-question-1",
+      "lessonId": "net20",
+      "title": "Что такое WebSocket?",
+      "level": "Junior",
+      "answer": "Протокол двунаправленного message-based обмена по persistent connection, обычно установленного HTTP opening handshake с переходом протокола. Подробный message contract принадлежит приложению.",
+      "followups": [
+        "Что означает 101?",
+        "Как браузер показывает frames?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net20-question-2",
+      "lessonId": "net20",
+      "title": "Что гарантирует handshake 101?",
+      "level": "Junior",
+      "answer": "Он подтверждает успешный protocol switching handshake по условиям обмена, но не корректность последующих сообщений, авторизацию каждой команды или бизнес-результат.",
+      "followups": [
+        "Как проверить message ack?",
+        "Где проверить Origin?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net20-question-3",
+      "lessonId": "net20",
+      "title": "Как тестировать reconnect?",
+      "level": "Middle",
+      "answer": "Сымитировать разрыв, записать message cursor, восстановить соединение и проверить replay window, дубли/пропуски, timeout и UI state по contract. Нельзя автоматически обещать exactly-once delivery.",
+      "followups": [
+        "Зачем sequence ID?",
+        "Как dedupe?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net20-question-4",
+      "lessonId": "net20",
+      "title": "WebSocket close?",
+      "level": "Middle",
+      "answer": "Connection закрывается по close handshake либо может оборваться; observed browser close code не всегда раскрывает точную причину. Корректно сопоставить frames, transport errors и серверные логи.",
+      "followups": [
+        "Что означает 1006?",
+        "Как обработать heartbeat?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net20-question-5",
+      "lessonId": "net20",
+      "title": "Какие security проверки нужны?",
+      "level": "Middle+",
+      "answer": "Проверить Origin, authentication handshake, per-message authorization, size/rate limits, input validation, lifecycle и безопасное закрытие. WebSocket не отменяет серверную проверку каждого сообщения.",
+      "followups": [
+        "Что такое CSWSH?",
+        "Как маскировать frames?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    }
+  ]
+}

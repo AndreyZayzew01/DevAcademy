@@ -1,0 +1,192 @@
+{
+  "lesson": {
+    "id": "net21",
+    "title": "SSE и Polling",
+    "description": "Сравнение server-sent events, короткого и long polling по поведению клиента.",
+    "minutes": 24,
+    "moduleId": "m05",
+    "topicId": "topic-net21",
+    "topic": "SSE и Polling",
+    "markdown": "",
+    "markdownFile": "networking/net21.md"
+  },
+  "tasks": [
+    {
+      "id": "net21-task-1",
+      "lessonId": "net21",
+      "title": "SSE или WebSocket",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Сервер раз в минуту присылает статус задания, клиент ответы не отправляет. Что выбрать и что проверить?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "SSE может подойти для одностороннего server-to-client event stream поверх HTTP; проверить reconnect/Last-Event-ID и proxy buffering. WebSocket нужен, если требуется двусторонний интерактивный обмен.",
+      "criteria": [
+        "Направление данных учтено.",
+        "Recovery проверяется.",
+        "Решение условное."
+      ]
+    },
+    {
+      "id": "net21-task-2",
+      "lessonId": "net21",
+      "title": "Polling cost",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "При polling interval 2 секунды backend получает 1000 почти пустых запросов на пользователя за 33 минуты. Что оценить?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Оценить request rate/traffic, latency freshness, concurrency и нагрузку; сравнить adaptive polling, long polling, SSE/WebSocket по инфраструктурным ограничениям.",
+      "criteria": [
+        "Частота примерно верна.",
+        "Freshness и cost сопоставлены.",
+        "Не выбран transport без constraints."
+      ]
+    },
+    {
+      "id": "net21-task-3",
+      "lessonId": "net21",
+      "title": "Long polling",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Чем long polling отличается от короткого polling при отсутствии обновления?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Long polling server удерживает запрос до события или deadline, после ответа клиент обычно открывает следующий запрос; короткий polling сразу отвечает и клиент повторяет через interval.",
+      "criteria": [
+        "Lifetime запроса различён.",
+        "Повторный connect учтён.",
+        "Deadline/timeout назван."
+      ]
+    },
+    {
+      "id": "net21-task-4",
+      "lessonId": "net21",
+      "title": "SSE Last-Event-ID",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Клиент переподключился с Last-Event-ID 42. Что проверять в потоке?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Проверить replay событий после cursor по контракту, отсутствие потери/дубля по event ID, retention gap и итоговый порядок. SSE event IDs обеспечивают cursor механизму reconnect, но не бизнес exactly-once сами.",
+      "criteria": [
+        "Cursor используется.",
+        "Retention/duplicate учтён.",
+        "Гарантии не преувеличены."
+      ]
+    },
+    {
+      "id": "net21-task-5",
+      "lessonId": "net21",
+      "title": "Наблюдаемость stream",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Какие показатели полезны для SSE/polling качества?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Время до события, stream reconnect rate, возраст последнего event/cursor gap, active connections, ошибки и poll rate; пороги задаёт SLO и UX freshness requirement.",
+      "criteria": [
+        "Есть latency/freshness.",
+        "Есть availability/scale signal.",
+        "Threshold привязан к требованию."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "net21-question-1",
+      "lessonId": "net21",
+      "title": "Что такое SSE?",
+      "level": "Junior",
+      "answer": "Server-Sent Events — browser EventSource API для server-to-client событийного потока поверх HTTP с event ID и reconnect механизмом. Это не двусторонний message protocol как WebSocket.",
+      "followups": [
+        "Что такое Last-Event-ID?",
+        "Как остановить EventSource?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net21-question-2",
+      "lessonId": "net21",
+      "title": "Short polling vs long polling?",
+      "level": "Junior",
+      "answer": "Short polling периодически создаёт новый request независимо от update; long polling удерживает request до события/timeout и после ответа клиент отправляет следующий. Оба потребляют HTTP connections/request capacity.",
+      "followups": [
+        "Как выбрать interval?",
+        "Что с proxy timeout?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net21-question-3",
+      "lessonId": "net21",
+      "title": "Что помогает SSE reconnect?",
+      "level": "Middle",
+      "answer": "Event IDs/Last-Event-ID позволяют клиенту запросить продолжение с cursor, если сервер хранит нужную историю. Retention gap и duplicate semantics всё равно нужно определить.",
+      "followups": [
+        "Что если ID давно истёк?",
+        "Как dedupe UI?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net21-question-4",
+      "lessonId": "net21",
+      "title": "Как сравнить нагрузки?",
+      "level": "Middle",
+      "answer": "Задать пользователей/concurrency, event rate, freshness SLA, размер сообщений, proxy limits, reconnect behavior и серверную capacity; измерять connections, request rate, tail latency и loss recovery.",
+      "followups": [
+        "Как построить test profile?",
+        "Что такое backpressure?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net21-question-5",
+      "lessonId": "net21",
+      "title": "Когда WebSocket не нужен?",
+      "level": "Middle+",
+      "answer": "Если нужен редкий односторонний push или периодический read, SSE/polling может быть проще; выбор зависит от browser/infrastructure support, latency, directionality и recovery requirements.",
+      "followups": [
+        "Какие tradeoffs у SSE?",
+        "Когда long polling полезен?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    }
+  ]
+}

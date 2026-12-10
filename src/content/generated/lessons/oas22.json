@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas22",
+    "moduleId": "m07",
+    "topicId": "oas-topic-22",
+    "topic": "Генерация TypeScript-типов",
+    "title": "Генерация TypeScript-типов",
+    "description": "openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas22.md"
+  },
+  "tasks": [
+    {
+      "id": "oas22-task-1",
+      "lessonId": "oas22",
+      "title": "Генерация TypeScript-типов: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Генерация TypeScript-типов»? Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются.",
+      "hint": "Сопоставьте Code generation and runtime boundary с конкретным запросом и проверяемым условием.",
+      "solution": "generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime.",
+        "Использовать TypeScript cast как валидацию backend.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime."
+      ]
+    },
+    {
+      "id": "oas22-task-2",
+      "lessonId": "oas22",
+      "title": "Генерация TypeScript-типов: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Code generation and runtime boundary:\n\n```yaml\ntype: object\nrequired: [balance]\nproperties:\n  balance: {type: number}\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Code generation and runtime boundary с конкретным запросом и проверяемым условием.",
+      "solution": "openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation. generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas22-task-3",
+      "lessonId": "oas22",
+      "title": "Генерация TypeScript-типов: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Использовать TypeScript cast как валидацию backend.». Исправьте его решение для ситуации: Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются.",
+      "hint": "Сопоставьте Code generation and runtime boundary с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Использовать TypeScript cast как валидацию backend. Корректное направление: generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas22-task-4",
+      "lessonId": "oas22",
+      "title": "Генерация TypeScript-типов: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Генерация TypeScript-типов» для Testing Bank. Условия: Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Code generation and runtime boundary с конкретным запросом и проверяемым условием.",
+      "solution": "generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas22-task-5",
+      "lessonId": "oas22",
+      "title": "Генерация TypeScript-типов: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Генерация TypeScript-типов»: Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Code generation and runtime boundary с конкретным запросом и проверяемым условием.",
+      "solution": "openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation. generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime. Допустимы разные реализации при явных условиях. Использовать TypeScript cast как валидацию backend. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas22-task-6",
+      "lessonId": "oas22",
+      "title": "Генерация TypeScript-типов: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Генерация TypeScript-типов»?",
+      "hint": "Сопоставьте Code generation and runtime boundary с конкретным запросом и проверяемым условием.",
+      "solution": "Использовать TypeScript cast как валидацию backend. Правильное объяснение: openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Использовать TypeScript cast как валидацию backend.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Использовать TypeScript cast как валидацию backend."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas22-question-1",
+      "lessonId": "oas22",
+      "title": "Что означает Code generation and runtime boundary в OpenAPI?",
+      "level": "Junior",
+      "answer": "openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation.",
+      "expanded": "openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation. openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation. Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: number}",
+      "keywords": [
+        "Code generation and runtime boundary",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Использовать TypeScript cast как валидацию backend."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas22-question-2",
+      "lessonId": "oas22",
+      "title": "Как применить «Генерация TypeScript-типов» к Testing Bank?",
+      "level": "Junior",
+      "answer": "Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются. generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime.",
+      "expanded": "Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются. generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime. openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation. Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: number}",
+      "keywords": [
+        "Code generation and runtime boundary",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Использовать TypeScript cast как валидацию backend."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas22-question-3",
+      "lessonId": "oas22",
+      "title": "Как прочитать YAML темы «Генерация TypeScript-типов»?",
+      "level": "Middle",
+      "answer": "openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation.\n\n```yaml\ntype: object\nrequired: [balance]\nproperties:\n  balance: {type: number}\n```",
+      "expanded": "openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation.\n\n```yaml\ntype: object\nrequired: [balance]\nproperties:\n  balance: {type: number}\n``` openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation. Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: number}",
+      "keywords": [
+        "Code generation and runtime boundary",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Использовать TypeScript cast как валидацию backend."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas22-question-4",
+      "lessonId": "oas22",
+      "title": "Как автоматизировать «Генерация TypeScript-типов»?",
+      "level": "Middle",
+      "answer": "generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation. Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: number}",
+      "keywords": [
+        "Code generation and runtime boundary",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Использовать TypeScript cast как валидацию backend."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas22-question-5",
+      "lessonId": "oas22",
+      "title": "Какая ошибка опасна при изучении «Генерация TypeScript-типов»?",
+      "level": "Middle+",
+      "answer": "Использовать TypeScript cast как валидацию backend. Корректный подход: openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation. generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime.",
+      "expanded": "Использовать TypeScript cast как валидацию backend. Корректный подход: openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation. generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime. openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation. Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: number}",
+      "keywords": [
+        "Code generation and runtime boundary",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Использовать TypeScript cast как валидацию backend."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas22-question-6",
+      "lessonId": "oas22",
+      "title": "Как ограничить выводы по теме «Генерация TypeScript-типов»?",
+      "level": "Middle+",
+      "answer": "generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime. Формальные constraints не описывают весь бизнес-контракт. Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "generated/testing-bank.d.ts отражает source; строка вместо number ловится runtime. Формальные constraints не описывают весь бизнес-контракт. Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются. При неоднозначности нужны owner, consumer context и уточняющие вопросы. openapi-typescript создаёт compile-time модели операций и schemas. Типовая аннотация await response.json() не проверяет фактические bytes. Нужна отдельная runtime schema validation. Генерируйте из server/openapi.ts, а не второй вручную редактируемой копии. Generated файлы перегенерируются.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: number}",
+      "keywords": [
+        "Code generation and runtime boundary",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Использовать TypeScript cast как валидацию backend."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

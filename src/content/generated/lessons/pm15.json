@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm15",
+    "moduleId": "m08",
+    "topicId": "pm-topic-15",
+    "topic": "Assertions: pm.test и pm.expect",
+    "title": "Assertions: pm.test и pm.expect",
+    "description": "pm.test задаёт именованную проверку, pm.expect сравнивает actual с expected. Строгое равенство чисел/строк и deep equality объектов важны для точного oracle.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm15.md"
+  },
+  "tasks": [
+    {
+      "id": "pm15-task-1",
+      "lessonId": "pm15",
+      "title": "Assertions: pm.test и pm.expect: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Assertions: pm.test и pm.expect». balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте.",
+      "hint": "Укажите Chai assertions, runtime и проверяемое правило.",
+      "solution": "Проверяется значение/тип, а не только существование pm.test callback.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Проверяется значение/тип, а не только существование pm.test callback.",
+        "Использовать truthy вместо предметного сравнения суммы.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Проверяется значение/тип, а не только существование pm.test callback."
+      ]
+    },
+    {
+      "id": "pm15-task-2",
+      "lessonId": "pm15",
+      "title": "Assertions: pm.test и pm.expect: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\"));\n```\nУсловия: balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте.",
+      "expected": "Проверяется значение/тип, а не только существование pm.test callback.",
+      "mistakes": [
+        "Использовать truthy вместо предметного сравнения суммы."
+      ],
+      "hint": "Укажите Chai assertions, runtime и проверяемое правило.",
+      "solution": "pm.test задаёт именованную проверку, pm.expect сравнивает actual с expected. Строгое равенство чисел/строк и deep equality объектов важны для точного oracle. Проверяется значение/тип, а не только существование pm.test callback. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm15-task-3",
+      "lessonId": "pm15",
+      "title": "Assertions: pm.test и pm.expect: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Использовать truthy вместо предметного сравнения суммы.». Исправьте сценарий для условий: balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте.",
+      "expected": "Проверяется значение/тип, а не только существование pm.test callback.",
+      "mistakes": [
+        "Использовать truthy вместо предметного сравнения суммы."
+      ],
+      "hint": "Укажите Chai assertions, runtime и проверяемое правило.",
+      "solution": "Ошибка: Использовать truthy вместо предметного сравнения суммы. Корректный expected: Проверяется значение/тип, а не только существование pm.test callback. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm15-task-4",
+      "lessonId": "pm15",
+      "title": "Assertions: pm.test и pm.expect: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Assertions: pm.test и pm.expect». Включите setup, целевые assertions и cleanup: balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте.",
+      "expected": "Проверяется значение/тип, а не только существование pm.test callback.",
+      "mistakes": [
+        "Использовать truthy вместо предметного сравнения суммы."
+      ],
+      "hint": "Укажите Chai assertions, runtime и проверяемое правило.",
+      "solution": "pm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\"));\n\nПроверяется значение/тип, а не только существование pm.test callback. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm15-task-5",
+      "lessonId": "pm15",
+      "title": "Assertions: pm.test и pm.expect: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Assertions: pm.test и pm.expect» и evidence для отчёта: balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Проверяется значение/тип, а не только существование pm.test callback.",
+      "mistakes": [
+        "Использовать truthy вместо предметного сравнения суммы."
+      ],
+      "hint": "Укажите Chai assertions, runtime и проверяемое правило.",
+      "solution": "pm.test задаёт именованную проверку, pm.expect сравнивает actual с expected. Строгое равенство чисел/строк и deep equality объектов важны для точного oracle. Проверяется значение/тип, а не только существование pm.test callback. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm15-task-6",
+      "lessonId": "pm15",
+      "title": "Assertions: pm.test и pm.expect: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Assertions: pm.test и pm.expect»?",
+      "hint": "Укажите Chai assertions, runtime и проверяемое правило.",
+      "solution": "Использовать truthy вместо предметного сравнения суммы. Правильная модель: pm.test задаёт именованную проверку, pm.expect сравнивает actual с expected. Строгое равенство чисел/строк и deep equality объектов важны для точного oracle.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Использовать truthy вместо предметного сравнения суммы.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Использовать truthy вместо предметного сравнения суммы."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm15-question-1",
+      "lessonId": "pm15",
+      "title": "Как объяснить Chai assertions в Postman?",
+      "level": "Junior",
+      "answer": "pm.test задаёт именованную проверку, pm.expect сравнивает actual с expected. Строгое равенство чисел/строк и deep equality объектов важны для точного oracle.",
+      "expanded": "pm.test задаёт именованную проверку, pm.expect сравнивает actual с expected. Строгое равенство чисел/строк и deep equality объектов важны для точного oracle. balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте.",
+      "example": "pm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\"));",
+      "keywords": [
+        "Chai assertions",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать truthy вместо предметного сравнения суммы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm15-question-2",
+      "lessonId": "pm15",
+      "title": "Как применить «Assertions: pm.test и pm.expect» к банку?",
+      "level": "Junior",
+      "answer": "balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте. Проверяется значение/тип, а не только существование pm.test callback.",
+      "expanded": "balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте. Проверяется значение/тип, а не только существование pm.test callback. balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте.",
+      "example": "pm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\"));",
+      "keywords": [
+        "Chai assertions",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать truthy вместо предметного сравнения суммы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm15-question-3",
+      "lessonId": "pm15",
+      "title": "Как прочитать script темы «Assertions: pm.test и pm.expect»?",
+      "level": "Middle",
+      "answer": "pm.test задаёт именованную проверку, pm.expect сравнивает actual с expected. Строгое равенство чисел/строк и deep equality объектов важны для точного oracle.\n\n```javascript\npm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\"));\n```",
+      "expanded": "pm.test задаёт именованную проверку, pm.expect сравнивает actual с expected. Строгое равенство чисел/строк и deep equality объектов важны для точного oracle.\n\n```javascript\npm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\"));\n``` balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте.",
+      "example": "pm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\"));",
+      "keywords": [
+        "Chai assertions",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать truthy вместо предметного сравнения суммы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm15-question-4",
+      "lessonId": "pm15",
+      "title": "Как диагностировать сбой в теме «Assertions: pm.test и pm.expect»?",
+      "level": "Middle",
+      "answer": "Использовать truthy вместо предметного сравнения суммы. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Проверяется значение/тип, а не только существование pm.test callback.",
+      "expanded": "Использовать truthy вместо предметного сравнения суммы. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Проверяется значение/тип, а не только существование pm.test callback. balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте.",
+      "example": "pm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\"));",
+      "keywords": [
+        "Chai assertions",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать truthy вместо предметного сравнения суммы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm15-question-5",
+      "lessonId": "pm15",
+      "title": "Как автоматизировать «Assertions: pm.test и pm.expect» безопасно?",
+      "level": "Middle+",
+      "answer": "Проверяется значение/тип, а не только существование pm.test callback. pm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Проверяется значение/тип, а не только существование pm.test callback. pm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте.",
+      "example": "pm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\"));",
+      "keywords": [
+        "Chai assertions",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать truthy вместо предметного сравнения суммы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm15-question-6",
+      "lessonId": "pm15",
+      "title": "Какие ограничения проверки «Assertions: pm.test и pm.expect»?",
+      "level": "Middle+",
+      "answer": "pm.test задаёт именованную проверку, pm.expect сравнивает actual с expected. Строгое равенство чисел/строк и deep equality объектов важны для точного oracle. Проверяется значение/тип, а не только существование pm.test callback. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "pm.test задаёт именованную проверку, pm.expect сравнивает actual с expected. Строгое равенство чисел/строк и deep equality объектов важны для точного oracle. Проверяется значение/тип, а не только существование pm.test callback. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. balance=10000 не совпадает с \"10000\". Assertion name должен объяснять нарушенное правило в отчёте.",
+      "example": "pm.test(\"Balance integer\", () => pm.expect(pm.response.json().balance).to.be.a(\"number\"));",
+      "keywords": [
+        "Chai assertions",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать truthy вместо предметного сравнения суммы."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas03",
+    "moduleId": "m07",
+    "topicId": "oas-topic-3",
+    "topic": "Swagger UI",
+    "title": "Swagger UI",
+    "description": "Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas03.md"
+  },
+  "tasks": [
+    {
+      "id": "oas03-task-1",
+      "lessonId": "oas03",
+      "title": "Swagger UI: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Swagger UI»? Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status.",
+      "hint": "Сопоставьте Try it out с конкретным запросом и проверяемым условием.",
+      "solution": "200 с собственным счётом, чужой B002 для alice — 404.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "200 с собственным счётом, чужой B002 для alice — 404.",
+        "Сохранить реальный bearer token в экспортированном примере.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "200 с собственным счётом, чужой B002 для alice — 404."
+      ]
+    },
+    {
+      "id": "oas03-task-2",
+      "lessonId": "oas03",
+      "title": "Swagger UI: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Try it out:\n\n```yaml\nsecurity:\n  - bearerAuth: []\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Try it out с конкретным запросом и проверяемым условием.",
+      "solution": "Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ. 200 с собственным счётом, чужой B002 для alice — 404. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas03-task-3",
+      "lessonId": "oas03",
+      "title": "Swagger UI: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Сохранить реальный bearer token в экспортированном примере.». Исправьте его решение для ситуации: Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status.",
+      "hint": "Сопоставьте Try it out с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Сохранить реальный bearer token в экспортированном примере. Корректное направление: 200 с собственным счётом, чужой B002 для alice — 404. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas03-task-4",
+      "lessonId": "oas03",
+      "title": "Swagger UI: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Swagger UI» для Testing Bank. Условия: Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Try it out с конкретным запросом и проверяемым условием.",
+      "solution": "200 с собственным счётом, чужой B002 для alice — 404. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas03-task-5",
+      "lessonId": "oas03",
+      "title": "Swagger UI: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Swagger UI»: Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Try it out с конкретным запросом и проверяемым условием.",
+      "solution": "Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ. 200 с собственным счётом, чужой B002 для alice — 404. Допустимы разные реализации при явных условиях. Сохранить реальный bearer token в экспортированном примере. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas03-task-6",
+      "lessonId": "oas03",
+      "title": "Swagger UI: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Swagger UI»?",
+      "hint": "Сопоставьте Try it out с конкретным запросом и проверяемым условием.",
+      "solution": "Сохранить реальный bearer token в экспортированном примере. Правильное объяснение: Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Сохранить реальный bearer token в экспортированном примере.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Сохранить реальный bearer token в экспортированном примере."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas03-question-1",
+      "lessonId": "oas03",
+      "title": "Что означает Try it out в OpenAPI?",
+      "level": "Junior",
+      "answer": "Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ.",
+      "expanded": "Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ. Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ. Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status.",
+      "example": "security:\n  - bearerAuth: []",
+      "keywords": [
+        "Try it out",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Сохранить реальный bearer token в экспортированном примере."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas03-question-2",
+      "lessonId": "oas03",
+      "title": "Как применить «Swagger UI» к Testing Bank?",
+      "level": "Junior",
+      "answer": "Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status. 200 с собственным счётом, чужой B002 для alice — 404.",
+      "expanded": "Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status. 200 с собственным счётом, чужой B002 для alice — 404. Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ. Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status.",
+      "example": "security:\n  - bearerAuth: []",
+      "keywords": [
+        "Try it out",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Сохранить реальный bearer token в экспортированном примере."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas03-question-3",
+      "lessonId": "oas03",
+      "title": "Как прочитать YAML темы «Swagger UI»?",
+      "level": "Middle",
+      "answer": "Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ.\n\n```yaml\nsecurity:\n  - bearerAuth: []\n```",
+      "expanded": "Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ.\n\n```yaml\nsecurity:\n  - bearerAuth: []\n``` Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ. Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status.",
+      "example": "security:\n  - bearerAuth: []",
+      "keywords": [
+        "Try it out",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Сохранить реальный bearer token в экспортированном примере."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas03-question-4",
+      "lessonId": "oas03",
+      "title": "Как автоматизировать «Swagger UI»?",
+      "level": "Middle",
+      "answer": "200 с собственным счётом, чужой B002 для alice — 404. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "200 с собственным счётом, чужой B002 для alice — 404. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ. Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status.",
+      "example": "security:\n  - bearerAuth: []",
+      "keywords": [
+        "Try it out",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Сохранить реальный bearer token в экспортированном примере."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas03-question-5",
+      "lessonId": "oas03",
+      "title": "Какая ошибка опасна при изучении «Swagger UI»?",
+      "level": "Middle+",
+      "answer": "Сохранить реальный bearer token в экспортированном примере. Корректный подход: Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ. 200 с собственным счётом, чужой B002 для alice — 404.",
+      "expanded": "Сохранить реальный bearer token в экспортированном примере. Корректный подход: Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ. 200 с собственным счётом, чужой B002 для alice — 404. Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ. Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status.",
+      "example": "security:\n  - bearerAuth: []",
+      "keywords": [
+        "Try it out",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Сохранить реальный bearer token в экспортированном примере."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas03-question-6",
+      "lessonId": "oas03",
+      "title": "Как ограничить выводы по теме «Swagger UI»?",
+      "level": "Middle+",
+      "answer": "200 с собственным счётом, чужой B002 для alice — 404. Формальные constraints не описывают весь бизнес-контракт. Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "200 с собственным счётом, чужой B002 для alice — 404. Формальные constraints не описывают весь бизнес-контракт. Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Swagger UI строит формы по документу и выполняет реальные HTTP при явном Execute. Authorize задаёт credentials; curl показывает отправляемые данные, response panel — фактический ответ. Войти alice, перенести accessToken в Bearer Authorize, выполнить GET /accounts/A001. Закончите чтением схемы, а не только status.",
+      "example": "security:\n  - bearerAuth: []",
+      "keywords": [
+        "Try it out",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Сохранить реальный bearer token в экспортированном примере."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

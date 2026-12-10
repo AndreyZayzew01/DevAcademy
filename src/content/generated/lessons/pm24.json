@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm24",
+    "moduleId": "m08",
+    "topicId": "pm-topic-24",
+    "topic": "Импорт Swagger и OpenAPI",
+    "title": "Импорт Swagger и OpenAPI",
+    "description": "Импорт создаёт основы запросов из operations, но не знает всех business preconditions. Schemas/examples могут быть неполными; auth, данные и assertions требуют review.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm24.md"
+  },
+  "tasks": [
+    {
+      "id": "pm24-task-1",
+      "lessonId": "pm24",
+      "title": "Импорт Swagger и OpenAPI: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Импорт Swagger и OpenAPI». Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию.",
+      "hint": "Укажите Generated request candidates, runtime и проверяемое правило.",
+      "solution": "Каждый импортированный request связан с method/path/source version и проверен вручную.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Каждый импортированный request связан с method/path/source version и проверен вручную.",
+        "Считать импорт готовой полноценной банковской test suite.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Каждый импортированный request связан с method/path/source version и проверен вручную."
+      ]
+    },
+    {
+      "id": "pm24-task-2",
+      "lessonId": "pm24",
+      "title": "Импорт Swagger и OpenAPI: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\n// Import → review auth/data → add assertions → real run.\n```\nУсловия: Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию.",
+      "expected": "Каждый импортированный request связан с method/path/source version и проверен вручную.",
+      "mistakes": [
+        "Считать импорт готовой полноценной банковской test suite."
+      ],
+      "hint": "Укажите Generated request candidates, runtime и проверяемое правило.",
+      "solution": "Импорт создаёт основы запросов из operations, но не знает всех business preconditions. Schemas/examples могут быть неполными; auth, данные и assertions требуют review. Каждый импортированный request связан с method/path/source version и проверен вручную. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm24-task-3",
+      "lessonId": "pm24",
+      "title": "Импорт Swagger и OpenAPI: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Считать импорт готовой полноценной банковской test suite.». Исправьте сценарий для условий: Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию.",
+      "expected": "Каждый импортированный request связан с method/path/source version и проверен вручную.",
+      "mistakes": [
+        "Считать импорт готовой полноценной банковской test suite."
+      ],
+      "hint": "Укажите Generated request candidates, runtime и проверяемое правило.",
+      "solution": "Ошибка: Считать импорт готовой полноценной банковской test suite. Корректный expected: Каждый импортированный request связан с method/path/source version и проверен вручную. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm24-task-4",
+      "lessonId": "pm24",
+      "title": "Импорт Swagger и OpenAPI: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Импорт Swagger и OpenAPI». Включите setup, целевые assertions и cleanup: Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию.",
+      "expected": "Каждый импортированный request связан с method/path/source version и проверен вручную.",
+      "mistakes": [
+        "Считать импорт готовой полноценной банковской test suite."
+      ],
+      "hint": "Укажите Generated request candidates, runtime и проверяемое правило.",
+      "solution": "// Import → review auth/data → add assertions → real run.\n\nКаждый импортированный request связан с method/path/source version и проверен вручную. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm24-task-5",
+      "lessonId": "pm24",
+      "title": "Импорт Swagger и OpenAPI: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Импорт Swagger и OpenAPI» и evidence для отчёта: Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Каждый импортированный request связан с method/path/source version и проверен вручную.",
+      "mistakes": [
+        "Считать импорт готовой полноценной банковской test suite."
+      ],
+      "hint": "Укажите Generated request candidates, runtime и проверяемое правило.",
+      "solution": "Импорт создаёт основы запросов из operations, но не знает всех business preconditions. Schemas/examples могут быть неполными; auth, данные и assertions требуют review. Каждый импортированный request связан с method/path/source version и проверен вручную. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm24-task-6",
+      "lessonId": "pm24",
+      "title": "Импорт Swagger и OpenAPI: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Импорт Swagger и OpenAPI»?",
+      "hint": "Укажите Generated request candidates, runtime и проверяемое правило.",
+      "solution": "Считать импорт готовой полноценной банковской test suite. Правильная модель: Импорт создаёт основы запросов из operations, но не знает всех business preconditions. Schemas/examples могут быть неполными; auth, данные и assertions требуют review.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Считать импорт готовой полноценной банковской test suite.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Считать импорт готовой полноценной банковской test suite."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm24-question-1",
+      "lessonId": "pm24",
+      "title": "Как объяснить Generated request candidates в Postman?",
+      "level": "Junior",
+      "answer": "Импорт создаёт основы запросов из operations, но не знает всех business preconditions. Schemas/examples могут быть неполными; auth, данные и assertions требуют review.",
+      "expanded": "Импорт создаёт основы запросов из operations, но не знает всех business preconditions. Schemas/examples могут быть неполными; auth, данные и assertions требуют review. Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию.",
+      "example": "// Import → review auth/data → add assertions → real run.",
+      "keywords": [
+        "Generated request candidates",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать импорт готовой полноценной банковской test suite."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm24-question-2",
+      "lessonId": "pm24",
+      "title": "Как применить «Импорт Swagger и OpenAPI» к банку?",
+      "level": "Junior",
+      "answer": "Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию. Каждый импортированный request связан с method/path/source version и проверен вручную.",
+      "expanded": "Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию. Каждый импортированный request связан с method/path/source version и проверен вручную. Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию.",
+      "example": "// Import → review auth/data → add assertions → real run.",
+      "keywords": [
+        "Generated request candidates",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать импорт готовой полноценной банковской test suite."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm24-question-3",
+      "lessonId": "pm24",
+      "title": "Как прочитать script темы «Импорт Swagger и OpenAPI»?",
+      "level": "Middle",
+      "answer": "Импорт создаёт основы запросов из operations, но не знает всех business preconditions. Schemas/examples могут быть неполными; auth, данные и assertions требуют review.\n\n```javascript\n// Import → review auth/data → add assertions → real run.\n```",
+      "expanded": "Импорт создаёт основы запросов из operations, но не знает всех business preconditions. Schemas/examples могут быть неполными; auth, данные и assertions требуют review.\n\n```javascript\n// Import → review auth/data → add assertions → real run.\n``` Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию.",
+      "example": "// Import → review auth/data → add assertions → real run.",
+      "keywords": [
+        "Generated request candidates",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать импорт готовой полноценной банковской test suite."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm24-question-4",
+      "lessonId": "pm24",
+      "title": "Как диагностировать сбой в теме «Импорт Swagger и OpenAPI»?",
+      "level": "Middle",
+      "answer": "Считать импорт готовой полноценной банковской test suite. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Каждый импортированный request связан с method/path/source version и проверен вручную.",
+      "expanded": "Считать импорт готовой полноценной банковской test suite. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Каждый импортированный request связан с method/path/source version и проверен вручную. Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию.",
+      "example": "// Import → review auth/data → add assertions → real run.",
+      "keywords": [
+        "Generated request candidates",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать импорт готовой полноценной банковской test suite."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm24-question-5",
+      "lessonId": "pm24",
+      "title": "Как автоматизировать «Импорт Swagger и OpenAPI» безопасно?",
+      "level": "Middle+",
+      "answer": "Каждый импортированный request связан с method/path/source version и проверен вручную. // Import → review auth/data → add assertions → real run. Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Каждый импортированный request связан с method/path/source version и проверен вручную. // Import → review auth/data → add assertions → real run. Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию.",
+      "example": "// Import → review auth/data → add assertions → real run.",
+      "keywords": [
+        "Generated request candidates",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать импорт готовой полноценной банковской test suite."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm24-question-6",
+      "lessonId": "pm24",
+      "title": "Какие ограничения проверки «Импорт Swagger и OpenAPI»?",
+      "level": "Middle+",
+      "answer": "Импорт создаёт основы запросов из operations, но не знает всех business preconditions. Schemas/examples могут быть неполными; auth, данные и assertions требуют review. Каждый импортированный request связан с method/path/source version и проверен вручную. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Импорт создаёт основы запросов из operations, но не знает всех business preconditions. Schemas/examples могут быть неполными; auth, данные и assertions требуют review. Каждый импортированный request связан с method/path/source version и проверен вручную. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Импортировать canonical OAS банка, затем настроить login, idempotency key и before/after checks. Generated sample не равен регрессионному покрытию.",
+      "example": "// Import → review auth/data → add assertions → real run.",
+      "keywords": [
+        "Generated request candidates",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать импорт готовой полноценной банковской test suite."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

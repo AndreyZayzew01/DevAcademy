@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas10",
+    "moduleId": "m07",
+    "topicId": "oas-topic-10",
+    "topic": "Request Body",
+    "title": "Request Body",
+    "description": "RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas10.md"
+  },
+  "tasks": [
+    {
+      "id": "oas10-task-1",
+      "lessonId": "oas10",
+      "title": "Request Body: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Request Body»? Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки.",
+      "hint": "Сопоставьте Media Type and payload с конкретным запросом и проверяемым условием.",
+      "solution": "Schema body выбирается по media type; отсутствующее required body даёт Request Invalid.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Schema body выбирается по media type; отсутствующее required body даёт Request Invalid.",
+        "Проверить JSON Schema, забыв Content-Type.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Schema body выбирается по media type; отсутствующее required body даёт Request Invalid."
+      ]
+    },
+    {
+      "id": "oas10-task-2",
+      "lessonId": "oas10",
+      "title": "Request Body: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Media Type and payload:\n\n```yaml\nrequestBody:\n  required: true\n  content:\n    application/json:\n      schema: {$ref: \"#/components/schemas/TransferInput\"}\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Media Type and payload с конкретным запросом и проверяемым условием.",
+      "solution": "RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия. Schema body выбирается по media type; отсутствующее required body даёт Request Invalid. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas10-task-3",
+      "lessonId": "oas10",
+      "title": "Request Body: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Проверить JSON Schema, забыв Content-Type.». Исправьте его решение для ситуации: Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки.",
+      "hint": "Сопоставьте Media Type and payload с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Проверить JSON Schema, забыв Content-Type. Корректное направление: Schema body выбирается по media type; отсутствующее required body даёт Request Invalid. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas10-task-4",
+      "lessonId": "oas10",
+      "title": "Request Body: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Request Body» для Testing Bank. Условия: Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Media Type and payload с конкретным запросом и проверяемым условием.",
+      "solution": "Schema body выбирается по media type; отсутствующее required body даёт Request Invalid. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas10-task-5",
+      "lessonId": "oas10",
+      "title": "Request Body: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Request Body»: Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Media Type and payload с конкретным запросом и проверяемым условием.",
+      "solution": "RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия. Schema body выбирается по media type; отсутствующее required body даёт Request Invalid. Допустимы разные реализации при явных условиях. Проверить JSON Schema, забыв Content-Type. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas10-task-6",
+      "lessonId": "oas10",
+      "title": "Request Body: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Request Body»?",
+      "hint": "Сопоставьте Media Type and payload с конкретным запросом и проверяемым условием.",
+      "solution": "Проверить JSON Schema, забыв Content-Type. Правильное объяснение: RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Проверить JSON Schema, забыв Content-Type.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Проверить JSON Schema, забыв Content-Type."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas10-question-1",
+      "lessonId": "oas10",
+      "title": "Что означает Media Type and payload в OpenAPI?",
+      "level": "Junior",
+      "answer": "RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия.",
+      "expanded": "RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия. RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия. Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки.",
+      "example": "requestBody:\n  required: true\n  content:\n    application/json:\n      schema: {$ref: \"#/components/schemas/TransferInput\"}",
+      "keywords": [
+        "Media Type and payload",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить JSON Schema, забыв Content-Type."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas10-question-2",
+      "lessonId": "oas10",
+      "title": "Как применить «Request Body» к Testing Bank?",
+      "level": "Junior",
+      "answer": "Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки. Schema body выбирается по media type; отсутствующее required body даёт Request Invalid.",
+      "expanded": "Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки. Schema body выбирается по media type; отсутствующее required body даёт Request Invalid. RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия. Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки.",
+      "example": "requestBody:\n  required: true\n  content:\n    application/json:\n      schema: {$ref: \"#/components/schemas/TransferInput\"}",
+      "keywords": [
+        "Media Type and payload",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить JSON Schema, забыв Content-Type."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas10-question-3",
+      "lessonId": "oas10",
+      "title": "Как прочитать YAML темы «Request Body»?",
+      "level": "Middle",
+      "answer": "RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия.\n\n```yaml\nrequestBody:\n  required: true\n  content:\n    application/json:\n      schema: {$ref: \"#/components/schemas/TransferInput\"}\n```",
+      "expanded": "RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия.\n\n```yaml\nrequestBody:\n  required: true\n  content:\n    application/json:\n      schema: {$ref: \"#/components/schemas/TransferInput\"}\n``` RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия. Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки.",
+      "example": "requestBody:\n  required: true\n  content:\n    application/json:\n      schema: {$ref: \"#/components/schemas/TransferInput\"}",
+      "keywords": [
+        "Media Type and payload",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить JSON Schema, забыв Content-Type."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas10-question-4",
+      "lessonId": "oas10",
+      "title": "Как автоматизировать «Request Body»?",
+      "level": "Middle",
+      "answer": "Schema body выбирается по media type; отсутствующее required body даёт Request Invalid. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Schema body выбирается по media type; отсутствующее required body даёт Request Invalid. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия. Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки.",
+      "example": "requestBody:\n  required: true\n  content:\n    application/json:\n      schema: {$ref: \"#/components/schemas/TransferInput\"}",
+      "keywords": [
+        "Media Type and payload",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить JSON Schema, забыв Content-Type."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas10-question-5",
+      "lessonId": "oas10",
+      "title": "Какая ошибка опасна при изучении «Request Body»?",
+      "level": "Middle+",
+      "answer": "Проверить JSON Schema, забыв Content-Type. Корректный подход: RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия. Schema body выбирается по media type; отсутствующее required body даёт Request Invalid.",
+      "expanded": "Проверить JSON Schema, забыв Content-Type. Корректный подход: RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия. Schema body выбирается по media type; отсутствующее required body даёт Request Invalid. RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия. Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки.",
+      "example": "requestBody:\n  required: true\n  content:\n    application/json:\n      schema: {$ref: \"#/components/schemas/TransferInput\"}",
+      "keywords": [
+        "Media Type and payload",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить JSON Schema, забыв Content-Type."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas10-question-6",
+      "lessonId": "oas10",
+      "title": "Как ограничить выводы по теме «Request Body»?",
+      "level": "Middle+",
+      "answer": "Schema body выбирается по media type; отсутствующее required body даёт Request Invalid. Формальные constraints не описывают весь бизнес-контракт. Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Schema body выбирается по media type; отсутствующее required body даёт Request Invalid. Формальные constraints не описывают весь бизнес-контракт. Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки. При неоднозначности нужны owner, consumer context и уточняющие вопросы. RequestBody задаёт content types и schema тела. required у requestBody означает наличие тела; required внутри schema — наличие свойств. Это разные условия. Transfer JSON должен содержать fromAccountId,toAccountId,amount; неверный Content-Type и пропуск amount — разные проверки.",
+      "example": "requestBody:\n  required: true\n  content:\n    application/json:\n      schema: {$ref: \"#/components/schemas/TransferInput\"}",
+      "keywords": [
+        "Media Type and payload",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить JSON Schema, забыв Content-Type."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

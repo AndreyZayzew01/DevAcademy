@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm13",
+    "moduleId": "m08",
+    "topicId": "pm-topic-13",
+    "topic": "Post-response Scripts",
+    "title": "Post-response Scripts",
+    "description": "Post-response анализирует полученный ответ и извлекает значения. Ошибка парсинга и assertion failure — разные диагностики; pm.test без сравнения может быть зелёным.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm13.md"
+  },
+  "tasks": [
+    {
+      "id": "pm13-task-1",
+      "lessonId": "pm13",
+      "title": "Post-response Scripts: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Post-response Scripts». Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле.",
+      "hint": "Укажите Assertions after response, runtime и проверяемое правило.",
+      "solution": "Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию.",
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию."
+      ]
+    },
+    {
+      "id": "pm13-task-2",
+      "lessonId": "pm13",
+      "title": "Post-response Scripts: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken);\n```\nУсловия: Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле.",
+      "expected": "Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию.",
+      "mistakes": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным."
+      ],
+      "hint": "Укажите Assertions after response, runtime и проверяемое правило.",
+      "solution": "Post-response анализирует полученный ответ и извлекает значения. Ошибка парсинга и assertion failure — разные диагностики; pm.test без сравнения может быть зелёным. Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm13-task-3",
+      "lessonId": "pm13",
+      "title": "Post-response Scripts: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Написать pm.test(\"ok\", () => true) и считать контракт проверенным.». Исправьте сценарий для условий: Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле.",
+      "expected": "Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию.",
+      "mistakes": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным."
+      ],
+      "hint": "Укажите Assertions after response, runtime и проверяемое правило.",
+      "solution": "Ошибка: Написать pm.test(\"ok\", () => true) и считать контракт проверенным. Корректный expected: Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm13-task-4",
+      "lessonId": "pm13",
+      "title": "Post-response Scripts: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Post-response Scripts». Включите setup, целевые assertions и cleanup: Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле.",
+      "expected": "Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию.",
+      "mistakes": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным."
+      ],
+      "hint": "Укажите Assertions after response, runtime и проверяемое правило.",
+      "solution": "pm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken);\n\nЗначение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm13-task-5",
+      "lessonId": "pm13",
+      "title": "Post-response Scripts: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Post-response Scripts» и evidence для отчёта: Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию.",
+      "mistakes": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным."
+      ],
+      "hint": "Укажите Assertions after response, runtime и проверяемое правило.",
+      "solution": "Post-response анализирует полученный ответ и извлекает значения. Ошибка парсинга и assertion failure — разные диагностики; pm.test без сравнения может быть зелёным. Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm13-task-6",
+      "lessonId": "pm13",
+      "title": "Post-response Scripts: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Post-response Scripts»?",
+      "hint": "Укажите Assertions after response, runtime и проверяемое правило.",
+      "solution": "Написать pm.test(\"ok\", () => true) и считать контракт проверенным. Правильная модель: Post-response анализирует полученный ответ и извлекает значения. Ошибка парсинга и assertion failure — разные диагностики; pm.test без сравнения может быть зелёным.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm13-question-1",
+      "lessonId": "pm13",
+      "title": "Как объяснить Assertions after response в Postman?",
+      "level": "Junior",
+      "answer": "Post-response анализирует полученный ответ и извлекает значения. Ошибка парсинга и assertion failure — разные диагностики; pm.test без сравнения может быть зелёным.",
+      "expanded": "Post-response анализирует полученный ответ и извлекает значения. Ошибка парсинга и assertion failure — разные диагностики; pm.test без сравнения может быть зелёным. Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле.",
+      "example": "pm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Assertions after response",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm13-question-2",
+      "lessonId": "pm13",
+      "title": "Как применить «Post-response Scripts» к банку?",
+      "level": "Junior",
+      "answer": "Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле. Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию.",
+      "expanded": "Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле. Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию. Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле.",
+      "example": "pm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Assertions after response",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm13-question-3",
+      "lessonId": "pm13",
+      "title": "Как прочитать script темы «Post-response Scripts»?",
+      "level": "Middle",
+      "answer": "Post-response анализирует полученный ответ и извлекает значения. Ошибка парсинга и assertion failure — разные диагностики; pm.test без сравнения может быть зелёным.\n\n```javascript\npm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken);\n```",
+      "expanded": "Post-response анализирует полученный ответ и извлекает значения. Ошибка парсинга и assertion failure — разные диагностики; pm.test без сравнения может быть зелёным.\n\n```javascript\npm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken);\n``` Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле.",
+      "example": "pm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Assertions after response",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm13-question-4",
+      "lessonId": "pm13",
+      "title": "Как диагностировать сбой в теме «Post-response Scripts»?",
+      "level": "Middle",
+      "answer": "Написать pm.test(\"ok\", () => true) и считать контракт проверенным. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию.",
+      "expanded": "Написать pm.test(\"ok\", () => true) и считать контракт проверенным. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию. Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле.",
+      "example": "pm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Assertions after response",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm13-question-5",
+      "lessonId": "pm13",
+      "title": "Как автоматизировать «Post-response Scripts» безопасно?",
+      "level": "Middle+",
+      "answer": "Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию. pm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию. pm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле.",
+      "example": "pm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Assertions after response",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm13-question-6",
+      "lessonId": "pm13",
+      "title": "Какие ограничения проверки «Post-response Scripts»?",
+      "level": "Middle+",
+      "answer": "Post-response анализирует полученный ответ и извлекает значения. Ошибка парсинга и assertion failure — разные диагностики; pm.test без сравнения может быть зелёным. Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Post-response анализирует полученный ответ и извлекает значения. Ошибка парсинга и assertion failure — разные диагностики; pm.test без сравнения может быть зелёным. Значение извлечено из подтверждённого поля, failed login не выдаёт валидную сессию. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Bank login возвращает accessToken, а не token. Сначала проверить успешный ответ, затем извлечь конкретное поле.",
+      "example": "pm.test(\"Login\", () => pm.response.to.have.status(200));\npm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Assertions after response",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Написать pm.test(\"ok\", () => true) и считать контракт проверенным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas19",
+    "moduleId": "m07",
+    "topicId": "oas-topic-19",
+    "topic": "Документирование ошибок",
+    "title": "Документирование ошибок",
+    "description": "Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas19.md"
+  },
+  "tasks": [
+    {
+      "id": "oas19-task-1",
+      "lessonId": "oas19",
+      "title": "Документирование ошибок: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Документирование ошибок»? 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт.",
+      "hint": "Сопоставьте Error schema and Problem Details с конкретным запросом и проверяемым условием.",
+      "solution": "Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно.",
+        "Требовать Problem Details поля от собственного формата без согласования.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно."
+      ]
+    },
+    {
+      "id": "oas19-task-2",
+      "lessonId": "oas19",
+      "title": "Документирование ошибок: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Error schema and Problem Details:\n\n```yaml\nError:\n  type: object\n  required: [code]\n  properties:\n    code: {type: string}\n  additionalProperties: false\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Error schema and Problem Details с конкретным запросом и проверяемым условием.",
+      "solution": "Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат. Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas19-task-3",
+      "lessonId": "oas19",
+      "title": "Документирование ошибок: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Требовать Problem Details поля от собственного формата без согласования.». Исправьте его решение для ситуации: 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт.",
+      "hint": "Сопоставьте Error schema and Problem Details с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Требовать Problem Details поля от собственного формата без согласования. Корректное направление: Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas19-task-4",
+      "lessonId": "oas19",
+      "title": "Документирование ошибок: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Документирование ошибок» для Testing Bank. Условия: 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Error schema and Problem Details с конкретным запросом и проверяемым условием.",
+      "solution": "Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas19-task-5",
+      "lessonId": "oas19",
+      "title": "Документирование ошибок: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Документирование ошибок»: 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Error schema and Problem Details с конкретным запросом и проверяемым условием.",
+      "solution": "Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат. Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно. Допустимы разные реализации при явных условиях. Требовать Problem Details поля от собственного формата без согласования. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas19-task-6",
+      "lessonId": "oas19",
+      "title": "Документирование ошибок: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Документирование ошибок»?",
+      "hint": "Сопоставьте Error schema and Problem Details с конкретным запросом и проверяемым условием.",
+      "solution": "Требовать Problem Details поля от собственного формата без согласования. Правильное объяснение: Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Требовать Problem Details поля от собственного формата без согласования.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Требовать Problem Details поля от собственного формата без согласования."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas19-question-1",
+      "lessonId": "oas19",
+      "title": "Что означает Error schema and Problem Details в OpenAPI?",
+      "level": "Junior",
+      "answer": "Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат.",
+      "expanded": "Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат. Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат. 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт.",
+      "example": "Error:\n  type: object\n  required: [code]\n  properties:\n    code: {type: string}\n  additionalProperties: false",
+      "keywords": [
+        "Error schema and Problem Details",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Требовать Problem Details поля от собственного формата без согласования."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas19-question-2",
+      "lessonId": "oas19",
+      "title": "Как применить «Документирование ошибок» к Testing Bank?",
+      "level": "Junior",
+      "answer": "401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт. Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно.",
+      "expanded": "401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт. Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно. Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат. 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт.",
+      "example": "Error:\n  type: object\n  required: [code]\n  properties:\n    code: {type: string}\n  additionalProperties: false",
+      "keywords": [
+        "Error schema and Problem Details",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Требовать Problem Details поля от собственного формата без согласования."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas19-question-3",
+      "lessonId": "oas19",
+      "title": "Как прочитать YAML темы «Документирование ошибок»?",
+      "level": "Middle",
+      "answer": "Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат.\n\n```yaml\nError:\n  type: object\n  required: [code]\n  properties:\n    code: {type: string}\n  additionalProperties: false\n```",
+      "expanded": "Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат.\n\n```yaml\nError:\n  type: object\n  required: [code]\n  properties:\n    code: {type: string}\n  additionalProperties: false\n``` Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат. 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт.",
+      "example": "Error:\n  type: object\n  required: [code]\n  properties:\n    code: {type: string}\n  additionalProperties: false",
+      "keywords": [
+        "Error schema and Problem Details",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Требовать Problem Details поля от собственного формата без согласования."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas19-question-4",
+      "lessonId": "oas19",
+      "title": "Как автоматизировать «Документирование ошибок»?",
+      "level": "Middle",
+      "answer": "Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат. 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт.",
+      "example": "Error:\n  type: object\n  required: [code]\n  properties:\n    code: {type: string}\n  additionalProperties: false",
+      "keywords": [
+        "Error schema and Problem Details",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Требовать Problem Details поля от собственного формата без согласования."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas19-question-5",
+      "lessonId": "oas19",
+      "title": "Какая ошибка опасна при изучении «Документирование ошибок»?",
+      "level": "Middle+",
+      "answer": "Требовать Problem Details поля от собственного формата без согласования. Корректный подход: Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат. Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно.",
+      "expanded": "Требовать Problem Details поля от собственного формата без согласования. Корректный подход: Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат. Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно. Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат. 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт.",
+      "example": "Error:\n  type: object\n  required: [code]\n  properties:\n    code: {type: string}\n  additionalProperties: false",
+      "keywords": [
+        "Error schema and Problem Details",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Требовать Problem Details поля от собственного формата без согласования."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas19-question-6",
+      "lessonId": "oas19",
+      "title": "Как ограничить выводы по теме «Документирование ошибок»?",
+      "level": "Middle+",
+      "answer": "Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно. Формальные constraints не описывают весь бизнес-контракт. 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Отказ имеет документированный status и error body; отсутствие бизнес-эффекта проверяется отдельно. Формальные constraints не описывают весь бизнес-контракт. 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Схема ошибки должна соответствовать фактическому формату. RFC 9457 определяет Problem Details, но Testing Bank использует собственный объект code; нельзя выдавать его за RFC формат. 401 и 409 используют Error schema; сообщение SQL/stack не должно попасть в контракт.",
+      "example": "Error:\n  type: object\n  required: [code]\n  properties:\n    code: {type: string}\n  additionalProperties: false",
+      "keywords": [
+        "Error schema and Problem Details",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Требовать Problem Details поля от собственного формата без согласования."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

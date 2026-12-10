@@ -1,0 +1,229 @@
+{
+  "lesson": {
+    "id": "api22",
+    "moduleId": "m06",
+    "topicId": "api-topic-22",
+    "topic": "Асинхронные API-операции",
+    "title": "Асинхронные API-операции",
+    "description": "202 подтверждает принятие, а не завершение. Нужны идентификатор задания, допустимые переходы и наблюдение terminal state с bounded deadline.",
+    "minutes": 25,
+    "markdown": "",
+    "markdownFile": "api/api22.md"
+  },
+  "tasks": [
+    {
+      "id": "api22-task-1",
+      "lessonId": "api22",
+      "title": "Асинхронные API-операции: Контракт",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Сформулируйте контракт проверки «Асинхронные API-операции»: Statement job: pending → processing → completed; виртуальные +2 секунды завершают работу. Cancel разрешён до terminal state. Запрос: POST /api/v1/jobs {\"type\":\"statement\"}. Укажите preconditions и oracle.",
+      "hint": "Опирайтесь на HTTP 202 and job status и явно заданные условия, а не на один зелёный status.",
+      "solution": "202 подтверждает принятие, а не завершение. Нужны идентификатор задания, допустимые переходы и наблюдение terminal state с bounded deadline. Ожидается: 202 с job ID; polling показывает completed и result после clock advance. Перед действием подготовить отдельную lab session и зафиксировать исходные данные.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api22-task-2",
+      "lessonId": "api22",
+      "title": "Асинхронные API-операции: Негативный случай",
+      "kind": "test-cases",
+      "level": "Junior",
+      "prompt": "Для темы «Асинхронные API-операции» выберите одно нарушенное условие и спроектируйте негативный тест в условиях: Statement job: pending → processing → completed; виртуальные +2 секунды завершают работу. Cancel разрешён до terminal state.",
+      "hint": "Опирайтесь на HTTP 202 and job status и явно заданные условия, а не на один зелёный status.",
+      "solution": "Опорный контракт: 202 с job ID; polling показывает completed и result после clock advance. Не смешивать независимые нарушения. Проверить status/code и конечное состояние. Считать 202 успешной готовностью отчёта. — это ошибка, которую тест должен исключить.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api22-task-3",
+      "lessonId": "api22",
+      "title": "Асинхронные API-операции: Диагностика",
+      "kind": "bug-report",
+      "level": "Junior",
+      "prompt": "Коллега утверждает: «Считать 202 успешной готовностью отчёта.». Покажите, чего не хватает для обоснованного вывода, и составьте шаблон evidence для POST /api/v1/jobs {\"type\":\"statement\"}.",
+      "hint": "Опирайтесь на HTTP 202 and job status и явно заданные условия, а не на один зелёный status.",
+      "solution": "Проверить pending/cancel/completed, повтор cancel terminal 409 и timeout polling. Сохранить build, actor/owner, request без secrets, response, before/after и минимальный reproduction; отделить факт, гипотезу и риск.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api22-task-4",
+      "lessonId": "api22",
+      "title": "Асинхронные API-операции: Автоматизация",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите локальный API-автотест темы «Асинхронные API-операции» с подготовкой данных, asserts и cleanup: Statement job: pending → processing → completed; виртуальные +2 секунды завершают работу. Cancel разрешён до terminal state.",
+      "hint": "Опирайтесь на HTTP 202 and job status и явно заданные условия, а не на один зелёный status.",
+      "solution": "Проверить pending/cancel/completed, повтор cancel terminal 409 и timeout polling. Использовать независимый APIRequestContext, уникальные данные/ключи и явные await. Assert ожидаемого результата: 202 с job ID; polling показывает completed и result после clock advance. Код запускается локально, не в браузерном редакторе.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api22-task-5",
+      "lessonId": "api22",
+      "title": "Асинхронные API-операции: Границы вывода",
+      "kind": "strategy",
+      "level": "Middle",
+      "prompt": "Выберите между schema-only, mock и настоящей интеграционной проверкой для сценария «Асинхронные API-операции». Обоснуйте, что каждый подход докажет: Statement job: pending → processing → completed; виртуальные +2 секунды завершают работу. Cancel разрешён до terminal state.",
+      "hint": "Опирайтесь на HTTP 202 and job status и явно заданные условия, а не на один зелёный status.",
+      "solution": "Schema проверяет representation, mock — поведение потребителя на контролируемом ответе, реальный HTTP — выбранную интеграционную границу. Проверить pending/cancel/completed, повтор cancel terminal 409 и timeout polling. Допустим иной набор, если его oracle соответствует риску и остаточные ограничения явно названы.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api22-task-6",
+      "lessonId": "api22",
+      "title": "Асинхронные API-операции: Ревью ответа",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Что является достаточным направлением проверки «Асинхронные API-операции» в этом учебном контракте?",
+      "hint": "Опирайтесь на HTTP 202 and job status и явно заданные условия, а не на один зелёный status.",
+      "solution": "202 с job ID; polling показывает completed и result после clock advance.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ],
+      "options": [
+        "202 с job ID; polling показывает completed и result после clock advance.",
+        "Считать 202 успешной готовностью отчёта.",
+        "Достаточно того, что страница была открыта."
+      ],
+      "correct": [
+        "202 с job ID; polling показывает completed и result после clock advance."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "api22-question-1",
+      "lessonId": "api22",
+      "title": "Как объяснить HTTP 202 and job status?",
+      "level": "Junior",
+      "answer": "202 подтверждает принятие, а не завершение. Нужны идентификатор задания, допустимые переходы и наблюдение terminal state с bounded deadline. В условиях: Statement job: pending → processing → completed; виртуальные +2 секунды завершают работу. Cancel разрешён до terminal state. Ожидается: 202 с job ID; polling показывает completed и result после clock advance.",
+      "followups": [
+        "Как проявится ошибка «Считать 202 успешной готовностью отчёта.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Считать 202 успешной готовностью отчёта."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api22-question-2",
+      "lessonId": "api22",
+      "title": "Как проверить «Асинхронные API-операции» практически?",
+      "level": "Junior",
+      "answer": "Проверить pending/cancel/completed, повтор cancel terminal 409 и timeout polling. Запрос POST /api/v1/jobs {\"type\":\"statement\"}. До запуска фиксируются данные/роль; после проверяется: 202 с job ID; polling показывает completed и result после clock advance.",
+      "followups": [
+        "Как проявится ошибка «Считать 202 успешной готовностью отчёта.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Считать 202 успешной готовностью отчёта."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api22-question-3",
+      "lessonId": "api22",
+      "title": "Какая ошибка опасна в теме «Асинхронные API-операции»?",
+      "level": "Middle",
+      "answer": "Считать 202 успешной готовностью отчёта. Это недостаточное основание. Нужны контракт, изоляция и evidence. Проверить pending/cancel/completed, повтор cancel terminal 409 и timeout polling.",
+      "followups": [
+        "Как проявится ошибка «Считать 202 успешной готовностью отчёта.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Считать 202 успешной готовностью отчёта."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api22-question-4",
+      "lessonId": "api22",
+      "title": "Как выбрать oracle для «Асинхронные API-операции»?",
+      "level": "Middle",
+      "answer": "202 с job ID; polling показывает completed и result после clock advance. Объективная проверка должна сравнить наблюдаемый результат с договорённым правилом. Для неоднозначной архитектуры объясняются альтернативы и ограничения. Проверить pending/cancel/completed, повтор cancel terminal 409 и timeout polling.",
+      "followups": [
+        "Как проявится ошибка «Считать 202 успешной готовностью отчёта.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Считать 202 успешной готовностью отчёта."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api22-question-5",
+      "lessonId": "api22",
+      "title": "Что изменится при автоматизации «Асинхронные API-операции»?",
+      "level": "Middle+",
+      "answer": "Проверить pending/cancel/completed, повтор cancel terminal 409 и timeout polling. Нужны bounded deadline, synthetic credentials, независимый setup/cleanup и диагностика ошибок; фиктивный status и просмотр решения не засчитываются как выполненная проверка.",
+      "followups": [
+        "Как проявится ошибка «Считать 202 успешной готовностью отчёта.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Считать 202 успешной готовностью отчёта."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api22-question-6",
+      "lessonId": "api22",
+      "title": "Как ограничить покрытие темы «Асинхронные API-операции»?",
+      "level": "Middle+",
+      "answer": "202 подтверждает принятие, а не завершение. Нужны идентификатор задания, допустимые переходы и наблюдение terminal state с bounded deadline. Schema, UI mock и live API проверяют разные границы. Для Statement job: pending → processing → completed; виртуальные +2 секунды завершают работу. Cancel разрешён до terminal state. нужно явно выбрать ожидаемый эффект: 202 с job ID; polling показывает completed и result после clock advance. Остаточные риски перечисляются в отчёте.",
+      "followups": [
+        "Как проявится ошибка «Считать 202 успешной готовностью отчёта.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Считать 202 успешной готовностью отчёта."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    }
+  ]
+}

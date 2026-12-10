@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas23",
+    "moduleId": "m07",
+    "topicId": "oas-topic-23",
+    "topic": "Автоматическая проверка контрактов",
+    "title": "Автоматическая проверка контрактов",
+    "description": "Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas23.md"
+  },
+  "tasks": [
+    {
+      "id": "oas23-task-1",
+      "lessonId": "oas23",
+      "title": "Автоматическая проверка контрактов: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Автоматическая проверка контрактов»? GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп.",
+      "hint": "Сопоставьте Runtime validation с конкретным запросом и проверяемым условием.",
+      "solution": "Response Invalid содержит path/constraint; Unsupported не превращается в Passed.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Response Invalid содержит path/constraint; Unsupported не превращается в Passed.",
+        "Игнорировать неподдерживаемые constructs и показывать зелёный результат.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Response Invalid содержит path/constraint; Unsupported не превращается в Passed."
+      ]
+    },
+    {
+      "id": "oas23-task-2",
+      "lessonId": "oas23",
+      "title": "Автоматическая проверка контрактов: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Runtime validation:\n\n```yaml\nschema:\n  $ref: \"#/components/schemas/Account\"\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Runtime validation с конкретным запросом и проверяемым условием.",
+      "solution": "Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints. Response Invalid содержит path/constraint; Unsupported не превращается в Passed. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas23-task-3",
+      "lessonId": "oas23",
+      "title": "Автоматическая проверка контрактов: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Игнорировать неподдерживаемые constructs и показывать зелёный результат.». Исправьте его решение для ситуации: GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп.",
+      "hint": "Сопоставьте Runtime validation с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Игнорировать неподдерживаемые constructs и показывать зелёный результат. Корректное направление: Response Invalid содержит path/constraint; Unsupported не превращается в Passed. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas23-task-4",
+      "lessonId": "oas23",
+      "title": "Автоматическая проверка контрактов: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Автоматическая проверка контрактов» для Testing Bank. Условия: GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Runtime validation с конкретным запросом и проверяемым условием.",
+      "solution": "Response Invalid содержит path/constraint; Unsupported не превращается в Passed. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas23-task-5",
+      "lessonId": "oas23",
+      "title": "Автоматическая проверка контрактов: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Автоматическая проверка контрактов»: GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Runtime validation с конкретным запросом и проверяемым условием.",
+      "solution": "Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints. Response Invalid содержит path/constraint; Unsupported не превращается в Passed. Допустимы разные реализации при явных условиях. Игнорировать неподдерживаемые constructs и показывать зелёный результат. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas23-task-6",
+      "lessonId": "oas23",
+      "title": "Автоматическая проверка контрактов: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Автоматическая проверка контрактов»?",
+      "hint": "Сопоставьте Runtime validation с конкретным запросом и проверяемым условием.",
+      "solution": "Игнорировать неподдерживаемые constructs и показывать зелёный результат. Правильное объяснение: Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Игнорировать неподдерживаемые constructs и показывать зелёный результат.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Игнорировать неподдерживаемые constructs и показывать зелёный результат."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas23-question-1",
+      "lessonId": "oas23",
+      "title": "Что означает Runtime validation в OpenAPI?",
+      "level": "Junior",
+      "answer": "Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints.",
+      "expanded": "Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints. Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints. GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп.",
+      "example": "schema:\n  $ref: \"#/components/schemas/Account\"",
+      "keywords": [
+        "Runtime validation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Игнорировать неподдерживаемые constructs и показывать зелёный результат."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas23-question-2",
+      "lessonId": "oas23",
+      "title": "Как применить «Автоматическая проверка контрактов» к Testing Bank?",
+      "level": "Junior",
+      "answer": "GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп. Response Invalid содержит path/constraint; Unsupported не превращается в Passed.",
+      "expanded": "GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп. Response Invalid содержит path/constraint; Unsupported не превращается в Passed. Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints. GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп.",
+      "example": "schema:\n  $ref: \"#/components/schemas/Account\"",
+      "keywords": [
+        "Runtime validation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Игнорировать неподдерживаемые constructs и показывать зелёный результат."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas23-question-3",
+      "lessonId": "oas23",
+      "title": "Как прочитать YAML темы «Автоматическая проверка контрактов»?",
+      "level": "Middle",
+      "answer": "Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints.\n\n```yaml\nschema:\n  $ref: \"#/components/schemas/Account\"\n```",
+      "expanded": "Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints.\n\n```yaml\nschema:\n  $ref: \"#/components/schemas/Account\"\n``` Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints. GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп.",
+      "example": "schema:\n  $ref: \"#/components/schemas/Account\"",
+      "keywords": [
+        "Runtime validation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Игнорировать неподдерживаемые constructs и показывать зелёный результат."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas23-question-4",
+      "lessonId": "oas23",
+      "title": "Как автоматизировать «Автоматическая проверка контрактов»?",
+      "level": "Middle",
+      "answer": "Response Invalid содержит path/constraint; Unsupported не превращается в Passed. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Response Invalid содержит path/constraint; Unsupported не превращается в Passed. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints. GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп.",
+      "example": "schema:\n  $ref: \"#/components/schemas/Account\"",
+      "keywords": [
+        "Runtime validation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Игнорировать неподдерживаемые constructs и показывать зелёный результат."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas23-question-5",
+      "lessonId": "oas23",
+      "title": "Какая ошибка опасна при изучении «Автоматическая проверка контрактов»?",
+      "level": "Middle+",
+      "answer": "Игнорировать неподдерживаемые constructs и показывать зелёный результат. Корректный подход: Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints. Response Invalid содержит path/constraint; Unsupported не превращается в Passed.",
+      "expanded": "Игнорировать неподдерживаемые constructs и показывать зелёный результат. Корректный подход: Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints. Response Invalid содержит path/constraint; Unsupported не превращается в Passed. Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints. GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп.",
+      "example": "schema:\n  $ref: \"#/components/schemas/Account\"",
+      "keywords": [
+        "Runtime validation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Игнорировать неподдерживаемые constructs и показывать зелёный результат."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas23-question-6",
+      "lessonId": "oas23",
+      "title": "Как ограничить выводы по теме «Автоматическая проверка контрактов»?",
+      "level": "Middle+",
+      "answer": "Response Invalid содержит path/constraint; Unsupported не превращается в Passed. Формальные constraints не описывают весь бизнес-контракт. GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Response Invalid содержит path/constraint; Unsupported не превращается в Passed. Формальные constraints не описывают весь бизнес-контракт. GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Validator связывает method+URL с operation, выбирает response status/media/schema, разрешает локальные refs и валидирует данные. Успех относится только к проверенным constraints. GET A001 после login: проверить Account schema, затем отдельно известный seed balance=1000000 коп.",
+      "example": "schema:\n  $ref: \"#/components/schemas/Account\"",
+      "keywords": [
+        "Runtime validation",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Игнорировать неподдерживаемые constructs и показывать зелёный результат."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

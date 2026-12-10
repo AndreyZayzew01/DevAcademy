@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm29",
+    "moduleId": "m08",
+    "topicId": "pm-topic-29",
+    "topic": "Интеграция с CI/CD",
+    "title": "Интеграция с CI/CD",
+    "description": "CI устанавливает зависимости, ждёт API readiness, готовит isolated data, запускает проверки, сохраняет reports даже при падении и завершает job соответствующим status.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm29.md"
+  },
+  "tasks": [
+    {
+      "id": "pm29-task-1",
+      "lessonId": "pm29",
+      "title": "Интеграция с CI/CD: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Интеграция с CI/CD». GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный.",
+      "hint": "Укажите Pipeline quality gate, runtime и проверяемое правило.",
+      "solution": "Артефакты доступны при failure; secrets не попали в version control.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Артефакты доступны при failure; secrets не попали в version control.",
+        "Использовать continue-on-error без объяснённой политики quality gate.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Артефакты доступны при failure; secrets не попали в version control."
+      ]
+    },
+    {
+      "id": "pm29-task-2",
+      "lessonId": "pm29",
+      "title": "Интеграция с CI/CD: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\n// npm ci && npm run postman:smoke && npm run postman:data\n```\nУсловия: GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный.",
+      "expected": "Артефакты доступны при failure; secrets не попали в version control.",
+      "mistakes": [
+        "Использовать continue-on-error без объяснённой политики quality gate."
+      ],
+      "hint": "Укажите Pipeline quality gate, runtime и проверяемое правило.",
+      "solution": "CI устанавливает зависимости, ждёт API readiness, готовит isolated data, запускает проверки, сохраняет reports даже при падении и завершает job соответствующим status. Артефакты доступны при failure; secrets не попали в version control. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm29-task-3",
+      "lessonId": "pm29",
+      "title": "Интеграция с CI/CD: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Использовать continue-on-error без объяснённой политики quality gate.». Исправьте сценарий для условий: GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный.",
+      "expected": "Артефакты доступны при failure; secrets не попали в version control.",
+      "mistakes": [
+        "Использовать continue-on-error без объяснённой политики quality gate."
+      ],
+      "hint": "Укажите Pipeline quality gate, runtime и проверяемое правило.",
+      "solution": "Ошибка: Использовать continue-on-error без объяснённой политики quality gate. Корректный expected: Артефакты доступны при failure; secrets не попали в version control. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm29-task-4",
+      "lessonId": "pm29",
+      "title": "Интеграция с CI/CD: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Интеграция с CI/CD». Включите setup, целевые assertions и cleanup: GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный.",
+      "expected": "Артефакты доступны при failure; secrets не попали в version control.",
+      "mistakes": [
+        "Использовать continue-on-error без объяснённой политики quality gate."
+      ],
+      "hint": "Укажите Pipeline quality gate, runtime и проверяемое правило.",
+      "solution": "// npm ci && npm run postman:smoke && npm run postman:data\n\nАртефакты доступны при failure; secrets не попали в version control. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm29-task-5",
+      "lessonId": "pm29",
+      "title": "Интеграция с CI/CD: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Интеграция с CI/CD» и evidence для отчёта: GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Артефакты доступны при failure; secrets не попали в version control.",
+      "mistakes": [
+        "Использовать continue-on-error без объяснённой политики quality gate."
+      ],
+      "hint": "Укажите Pipeline quality gate, runtime и проверяемое правило.",
+      "solution": "CI устанавливает зависимости, ждёт API readiness, готовит isolated data, запускает проверки, сохраняет reports даже при падении и завершает job соответствующим status. Артефакты доступны при failure; secrets не попали в version control. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm29-task-6",
+      "lessonId": "pm29",
+      "title": "Интеграция с CI/CD: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Интеграция с CI/CD»?",
+      "hint": "Укажите Pipeline quality gate, runtime и проверяемое правило.",
+      "solution": "Использовать continue-on-error без объяснённой политики quality gate. Правильная модель: CI устанавливает зависимости, ждёт API readiness, готовит isolated data, запускает проверки, сохраняет reports даже при падении и завершает job соответствующим status.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Использовать continue-on-error без объяснённой политики quality gate.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Использовать continue-on-error без объяснённой политики quality gate."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm29-question-1",
+      "lessonId": "pm29",
+      "title": "Как объяснить Pipeline quality gate в Postman?",
+      "level": "Junior",
+      "answer": "CI устанавливает зависимости, ждёт API readiness, готовит isolated data, запускает проверки, сохраняет reports даже при падении и завершает job соответствующим status.",
+      "expanded": "CI устанавливает зависимости, ждёт API readiness, готовит isolated data, запускает проверки, сохраняет reports даже при падении и завершает job соответствующим status. GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный.",
+      "example": "// npm ci && npm run postman:smoke && npm run postman:data",
+      "keywords": [
+        "Pipeline quality gate",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать continue-on-error без объяснённой политики quality gate."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm29-question-2",
+      "lessonId": "pm29",
+      "title": "Как применить «Интеграция с CI/CD» к банку?",
+      "level": "Junior",
+      "answer": "GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный. Артефакты доступны при failure; secrets не попали в version control.",
+      "expanded": "GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный. Артефакты доступны при failure; secrets не попали в version control. GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный.",
+      "example": "// npm ci && npm run postman:smoke && npm run postman:data",
+      "keywords": [
+        "Pipeline quality gate",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать continue-on-error без объяснённой политики quality gate."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm29-question-3",
+      "lessonId": "pm29",
+      "title": "Как прочитать script темы «Интеграция с CI/CD»?",
+      "level": "Middle",
+      "answer": "CI устанавливает зависимости, ждёт API readiness, готовит isolated data, запускает проверки, сохраняет reports даже при падении и завершает job соответствующим status.\n\n```javascript\n// npm ci && npm run postman:smoke && npm run postman:data\n```",
+      "expanded": "CI устанавливает зависимости, ждёт API readiness, готовит isolated data, запускает проверки, сохраняет reports даже при падении и завершает job соответствующим status.\n\n```javascript\n// npm ci && npm run postman:smoke && npm run postman:data\n``` GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный.",
+      "example": "// npm ci && npm run postman:smoke && npm run postman:data",
+      "keywords": [
+        "Pipeline quality gate",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать continue-on-error без объяснённой политики quality gate."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm29-question-4",
+      "lessonId": "pm29",
+      "title": "Как диагностировать сбой в теме «Интеграция с CI/CD»?",
+      "level": "Middle",
+      "answer": "Использовать continue-on-error без объяснённой политики quality gate. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Артефакты доступны при failure; secrets не попали в version control.",
+      "expanded": "Использовать continue-on-error без объяснённой политики quality gate. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Артефакты доступны при failure; secrets не попали в version control. GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный.",
+      "example": "// npm ci && npm run postman:smoke && npm run postman:data",
+      "keywords": [
+        "Pipeline quality gate",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать continue-on-error без объяснённой политики quality gate."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm29-question-5",
+      "lessonId": "pm29",
+      "title": "Как автоматизировать «Интеграция с CI/CD» безопасно?",
+      "level": "Middle+",
+      "answer": "Артефакты доступны при failure; secrets не попали в version control. // npm ci && npm run postman:smoke && npm run postman:data Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Артефакты доступны при failure; secrets не попали в version control. // npm ci && npm run postman:smoke && npm run postman:data Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный.",
+      "example": "// npm ci && npm run postman:smoke && npm run postman:data",
+      "keywords": [
+        "Pipeline quality gate",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать continue-on-error без объяснённой политики quality gate."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm29-question-6",
+      "lessonId": "pm29",
+      "title": "Какие ограничения проверки «Интеграция с CI/CD»?",
+      "level": "Middle+",
+      "answer": "CI устанавливает зависимости, ждёт API readiness, готовит isolated data, запускает проверки, сохраняет reports даже при падении и завершает job соответствующим status. Артефакты доступны при failure; secrets не попали в version control. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "CI устанавливает зависимости, ждёт API readiness, готовит isolated data, запускает проверки, сохраняет reports даже при падении и завершает job соответствующим status. Артефакты доступны при failure; secrets не попали в version control. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. GitHub/GitLab примеры используют npm scripts, которые владеют in-memory server lifetime. Внешний remote run не выдаётся за выполненный локальный.",
+      "example": "// npm ci && npm run postman:smoke && npm run postman:data",
+      "keywords": [
+        "Pipeline quality gate",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Использовать continue-on-error без объяснённой политики quality gate."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

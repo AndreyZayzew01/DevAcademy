@@ -1,0 +1,192 @@
+{
+  "lesson": {
+    "id": "net16",
+    "title": "Аутентификация и авторизация",
+    "description": "Credentials, bearer tokens, JWT, OAuth 2.0 и OpenID Connect.",
+    "minutes": 34,
+    "moduleId": "m05",
+    "topicId": "topic-net16",
+    "topic": "Аутентификация и авторизация",
+    "markdown": "",
+    "markdownFile": "networking/net16.md"
+  },
+  "tasks": [
+    {
+      "id": "net16-task-1",
+      "lessonId": "net16",
+      "title": "401 или 403?",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "У роли viewer есть валидный synthetic token, но endpoint разрешён только operator. Какой результат ожидаем и почему?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Authentication состоялась, Authorization проверка не разрешает действие; обычно ожидается 403, если контракт не скрывает ресурс другим кодом. Проверить роль, scope и отсутствие побочного эффекта.",
+      "criteria": [
+        "Authentication и authorization разделены.",
+        "Код зависит от контракта.",
+        "Побочный эффект проверен."
+      ]
+    },
+    {
+      "id": "net16-task-2",
+      "lessonId": "net16",
+      "title": "JWT signature",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "JWT Inspector показывает `role: operator`. Можно ли использовать это как доказательство роли?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Нет. Декодирование Base64URL раскрывает claims, но не проверяет подпись, issuer, audience или exp. Сервер должен валидировать token по доверенному ключу/правилам.",
+      "criteria": [
+        "Декодирование отделено от валидации.",
+        "Названы важные claims.",
+        "Нет доверия к клиентскому payload."
+      ]
+    },
+    {
+      "id": "net16-task-3",
+      "lessonId": "net16",
+      "title": "OAuth и OIDC",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Для входа пользователя сравните роль OAuth 2.0 и OpenID Connect.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "OAuth 2.0 — framework делегированной авторизации доступа к ресурсам; OpenID Connect строит identity layer поверх OAuth 2.0 с ID Token и authentication claims. Access token не обязательно является JWT.",
+      "criteria": [
+        "Access delegation указана.",
+        "OIDC identity layer добавлен.",
+        "Формат токена не обещан."
+      ]
+    },
+    {
+      "id": "net16-task-4",
+      "lessonId": "net16",
+      "title": "Access и refresh token",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Что проверить после истечения access token и при refresh отказе?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Проверить срок/clock policy, refresh request и rotation/revocation contract, ограниченный retry, безопасную очистку session и UI state. Не логировать значения токенов.",
+      "criteria": [
+        "Expiry flow описан.",
+        "Rotation/revocation учтены.",
+        "Секреты маскируются."
+      ]
+    },
+    {
+      "id": "net16-task-5",
+      "lessonId": "net16",
+      "title": "Bearer transport",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Почему Bearer token в query string — риск даже при HTTPS?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "URL часто попадает в history, logs, analytics, referrer и screenshots. Использовать предусмотренный API механизм передачи credential, обычно Authorization header, и маскировать его в инструментах.",
+      "criteria": [
+        "Несколько каналов утечки.",
+        "Рекомендация не выдаётся как универсальная для всех protocol.",
+        "Экспорт/логи защищены."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "net16-question-1",
+      "lessonId": "net16",
+      "title": "Authentication vs authorization в API?",
+      "level": "Junior",
+      "answer": "Authentication устанавливает, кем является субъект/какой credential предъявлен; authorization решает, разрешена ли этому субъекту конкретная операция над ресурсом. Это разные проверки и причины 401/403 часто отражают их.",
+      "followups": [
+        "Может ли сервер вернуть 404?",
+        "Как проверить role matrix?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net16-question-2",
+      "lessonId": "net16",
+      "title": "Что такое JWT?",
+      "level": "Junior",
+      "answer": "JWT — компактное представление claims; часто подписанное JWS, иногда зашифрованное JWE. Base64URL segments не являются шифрованием. Проверка signature/issuer/audience/expiry обязательна по профилю применения.",
+      "followups": [
+        "Что значит alg none?",
+        "Access token всегда JWT?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net16-question-3",
+      "lessonId": "net16",
+      "title": "Что показывает JWT decoder?",
+      "level": "Middle",
+      "answer": "Локальное декодирование header/payload показывает сериализованные claims, но не проверяет signature и доверие. Нельзя выдавать decoded role за установленную идентичность.",
+      "followups": [
+        "Что такое exp/nbf/aud?",
+        "Где проверить подпись?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net16-question-4",
+      "lessonId": "net16",
+      "title": "OAuth 2 vs OIDC?",
+      "level": "Middle",
+      "answer": "OAuth 2.0 делегирует доступ к защищённому ресурсу; OIDC добавляет identity/authentication layer поверх OAuth и обычно ID Token. Authorization Code + PKCE широко применяют public clients согласно актуальным рекомендациям.",
+      "followups": [
+        "Чем ID token отличается от access?",
+        "Что такое PKCE?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net16-question-5",
+      "lessonId": "net16",
+      "title": "Как тестировать token expiry?",
+      "level": "Middle+",
+      "answer": "Использую контролируемые часы/короткоживущий synthetic token, проверяю exp handling, refresh/rotation/revocation, повторную авторизацию и очистку UI state. Секреты не логирую, а retry ограничиваю.",
+      "followups": [
+        "Что при refresh race?",
+        "Как отличить 401 от 403?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    }
+  ]
+}

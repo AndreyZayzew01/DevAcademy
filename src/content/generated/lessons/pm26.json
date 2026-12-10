@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm26",
+    "moduleId": "m08",
+    "topicId": "pm-topic-26",
+    "topic": "Диагностика ошибок",
+    "title": "Диагностика ошибок",
+    "description": "Console помогает увидеть resolved URL/headers/scripts, но логи могут содержать secrets. Разделяйте script syntax error, request error, HTTP отказ и assertion mismatch.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm26.md"
+  },
+  "tasks": [
+    {
+      "id": "pm26-task-1",
+      "lessonId": "pm26",
+      "title": "Диагностика ошибок: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Диагностика ошибок». Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду.",
+      "hint": "Укажите Console and evidence, runtime и проверяемое правило.",
+      "solution": "Root cause отделена от симптома, evidence redacted и воспроизводимо.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Root cause отделена от симптома, evidence redacted и воспроизводимо.",
+        "При любом 401 обвинять network или отключать TLS.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Root cause отделена от симптома, evidence redacted и воспроизводимо."
+      ]
+    },
+    {
+      "id": "pm26-task-2",
+      "lessonId": "pm26",
+      "title": "Диагностика ошибок: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\nconsole.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token.\n```\nУсловия: Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду.",
+      "expected": "Root cause отделена от симптома, evidence redacted и воспроизводимо.",
+      "mistakes": [
+        "При любом 401 обвинять network или отключать TLS."
+      ],
+      "hint": "Укажите Console and evidence, runtime и проверяемое правило.",
+      "solution": "Console помогает увидеть resolved URL/headers/scripts, но логи могут содержать secrets. Разделяйте script syntax error, request error, HTTP отказ и assertion mismatch. Root cause отделена от симптома, evidence redacted и воспроизводимо. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm26-task-3",
+      "lessonId": "pm26",
+      "title": "Диагностика ошибок: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «При любом 401 обвинять network или отключать TLS.». Исправьте сценарий для условий: Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду.",
+      "expected": "Root cause отделена от симптома, evidence redacted и воспроизводимо.",
+      "mistakes": [
+        "При любом 401 обвинять network или отключать TLS."
+      ],
+      "hint": "Укажите Console and evidence, runtime и проверяемое правило.",
+      "solution": "Ошибка: При любом 401 обвинять network или отключать TLS. Корректный expected: Root cause отделена от симптома, evidence redacted и воспроизводимо. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm26-task-4",
+      "lessonId": "pm26",
+      "title": "Диагностика ошибок: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Диагностика ошибок». Включите setup, целевые assertions и cleanup: Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду.",
+      "expected": "Root cause отделена от симптома, evidence redacted и воспроизводимо.",
+      "mistakes": [
+        "При любом 401 обвинять network или отключать TLS."
+      ],
+      "hint": "Укажите Console and evidence, runtime и проверяемое правило.",
+      "solution": "console.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token.\n\nRoot cause отделена от симптома, evidence redacted и воспроизводимо. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm26-task-5",
+      "lessonId": "pm26",
+      "title": "Диагностика ошибок: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Диагностика ошибок» и evidence для отчёта: Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Root cause отделена от симптома, evidence redacted и воспроизводимо.",
+      "mistakes": [
+        "При любом 401 обвинять network или отключать TLS."
+      ],
+      "hint": "Укажите Console and evidence, runtime и проверяемое правило.",
+      "solution": "Console помогает увидеть resolved URL/headers/scripts, но логи могут содержать secrets. Разделяйте script syntax error, request error, HTTP отказ и assertion mismatch. Root cause отделена от симптома, evidence redacted и воспроизводимо. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm26-task-6",
+      "lessonId": "pm26",
+      "title": "Диагностика ошибок: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Диагностика ошибок»?",
+      "hint": "Укажите Console and evidence, runtime и проверяемое правило.",
+      "solution": "При любом 401 обвинять network или отключать TLS. Правильная модель: Console помогает увидеть resolved URL/headers/scripts, но логи могут содержать secrets. Разделяйте script syntax error, request error, HTTP отказ и assertion mismatch.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "При любом 401 обвинять network или отключать TLS.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "При любом 401 обвинять network или отключать TLS."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm26-question-1",
+      "lessonId": "pm26",
+      "title": "Как объяснить Console and evidence в Postman?",
+      "level": "Junior",
+      "answer": "Console помогает увидеть resolved URL/headers/scripts, но логи могут содержать secrets. Разделяйте script syntax error, request error, HTTP отказ и assertion mismatch.",
+      "expanded": "Console помогает увидеть resolved URL/headers/scripts, но логи могут содержать secrets. Разделяйте script syntax error, request error, HTTP отказ и assertion mismatch. Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду.",
+      "example": "console.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token.",
+      "keywords": [
+        "Console and evidence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "При любом 401 обвинять network или отключать TLS."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm26-question-2",
+      "lessonId": "pm26",
+      "title": "Как применить «Диагностика ошибок» к банку?",
+      "level": "Junior",
+      "answer": "Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду. Root cause отделена от симптома, evidence redacted и воспроизводимо.",
+      "expanded": "Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду. Root cause отделена от симптома, evidence redacted и воспроизводимо. Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду.",
+      "example": "console.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token.",
+      "keywords": [
+        "Console and evidence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "При любом 401 обвинять network или отключать TLS."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm26-question-3",
+      "lessonId": "pm26",
+      "title": "Как прочитать script темы «Диагностика ошибок»?",
+      "level": "Middle",
+      "answer": "Console помогает увидеть resolved URL/headers/scripts, но логи могут содержать secrets. Разделяйте script syntax error, request error, HTTP отказ и assertion mismatch.\n\n```javascript\nconsole.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token.\n```",
+      "expanded": "Console помогает увидеть resolved URL/headers/scripts, но логи могут содержать secrets. Разделяйте script syntax error, request error, HTTP отказ и assertion mismatch.\n\n```javascript\nconsole.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token.\n``` Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду.",
+      "example": "console.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token.",
+      "keywords": [
+        "Console and evidence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "При любом 401 обвинять network или отключать TLS."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm26-question-4",
+      "lessonId": "pm26",
+      "title": "Как диагностировать сбой в теме «Диагностика ошибок»?",
+      "level": "Middle",
+      "answer": "При любом 401 обвинять network или отключать TLS. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Root cause отделена от симптома, evidence redacted и воспроизводимо.",
+      "expanded": "При любом 401 обвинять network или отключать TLS. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Root cause отделена от симптома, evidence redacted и воспроизводимо. Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду.",
+      "example": "console.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token.",
+      "keywords": [
+        "Console and evidence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "При любом 401 обвинять network или отключать TLS."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm26-question-5",
+      "lessonId": "pm26",
+      "title": "Как автоматизировать «Диагностика ошибок» безопасно?",
+      "level": "Middle+",
+      "answer": "Root cause отделена от симптома, evidence redacted и воспроизводимо. console.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token. Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Root cause отделена от симптома, evidence redacted и воспроизводимо. console.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token. Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду.",
+      "example": "console.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token.",
+      "keywords": [
+        "Console and evidence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "При любом 401 обвинять network или отключать TLS."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm26-question-6",
+      "lessonId": "pm26",
+      "title": "Какие ограничения проверки «Диагностика ошибок»?",
+      "level": "Middle+",
+      "answer": "Console помогает увидеть resolved URL/headers/scripts, но логи могут содержать secrets. Разделяйте script syntax error, request error, HTTP отказ и assertion mismatch. Root cause отделена от симптома, evidence redacted и воспроизводимо. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Console помогает увидеть resolved URL/headers/scripts, но логи могут содержать secrets. Разделяйте script syntax error, request error, HTTP отказ и assertion mismatch. Root cause отделена от симптома, evidence redacted и воспроизводимо. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Неверное поле token при login ведёт к 401; исправление API не требуется. Сначала проверьте извлечённый variable source и текущую среду.",
+      "example": "console.log(\"case\", pm.iterationData.get(\"case\")); // Не логируйте token.",
+      "keywords": [
+        "Console and evidence",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "При любом 401 обвинять network или отключать TLS."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

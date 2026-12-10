@@ -1,0 +1,229 @@
+{
+  "lesson": {
+    "id": "api27",
+    "moduleId": "m06",
+    "topicId": "api-topic-27",
+    "topic": "API-автотесты на JavaScript",
+    "title": "API-автотесты на JavaScript",
+    "description": "Тест должен дождаться promise, прочитать response, сравнить ожидаемые свойства и корректно диагностировать отказ. Fetch не reject только из-за HTTP 4xx.",
+    "minutes": 25,
+    "markdown": "",
+    "markdownFile": "api/api27.md"
+  },
+  "tasks": [
+    {
+      "id": "api27-task-1",
+      "lessonId": "api27",
+      "title": "API-автотесты на JavaScript: Контракт",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Сформулируйте контракт проверки «API-автотесты на JavaScript»: После fetch /transfers проверить status, parse body, затем прочитать счета; network exception обрабатывать отдельно. Запрос: GET /api/v1/accounts. Укажите preconditions и oracle.",
+      "hint": "Опирайтесь на Fetch, assertions, async/await и явно заданные условия, а не на один зелёный status.",
+      "solution": "Тест должен дождаться promise, прочитать response, сравнить ожидаемые свойства и корректно диагностировать отказ. Fetch не reject только из-за HTTP 4xx. Ожидается: HTTP 401 — fulfilled Response с ok=false, не обязательно rejected promise. Перед действием подготовить отдельную lab session и зафиксировать исходные данные.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api27-task-2",
+      "lessonId": "api27",
+      "title": "API-автотесты на JavaScript: Негативный случай",
+      "kind": "test-cases",
+      "level": "Junior",
+      "prompt": "Для темы «API-автотесты на JavaScript» выберите одно нарушенное условие и спроектируйте негативный тест в условиях: После fetch /transfers проверить status, parse body, затем прочитать счета; network exception обрабатывать отдельно.",
+      "hint": "Опирайтесь на Fetch, assertions, async/await и явно заданные условия, а не на один зелёный status.",
+      "solution": "Опорный контракт: HTTP 401 — fulfilled Response с ok=false, не обязательно rejected promise. Не смешивать независимые нарушения. Проверить status/code и конечное состояние. Забыть await assertions или ловить все ошибки как success. — это ошибка, которую тест должен исключить.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api27-task-3",
+      "lessonId": "api27",
+      "title": "API-автотесты на JavaScript: Диагностика",
+      "kind": "bug-report",
+      "level": "Junior",
+      "prompt": "Коллега утверждает: «Забыть await assertions или ловить все ошибки как success.». Покажите, чего не хватает для обоснованного вывода, и составьте шаблон evidence для GET /api/v1/accounts.",
+      "hint": "Опирайтесь на Fetch, assertions, async/await и явно заданные условия, а не на один зелёный status.",
+      "solution": "node:test с assert.equal; timeout и изоляция данных, cleanup в finally. Сохранить build, actor/owner, request без secrets, response, before/after и минимальный reproduction; отделить факт, гипотезу и риск.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api27-task-4",
+      "lessonId": "api27",
+      "title": "API-автотесты на JavaScript: Автоматизация",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите локальный API-автотест темы «API-автотесты на JavaScript» с подготовкой данных, asserts и cleanup: После fetch /transfers проверить status, parse body, затем прочитать счета; network exception обрабатывать отдельно.",
+      "hint": "Опирайтесь на Fetch, assertions, async/await и явно заданные условия, а не на один зелёный status.",
+      "solution": "node:test с assert.equal; timeout и изоляция данных, cleanup в finally. Использовать независимый APIRequestContext, уникальные данные/ключи и явные await. Assert ожидаемого результата: HTTP 401 — fulfilled Response с ok=false, не обязательно rejected promise. Код запускается локально, не в браузерном редакторе.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api27-task-5",
+      "lessonId": "api27",
+      "title": "API-автотесты на JavaScript: Границы вывода",
+      "kind": "strategy",
+      "level": "Middle",
+      "prompt": "Выберите между schema-only, mock и настоящей интеграционной проверкой для сценария «API-автотесты на JavaScript». Обоснуйте, что каждый подход докажет: После fetch /transfers проверить status, parse body, затем прочитать счета; network exception обрабатывать отдельно.",
+      "hint": "Опирайтесь на Fetch, assertions, async/await и явно заданные условия, а не на один зелёный status.",
+      "solution": "Schema проверяет representation, mock — поведение потребителя на контролируемом ответе, реальный HTTP — выбранную интеграционную границу. node:test с assert.equal; timeout и изоляция данных, cleanup в finally. Допустим иной набор, если его oracle соответствует риску и остаточные ограничения явно названы.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ]
+    },
+    {
+      "id": "api27-task-6",
+      "lessonId": "api27",
+      "title": "API-автотесты на JavaScript: Ревью ответа",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Что является достаточным направлением проверки «API-автотесты на JavaScript» в этом учебном контракте?",
+      "hint": "Опирайтесь на Fetch, assertions, async/await и явно заданные условия, а не на один зелёный status.",
+      "solution": "HTTP 401 — fulfilled Response с ok=false, не обязательно rejected promise.",
+      "criteria": [
+        "Указаны actor, данные и изоляция.",
+        "Expected следует из конкретного контракта.",
+        "Oracle и границы доказательства объяснены."
+      ],
+      "options": [
+        "HTTP 401 — fulfilled Response с ok=false, не обязательно rejected promise.",
+        "Забыть await assertions или ловить все ошибки как success.",
+        "Достаточно того, что страница была открыта."
+      ],
+      "correct": [
+        "HTTP 401 — fulfilled Response с ok=false, не обязательно rejected promise."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "api27-question-1",
+      "lessonId": "api27",
+      "title": "Как объяснить Fetch, assertions, async/await?",
+      "level": "Junior",
+      "answer": "Тест должен дождаться promise, прочитать response, сравнить ожидаемые свойства и корректно диагностировать отказ. Fetch не reject только из-за HTTP 4xx. В условиях: После fetch /transfers проверить status, parse body, затем прочитать счета; network exception обрабатывать отдельно. Ожидается: HTTP 401 — fulfilled Response с ok=false, не обязательно rejected promise.",
+      "followups": [
+        "Как проявится ошибка «Забыть await assertions или ловить все ошибки как success.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Забыть await assertions или ловить все ошибки как success."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api27-question-2",
+      "lessonId": "api27",
+      "title": "Как проверить «API-автотесты на JavaScript» практически?",
+      "level": "Junior",
+      "answer": "node:test с assert.equal; timeout и изоляция данных, cleanup в finally. Запрос GET /api/v1/accounts. До запуска фиксируются данные/роль; после проверяется: HTTP 401 — fulfilled Response с ok=false, не обязательно rejected promise.",
+      "followups": [
+        "Как проявится ошибка «Забыть await assertions или ловить все ошибки как success.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Забыть await assertions или ловить все ошибки как success."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api27-question-3",
+      "lessonId": "api27",
+      "title": "Какая ошибка опасна в теме «API-автотесты на JavaScript»?",
+      "level": "Middle",
+      "answer": "Забыть await assertions или ловить все ошибки как success. Это недостаточное основание. Нужны контракт, изоляция и evidence. node:test с assert.equal; timeout и изоляция данных, cleanup в finally.",
+      "followups": [
+        "Как проявится ошибка «Забыть await assertions или ловить все ошибки как success.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Забыть await assertions или ловить все ошибки как success."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api27-question-4",
+      "lessonId": "api27",
+      "title": "Как выбрать oracle для «API-автотесты на JavaScript»?",
+      "level": "Middle",
+      "answer": "HTTP 401 — fulfilled Response с ok=false, не обязательно rejected promise. Объективная проверка должна сравнить наблюдаемый результат с договорённым правилом. Для неоднозначной архитектуры объясняются альтернативы и ограничения. node:test с assert.equal; timeout и изоляция данных, cleanup в finally.",
+      "followups": [
+        "Как проявится ошибка «Забыть await assertions или ловить все ошибки как success.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Забыть await assertions или ловить все ошибки как success."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api27-question-5",
+      "lessonId": "api27",
+      "title": "Что изменится при автоматизации «API-автотесты на JavaScript»?",
+      "level": "Middle+",
+      "answer": "node:test с assert.equal; timeout и изоляция данных, cleanup в finally. Нужны bounded deadline, synthetic credentials, независимый setup/cleanup и диагностика ошибок; фиктивный status и просмотр решения не засчитываются как выполненная проверка.",
+      "followups": [
+        "Как проявится ошибка «Забыть await assertions или ловить все ошибки как success.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Забыть await assertions или ловить все ошибки как success."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    },
+    {
+      "id": "api27-question-6",
+      "lessonId": "api27",
+      "title": "Как ограничить покрытие темы «API-автотесты на JavaScript»?",
+      "level": "Middle+",
+      "answer": "Тест должен дождаться promise, прочитать response, сравнить ожидаемые свойства и корректно диагностировать отказ. Fetch не reject только из-за HTTP 4xx. Schema, UI mock и live API проверяют разные границы. Для После fetch /transfers проверить status, parse body, затем прочитать счета; network exception обрабатывать отдельно. нужно явно выбрать ожидаемый эффект: HTTP 401 — fulfilled Response с ok=false, не обязательно rejected promise. Остаточные риски перечисляются в отчёте.",
+      "followups": [
+        "Как проявится ошибка «Забыть await assertions или ловить все ошибки как success.»?",
+        "Какие условия изменят ваш выбор подхода?"
+      ],
+      "mistakes": [
+        "Забыть await assertions или ловить все ошибки как success."
+      ],
+      "criteria": [
+        "Корректно объяснено понятие.",
+        "Есть конкретный oracle и условия.",
+        "Указаны ограничения вывода."
+      ]
+    }
+  ]
+}

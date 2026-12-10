@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas13",
+    "moduleId": "m07",
+    "topicId": "oas-topic-13",
+    "topic": "Required и Nullable",
+    "title": "Required и Nullable",
+    "description": "Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas13.md"
+  },
+  "tasks": [
+    {
+      "id": "oas13-task-1",
+      "lessonId": "oas13",
+      "title": "Required и Nullable: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Required и Nullable»? Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций.",
+      "hint": "Сопоставьте Presence vs nullability с конкретным запросом и проверяемым условием.",
+      "solution": "Отсутствующее required не проходит, допустимый null проходит union, строка не coercion.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Отсутствующее required не проходит, допустимый null проходит union, строка не coercion.",
+        "Считать optional свойство автоматически nullable.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Отсутствующее required не проходит, допустимый null проходит union, строка не coercion."
+      ]
+    },
+    {
+      "id": "oas13-task-2",
+      "lessonId": "oas13",
+      "title": "Required и Nullable: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Presence vs nullability:\n\n```yaml\ntype: object\nrequired: [balance]\nproperties:\n  balance: {type: [number, \"null\"]}\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Presence vs nullability с конкретным запросом и проверяемым условием.",
+      "solution": "Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства. Отсутствующее required не проходит, допустимый null проходит union, строка не coercion. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas13-task-3",
+      "lessonId": "oas13",
+      "title": "Required и Nullable: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Считать optional свойство автоматически nullable.». Исправьте его решение для ситуации: Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций.",
+      "hint": "Сопоставьте Presence vs nullability с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Считать optional свойство автоматически nullable. Корректное направление: Отсутствующее required не проходит, допустимый null проходит union, строка не coercion. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas13-task-4",
+      "lessonId": "oas13",
+      "title": "Required и Nullable: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Required и Nullable» для Testing Bank. Условия: Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Presence vs nullability с конкретным запросом и проверяемым условием.",
+      "solution": "Отсутствующее required не проходит, допустимый null проходит union, строка не coercion. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas13-task-5",
+      "lessonId": "oas13",
+      "title": "Required и Nullable: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Required и Nullable»: Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Presence vs nullability с конкретным запросом и проверяемым условием.",
+      "solution": "Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства. Отсутствующее required не проходит, допустимый null проходит union, строка не coercion. Допустимы разные реализации при явных условиях. Считать optional свойство автоматически nullable. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas13-task-6",
+      "lessonId": "oas13",
+      "title": "Required и Nullable: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Required и Nullable»?",
+      "hint": "Сопоставьте Presence vs nullability с конкретным запросом и проверяемым условием.",
+      "solution": "Считать optional свойство автоматически nullable. Правильное объяснение: Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Считать optional свойство автоматически nullable.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Считать optional свойство автоматически nullable."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas13-question-1",
+      "lessonId": "oas13",
+      "title": "Что означает Presence vs nullability в OpenAPI?",
+      "level": "Junior",
+      "answer": "Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства.",
+      "expanded": "Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства. Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства. Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: [number, \"null\"]}",
+      "keywords": [
+        "Presence vs nullability",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать optional свойство автоматически nullable."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas13-question-2",
+      "lessonId": "oas13",
+      "title": "Как применить «Required и Nullable» к Testing Bank?",
+      "level": "Junior",
+      "answer": "Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций. Отсутствующее required не проходит, допустимый null проходит union, строка не coercion.",
+      "expanded": "Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций. Отсутствующее required не проходит, допустимый null проходит union, строка не coercion. Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства. Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: [number, \"null\"]}",
+      "keywords": [
+        "Presence vs nullability",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать optional свойство автоматически nullable."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas13-question-3",
+      "lessonId": "oas13",
+      "title": "Как прочитать YAML темы «Required и Nullable»?",
+      "level": "Middle",
+      "answer": "Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства.\n\n```yaml\ntype: object\nrequired: [balance]\nproperties:\n  balance: {type: [number, \"null\"]}\n```",
+      "expanded": "Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства.\n\n```yaml\ntype: object\nrequired: [balance]\nproperties:\n  balance: {type: [number, \"null\"]}\n``` Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства. Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: [number, \"null\"]}",
+      "keywords": [
+        "Presence vs nullability",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать optional свойство автоматически nullable."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas13-question-4",
+      "lessonId": "oas13",
+      "title": "Как автоматизировать «Required и Nullable»?",
+      "level": "Middle",
+      "answer": "Отсутствующее required не проходит, допустимый null проходит union, строка не coercion. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Отсутствующее required не проходит, допустимый null проходит union, строка не coercion. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства. Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: [number, \"null\"]}",
+      "keywords": [
+        "Presence vs nullability",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать optional свойство автоматически nullable."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas13-question-5",
+      "lessonId": "oas13",
+      "title": "Какая ошибка опасна при изучении «Required и Nullable»?",
+      "level": "Middle+",
+      "answer": "Считать optional свойство автоматически nullable. Корректный подход: Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства. Отсутствующее required не проходит, допустимый null проходит union, строка не coercion.",
+      "expanded": "Считать optional свойство автоматически nullable. Корректный подход: Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства. Отсутствующее required не проходит, допустимый null проходит union, строка не coercion. Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства. Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: [number, \"null\"]}",
+      "keywords": [
+        "Presence vs nullability",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать optional свойство автоматически nullable."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas13-question-6",
+      "lessonId": "oas13",
+      "title": "Как ограничить выводы по теме «Required и Nullable»?",
+      "level": "Middle+",
+      "answer": "Отсутствующее required не проходит, допустимый null проходит union, строка не coercion. Формальные constraints не описывают весь бизнес-контракт. Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Отсутствующее required не проходит, допустимый null проходит union, строка не coercion. Формальные constraints не описывают весь бизнес-контракт. Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Required и nullable независимы: обязательное поле может допускать null; необязательное поле может запрещать null, если присутствует. Тип null не равен отсутствию свойства. Сравните {}, {balance:null}, {balance:1}, {balance:\"1\"} для всех четырёх комбинаций.",
+      "example": "type: object\nrequired: [balance]\nproperties:\n  balance: {type: [number, \"null\"]}",
+      "keywords": [
+        "Presence vs nullability",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать optional свойство автоматически nullable."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

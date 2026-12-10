@@ -1,0 +1,192 @@
+{
+  "lesson": {
+    "id": "net23",
+    "title": "Browser DevTools",
+    "description": "Network, Console, Application и безопасный сбор evidence в браузере.",
+    "minutes": 29,
+    "moduleId": "m05",
+    "topicId": "topic-net23",
+    "topic": "Browser DevTools",
+    "markdown": "",
+    "markdownFile": "networking/net23.md"
+  },
+  "tasks": [
+    {
+      "id": "net23-task-1",
+      "lessonId": "net23",
+      "title": "Network request не появился",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "После клика нет ожидаемого request в Network tab. Как различить действие UI и фильтр DevTools?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Проверить recording, selected frame/context, filter, Preserve log, disabled cache/throttling state и Console error; затем повторить действие с уникальным correlation marker.",
+      "criteria": [
+        "Инструментальные фильтры проверены.",
+        "Действие воспроизводится.",
+        "Секреты не экспортируются."
+      ]
+    },
+    {
+      "id": "net23-task-2",
+      "lessonId": "net23",
+      "title": "HAR содержит token",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Подготовьте HAR для backend команды, если Authorization и session cookie присутствуют.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Экспортировать только нужный flow после очистки/маскировки secrets, проверить query/body PII и открыть итоговый HAR текстовым поиском на synthetic token marker.",
+      "criteria": [
+        "Authorization/Cookie маскированы.",
+        "URL/body проверены.",
+        "Файл проверен перед передачей."
+      ]
+    },
+    {
+      "id": "net23-task-3",
+      "lessonId": "net23",
+      "title": "Waterfall timing",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Как по Network waterfall понять, что delay находится до первого byte response, а не при скачивании?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Сравнить Timing breakdown: queue/stalled, DNS/connect/TLS, request sent, waiting/TTFB и content download; интерпретировать в границах выбранного browser/protocol и connection reuse.",
+      "criteria": [
+        "Стадии перечислены.",
+        "TTFB не приравнен к чистому backend.",
+        "Reuse/cache учитывается."
+      ]
+    },
+    {
+      "id": "net23-task-4",
+      "lessonId": "net23",
+      "title": "Console exception и API",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Console показывает TypeError до действия, а Network пуст. Что заключить?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Пока есть свидетельство client-side exception и отсутствия видимого request в выбранном context; это не доказывает, что сервис недоступен. Зафиксировать stack/context и проверить, доходит ли handler до вызова.",
+      "criteria": [
+        "Frontend symptom назван.",
+        "Не обвинён backend.",
+        "Следующий шаг проверяет call path."
+      ]
+    },
+    {
+      "id": "net23-task-5",
+      "lessonId": "net23",
+      "title": "Application tab",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Сессия сохраняется после logout. Что проверить в Application и на сервере?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Проверить cookie attributes/value presence, storage, expiry и clearing; затем повторить protected request и сверить server-side session/revocation state. UI alone недостаточен.",
+      "criteria": [
+        "Browser storage и server state разделены.",
+        "Cookie value не публикуется.",
+        "Есть повторный API oracle."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "net23-question-1",
+      "lessonId": "net23",
+      "title": "Как исследовать Network tab?",
+      "level": "Junior",
+      "answer": "Начинаю с точного user action, очищаю/фиксирую filter и frame, записываю метод/URL/status/headers/timing/initiator, затем связываю с Console и UI outcome. Секреты убираю до export.",
+      "followups": [
+        "Когда использовать Preserve log?",
+        "Что такое initiator?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net23-question-2",
+      "lessonId": "net23",
+      "title": "Что такое TTFB?",
+      "level": "Junior",
+      "answer": "Time to First Byte — время от выбранной точки запроса до первого byte ответа в конкретном инструментарии; включает больше, чем чистое backend processing, и зависит от cache/connect/proxy boundaries.",
+      "followups": [
+        "Что включено в timing panel?",
+        "Как сопоставить backend trace?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net23-question-3",
+      "lessonId": "net23",
+      "title": "Как проверить HAR на секреты?",
+      "level": "Middle",
+      "answer": "Маскировать Authorization/Cookie/Set-Cookie и чувствительные query/body поля, искать известные synthetic secret strings в файле, передавать только нужные requests через approved channel.",
+      "followups": [
+        "Почему HAR опасен?",
+        "Что оставить для воспроизведения?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net23-question-4",
+      "lessonId": "net23",
+      "title": "Как различить Console и Network ошибки?",
+      "level": "Middle",
+      "answer": "Console показывает JS/security/runtime сообщения; Network показывает запросы и ответы. Если request отсутствует, возможны frontend exception, blocked request или фильтр; сначала подтвердить запись и initiator.",
+      "followups": [
+        "Что такое mixed content?",
+        "Как проверить CSP?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net23-question-5",
+      "lessonId": "net23",
+      "title": "Что хранит Application panel?",
+      "level": "Middle+",
+      "answer": "Browser DevTools может показывать storage/cookies/service workers/cache для выбранного browser context. Это локальное наблюдение, не полный server-side session state; sensitive values нужно скрывать.",
+      "followups": [
+        "Как проверить logout?",
+        "Что учитывать в incognito context?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    }
+  ]
+}

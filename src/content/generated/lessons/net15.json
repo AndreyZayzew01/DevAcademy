@@ -1,0 +1,192 @@
+{
+  "lesson": {
+    "id": "net15",
+    "title": "Cookies и Session",
+    "description": "Как браузер хранит и отправляет cookies и как сервер связывает сессию.",
+    "minutes": 28,
+    "moduleId": "m05",
+    "topicId": "topic-net15",
+    "topic": "Cookies и Session",
+    "markdown": "",
+    "markdownFile": "networking/net15.md"
+  },
+  "tasks": [
+    {
+      "id": "net15-task-1",
+      "lessonId": "net15",
+      "title": "Secure и HttpOnly",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Session cookie имеет `Secure; HttpOnly; SameSite=Lax`. Объясните эффект каждого атрибута и пределы защиты.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Secure ограничивает отправку secure transport; HttpOnly запрещает чтение cookie через обычный JS API; SameSite влияет на cross-site отправку по режиму. Они не заменяют CSRF/XSS/expiry/domain/path дизайн.",
+      "criteria": [
+        "Три атрибута различены.",
+        "Не заявлена полная защита.",
+        "Проверен сценарий браузера."
+      ]
+    },
+    {
+      "id": "net15-task-2",
+      "lessonId": "net15",
+      "title": "Cookie path",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Cookie path `/api` отправляется на `/apix` в вашей упрощённой модели. Почему стоит проверить path-match правило?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Path matching имеет границы сегментов: `/api` не должно автоматически совпасть с `/apix`; приложение должно моделировать RFC/browser rules или пометить упрощение.",
+      "criteria": [
+        "Выявлена граница prefix.",
+        "Ожидание основано на стандартной семантике.",
+        "Рассмотрен тест path."
+      ]
+    },
+    {
+      "id": "net15-task-3",
+      "lessonId": "net15",
+      "title": "Session vs Cookie",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Разведите browser cookie и server-side session при расследовании «пользователь вышел из системы».",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Cookie хранит и пересылает клиентский идентификатор/данные с атрибутами; session — состояние/связь на сервере или согласованном session store. Logout может очистить cookie, revoke session или оба действия.",
+      "criteria": [
+        "Browser и server состояние разнесены.",
+        "Logout механизмы перечислены.",
+        "Проверен последующий запрос."
+      ]
+    },
+    {
+      "id": "net15-task-4",
+      "lessonId": "net15",
+      "title": "SameSite и cross-site POST",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Почему SameSite=Lax может изменить поведение cookie в cross-site POST тесте?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Lax ограничивает многие cross-site cookie отправки и допускает отдельные top-level safe navigation случаи по правилам браузера. Нужны browser/version, context и спецификация/политика.",
+      "criteria": [
+        "Контекст cross-site назван.",
+        "Safe navigation исключение учтено.",
+        "Не обобщается за все browser случаи."
+      ]
+    },
+    {
+      "id": "net15-task-5",
+      "lessonId": "net15",
+      "title": "Cookie evidence",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Что показать в дефект-репорте о session cookie, не публикуя её значение?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Атрибуты, домен/path, Secure/HttpOnly/SameSite, expiry, факт присутствия/отсутствия и шаги; само значение заменить постоянным redaction marker. Секреты нельзя включать в HAR/log export.",
+      "criteria": [
+        "Значение удалено.",
+        "Атрибуты сохранены.",
+        "Воспроизведение возможно."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "net15-question-1",
+      "lessonId": "net15",
+      "title": "Cookie vs server session?",
+      "level": "Junior",
+      "answer": "Cookie — браузерный механизм хранения/отправки полей с атрибутами; server session — состояние, связанное с идентификатором либо хранением на стороне сервера. Они часто работают вместе, но являются разными объектами.",
+      "followups": [
+        "Что делает HttpOnly?",
+        "Как проверить logout?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net15-question-2",
+      "lessonId": "net15",
+      "title": "SameSite?",
+      "level": "Junior",
+      "answer": "SameSite управляет условиями включения cookie в cross-site контексте с режимами Strict/Lax/None. Реальный результат зависит от request/navigation и browser policy; SameSite не заменяет CSRF защиту целиком.",
+      "followups": [
+        "Какие тесты для Lax?",
+        "Что требуется для None?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net15-question-3",
+      "lessonId": "net15",
+      "title": "Secure и HttpOnly?",
+      "level": "Middle",
+      "answer": "Secure ограничивает отправку cookie незащищённым каналом; HttpOnly запрещает обычный JS доступ к cookie. Это уменьшает некоторые риски, но не устраняет XSS/CSRF и ошибочную session lifecycle.",
+      "followups": [
+        "Как проверить через DevTools?",
+        "Что если сервер выдал два Set-Cookie?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net15-question-4",
+      "lessonId": "net15",
+      "title": "Как работает session expiry?",
+      "level": "Middle",
+      "answer": "Browser expiry атрибут и серверное истечение session — отдельные сроки. Проверяю inactivity/absolute expiry, server revocation, refresh behavior и последующий protected request без фиксированного sleep.",
+      "followups": [
+        "Что такое session fixation?",
+        "Как сохранить evidence?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net15-question-5",
+      "lessonId": "net15",
+      "title": "Как безопасно репортить cookie баг?",
+      "level": "Middle+",
+      "answer": "Записываю имя, атрибуты и наличие/время/контекст, замаскировав значение. HAR и DevTools exports проверяю на секреты; тестирую в synthetic account/session.",
+      "followups": [
+        "Что оставлять в screenshot?",
+        "Как проверить Domain/Path?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    }
+  ]
+}

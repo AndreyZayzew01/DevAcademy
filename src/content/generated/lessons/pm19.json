@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm19",
+    "moduleId": "m08",
+    "topicId": "pm-topic-19",
+    "topic": "Автоматизация авторизации",
+    "title": "Автоматизация авторизации",
+    "description": "Автоматический login/refresh должен учитывать expiry, отзыв и изоляцию пользователей. Хранение token в environment для run не оправдывает публикацию его значения.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm19.md"
+  },
+  "tasks": [
+    {
+      "id": "pm19-task-1",
+      "lessonId": "pm19",
+      "title": "Автоматизация авторизации: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Автоматизация авторизации». Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error.",
+      "hint": "Укажите Token lifecycle, runtime и проверяемое правило.",
+      "solution": "Refresh/login outcome проверен; cleanup очищает runtime token.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Refresh/login outcome проверен; cleanup очищает runtime token.",
+        "Повторять mutation после любого 401 без оценки бизнес-исхода.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Refresh/login outcome проверен; cleanup очищает runtime token."
+      ]
+    },
+    {
+      "id": "pm19-task-2",
+      "lessonId": "pm19",
+      "title": "Автоматизация авторизации: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.environment.set(\"accessToken\", pm.response.json().accessToken);\n```\nУсловия: Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error.",
+      "expected": "Refresh/login outcome проверен; cleanup очищает runtime token.",
+      "mistakes": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода."
+      ],
+      "hint": "Укажите Token lifecycle, runtime и проверяемое правило.",
+      "solution": "Автоматический login/refresh должен учитывать expiry, отзыв и изоляцию пользователей. Хранение token в environment для run не оправдывает публикацию его значения. Refresh/login outcome проверен; cleanup очищает runtime token. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm19-task-3",
+      "lessonId": "pm19",
+      "title": "Автоматизация авторизации: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Повторять mutation после любого 401 без оценки бизнес-исхода.». Исправьте сценарий для условий: Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error.",
+      "expected": "Refresh/login outcome проверен; cleanup очищает runtime token.",
+      "mistakes": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода."
+      ],
+      "hint": "Укажите Token lifecycle, runtime и проверяемое правило.",
+      "solution": "Ошибка: Повторять mutation после любого 401 без оценки бизнес-исхода. Корректный expected: Refresh/login outcome проверен; cleanup очищает runtime token. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm19-task-4",
+      "lessonId": "pm19",
+      "title": "Автоматизация авторизации: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Автоматизация авторизации». Включите setup, целевые assertions и cleanup: Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error.",
+      "expected": "Refresh/login outcome проверен; cleanup очищает runtime token.",
+      "mistakes": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода."
+      ],
+      "hint": "Укажите Token lifecycle, runtime и проверяемое правило.",
+      "solution": "pm.environment.set(\"accessToken\", pm.response.json().accessToken);\n\nRefresh/login outcome проверен; cleanup очищает runtime token. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm19-task-5",
+      "lessonId": "pm19",
+      "title": "Автоматизация авторизации: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Автоматизация авторизации» и evidence для отчёта: Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Refresh/login outcome проверен; cleanup очищает runtime token.",
+      "mistakes": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода."
+      ],
+      "hint": "Укажите Token lifecycle, runtime и проверяемое правило.",
+      "solution": "Автоматический login/refresh должен учитывать expiry, отзыв и изоляцию пользователей. Хранение token в environment для run не оправдывает публикацию его значения. Refresh/login outcome проверен; cleanup очищает runtime token. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm19-task-6",
+      "lessonId": "pm19",
+      "title": "Автоматизация авторизации: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Автоматизация авторизации»?",
+      "hint": "Укажите Token lifecycle, runtime и проверяемое правило.",
+      "solution": "Повторять mutation после любого 401 без оценки бизнес-исхода. Правильная модель: Автоматический login/refresh должен учитывать expiry, отзыв и изоляцию пользователей. Хранение token в environment для run не оправдывает публикацию его значения.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm19-question-1",
+      "lessonId": "pm19",
+      "title": "Как объяснить Token lifecycle в Postman?",
+      "level": "Junior",
+      "answer": "Автоматический login/refresh должен учитывать expiry, отзыв и изоляцию пользователей. Хранение token в environment для run не оправдывает публикацию его значения.",
+      "expanded": "Автоматический login/refresh должен учитывать expiry, отзыв и изоляцию пользователей. Хранение token в environment для run не оправдывает публикацию его значения. Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error.",
+      "example": "pm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Token lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm19-question-2",
+      "lessonId": "pm19",
+      "title": "Как применить «Автоматизация авторизации» к банку?",
+      "level": "Junior",
+      "answer": "Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error. Refresh/login outcome проверен; cleanup очищает runtime token.",
+      "expanded": "Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error. Refresh/login outcome проверен; cleanup очищает runtime token. Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error.",
+      "example": "pm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Token lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm19-question-3",
+      "lessonId": "pm19",
+      "title": "Как прочитать script темы «Автоматизация авторизации»?",
+      "level": "Middle",
+      "answer": "Автоматический login/refresh должен учитывать expiry, отзыв и изоляцию пользователей. Хранение token в environment для run не оправдывает публикацию его значения.\n\n```javascript\npm.environment.set(\"accessToken\", pm.response.json().accessToken);\n```",
+      "expanded": "Автоматический login/refresh должен учитывать expiry, отзыв и изоляцию пользователей. Хранение token в environment для run не оправдывает публикацию его значения.\n\n```javascript\npm.environment.set(\"accessToken\", pm.response.json().accessToken);\n``` Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error.",
+      "example": "pm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Token lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm19-question-4",
+      "lessonId": "pm19",
+      "title": "Как диагностировать сбой в теме «Автоматизация авторизации»?",
+      "level": "Middle",
+      "answer": "Повторять mutation после любого 401 без оценки бизнес-исхода. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Refresh/login outcome проверен; cleanup очищает runtime token.",
+      "expanded": "Повторять mutation после любого 401 без оценки бизнес-исхода. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Refresh/login outcome проверен; cleanup очищает runtime token. Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error.",
+      "example": "pm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Token lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm19-question-5",
+      "lessonId": "pm19",
+      "title": "Как автоматизировать «Автоматизация авторизации» безопасно?",
+      "level": "Middle+",
+      "answer": "Refresh/login outcome проверен; cleanup очищает runtime token. pm.environment.set(\"accessToken\", pm.response.json().accessToken); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Refresh/login outcome проверен; cleanup очищает runtime token. pm.environment.set(\"accessToken\", pm.response.json().accessToken); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error.",
+      "example": "pm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Token lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm19-question-6",
+      "lessonId": "pm19",
+      "title": "Какие ограничения проверки «Автоматизация авторизации»?",
+      "level": "Middle+",
+      "answer": "Автоматический login/refresh должен учитывать expiry, отзыв и изоляцию пользователей. Хранение token в environment для run не оправдывает публикацию его значения. Refresh/login outcome проверен; cleanup очищает runtime token. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Автоматический login/refresh должен учитывать expiry, отзыв и изоляцию пользователей. Хранение token в environment для run не оправдывает публикацию его значения. Refresh/login outcome проверен; cleanup очищает runtime token. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Refresh банка ротирует token: старый больше не работает. Проверить поведение клиента и 401 отдельно от network error.",
+      "example": "pm.environment.set(\"accessToken\", pm.response.json().accessToken);",
+      "keywords": [
+        "Token lifecycle",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Повторять mutation после любого 401 без оценки бизнес-исхода."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

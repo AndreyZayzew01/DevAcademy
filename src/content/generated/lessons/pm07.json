@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm07",
+    "moduleId": "m08",
+    "topicId": "pm-topic-7",
+    "topic": "Headers и Body",
+    "title": "Headers и Body",
+    "description": "Content-Type описывает request representation, Accept — предпочтение response. Raw JSON, urlencoded и multipart различны; boundary нельзя выдумывать вручную.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm07.md"
+  },
+  "tasks": [
+    {
+      "id": "pm07-task-1",
+      "lessonId": "pm07",
+      "title": "Headers и Body: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Headers и Body». POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000.",
+      "hint": "Укажите Representation metadata, runtime и проверяемое правило.",
+      "solution": "415 для неверного media type отделён от 422 invalid payload.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "415 для неверного media type отделён от 422 invalid payload.",
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "415 для неверного media type отделён от 422 invalid payload."
+      ]
+    },
+    {
+      "id": "pm07-task-2",
+      "lessonId": "pm07",
+      "title": "Headers и Body: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\"));\n```\nУсловия: POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000.",
+      "expected": "415 для неверного media type отделён от 422 invalid payload.",
+      "mistakes": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным."
+      ],
+      "hint": "Укажите Representation metadata, runtime и проверяемое правило.",
+      "solution": "Content-Type описывает request representation, Accept — предпочтение response. Raw JSON, urlencoded и multipart различны; boundary нельзя выдумывать вручную. 415 для неверного media type отделён от 422 invalid payload. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm07-task-3",
+      "lessonId": "pm07",
+      "title": "Headers и Body: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Отправить JSON строкой в form поле и считать запрос эквивалентным.». Исправьте сценарий для условий: POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000.",
+      "expected": "415 для неверного media type отделён от 422 invalid payload.",
+      "mistakes": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным."
+      ],
+      "hint": "Укажите Representation metadata, runtime и проверяемое правило.",
+      "solution": "Ошибка: Отправить JSON строкой в form поле и считать запрос эквивалентным. Корректный expected: 415 для неверного media type отделён от 422 invalid payload. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm07-task-4",
+      "lessonId": "pm07",
+      "title": "Headers и Body: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Headers и Body». Включите setup, целевые assertions и cleanup: POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000.",
+      "expected": "415 для неверного media type отделён от 422 invalid payload.",
+      "mistakes": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным."
+      ],
+      "hint": "Укажите Representation metadata, runtime и проверяемое правило.",
+      "solution": "pm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\"));\n\n415 для неверного media type отделён от 422 invalid payload. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm07-task-5",
+      "lessonId": "pm07",
+      "title": "Headers и Body: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Headers и Body» и evidence для отчёта: POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "415 для неверного media type отделён от 422 invalid payload.",
+      "mistakes": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным."
+      ],
+      "hint": "Укажите Representation metadata, runtime и проверяемое правило.",
+      "solution": "Content-Type описывает request representation, Accept — предпочтение response. Raw JSON, urlencoded и multipart различны; boundary нельзя выдумывать вручную. 415 для неверного media type отделён от 422 invalid payload. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm07-task-6",
+      "lessonId": "pm07",
+      "title": "Headers и Body: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Headers и Body»?",
+      "hint": "Укажите Representation metadata, runtime и проверяемое правило.",
+      "solution": "Отправить JSON строкой в form поле и считать запрос эквивалентным. Правильная модель: Content-Type описывает request representation, Accept — предпочтение response. Raw JSON, urlencoded и multipart различны; boundary нельзя выдумывать вручную.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm07-question-1",
+      "lessonId": "pm07",
+      "title": "Как объяснить Representation metadata в Postman?",
+      "level": "Junior",
+      "answer": "Content-Type описывает request representation, Accept — предпочтение response. Raw JSON, urlencoded и multipart различны; boundary нельзя выдумывать вручную.",
+      "expanded": "Content-Type описывает request representation, Accept — предпочтение response. Raw JSON, urlencoded и multipart различны; boundary нельзя выдумывать вручную. POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000.",
+      "example": "pm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\"));",
+      "keywords": [
+        "Representation metadata",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm07-question-2",
+      "lessonId": "pm07",
+      "title": "Как применить «Headers и Body» к банку?",
+      "level": "Junior",
+      "answer": "POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000. 415 для неверного media type отделён от 422 invalid payload.",
+      "expanded": "POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000. 415 для неверного media type отделён от 422 invalid payload. POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000.",
+      "example": "pm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\"));",
+      "keywords": [
+        "Representation metadata",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm07-question-3",
+      "lessonId": "pm07",
+      "title": "Как прочитать script темы «Headers и Body»?",
+      "level": "Middle",
+      "answer": "Content-Type описывает request representation, Accept — предпочтение response. Raw JSON, urlencoded и multipart различны; boundary нельзя выдумывать вручную.\n\n```javascript\npm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\"));\n```",
+      "expanded": "Content-Type описывает request representation, Accept — предпочтение response. Raw JSON, urlencoded и multipart различны; boundary нельзя выдумывать вручную.\n\n```javascript\npm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\"));\n``` POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000.",
+      "example": "pm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\"));",
+      "keywords": [
+        "Representation metadata",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm07-question-4",
+      "lessonId": "pm07",
+      "title": "Как диагностировать сбой в теме «Headers и Body»?",
+      "level": "Middle",
+      "answer": "Отправить JSON строкой в form поле и считать запрос эквивалентным. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. 415 для неверного media type отделён от 422 invalid payload.",
+      "expanded": "Отправить JSON строкой в form поле и считать запрос эквивалентным. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. 415 для неверного media type отделён от 422 invalid payload. POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000.",
+      "example": "pm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\"));",
+      "keywords": [
+        "Representation metadata",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm07-question-5",
+      "lessonId": "pm07",
+      "title": "Как автоматизировать «Headers и Body» безопасно?",
+      "level": "Middle+",
+      "answer": "415 для неверного media type отделён от 422 invalid payload. pm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "415 для неверного media type отделён от 422 invalid payload. pm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000.",
+      "example": "pm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\"));",
+      "keywords": [
+        "Representation metadata",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm07-question-6",
+      "lessonId": "pm07",
+      "title": "Какие ограничения проверки «Headers и Body»?",
+      "level": "Middle+",
+      "answer": "Content-Type описывает request representation, Accept — предпочтение response. Raw JSON, urlencoded и multipart различны; boundary нельзя выдумывать вручную. 415 для неверного media type отделён от 422 invalid payload. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Content-Type описывает request representation, Accept — предпочтение response. Raw JSON, urlencoded и multipart различны; boundary нельзя выдумывать вручную. 415 для неверного media type отделён от 422 invalid payload. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. POST /transfers требует application/json; строка \"10000\" не равна JSON number 10000.",
+      "example": "pm.test(\"Amount type\", () => pm.expect(pm.response.json().amount).to.be.a(\"number\"));",
+      "keywords": [
+        "Representation metadata",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Отправить JSON строкой в form поле и считать запрос эквивалентным."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

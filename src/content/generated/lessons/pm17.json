@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm17",
+    "moduleId": "m08",
+    "topicId": "pm-topic-17",
+    "topic": "Проверка JSON Schema",
+    "title": "Проверка JSON Schema",
+    "description": "JSON Schema проверяет структуру и constraints, но не бизнес-корректность произвольного баланса. Postman/Newman schema API имеет свою поддерживаемую версию; OAS3.1 нельзя копировать без проверки dialect.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm17.md"
+  },
+  "tasks": [
+    {
+      "id": "pm17-task-1",
+      "lessonId": "pm17",
+      "title": "Проверка JSON Schema: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Проверка JSON Schema». Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion.",
+      "hint": "Укажите Runtime schema validation, runtime и проверяемое правило.",
+      "solution": "Runtime shape check и ожидаемая дельта денег проверяются отдельно.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Runtime shape check и ожидаемая дельта денег проверяются отдельно.",
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Runtime shape check и ожидаемая дельта денег проверяются отдельно."
+      ]
+    },
+    {
+      "id": "pm17-task-2",
+      "lessonId": "pm17",
+      "title": "Проверка JSON Schema: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}}));\n```\nУсловия: Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion.",
+      "expected": "Runtime shape check и ожидаемая дельта денег проверяются отдельно.",
+      "mistakes": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта."
+      ],
+      "hint": "Укажите Runtime schema validation, runtime и проверяемое правило.",
+      "solution": "JSON Schema проверяет структуру и constraints, но не бизнес-корректность произвольного баланса. Postman/Newman schema API имеет свою поддерживаемую версию; OAS3.1 нельзя копировать без проверки dialect. Runtime shape check и ожидаемая дельта денег проверяются отдельно. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm17-task-3",
+      "lessonId": "pm17",
+      "title": "Проверка JSON Schema: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Считать TypeScript тип или schema-valid доказательством правильного расчёта.». Исправьте сценарий для условий: Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion.",
+      "expected": "Runtime shape check и ожидаемая дельта денег проверяются отдельно.",
+      "mistakes": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта."
+      ],
+      "hint": "Укажите Runtime schema validation, runtime и проверяемое правило.",
+      "solution": "Ошибка: Считать TypeScript тип или schema-valid доказательством правильного расчёта. Корректный expected: Runtime shape check и ожидаемая дельта денег проверяются отдельно. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm17-task-4",
+      "lessonId": "pm17",
+      "title": "Проверка JSON Schema: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Проверка JSON Schema». Включите setup, целевые assertions и cleanup: Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion.",
+      "expected": "Runtime shape check и ожидаемая дельта денег проверяются отдельно.",
+      "mistakes": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта."
+      ],
+      "hint": "Укажите Runtime schema validation, runtime и проверяемое правило.",
+      "solution": "pm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}}));\n\nRuntime shape check и ожидаемая дельта денег проверяются отдельно. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm17-task-5",
+      "lessonId": "pm17",
+      "title": "Проверка JSON Schema: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Проверка JSON Schema» и evidence для отчёта: Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Runtime shape check и ожидаемая дельта денег проверяются отдельно.",
+      "mistakes": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта."
+      ],
+      "hint": "Укажите Runtime schema validation, runtime и проверяемое правило.",
+      "solution": "JSON Schema проверяет структуру и constraints, но не бизнес-корректность произвольного баланса. Postman/Newman schema API имеет свою поддерживаемую версию; OAS3.1 нельзя копировать без проверки dialect. Runtime shape check и ожидаемая дельта денег проверяются отдельно. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm17-task-6",
+      "lessonId": "pm17",
+      "title": "Проверка JSON Schema: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Проверка JSON Schema»?",
+      "hint": "Укажите Runtime schema validation, runtime и проверяемое правило.",
+      "solution": "Считать TypeScript тип или schema-valid доказательством правильного расчёта. Правильная модель: JSON Schema проверяет структуру и constraints, но не бизнес-корректность произвольного баланса. Postman/Newman schema API имеет свою поддерживаемую версию; OAS3.1 нельзя копировать без проверки dialect.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm17-question-1",
+      "lessonId": "pm17",
+      "title": "Как объяснить Runtime schema validation в Postman?",
+      "level": "Junior",
+      "answer": "JSON Schema проверяет структуру и constraints, но не бизнес-корректность произвольного баланса. Postman/Newman schema API имеет свою поддерживаемую версию; OAS3.1 нельзя копировать без проверки dialect.",
+      "expanded": "JSON Schema проверяет структуру и constraints, но не бизнес-корректность произвольного баланса. Postman/Newman schema API имеет свою поддерживаемую версию; OAS3.1 нельзя копировать без проверки dialect. Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion.",
+      "example": "pm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}}));",
+      "keywords": [
+        "Runtime schema validation",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm17-question-2",
+      "lessonId": "pm17",
+      "title": "Как применить «Проверка JSON Schema» к банку?",
+      "level": "Junior",
+      "answer": "Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion. Runtime shape check и ожидаемая дельта денег проверяются отдельно.",
+      "expanded": "Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion. Runtime shape check и ожидаемая дельта денег проверяются отдельно. Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion.",
+      "example": "pm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}}));",
+      "keywords": [
+        "Runtime schema validation",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm17-question-3",
+      "lessonId": "pm17",
+      "title": "Как прочитать script темы «Проверка JSON Schema»?",
+      "level": "Middle",
+      "answer": "JSON Schema проверяет структуру и constraints, но не бизнес-корректность произвольного баланса. Postman/Newman schema API имеет свою поддерживаемую версию; OAS3.1 нельзя копировать без проверки dialect.\n\n```javascript\npm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}}));\n```",
+      "expanded": "JSON Schema проверяет структуру и constraints, но не бизнес-корректность произвольного баланса. Postman/Newman schema API имеет свою поддерживаемую версию; OAS3.1 нельзя копировать без проверки dialect.\n\n```javascript\npm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}}));\n``` Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion.",
+      "example": "pm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}}));",
+      "keywords": [
+        "Runtime schema validation",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm17-question-4",
+      "lessonId": "pm17",
+      "title": "Как диагностировать сбой в теме «Проверка JSON Schema»?",
+      "level": "Middle",
+      "answer": "Считать TypeScript тип или schema-valid доказательством правильного расчёта. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Runtime shape check и ожидаемая дельта денег проверяются отдельно.",
+      "expanded": "Считать TypeScript тип или schema-valid доказательством правильного расчёта. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Runtime shape check и ожидаемая дельта денег проверяются отдельно. Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion.",
+      "example": "pm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}}));",
+      "keywords": [
+        "Runtime schema validation",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm17-question-5",
+      "lessonId": "pm17",
+      "title": "Как автоматизировать «Проверка JSON Schema» безопасно?",
+      "level": "Middle+",
+      "answer": "Runtime shape check и ожидаемая дельта денег проверяются отдельно. pm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}})); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Runtime shape check и ожидаемая дельта денег проверяются отдельно. pm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}})); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion.",
+      "example": "pm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}}));",
+      "keywords": [
+        "Runtime schema validation",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm17-question-6",
+      "lessonId": "pm17",
+      "title": "Какие ограничения проверки «Проверка JSON Schema»?",
+      "level": "Middle+",
+      "answer": "JSON Schema проверяет структуру и constraints, но не бизнес-корректность произвольного баланса. Postman/Newman schema API имеет свою поддерживаемую версию; OAS3.1 нельзя копировать без проверки dialect. Runtime shape check и ожидаемая дельта денег проверяются отдельно. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "JSON Schema проверяет структуру и constraints, но не бизнес-корректность произвольного баланса. Postman/Newman schema API имеет свою поддерживаемую версию; OAS3.1 нельзя копировать без проверки dialect. Runtime shape check и ожидаемая дельта денег проверяются отдельно. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Account с balance string должен провалиться; неверный, но неотрицательный number может пройти schema и потребовать business assertion.",
+      "example": "pm.test(\"Account shape\", () => pm.response.to.have.jsonSchema({type:\"object\",required:[\"balance\"],properties:{balance:{type:\"integer\",minimum:0}}}));",
+      "keywords": [
+        "Runtime schema validation",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать TypeScript тип или schema-valid доказательством правильного расчёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

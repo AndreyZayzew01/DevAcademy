@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm08",
+    "moduleId": "m08",
+    "topicId": "pm-topic-8",
+    "topic": "Authorization",
+    "title": "Authorization",
+    "description": "Authentication устанавливает субъекта, authorization ограничивает действие над объектом. Выбор Bearer helper не подтверждает права токена.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm08.md"
+  },
+  "tasks": [
+    {
+      "id": "pm08-task-1",
+      "lessonId": "pm08",
+      "title": "Authorization: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Authorization». alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers.",
+      "hint": "Укажите Bearer, Basic, API key, runtime и проверяемое правило.",
+      "solution": "Проверены отсутствующий/истёкший token и подмена resource ID.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Проверены отсутствующий/истёкший token и подмена resource ID.",
+        "Считать наличие любого token достаточным для любого счёта.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Проверены отсутствующий/истёкший token и подмена resource ID."
+      ]
+    },
+    {
+      "id": "pm08-task-2",
+      "lessonId": "pm08",
+      "title": "Authorization: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"Other owner denied\", () => pm.response.to.have.status(404));\n```\nУсловия: alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers.",
+      "expected": "Проверены отсутствующий/истёкший token и подмена resource ID.",
+      "mistakes": [
+        "Считать наличие любого token достаточным для любого счёта."
+      ],
+      "hint": "Укажите Bearer, Basic, API key, runtime и проверяемое правило.",
+      "solution": "Authentication устанавливает субъекта, authorization ограничивает действие над объектом. Выбор Bearer helper не подтверждает права токена. Проверены отсутствующий/истёкший token и подмена resource ID. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm08-task-3",
+      "lessonId": "pm08",
+      "title": "Authorization: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Считать наличие любого token достаточным для любого счёта.». Исправьте сценарий для условий: alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers.",
+      "expected": "Проверены отсутствующий/истёкший token и подмена resource ID.",
+      "mistakes": [
+        "Считать наличие любого token достаточным для любого счёта."
+      ],
+      "hint": "Укажите Bearer, Basic, API key, runtime и проверяемое правило.",
+      "solution": "Ошибка: Считать наличие любого token достаточным для любого счёта. Корректный expected: Проверены отсутствующий/истёкший token и подмена resource ID. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm08-task-4",
+      "lessonId": "pm08",
+      "title": "Authorization: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Authorization». Включите setup, целевые assertions и cleanup: alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers.",
+      "expected": "Проверены отсутствующий/истёкший token и подмена resource ID.",
+      "mistakes": [
+        "Считать наличие любого token достаточным для любого счёта."
+      ],
+      "hint": "Укажите Bearer, Basic, API key, runtime и проверяемое правило.",
+      "solution": "pm.test(\"Other owner denied\", () => pm.response.to.have.status(404));\n\nПроверены отсутствующий/истёкший token и подмена resource ID. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm08-task-5",
+      "lessonId": "pm08",
+      "title": "Authorization: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Authorization» и evidence для отчёта: alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Проверены отсутствующий/истёкший token и подмена resource ID.",
+      "mistakes": [
+        "Считать наличие любого token достаточным для любого счёта."
+      ],
+      "hint": "Укажите Bearer, Basic, API key, runtime и проверяемое правило.",
+      "solution": "Authentication устанавливает субъекта, authorization ограничивает действие над объектом. Выбор Bearer helper не подтверждает права токена. Проверены отсутствующий/истёкший token и подмена resource ID. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm08-task-6",
+      "lessonId": "pm08",
+      "title": "Authorization: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Authorization»?",
+      "hint": "Укажите Bearer, Basic, API key, runtime и проверяемое правило.",
+      "solution": "Считать наличие любого token достаточным для любого счёта. Правильная модель: Authentication устанавливает субъекта, authorization ограничивает действие над объектом. Выбор Bearer helper не подтверждает права токена.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Считать наличие любого token достаточным для любого счёта.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Считать наличие любого token достаточным для любого счёта."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm08-question-1",
+      "lessonId": "pm08",
+      "title": "Как объяснить Bearer, Basic, API key в Postman?",
+      "level": "Junior",
+      "answer": "Authentication устанавливает субъекта, authorization ограничивает действие над объектом. Выбор Bearer helper не подтверждает права токена.",
+      "expanded": "Authentication устанавливает субъекта, authorization ограничивает действие над объектом. Выбор Bearer helper не подтверждает права токена. alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers.",
+      "example": "pm.test(\"Other owner denied\", () => pm.response.to.have.status(404));",
+      "keywords": [
+        "Bearer, Basic, API key",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать наличие любого token достаточным для любого счёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm08-question-2",
+      "lessonId": "pm08",
+      "title": "Как применить «Authorization» к банку?",
+      "level": "Junior",
+      "answer": "alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers. Проверены отсутствующий/истёкший token и подмена resource ID.",
+      "expanded": "alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers. Проверены отсутствующий/истёкший token и подмена resource ID. alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers.",
+      "example": "pm.test(\"Other owner denied\", () => pm.response.to.have.status(404));",
+      "keywords": [
+        "Bearer, Basic, API key",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать наличие любого token достаточным для любого счёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm08-question-3",
+      "lessonId": "pm08",
+      "title": "Как прочитать script темы «Authorization»?",
+      "level": "Middle",
+      "answer": "Authentication устанавливает субъекта, authorization ограничивает действие над объектом. Выбор Bearer helper не подтверждает права токена.\n\n```javascript\npm.test(\"Other owner denied\", () => pm.response.to.have.status(404));\n```",
+      "expanded": "Authentication устанавливает субъекта, authorization ограничивает действие над объектом. Выбор Bearer helper не подтверждает права токена.\n\n```javascript\npm.test(\"Other owner denied\", () => pm.response.to.have.status(404));\n``` alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers.",
+      "example": "pm.test(\"Other owner denied\", () => pm.response.to.have.status(404));",
+      "keywords": [
+        "Bearer, Basic, API key",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать наличие любого token достаточным для любого счёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm08-question-4",
+      "lessonId": "pm08",
+      "title": "Как диагностировать сбой в теме «Authorization»?",
+      "level": "Middle",
+      "answer": "Считать наличие любого token достаточным для любого счёта. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Проверены отсутствующий/истёкший token и подмена resource ID.",
+      "expanded": "Считать наличие любого token достаточным для любого счёта. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Проверены отсутствующий/истёкший token и подмена resource ID. alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers.",
+      "example": "pm.test(\"Other owner denied\", () => pm.response.to.have.status(404));",
+      "keywords": [
+        "Bearer, Basic, API key",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать наличие любого token достаточным для любого счёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm08-question-5",
+      "lessonId": "pm08",
+      "title": "Как автоматизировать «Authorization» безопасно?",
+      "level": "Middle+",
+      "answer": "Проверены отсутствующий/истёкший token и подмена resource ID. pm.test(\"Other owner denied\", () => pm.response.to.have.status(404)); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Проверены отсутствующий/истёкший token и подмена resource ID. pm.test(\"Other owner denied\", () => pm.response.to.have.status(404)); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers.",
+      "example": "pm.test(\"Other owner denied\", () => pm.response.to.have.status(404));",
+      "keywords": [
+        "Bearer, Basic, API key",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать наличие любого token достаточным для любого счёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm08-question-6",
+      "lessonId": "pm08",
+      "title": "Какие ограничения проверки «Authorization»?",
+      "level": "Middle+",
+      "answer": "Authentication устанавливает субъекта, authorization ограничивает действие над объектом. Выбор Bearer helper не подтверждает права токена. Проверены отсутствующий/истёкший token и подмена resource ID. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Authentication устанавливает субъекта, authorization ограничивает действие над объектом. Выбор Bearer helper не подтверждает права токена. Проверены отсутствующий/истёкший token и подмена resource ID. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. alice читает A001, но B002 скрыт 404. Встроенный admin управляет users; viewer не создаёт transfers.",
+      "example": "pm.test(\"Other owner denied\", () => pm.response.to.have.status(404));",
+      "keywords": [
+        "Bearer, Basic, API key",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Считать наличие любого token достаточным для любого счёта."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

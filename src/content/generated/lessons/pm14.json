@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm14",
+    "moduleId": "m08",
+    "topicId": "pm-topic-14",
+    "topic": "Postman Sandbox",
+    "title": "Postman Sandbox",
+    "description": "Sandbox — среда выполнения scripts настоящего Postman/Newman. Браузерная лаборатория не исполняет неизвестный JavaScript; структурные проверки не равны выполнению.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm14.md"
+  },
+  "tasks": [
+    {
+      "id": "pm14-task-1",
+      "lessonId": "pm14",
+      "title": "Postman Sandbox: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Postman Sandbox». pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно.",
+      "hint": "Укажите Runtime boundary, runtime и проверяемое правило.",
+      "solution": "Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation.",
+        "Подменить реальное исполнение поиском текста pm.test в скрипте.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation."
+      ]
+    },
+    {
+      "id": "pm14-task-2",
+      "lessonId": "pm14",
+      "title": "Postman Sandbox: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4));\n```\nУсловия: pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно.",
+      "expected": "Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation.",
+      "mistakes": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте."
+      ],
+      "hint": "Укажите Runtime boundary, runtime и проверяемое правило.",
+      "solution": "Sandbox — среда выполнения scripts настоящего Postman/Newman. Браузерная лаборатория не исполняет неизвестный JavaScript; структурные проверки не равны выполнению. Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm14-task-3",
+      "lessonId": "pm14",
+      "title": "Postman Sandbox: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Подменить реальное исполнение поиском текста pm.test в скрипте.». Исправьте сценарий для условий: pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно.",
+      "expected": "Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation.",
+      "mistakes": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте."
+      ],
+      "hint": "Укажите Runtime boundary, runtime и проверяемое правило.",
+      "solution": "Ошибка: Подменить реальное исполнение поиском текста pm.test в скрипте. Корректный expected: Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm14-task-4",
+      "lessonId": "pm14",
+      "title": "Postman Sandbox: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Postman Sandbox». Включите setup, целевые assertions и cleanup: pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно.",
+      "expected": "Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation.",
+      "mistakes": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте."
+      ],
+      "hint": "Укажите Runtime boundary, runtime и проверяемое правило.",
+      "solution": "pm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4));\n\nРезультат явно отнесён к actual Sandbox, declarative browser HTTP или simulation. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm14-task-5",
+      "lessonId": "pm14",
+      "title": "Postman Sandbox: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Postman Sandbox» и evidence для отчёта: pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation.",
+      "mistakes": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте."
+      ],
+      "hint": "Укажите Runtime boundary, runtime и проверяемое правило.",
+      "solution": "Sandbox — среда выполнения scripts настоящего Postman/Newman. Браузерная лаборатория не исполняет неизвестный JavaScript; структурные проверки не равны выполнению. Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm14-task-6",
+      "lessonId": "pm14",
+      "title": "Postman Sandbox: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Postman Sandbox»?",
+      "hint": "Укажите Runtime boundary, runtime и проверяемое правило.",
+      "solution": "Подменить реальное исполнение поиском текста pm.test в скрипте. Правильная модель: Sandbox — среда выполнения scripts настоящего Postman/Newman. Браузерная лаборатория не исполняет неизвестный JavaScript; структурные проверки не равны выполнению.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm14-question-1",
+      "lessonId": "pm14",
+      "title": "Как объяснить Runtime boundary в Postman?",
+      "level": "Junior",
+      "answer": "Sandbox — среда выполнения scripts настоящего Postman/Newman. Браузерная лаборатория не исполняет неизвестный JavaScript; структурные проверки не равны выполнению.",
+      "expanded": "Sandbox — среда выполнения scripts настоящего Postman/Newman. Браузерная лаборатория не исполняет неизвестный JavaScript; структурные проверки не равны выполнению. pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно.",
+      "example": "pm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4));",
+      "keywords": [
+        "Runtime boundary",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm14-question-2",
+      "lessonId": "pm14",
+      "title": "Как применить «Postman Sandbox» к банку?",
+      "level": "Junior",
+      "answer": "pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно. Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation.",
+      "expanded": "pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно. Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation. pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно.",
+      "example": "pm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4));",
+      "keywords": [
+        "Runtime boundary",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm14-question-3",
+      "lessonId": "pm14",
+      "title": "Как прочитать script темы «Postman Sandbox»?",
+      "level": "Middle",
+      "answer": "Sandbox — среда выполнения scripts настоящего Postman/Newman. Браузерная лаборатория не исполняет неизвестный JavaScript; структурные проверки не равны выполнению.\n\n```javascript\npm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4));\n```",
+      "expanded": "Sandbox — среда выполнения scripts настоящего Postman/Newman. Браузерная лаборатория не исполняет неизвестный JavaScript; структурные проверки не равны выполнению.\n\n```javascript\npm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4));\n``` pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно.",
+      "example": "pm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4));",
+      "keywords": [
+        "Runtime boundary",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm14-question-4",
+      "lessonId": "pm14",
+      "title": "Как диагностировать сбой в теме «Postman Sandbox»?",
+      "level": "Middle",
+      "answer": "Подменить реальное исполнение поиском текста pm.test в скрипте. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation.",
+      "expanded": "Подменить реальное исполнение поиском текста pm.test в скрипте. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation. pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно.",
+      "example": "pm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4));",
+      "keywords": [
+        "Runtime boundary",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm14-question-5",
+      "lessonId": "pm14",
+      "title": "Как автоматизировать «Postman Sandbox» безопасно?",
+      "level": "Middle+",
+      "answer": "Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation. pm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4)); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation. pm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4)); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно.",
+      "example": "pm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4));",
+      "keywords": [
+        "Runtime boundary",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm14-question-6",
+      "lessonId": "pm14",
+      "title": "Какие ограничения проверки «Postman Sandbox»?",
+      "level": "Middle+",
+      "answer": "Sandbox — среда выполнения scripts настоящего Postman/Newman. Браузерная лаборатория не исполняет неизвестный JavaScript; структурные проверки не равны выполнению. Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Sandbox — среда выполнения scripts настоящего Postman/Newman. Браузерная лаборатория не исполняет неизвестный JavaScript; структурные проверки не равны выполнению. Результат явно отнесён к actual Sandbox, declarative browser HTTP или simulation. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. pm.execution.runRequest не поддерживается Newman; Vault/package APIs проверяются для конкретной версии отдельно.",
+      "example": "pm.test(\"Executed assertion\", () => pm.expect(2 + 2).to.eql(4));",
+      "keywords": [
+        "Runtime boundary",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Подменить реальное исполнение поиском текста pm.test в скрипте."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

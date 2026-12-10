@@ -9,7 +9,9 @@ import {
   MessagesSquare,
 } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { lessons, modules, questions, tasks, type Lesson } from '../content'
+import {lessons,modules} from '../content/catalog-summary'
+import {loadLessonBundle,type LessonBundle} from '../content/lesson-bundles'
+import {LoadingSkeleton} from '../ui/LoadingSkeleton'
 import { lessonPercent, useProgress, type Flag } from '../domain'
 import { Markdown } from './Markdown'
 import { BoundaryTrainer } from './BoundaryTrainer'
@@ -135,7 +137,7 @@ function LessonNotes({ id }: { id: string }) {
   )
 }
 
-function LessonContent({ lesson }: { lesson: Lesson }) {
+function LessonContent({ lesson,tasks,questions }: LessonBundle) {
   const [params, setParams] = useSearchParams()
   const sectionTabs=[
     tabs[0],
@@ -258,6 +260,12 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
 
 export function LessonPage() {
   const { id } = useParams()
+  const [state,setState]=useState<{id?:string;bundle?:LessonBundle;error?:boolean}>({})
+  useEffect(()=>{
+    let active=true
+    if(id&&lessons.some(lesson=>lesson.id===id))void loadLessonBundle(id).then(bundle=>{if(active)setState({id,bundle})}).catch(()=>{if(active)setState({id,error:true})})
+    return()=>{active=false}
+  },[id])
   const lesson = lessons.find((item) => item.id === id)
   if (!lesson)
     return (
@@ -267,5 +275,8 @@ export function LessonPage() {
         </Empty>
       </div>
     )
-  return <LessonContent key={lesson.id} lesson={lesson} />
+  if(state.id!==id)return <div className="study"><LoadingSkeleton section/></div>
+  if(state.error)return <div className="study"><p role="alert">Не удалось загрузить урок. Обновите страницу и попробуйте снова.</p><button className="study-button" onClick={()=>window.location.reload()}>Обновить страницу</button></div>
+  if(!state.bundle)return <div className="study"><LoadingSkeleton section/></div>
+  return <LessonContent key={lesson.id} {...state.bundle} />
 }

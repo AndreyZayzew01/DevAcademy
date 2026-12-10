@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm28",
+    "moduleId": "m08",
+    "topicId": "pm-topic-28",
+    "topic": "Postman CLI",
+    "title": "Postman CLI",
+    "description": "Postman CLI — отдельный продукт с локальными/облачными режимами и поддержкой современных форматов, включая v3. Возможности и тарифы сверяются по установленной версии.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm28.md"
+  },
+  "tasks": [
+    {
+      "id": "pm28-task-1",
+      "lessonId": "pm28",
+      "title": "Postman CLI: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Postman CLI». В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки.",
+      "hint": "Укажите Modern CLI vs Newman, runtime и проверяемое правило.",
+      "solution": "Таблица совместимости различает версии/formats/cloud upload и проверенные команды.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Таблица совместимости различает версии/formats/cloud upload и проверенные команды.",
+        "Называть Postman CLI другим именем Newman.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Таблица совместимости различает версии/formats/cloud upload и проверенные команды."
+      ]
+    },
+    {
+      "id": "pm28-task-2",
+      "lessonId": "pm28",
+      "title": "Postman CLI: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\n// postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json\n```\nУсловия: В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки.",
+      "expected": "Таблица совместимости различает версии/formats/cloud upload и проверенные команды.",
+      "mistakes": [
+        "Называть Postman CLI другим именем Newman."
+      ],
+      "hint": "Укажите Modern CLI vs Newman, runtime и проверяемое правило.",
+      "solution": "Postman CLI — отдельный продукт с локальными/облачными режимами и поддержкой современных форматов, включая v3. Возможности и тарифы сверяются по установленной версии. Таблица совместимости различает версии/formats/cloud upload и проверенные команды. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm28-task-3",
+      "lessonId": "pm28",
+      "title": "Postman CLI: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Называть Postman CLI другим именем Newman.». Исправьте сценарий для условий: В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки.",
+      "expected": "Таблица совместимости различает версии/formats/cloud upload и проверенные команды.",
+      "mistakes": [
+        "Называть Postman CLI другим именем Newman."
+      ],
+      "hint": "Укажите Modern CLI vs Newman, runtime и проверяемое правило.",
+      "solution": "Ошибка: Называть Postman CLI другим именем Newman. Корректный expected: Таблица совместимости различает версии/formats/cloud upload и проверенные команды. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm28-task-4",
+      "lessonId": "pm28",
+      "title": "Postman CLI: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Postman CLI». Включите setup, целевые assertions и cleanup: В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки.",
+      "expected": "Таблица совместимости различает версии/formats/cloud upload и проверенные команды.",
+      "mistakes": [
+        "Называть Postman CLI другим именем Newman."
+      ],
+      "hint": "Укажите Modern CLI vs Newman, runtime и проверяемое правило.",
+      "solution": "// postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json\n\nТаблица совместимости различает версии/formats/cloud upload и проверенные команды. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm28-task-5",
+      "lessonId": "pm28",
+      "title": "Postman CLI: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Postman CLI» и evidence для отчёта: В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Таблица совместимости различает версии/formats/cloud upload и проверенные команды.",
+      "mistakes": [
+        "Называть Postman CLI другим именем Newman."
+      ],
+      "hint": "Укажите Modern CLI vs Newman, runtime и проверяемое правило.",
+      "solution": "Postman CLI — отдельный продукт с локальными/облачными режимами и поддержкой современных форматов, включая v3. Возможности и тарифы сверяются по установленной версии. Таблица совместимости различает версии/formats/cloud upload и проверенные команды. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm28-task-6",
+      "lessonId": "pm28",
+      "title": "Postman CLI: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Postman CLI»?",
+      "hint": "Укажите Modern CLI vs Newman, runtime и проверяемое правило.",
+      "solution": "Называть Postman CLI другим именем Newman. Правильная модель: Postman CLI — отдельный продукт с локальными/облачными режимами и поддержкой современных форматов, включая v3. Возможности и тарифы сверяются по установленной версии.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Называть Postman CLI другим именем Newman.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Называть Postman CLI другим именем Newman."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm28-question-1",
+      "lessonId": "pm28",
+      "title": "Как объяснить Modern CLI vs Newman в Postman?",
+      "level": "Junior",
+      "answer": "Postman CLI — отдельный продукт с локальными/облачными режимами и поддержкой современных форматов, включая v3. Возможности и тарифы сверяются по установленной версии.",
+      "expanded": "Postman CLI — отдельный продукт с локальными/облачными режимами и поддержкой современных форматов, включая v3. Возможности и тарифы сверяются по установленной версии. В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки.",
+      "example": "// postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json",
+      "keywords": [
+        "Modern CLI vs Newman",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Называть Postman CLI другим именем Newman."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm28-question-2",
+      "lessonId": "pm28",
+      "title": "Как применить «Postman CLI» к банку?",
+      "level": "Junior",
+      "answer": "В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки. Таблица совместимости различает версии/formats/cloud upload и проверенные команды.",
+      "expanded": "В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки. Таблица совместимости различает версии/formats/cloud upload и проверенные команды. В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки.",
+      "example": "// postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json",
+      "keywords": [
+        "Modern CLI vs Newman",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Называть Postman CLI другим именем Newman."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm28-question-3",
+      "lessonId": "pm28",
+      "title": "Как прочитать script темы «Postman CLI»?",
+      "level": "Middle",
+      "answer": "Postman CLI — отдельный продукт с локальными/облачными режимами и поддержкой современных форматов, включая v3. Возможности и тарифы сверяются по установленной версии.\n\n```javascript\n// postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json\n```",
+      "expanded": "Postman CLI — отдельный продукт с локальными/облачными режимами и поддержкой современных форматов, включая v3. Возможности и тарифы сверяются по установленной версии.\n\n```javascript\n// postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json\n``` В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки.",
+      "example": "// postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json",
+      "keywords": [
+        "Modern CLI vs Newman",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Называть Postman CLI другим именем Newman."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm28-question-4",
+      "lessonId": "pm28",
+      "title": "Как диагностировать сбой в теме «Postman CLI»?",
+      "level": "Middle",
+      "answer": "Называть Postman CLI другим именем Newman. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Таблица совместимости различает версии/formats/cloud upload и проверенные команды.",
+      "expanded": "Называть Postman CLI другим именем Newman. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Таблица совместимости различает версии/formats/cloud upload и проверенные команды. В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки.",
+      "example": "// postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json",
+      "keywords": [
+        "Modern CLI vs Newman",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Называть Postman CLI другим именем Newman."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm28-question-5",
+      "lessonId": "pm28",
+      "title": "Как автоматизировать «Postman CLI» безопасно?",
+      "level": "Middle+",
+      "answer": "Таблица совместимости различает версии/formats/cloud upload и проверенные команды. // postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Таблица совместимости различает версии/formats/cloud upload и проверенные команды. // postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки.",
+      "example": "// postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json",
+      "keywords": [
+        "Modern CLI vs Newman",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Называть Postman CLI другим именем Newman."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm28-question-6",
+      "lessonId": "pm28",
+      "title": "Какие ограничения проверки «Postman CLI»?",
+      "level": "Middle+",
+      "answer": "Postman CLI — отдельный продукт с локальными/облачными режимами и поддержкой современных форматов, включая v3. Возможности и тарифы сверяются по установленной версии. Таблица совместимости различает версии/formats/cloud upload и проверенные команды. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Postman CLI — отдельный продукт с локальными/облачными режимами и поддержкой современных форматов, включая v3. Возможности и тарифы сверяются по установленной версии. Таблица совместимости различает версии/formats/cloud upload и проверенные команды. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. В среде CLI не установлен: команды приведены из официальных docs, но фактический run не заявляется. Newman основного практикума работает без платной подписки.",
+      "example": "// postman collection run ./postman/testing-bank-smoke.postman_collection.json -e ./postman/local.postman_environment.json",
+      "keywords": [
+        "Modern CLI vs Newman",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Называть Postman CLI другим именем Newman."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

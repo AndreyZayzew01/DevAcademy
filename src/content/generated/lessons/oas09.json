@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas09",
+    "moduleId": "m07",
+    "topicId": "oas-topic-9",
+    "topic": "Parameters",
+    "title": "Parameters",
+    "description": "Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas09.md"
+  },
+  "tasks": [
+    {
+      "id": "oas09-task-1",
+      "lessonId": "oas09",
+      "title": "Parameters: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Parameters»? Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject.",
+      "hint": "Сопоставьте Path, Query, Header, Cookie с конкретным запросом и проверяемым условием.",
+      "solution": "Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed.",
+        "Проверить только тип элемента, игнорируя serialization.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed."
+      ]
+    },
+    {
+      "id": "oas09-task-2",
+      "lessonId": "oas09",
+      "title": "Parameters: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Path, Query, Header, Cookie:\n\n```yaml\nname: ids\nin: query\nstyle: form\nexplode: true\nschema:\n  type: array\n  items: {type: string}\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Path, Query, Header, Cookie с конкретным запросом и проверяемым условием.",
+      "solution": "Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in. Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas09-task-3",
+      "lessonId": "oas09",
+      "title": "Parameters: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Проверить только тип элемента, игнорируя serialization.». Исправьте его решение для ситуации: Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject.",
+      "hint": "Сопоставьте Path, Query, Header, Cookie с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Проверить только тип элемента, игнорируя serialization. Корректное направление: Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas09-task-4",
+      "lessonId": "oas09",
+      "title": "Parameters: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Parameters» для Testing Bank. Условия: Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Path, Query, Header, Cookie с конкретным запросом и проверяемым условием.",
+      "solution": "Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas09-task-5",
+      "lessonId": "oas09",
+      "title": "Parameters: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Parameters»: Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Path, Query, Header, Cookie с конкретным запросом и проверяемым условием.",
+      "solution": "Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in. Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed. Допустимы разные реализации при явных условиях. Проверить только тип элемента, игнорируя serialization. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas09-task-6",
+      "lessonId": "oas09",
+      "title": "Parameters: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Parameters»?",
+      "hint": "Сопоставьте Path, Query, Header, Cookie с конкретным запросом и проверяемым условием.",
+      "solution": "Проверить только тип элемента, игнорируя serialization. Правильное объяснение: Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Проверить только тип элемента, игнорируя serialization.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Проверить только тип элемента, игнорируя serialization."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas09-question-1",
+      "lessonId": "oas09",
+      "title": "Что означает Path, Query, Header, Cookie в OpenAPI?",
+      "level": "Junior",
+      "answer": "Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in.",
+      "expanded": "Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in. Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in. Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject.",
+      "example": "name: ids\nin: query\nstyle: form\nexplode: true\nschema:\n  type: array\n  items: {type: string}",
+      "keywords": [
+        "Path, Query, Header, Cookie",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить только тип элемента, игнорируя serialization."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas09-question-2",
+      "lessonId": "oas09",
+      "title": "Как применить «Parameters» к Testing Bank?",
+      "level": "Junior",
+      "answer": "Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject. Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed.",
+      "expanded": "Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject. Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed. Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in. Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject.",
+      "example": "name: ids\nin: query\nstyle: form\nexplode: true\nschema:\n  type: array\n  items: {type: string}",
+      "keywords": [
+        "Path, Query, Header, Cookie",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить только тип элемента, игнорируя serialization."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas09-question-3",
+      "lessonId": "oas09",
+      "title": "Как прочитать YAML темы «Parameters»?",
+      "level": "Middle",
+      "answer": "Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in.\n\n```yaml\nname: ids\nin: query\nstyle: form\nexplode: true\nschema:\n  type: array\n  items: {type: string}\n```",
+      "expanded": "Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in.\n\n```yaml\nname: ids\nin: query\nstyle: form\nexplode: true\nschema:\n  type: array\n  items: {type: string}\n``` Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in. Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject.",
+      "example": "name: ids\nin: query\nstyle: form\nexplode: true\nschema:\n  type: array\n  items: {type: string}",
+      "keywords": [
+        "Path, Query, Header, Cookie",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить только тип элемента, игнорируя serialization."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas09-question-4",
+      "lessonId": "oas09",
+      "title": "Как автоматизировать «Parameters»?",
+      "level": "Middle",
+      "answer": "Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in. Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject.",
+      "example": "name: ids\nin: query\nstyle: form\nexplode: true\nschema:\n  type: array\n  items: {type: string}",
+      "keywords": [
+        "Path, Query, Header, Cookie",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить только тип элемента, игнорируя serialization."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas09-question-5",
+      "lessonId": "oas09",
+      "title": "Какая ошибка опасна при изучении «Parameters»?",
+      "level": "Middle+",
+      "answer": "Проверить только тип элемента, игнорируя serialization. Корректный подход: Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in. Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed.",
+      "expanded": "Проверить только тип элемента, игнорируя serialization. Корректный подход: Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in. Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed. Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in. Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject.",
+      "example": "name: ids\nin: query\nstyle: form\nexplode: true\nschema:\n  type: array\n  items: {type: string}",
+      "keywords": [
+        "Path, Query, Header, Cookie",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить только тип элемента, игнорируя serialization."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas09-question-6",
+      "lessonId": "oas09",
+      "title": "Как ограничить выводы по теме «Parameters»?",
+      "level": "Middle+",
+      "answer": "Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed. Формальные constraints не описывают весь бизнес-контракт. Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Wire-format и семантика массива проверяются отдельно; unsupported не выдаётся за passed. Формальные constraints не описывают весь бизнес-контракт. Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Parameter Object определяет location, обязательность, schema и serialization. Path всегда required. Operation-level параметры могут переопределять path-level по паре name/in. Массив ids при form/explode=true: ids=a&ids=b; false: ids=a,b. Runtime Lab явно не декодирует array/deepObject.",
+      "example": "name: ids\nin: query\nstyle: form\nexplode: true\nschema:\n  type: array\n  items: {type: string}",
+      "keywords": [
+        "Path, Query, Header, Cookie",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Проверить только тип элемента, игнорируя serialization."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas16",
+    "moduleId": "m07",
+    "topicId": "oas-topic-16",
+    "topic": "Security Schemes",
+    "title": "Security Schemes",
+    "description": "components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas16.md"
+  },
+  "tasks": [
+    {
+      "id": "oas16-task-1",
+      "lessonId": "oas16",
+      "title": "Security Schemes: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Security Schemes»? Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена.",
+      "hint": "Сопоставьте Security requirement OR/AND с конкретным запросом и проверяемым условием.",
+      "solution": "Проверка наличия credential отделена от реальной проверки token сервером.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Проверка наличия credential отделена от реальной проверки token сервером.",
+        "Считать описание security достаточной backend защитой.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Проверка наличия credential отделена от реальной проверки token сервером."
+      ]
+    },
+    {
+      "id": "oas16-task-2",
+      "lessonId": "oas16",
+      "title": "Security Schemes: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Security requirement OR/AND:\n\n```yaml\nsecuritySchemes:\n  bearerAuth:\n    type: http\n    scheme: bearer\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Security requirement OR/AND с конкретным запросом и проверяемым условием.",
+      "solution": "components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование. Проверка наличия credential отделена от реальной проверки token сервером. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas16-task-3",
+      "lessonId": "oas16",
+      "title": "Security Schemes: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Считать описание security достаточной backend защитой.». Исправьте его решение для ситуации: Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена.",
+      "hint": "Сопоставьте Security requirement OR/AND с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Считать описание security достаточной backend защитой. Корректное направление: Проверка наличия credential отделена от реальной проверки token сервером. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas16-task-4",
+      "lessonId": "oas16",
+      "title": "Security Schemes: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Security Schemes» для Testing Bank. Условия: Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Security requirement OR/AND с конкретным запросом и проверяемым условием.",
+      "solution": "Проверка наличия credential отделена от реальной проверки token сервером. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas16-task-5",
+      "lessonId": "oas16",
+      "title": "Security Schemes: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Security Schemes»: Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Security requirement OR/AND с конкретным запросом и проверяемым условием.",
+      "solution": "components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование. Проверка наличия credential отделена от реальной проверки token сервером. Допустимы разные реализации при явных условиях. Считать описание security достаточной backend защитой. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas16-task-6",
+      "lessonId": "oas16",
+      "title": "Security Schemes: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Security Schemes»?",
+      "hint": "Сопоставьте Security requirement OR/AND с конкретным запросом и проверяемым условием.",
+      "solution": "Считать описание security достаточной backend защитой. Правильное объяснение: components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Считать описание security достаточной backend защитой.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Считать описание security достаточной backend защитой."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas16-question-1",
+      "lessonId": "oas16",
+      "title": "Что означает Security requirement OR/AND в OpenAPI?",
+      "level": "Junior",
+      "answer": "components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование.",
+      "expanded": "components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование. components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование. Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена.",
+      "example": "securitySchemes:\n  bearerAuth:\n    type: http\n    scheme: bearer",
+      "keywords": [
+        "Security requirement OR/AND",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать описание security достаточной backend защитой."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas16-question-2",
+      "lessonId": "oas16",
+      "title": "Как применить «Security Schemes» к Testing Bank?",
+      "level": "Junior",
+      "answer": "Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена. Проверка наличия credential отделена от реальной проверки token сервером.",
+      "expanded": "Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена. Проверка наличия credential отделена от реальной проверки token сервером. components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование. Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена.",
+      "example": "securitySchemes:\n  bearerAuth:\n    type: http\n    scheme: bearer",
+      "keywords": [
+        "Security requirement OR/AND",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать описание security достаточной backend защитой."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas16-question-3",
+      "lessonId": "oas16",
+      "title": "Как прочитать YAML темы «Security Schemes»?",
+      "level": "Middle",
+      "answer": "components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование.\n\n```yaml\nsecuritySchemes:\n  bearerAuth:\n    type: http\n    scheme: bearer\n```",
+      "expanded": "components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование.\n\n```yaml\nsecuritySchemes:\n  bearerAuth:\n    type: http\n    scheme: bearer\n``` components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование. Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена.",
+      "example": "securitySchemes:\n  bearerAuth:\n    type: http\n    scheme: bearer",
+      "keywords": [
+        "Security requirement OR/AND",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать описание security достаточной backend защитой."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas16-question-4",
+      "lessonId": "oas16",
+      "title": "Как автоматизировать «Security Schemes»?",
+      "level": "Middle",
+      "answer": "Проверка наличия credential отделена от реальной проверки token сервером. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Проверка наличия credential отделена от реальной проверки token сервером. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование. Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена.",
+      "example": "securitySchemes:\n  bearerAuth:\n    type: http\n    scheme: bearer",
+      "keywords": [
+        "Security requirement OR/AND",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать описание security достаточной backend защитой."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas16-question-5",
+      "lessonId": "oas16",
+      "title": "Какая ошибка опасна при изучении «Security Schemes»?",
+      "level": "Middle+",
+      "answer": "Считать описание security достаточной backend защитой. Корректный подход: components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование. Проверка наличия credential отделена от реальной проверки token сервером.",
+      "expanded": "Считать описание security достаточной backend защитой. Корректный подход: components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование. Проверка наличия credential отделена от реальной проверки token сервером. components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование. Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена.",
+      "example": "securitySchemes:\n  bearerAuth:\n    type: http\n    scheme: bearer",
+      "keywords": [
+        "Security requirement OR/AND",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать описание security достаточной backend защитой."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas16-question-6",
+      "lessonId": "oas16",
+      "title": "Как ограничить выводы по теме «Security Schemes»?",
+      "level": "Middle+",
+      "answer": "Проверка наличия credential отделена от реальной проверки token сервером. Формальные constraints не описывают весь бизнес-контракт. Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Проверка наличия credential отделена от реальной проверки token сервером. Формальные constraints не описывают весь бизнес-контракт. Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена. При неоднозначности нужны owner, consumer context и уточняющие вопросы. components.securitySchemes описывает механизм; security применяет требования. Массив alternatives — OR, несколько schemes внутри одного объекта — AND. security:[] отменяет наследованное требование. Login имеет security:[], protected Account наследует bearerAuth. Наличие Bearer header не доказывает подлинность токена.",
+      "example": "securitySchemes:\n  bearerAuth:\n    type: http\n    scheme: bearer",
+      "keywords": [
+        "Security requirement OR/AND",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Считать описание security достаточной backend защитой."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

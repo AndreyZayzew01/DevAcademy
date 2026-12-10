@@ -1,44 +1,44 @@
 {
-  "at": "2026-12-09T14:25:09.267Z",
+  "at": "2026-12-10T05:05:52.329Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
     "lessons": 186,
-    "tasks": 1373,
-    "questions": 1202,
-    "proseWords": 130363,
-    "exampleSections": 143,
+    "tasks": 1513,
+    "questions": 1272,
+    "proseWords": 146889,
+    "exampleSections": 213,
     "errors": 0,
-    "warnings": 13,
-    "reviewItems": 570,
+    "warnings": 9,
+    "reviewItems": 535,
     "taskLevels": {
       "Introduction": 2,
-      "Junior": 458,
-      "Junior+": 30,
-      "Middle": 645,
-      "Middle+": 229,
+      "Junior": 482,
+      "Junior+": 57,
+      "Middle": 670,
+      "Middle+": 293,
       "Базовый": 4,
       "Продвинутый": 1,
       "Средний": 4
     },
     "taskFormats": {
-      "api-test": 89,
-      "bug-report": 66,
-      "checklist": 30,
+      "api-test": 90,
+      "bug-report": 67,
+      "checklist": 31,
       "classification": 22,
-      "code": 11,
-      "code-analysis": 43,
-      "contract": 69,
-      "debug": 66,
+      "code": 12,
+      "code-analysis": 45,
+      "contract": 72,
+      "debug": 74,
       "http": 6,
       "multiple": 27,
       "output": 2,
-      "playwright": 3,
-      "single": 256,
-      "strategy": 304,
-      "test-cases": 161,
-      "theory": 208,
-      "unit-test": 10
+      "playwright": 4,
+      "single": 294,
+      "strategy": 344,
+      "test-cases": 182,
+      "theory": 227,
+      "unit-test": 14
     },
     "qualityAssessment": "not-automated; subject review required"
   },
@@ -734,66 +734,76 @@
       "id": "td01",
       "moduleId": "m02",
       "title": "От требования к набору проверок",
-      "proseWords": 541,
-      "exampleSections": 1,
+      "proseWords": 1674,
+      "exampleSections": 6,
       "codeBlocks": 0,
       "diagrams": 1,
-      "taskCount": 6,
-      "objectiveTasks": 2,
+      "taskCount": 16,
+      "objectiveTasks": 4,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 3,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 1,
+      "questionCount": 10,
+      "sourceCount": 2,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
       "taskLevels": {
-        "Junior": 2,
-        "Middle": 4
+        "Junior": 4,
+        "Junior+": 3,
+        "Middle": 4,
+        "Middle+": 5
       },
       "taskFormats": {
-        "single": 2,
-        "strategy": 4
+        "debug": 1,
+        "single": 4,
+        "strategy": 8,
+        "test-cases": 1,
+        "theory": 2
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td02",
       "moduleId": "m02",
       "title": "Разбиение на классы эквивалентности",
-      "proseWords": 574,
-      "exampleSections": 0,
+      "proseWords": 1643,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 0,
-      "taskCount": 6,
-      "objectiveTasks": 2,
+      "taskCount": 16,
+      "objectiveTasks": 4,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 3,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 1,
+      "questionCount": 10,
+      "sourceCount": 2,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
       "taskLevels": {
-        "Junior": 2,
-        "Middle": 4
+        "Junior": 4,
+        "Junior+": 3,
+        "Middle": 4,
+        "Middle+": 5
       },
       "taskFormats": {
+        "contract": 1,
+        "debug": 1,
         "multiple": 1,
-        "single": 1,
-        "strategy": 3,
-        "theory": 1
+        "single": 3,
+        "strategy": 5,
+        "test-cases": 2,
+        "theory": 3
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -848,393 +858,440 @@
       "id": "td04",
       "moduleId": "m02",
       "title": "Проектирование таблиц решений",
-      "proseWords": 411,
-      "exampleSections": 1,
+      "proseWords": 1516,
+      "exampleSections": 6,
       "codeBlocks": 0,
       "diagrams": 0,
-      "taskCount": 6,
-      "objectiveTasks": 2,
+      "taskCount": 16,
+      "objectiveTasks": 4,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 3,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 1,
+      "questionCount": 10,
+      "sourceCount": 2,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
       "taskLevels": {
-        "Junior": 2,
+        "Junior": 4,
+        "Junior+": 3,
         "Middle": 3,
-        "Middle+": 1
+        "Middle+": 6
       },
       "taskFormats": {
-        "single": 2,
-        "strategy": 4
+        "contract": 1,
+        "debug": 1,
+        "single": 4,
+        "strategy": 5,
+        "test-cases": 1,
+        "theory": 4
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td05",
       "moduleId": "m02",
       "title": "Проверка переходов состояний",
-      "proseWords": 395,
-      "exampleSections": 0,
+      "proseWords": 1476,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 1,
-      "taskCount": 6,
-      "objectiveTasks": 2,
+      "taskCount": 16,
+      "objectiveTasks": 4,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 3,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 1,
+      "questionCount": 10,
+      "sourceCount": 2,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
       "taskLevels": {
-        "Junior": 2,
+        "Junior": 4,
+        "Junior+": 3,
         "Middle": 3,
-        "Middle+": 1
+        "Middle+": 6
       },
       "taskFormats": {
-        "single": 2,
-        "strategy": 4
+        "debug": 1,
+        "single": 4,
+        "strategy": 8,
+        "test-cases": 2,
+        "theory": 1
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td06",
       "moduleId": "m02",
       "title": "Покрытие пар значений",
-      "proseWords": 357,
-      "exampleSections": 0,
+      "proseWords": 1657,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 0,
-      "taskCount": 6,
-      "objectiveTasks": 2,
+      "taskCount": 16,
+      "objectiveTasks": 4,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 3,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 1,
+      "questionCount": 10,
+      "sourceCount": 2,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
       "taskLevels": {
-        "Junior": 2,
-        "Middle": 4
+        "Junior": 4,
+        "Junior+": 3,
+        "Middle": 4,
+        "Middle+": 5
       },
       "taskFormats": {
-        "single": 2,
-        "strategy": 4
+        "debug": 1,
+        "single": 4,
+        "strategy": 7,
+        "test-cases": 1,
+        "theory": 3
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td07",
       "moduleId": "m02",
       "title": "Комбинации, ограничения и t-way покрытие",
-      "proseWords": 449,
-      "exampleSections": 1,
+      "proseWords": 1482,
+      "exampleSections": 6,
       "codeBlocks": 0,
       "diagrams": 0,
-      "taskCount": 6,
-      "objectiveTasks": 2,
+      "taskCount": 16,
+      "objectiveTasks": 6,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 1,
+      "questionCount": 10,
+      "sourceCount": 2,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
-      "hasSummary": false,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 2,
-        "Middle+": 4
+        "Junior": 4,
+        "Middle": 5,
+        "Middle+": 7
       },
       "taskFormats": {
-        "single": 2,
-        "strategy": 4
+        "single": 6,
+        "strategy": 8,
+        "test-cases": 2
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td08",
       "moduleId": "m02",
       "title": "От логического графа к тестам",
-      "proseWords": 472,
-      "exampleSections": 0,
+      "proseWords": 1641,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 1,
-      "taskCount": 6,
-      "objectiveTasks": 2,
+      "taskCount": 16,
+      "objectiveTasks": 6,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 0,
+      "questionCount": 10,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
-      "hasSummary": false,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 2,
-        "Middle": 4
+        "Junior": 4,
+        "Middle": 9,
+        "Middle+": 3
       },
       "taskFormats": {
-        "single": 2,
-        "strategy": 4
+        "contract": 1,
+        "single": 6,
+        "strategy": 7,
+        "test-cases": 2
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td09",
       "moduleId": "m02",
       "title": "Проектирование проверок по Use Case",
-      "proseWords": 441,
-      "exampleSections": 0,
+      "proseWords": 1492,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 1,
-      "taskCount": 6,
-      "objectiveTasks": 2,
+      "taskCount": 16,
+      "objectiveTasks": 6,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 0,
+      "questionCount": 10,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
-      "hasSummary": false,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 2,
-        "Middle": 4
+        "Junior": 4,
+        "Middle": 9,
+        "Middle+": 3
       },
       "taskFormats": {
-        "single": 2,
-        "strategy": 4
+        "single": 6,
+        "strategy": 9,
+        "test-cases": 1
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td10",
       "moduleId": "m02",
       "title": "Формирование гипотез о дефектах",
-      "proseWords": 445,
-      "exampleSections": 0,
+      "proseWords": 1531,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 0,
-      "taskCount": 6,
-      "objectiveTasks": 1,
+      "taskCount": 16,
+      "objectiveTasks": 5,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 1,
+      "questionCount": 10,
+      "sourceCount": 2,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
-      "hasSummary": false,
+      "hasSummary": true,
       "taskLevels": {
-        "Middle": 5,
-        "Middle+": 1
+        "Junior": 2,
+        "Middle": 10,
+        "Middle+": 4
       },
       "taskFormats": {
-        "single": 1,
-        "strategy": 5
+        "single": 5,
+        "strategy": 8,
+        "test-cases": 3
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td11",
       "moduleId": "m02",
       "title": "Практическая исследовательская сессия",
-      "proseWords": 424,
-      "exampleSections": 0,
+      "proseWords": 1484,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 0,
-      "taskCount": 6,
-      "objectiveTasks": 1,
+      "taskCount": 16,
+      "objectiveTasks": 5,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 2,
+      "questionCount": 10,
+      "sourceCount": 3,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
-      "hasSummary": false,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 1,
-        "Middle": 5
+        "Junior": 3,
+        "Middle": 10,
+        "Middle+": 3
       },
       "taskFormats": {
-        "single": 1,
-        "strategy": 5
+        "checklist": 1,
+        "single": 5,
+        "strategy": 9,
+        "test-cases": 1
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td12",
       "moduleId": "m02",
       "title": "Поток управления и покрытие кода",
-      "proseWords": 420,
-      "exampleSections": 0,
+      "proseWords": 1736,
+      "exampleSections": 5,
       "codeBlocks": 2,
       "diagrams": 1,
-      "taskCount": 6,
-      "objectiveTasks": 2,
-      "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "taskCount": 16,
+      "objectiveTasks": 4,
+      "codeWritingTasks": 1,
+      "explicitIndependentTasks": 3,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
+      "questionCount": 10,
       "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
       "taskLevels": {
-        "Junior": 1,
-        "Middle": 5
+        "Junior": 2,
+        "Junior+": 3,
+        "Middle": 5,
+        "Middle+": 6
       },
       "taskFormats": {
-        "code-analysis": 2,
-        "single": 2,
-        "strategy": 2
+        "code-analysis": 4,
+        "debug": 1,
+        "single": 4,
+        "strategy": 4,
+        "theory": 2,
+        "unit-test": 1
       },
-      "repeatedParagraphs": 0,
+      "repeatedParagraphs": 1,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td13",
       "moduleId": "m02",
       "title": "Проверка отказов и побочных эффектов",
-      "proseWords": 379,
-      "exampleSections": 0,
+      "proseWords": 1736,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 1,
-      "taskCount": 6,
-      "objectiveTasks": 2,
-      "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "taskCount": 16,
+      "objectiveTasks": 4,
+      "codeWritingTasks": 2,
+      "explicitIndependentTasks": 3,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 0,
+      "questionCount": 10,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
       "taskLevels": {
-        "Junior": 1,
+        "Junior": 2,
+        "Junior+": 3,
         "Middle": 4,
-        "Middle+": 1
+        "Middle+": 7
       },
       "taskFormats": {
+        "api-test": 1,
+        "bug-report": 1,
         "http": 1,
         "multiple": 2,
-        "strategy": 3
+        "single": 2,
+        "strategy": 5,
+        "test-cases": 2,
+        "theory": 1,
+        "unit-test": 1
       },
-      "repeatedParagraphs": 0,
+      "repeatedParagraphs": 1,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td14",
       "moduleId": "m02",
       "title": "Выбор набора проверок по рискам",
-      "proseWords": 409,
-      "exampleSections": 0,
+      "proseWords": 1777,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 0,
-      "taskCount": 6,
-      "objectiveTasks": 1,
-      "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "taskCount": 16,
+      "objectiveTasks": 3,
+      "codeWritingTasks": 1,
+      "explicitIndependentTasks": 3,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 0,
+      "questionCount": 10,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
       "taskLevels": {
-        "Junior": 1,
+        "Junior": 2,
+        "Junior+": 3,
         "Middle": 2,
-        "Middle+": 3
+        "Middle+": 9
       },
       "taskFormats": {
-        "single": 1,
-        "strategy": 5
+        "code": 1,
+        "single": 3,
+        "strategy": 7,
+        "test-cases": 2,
+        "theory": 3
       },
-      "repeatedParagraphs": 0,
+      "repeatedParagraphs": 1,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "td15",
       "moduleId": "m02",
       "title": "От тестовых данных к автотестам",
-      "proseWords": 391,
-      "exampleSections": 0,
-      "codeBlocks": 2,
+      "proseWords": 1789,
+      "exampleSections": 5,
+      "codeBlocks": 3,
       "diagrams": 0,
-      "taskCount": 6,
-      "objectiveTasks": 1,
-      "codeWritingTasks": 4,
-      "explicitIndependentTasks": 0,
+      "taskCount": 16,
+      "objectiveTasks": 3,
+      "codeWritingTasks": 7,
+      "explicitIndependentTasks": 3,
       "unclassifiedPracticeModes": 6,
-      "questionCount": 5,
-      "sourceCount": 2,
+      "questionCount": 10,
+      "sourceCount": 7,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
       "taskLevels": {
+        "Junior": 1,
+        "Junior+": 3,
         "Middle": 4,
-        "Middle+": 2
+        "Middle+": 8
       },
       "taskFormats": {
         "api-test": 1,
-        "playwright": 1,
-        "single": 1,
-        "strategy": 1,
-        "unit-test": 2
+        "debug": 2,
+        "playwright": 2,
+        "single": 3,
+        "strategy": 2,
+        "test-cases": 1,
+        "theory": 1,
+        "unit-test": 4
       },
-      "repeatedParagraphs": 0,
+      "repeatedParagraphs": 1,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-10T05:02:06.6567884Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -6668,261 +6725,27 @@
     },
     {
       "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td01",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td01",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "td02",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td02",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td02",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td04",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td04",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "td05",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td05",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td05",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "td06",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td06",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td06",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td07",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td07",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "warning",
-      "code": "missing-sources",
-      "id": "td08",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "td08",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td08",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td08",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "warning",
-      "code": "missing-sources",
-      "id": "td09",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "td09",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td09",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td09",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "td10",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td10",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td10",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "td11",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td11",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td11",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
+      "code": "repeated-paragraph",
       "id": "td12",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
+      "message": "1 дословных длинных абзацев встречаются в других уроках; повторы могут быть обоснованы контекстом"
     },
     {
       "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td12",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td12",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "warning",
-      "code": "missing-sources",
+      "code": "repeated-paragraph",
       "id": "td13",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
+      "message": "1 дословных длинных абзацев встречаются в других уроках; повторы могут быть обоснованы контекстом"
     },
     {
       "severity": "review",
-      "code": "missing-examples",
-      "id": "td13",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td13",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td13",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "warning",
-      "code": "missing-sources",
+      "code": "repeated-paragraph",
       "id": "td14",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
+      "message": "1 дословных длинных абзацев встречаются в других уроках; повторы могут быть обоснованы контекстом"
     },
     {
       "severity": "review",
-      "code": "missing-examples",
-      "id": "td14",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td14",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td14",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
+      "code": "repeated-paragraph",
       "id": "td15",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "td15",
-      "message": "6 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "td15",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
+      "message": "1 дословных длинных абзацев встречаются в других уроках; повторы могут быть обоснованы контекстом"
     },
     {
       "severity": "review",

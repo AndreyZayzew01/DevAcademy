@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas24",
+    "moduleId": "m07",
+    "topicId": "oas-topic-24",
+    "topic": "Интеграция с автотестами и CI/CD",
+    "title": "Интеграция с автотестами и CI/CD",
+    "description": "Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas24.md"
+  },
+  "tasks": [
+    {
+      "id": "oas24-task-1",
+      "lessonId": "oas24",
+      "title": "Интеграция с автотестами и CI/CD: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Интеграция с автотестами и CI/CD»? CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается.",
+      "hint": "Сопоставьте Contract validation pipeline с конкретным запросом и проверяемым условием.",
+      "solution": "Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts.",
+        "Публиковать зелёный CI по неисполненному примеру кода.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts."
+      ]
+    },
+    {
+      "id": "oas24-task-2",
+      "lessonId": "oas24",
+      "title": "Интеграция с автотестами и CI/CD: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Contract validation pipeline:\n\n```yaml\nresponses:\n  \"200\":\n    description: OK\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Contract validation pipeline с конкретным запросом и проверяемым условием.",
+      "solution": "Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы. Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas24-task-3",
+      "lessonId": "oas24",
+      "title": "Интеграция с автотестами и CI/CD: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Публиковать зелёный CI по неисполненному примеру кода.». Исправьте его решение для ситуации: CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается.",
+      "hint": "Сопоставьте Contract validation pipeline с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Публиковать зелёный CI по неисполненному примеру кода. Корректное направление: Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas24-task-4",
+      "lessonId": "oas24",
+      "title": "Интеграция с автотестами и CI/CD: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Интеграция с автотестами и CI/CD» для Testing Bank. Условия: CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Contract validation pipeline с конкретным запросом и проверяемым условием.",
+      "solution": "Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas24-task-5",
+      "lessonId": "oas24",
+      "title": "Интеграция с автотестами и CI/CD: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Интеграция с автотестами и CI/CD»: CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Contract validation pipeline с конкретным запросом и проверяемым условием.",
+      "solution": "Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы. Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts. Допустимы разные реализации при явных условиях. Публиковать зелёный CI по неисполненному примеру кода. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas24-task-6",
+      "lessonId": "oas24",
+      "title": "Интеграция с автотестами и CI/CD: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Интеграция с автотестами и CI/CD»?",
+      "hint": "Сопоставьте Contract validation pipeline с конкретным запросом и проверяемым условием.",
+      "solution": "Публиковать зелёный CI по неисполненному примеру кода. Правильное объяснение: Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Публиковать зелёный CI по неисполненному примеру кода.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Публиковать зелёный CI по неисполненному примеру кода."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas24-question-1",
+      "lessonId": "oas24",
+      "title": "Что означает Contract validation pipeline в OpenAPI?",
+      "level": "Junior",
+      "answer": "Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы.",
+      "expanded": "Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы. Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы. CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается.",
+      "example": "responses:\n  \"200\":\n    description: OK",
+      "keywords": [
+        "Contract validation pipeline",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Публиковать зелёный CI по неисполненному примеру кода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas24-question-2",
+      "lessonId": "oas24",
+      "title": "Как применить «Интеграция с автотестами и CI/CD» к Testing Bank?",
+      "level": "Junior",
+      "answer": "CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается. Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts.",
+      "expanded": "CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается. Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts. Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы. CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается.",
+      "example": "responses:\n  \"200\":\n    description: OK",
+      "keywords": [
+        "Contract validation pipeline",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Публиковать зелёный CI по неисполненному примеру кода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas24-question-3",
+      "lessonId": "oas24",
+      "title": "Как прочитать YAML темы «Интеграция с автотестами и CI/CD»?",
+      "level": "Middle",
+      "answer": "Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы.\n\n```yaml\nresponses:\n  \"200\":\n    description: OK\n```",
+      "expanded": "Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы.\n\n```yaml\nresponses:\n  \"200\":\n    description: OK\n``` Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы. CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается.",
+      "example": "responses:\n  \"200\":\n    description: OK",
+      "keywords": [
+        "Contract validation pipeline",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Публиковать зелёный CI по неисполненному примеру кода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas24-question-4",
+      "lessonId": "oas24",
+      "title": "Как автоматизировать «Интеграция с автотестами и CI/CD»?",
+      "level": "Middle",
+      "answer": "Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы. CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается.",
+      "example": "responses:\n  \"200\":\n    description: OK",
+      "keywords": [
+        "Contract validation pipeline",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Публиковать зелёный CI по неисполненному примеру кода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas24-question-5",
+      "lessonId": "oas24",
+      "title": "Какая ошибка опасна при изучении «Интеграция с автотестами и CI/CD»?",
+      "level": "Middle+",
+      "answer": "Публиковать зелёный CI по неисполненному примеру кода. Корректный подход: Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы. Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts.",
+      "expanded": "Публиковать зелёный CI по неисполненному примеру кода. Корректный подход: Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы. Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts. Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы. CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается.",
+      "example": "responses:\n  \"200\":\n    description: OK",
+      "keywords": [
+        "Contract validation pipeline",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Публиковать зелёный CI по неисполненному примеру кода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas24-question-6",
+      "lessonId": "oas24",
+      "title": "Как ограничить выводы по теме «Интеграция с автотестами и CI/CD»?",
+      "level": "Middle+",
+      "answer": "Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts. Формальные constraints не описывают весь бизнес-контракт. CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Pipeline содержит реальные команды и воспроизводимую среду; schema tests не заменяют business asserts. Формальные constraints не описывают весь бизнес-контракт. CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Контрактные проверки запускаются вместе с реальными API tests и должны завершать job ошибкой при несоответствии. Consumer contracts и schema tests отвечают на разные вопросы. CI устанавливает зависимости, генерирует типы, запускает openapi:test и bank:test:api; API in-memory, workspace SQLite не трогается.",
+      "example": "responses:\n  \"200\":\n    description: OK",
+      "keywords": [
+        "Contract validation pipeline",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Публиковать зелёный CI по неисполненному примеру кода."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

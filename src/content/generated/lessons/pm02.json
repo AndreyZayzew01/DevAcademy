@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm02",
+    "moduleId": "m08",
+    "topicId": "pm-topic-2",
+    "topic": "Интерфейс Postman",
+    "title": "Интерфейс Postman",
+    "description": "Method/URL/params/auth/headers/body определяют отправку; response panel и Console показывают факты. Расположение элементов зависит от версии приложения.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm02.md"
+  },
+  "tasks": [
+    {
+      "id": "pm02-task-1",
+      "lessonId": "pm02",
+      "title": "Интерфейс Postman: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Интерфейс Postman». Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App.",
+      "hint": "Укажите Request and Response panels, runtime и проверяемое правило.",
+      "solution": "Пользователь различает HTTP response, network failure и assertion failure.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Пользователь различает HTTP response, network failure и assertion failure.",
+        "Искать HTTP 500, когда клиент вообще не получил ответа.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Пользователь различает HTTP response, network failure и assertion failure."
+      ]
+    },
+    {
+      "id": "pm02-task-2",
+      "lessonId": "pm02",
+      "title": "Интерфейс Postman: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));\n```\nУсловия: Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App.",
+      "expected": "Пользователь различает HTTP response, network failure и assertion failure.",
+      "mistakes": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа."
+      ],
+      "hint": "Укажите Request and Response panels, runtime и проверяемое правило.",
+      "solution": "Method/URL/params/auth/headers/body определяют отправку; response panel и Console показывают факты. Расположение элементов зависит от версии приложения. Пользователь различает HTTP response, network failure и assertion failure. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm02-task-3",
+      "lessonId": "pm02",
+      "title": "Интерфейс Postman: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Искать HTTP 500, когда клиент вообще не получил ответа.». Исправьте сценарий для условий: Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App.",
+      "expected": "Пользователь различает HTTP response, network failure и assertion failure.",
+      "mistakes": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа."
+      ],
+      "hint": "Укажите Request and Response panels, runtime и проверяемое правило.",
+      "solution": "Ошибка: Искать HTTP 500, когда клиент вообще не получил ответа. Корректный expected: Пользователь различает HTTP response, network failure и assertion failure. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm02-task-4",
+      "lessonId": "pm02",
+      "title": "Интерфейс Postman: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Интерфейс Postman». Включите setup, целевые assertions и cleanup: Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App.",
+      "expected": "Пользователь различает HTTP response, network failure и assertion failure.",
+      "mistakes": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа."
+      ],
+      "hint": "Укажите Request and Response panels, runtime и проверяемое правило.",
+      "solution": "pm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));\n\nПользователь различает HTTP response, network failure и assertion failure. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm02-task-5",
+      "lessonId": "pm02",
+      "title": "Интерфейс Postman: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Интерфейс Postman» и evidence для отчёта: Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Пользователь различает HTTP response, network failure и assertion failure.",
+      "mistakes": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа."
+      ],
+      "hint": "Укажите Request and Response panels, runtime и проверяемое правило.",
+      "solution": "Method/URL/params/auth/headers/body определяют отправку; response panel и Console показывают факты. Расположение элементов зависит от версии приложения. Пользователь различает HTTP response, network failure и assertion failure. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm02-task-6",
+      "lessonId": "pm02",
+      "title": "Интерфейс Postman: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Интерфейс Postman»?",
+      "hint": "Укажите Request and Response panels, runtime и проверяемое правило.",
+      "solution": "Искать HTTP 500, когда клиент вообще не получил ответа. Правильная модель: Method/URL/params/auth/headers/body определяют отправку; response panel и Console показывают факты. Расположение элементов зависит от версии приложения.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm02-question-1",
+      "lessonId": "pm02",
+      "title": "Как объяснить Request and Response panels в Postman?",
+      "level": "Junior",
+      "answer": "Method/URL/params/auth/headers/body определяют отправку; response panel и Console показывают факты. Расположение элементов зависит от версии приложения.",
+      "expanded": "Method/URL/params/auth/headers/body определяют отправку; response panel и Console показывают факты. Расположение элементов зависит от версии приложения. Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App.",
+      "example": "pm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+      "keywords": [
+        "Request and Response panels",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm02-question-2",
+      "lessonId": "pm02",
+      "title": "Как применить «Интерфейс Postman» к банку?",
+      "level": "Junior",
+      "answer": "Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App. Пользователь различает HTTP response, network failure и assertion failure.",
+      "expanded": "Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App. Пользователь различает HTTP response, network failure и assertion failure. Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App.",
+      "example": "pm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+      "keywords": [
+        "Request and Response panels",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm02-question-3",
+      "lessonId": "pm02",
+      "title": "Как прочитать script темы «Интерфейс Postman»?",
+      "level": "Middle",
+      "answer": "Method/URL/params/auth/headers/body определяют отправку; response panel и Console показывают факты. Расположение элементов зависит от версии приложения.\n\n```javascript\npm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));\n```",
+      "expanded": "Method/URL/params/auth/headers/body определяют отправку; response panel и Console показывают факты. Расположение элементов зависит от версии приложения.\n\n```javascript\npm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));\n``` Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App.",
+      "example": "pm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+      "keywords": [
+        "Request and Response panels",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm02-question-4",
+      "lessonId": "pm02",
+      "title": "Как диагностировать сбой в теме «Интерфейс Postman»?",
+      "level": "Middle",
+      "answer": "Искать HTTP 500, когда клиент вообще не получил ответа. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Пользователь различает HTTP response, network failure и assertion failure.",
+      "expanded": "Искать HTTP 500, когда клиент вообще не получил ответа. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Пользователь различает HTTP response, network failure и assertion failure. Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App.",
+      "example": "pm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+      "keywords": [
+        "Request and Response panels",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm02-question-5",
+      "lessonId": "pm02",
+      "title": "Как автоматизировать «Интерфейс Postman» безопасно?",
+      "level": "Middle+",
+      "answer": "Пользователь различает HTTP response, network failure и assertion failure. pm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Пользователь различает HTTP response, network failure и assertion failure. pm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App.",
+      "example": "pm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+      "keywords": [
+        "Request and Response panels",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm02-question-6",
+      "lessonId": "pm02",
+      "title": "Какие ограничения проверки «Интерфейс Postman»?",
+      "level": "Middle+",
+      "answer": "Method/URL/params/auth/headers/body определяют отправку; response panel и Console показывают факты. Расположение элементов зависит от версии приложения. Пользователь различает HTTP response, network failure и assertion failure. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Method/URL/params/auth/headers/body определяют отправку; response panel и Console показывают факты. Расположение элементов зависит от версии приложения. Пользователь различает HTTP response, network failure и assertion failure. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Создайте GET /health, посмотрите status/content-type/body и Console. Схемы платформы концептуальные, не актуальные screenshots App.",
+      "example": "pm.test(\"JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+      "keywords": [
+        "Request and Response panels",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Искать HTTP 500, когда клиент вообще не получил ответа."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

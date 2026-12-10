@@ -1,0 +1,192 @@
+{
+  "lesson": {
+    "id": "net22",
+    "title": "Webhook",
+    "description": "Проверка доставки событий, подписи, повторов и идемпотентной обработки.",
+    "minutes": 27,
+    "moduleId": "m05",
+    "topicId": "topic-net22",
+    "topic": "Webhook",
+    "markdown": "",
+    "markdownFile": "networking/net22.md"
+  },
+  "tasks": [
+    {
+      "id": "net22-task-1",
+      "lessonId": "net22",
+      "title": "Webhook replay",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Провайдер повторил подписанный event после потери ack. Как проверить отсутствие двойного списания?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Использовать стабильный event ID, валидировать подпись по точному body и dedupe на получателе; после повторов сверить один ledger effect и корректный acknowledgement.",
+      "criteria": [
+        "Подпись проверена.",
+        "ID дедупликации стабилен.",
+        "Конечный эффект один."
+      ]
+    },
+    {
+      "id": "net22-task-2",
+      "lessonId": "net22",
+      "title": "Retry policy",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Получатель webhook возвращает 503. Какие условия нужны, чтобы выбрать retry или terminal failure?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Контракт delivery attempts/backoff/dead-letter, тип ошибки, идемпотентность handler и provider retry window. Сверить event state/alert и избежать бесконечного повтора.",
+      "criteria": [
+        "Policy берётся из провайдера.",
+        "Есть ограничение.",
+        "Проверено состояние события."
+      ]
+    },
+    {
+      "id": "net22-task-3",
+      "lessonId": "net22",
+      "title": "Webhook signature",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Почему signature следует проверять на исходных bytes до JSON normalization?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Подпись часто рассчитывается от определённого raw payload/канонизации; parse/stringify может изменить пробелы, порядок или encoding. Следовать точному алгоритму provider и constant-time сравнения из библиотеки.",
+      "criteria": [
+        "Raw bytes сохранены.",
+        "Канонизация не выдумана.",
+        "Безопасная библиотека используется."
+      ]
+    },
+    {
+      "id": "net22-task-4",
+      "lessonId": "net22",
+      "title": "Webhook success response",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Handler записал событие в inbox, но бизнес-обработка асинхронная. Что значит HTTP 2xx provider-у?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Обычно response подтверждает приём по provider contract, не завершение фоновой операции. Нужны отдельный event status, retry/monitoring и критерий eventual processing.",
+      "criteria": [
+        "Acceptance отделён от completion.",
+        "Определено конечное состояние.",
+        "Сверен provider contract."
+      ]
+    },
+    {
+      "id": "net22-task-5",
+      "lessonId": "net22",
+      "title": "Воспроизводимость webhook",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Какие элементы подготовить для безопасного теста подписи и дедупликации?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Synthetic secret в тестовой среде, fixture raw payload и signature, стабильный event ID, повтор с ack loss, проверка dedupe/inbox/business effect; секреты маскируются в логах.",
+      "criteria": [
+        "Секрет synthetic.",
+        "Сценарий повторим.",
+        "Проверен один эффект и redaction."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "net22-question-1",
+      "lessonId": "net22",
+      "title": "Что такое webhook?",
+      "level": "Junior",
+      "answer": "Webhook — HTTP callback, который provider инициирует к subscriber endpoint при событии. Доставка часто имеет retry/duplicate semantics; это не обязательно синхронный пользовательский запрос.",
+      "followups": [
+        "Как валидировать signature?",
+        "Как ack влияет на retry?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net22-question-2",
+      "lessonId": "net22",
+      "title": "Как обеспечить idempotent consumer?",
+      "level": "Junior",
+      "answer": "Использовать стабильный provider event ID, atomic inbox/dedup запись с бизнес-effect, повторять без повторного изменения состояния и сохранять результат обработки для повторного ack.",
+      "followups": [
+        "Что при двух параллельных копиях?",
+        "Как определить retention?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net22-question-3",
+      "lessonId": "net22",
+      "title": "Почему событие может прийти дважды?",
+      "level": "Middle",
+      "answer": "Provider может повторить доставку, если ответ потерялся после commit или timeout; at-least-once delivery избегает тихой потери ценой дубликатов. Receiver должен быть идемпотентен.",
+      "followups": [
+        "Что если порядок нарушен?",
+        "Как сверить ledger?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net22-question-4",
+      "lessonId": "net22",
+      "title": "Что проверять в signature?",
+      "level": "Middle",
+      "answer": "Следовать provider algorithm по raw bytes, secret rotation, timestamp/replay window и безопасному constant-time library comparison. Успешная подпись подтверждает происхождение по ключу, не корректность бизнес-поля.",
+      "followups": [
+        "Как предотвратить replay?",
+        "Где брать secret?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net22-question-5",
+      "lessonId": "net22",
+      "title": "Что означает 2xx от webhook handler?",
+      "level": "Middle+",
+      "answer": "Семантика acknowledgement зависит от provider contract; обычно подтверждается приём доставки, а не всегда завершение фоновой бизнес-обработки. Тестировать конечный event state и provider retry behavior нужно отдельно.",
+      "followups": [
+        "Что вернуть при transient failure?",
+        "Что делать в dead-letter?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    }
+  ]
+}

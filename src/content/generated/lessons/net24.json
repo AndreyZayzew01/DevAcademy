@@ -1,0 +1,192 @@
+{
+  "lesson": {
+    "id": "net24",
+    "title": "Диагностика сетевых ошибок",
+    "description": "Локализация симптома между DNS, transport, TLS, browser, gateway и backend.",
+    "minutes": 32,
+    "moduleId": "m05",
+    "topicId": "topic-net24",
+    "topic": "Диагностика сетевых ошибок",
+    "markdown": "",
+    "markdownFile": "networking/net24.md"
+  },
+  "tasks": [
+    {
+      "id": "net24-task-1",
+      "lessonId": "net24",
+      "title": "DNS vs HTTP",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Показан `ERR_NAME_NOT_RESOLVED`, HTTP status отсутствует. Выберите первый диагностический этап и evidence.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Начать с hostname/resolver/hosts/cache и сравнить из контролируемого клиентского окружения; до успешного разрешения HTTP status для запроса не подтверждён.",
+      "criteria": [
+        "Выбран DNS этап.",
+        "Не придуман HTTP status.",
+        "Записана среда resolver."
+      ]
+    },
+    {
+      "id": "net24-task-2",
+      "lessonId": "net24",
+      "title": "TCP refused vs timeout",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "Сравните быстрое `ECONNREFUSED` и истечение connect deadline.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Refused показывает активный отказ выбранного endpoint/отсутствие listener в наблюдаемой топологии; timeout — ожидаемое событие не получено вовремя. Проверить address family, listener, route/firewall и trace.",
+      "criteria": [
+        "Симптомы различены.",
+        "Проверены address/port.",
+        "Причина остаётся гипотезой."
+      ]
+    },
+    {
+      "id": "net24-task-3",
+      "lessonId": "net24",
+      "title": "TLS или CORS",
+      "kind": "theory",
+      "level": "Junior",
+      "prompt": "В одном случае HTTPS certificate error, в другом JS CORS error после OPTIONS. Разведите точки отказа.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "TLS завершение происходит до HTTP обмена и может остановить request. CORS — browser policy на cross-origin response, обычно после HTTP OPTIONS/response headers; actual request может не уйти.",
+      "criteria": [
+        "Порядок указан.",
+        "HTTP evidence для CORS проверено.",
+        "Не смешаны security layers."
+      ]
+    },
+    {
+      "id": "net24-task-4",
+      "lessonId": "net24",
+      "title": "401 или frontend bug",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Network показывает API 401, UI завис в loader. Сформулируйте отдельные defect hypotheses.",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "API authentication отказ — серверный contract/security symptom; бесконечный loader — возможно отдельная client error-handling/state bug. Сохранить request context без credentials, response code/body safe version и UI reproduction.",
+      "criteria": [
+        "Два симптома разделены.",
+        "Коды не приписаны UI.",
+        "Секреты удалены."
+      ]
+    },
+    {
+      "id": "net24-task-5",
+      "lessonId": "net24",
+      "title": "502 и backend dependency",
+      "kind": "theory",
+      "level": "Middle",
+      "prompt": "Gateway 502 случается только при долгой зависимости Account. Что собрать прежде чем указать root cause?",
+      "hint": "Сначала зафиксируйте наблюдаемый факт, затем разделите гарантии протокола и предположения о причине.",
+      "solution": "Correlation/trace ID, timing каждого span, upstream status, timeout/retry, gateway route, dependency logs/health и точный build. Пока есть связь по времени, но root cause подтверждается сопоставлением evidence.",
+      "criteria": [
+        "Корреляция собрана.",
+        "Timeout boundaries указаны.",
+        "Root cause не объявлен преждевременно."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "net24-question-1",
+      "lessonId": "net24",
+      "title": "Как локализовать ошибку по слоям?",
+      "level": "Junior",
+      "answer": "Фиксирую последний подтверждённый этап, затем формирую конкурирующие гипотезы и следующий тест, который их различает. Не делаю root cause из одного symptom code.",
+      "followups": [
+        "Как упорядочить DNS/TCP/TLS/HTTP?",
+        "Какие IDs помогут корреляции?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net24-question-2",
+      "lessonId": "net24",
+      "title": "Timeout означает, что запрос не обработан?",
+      "level": "Junior",
+      "answer": "Нет. Timeout означает отсутствие ожидаемого результата в заданном сроке; запрос мог дойти, сервер мог commit, а response потеряться. Для mutation нужен status lookup/idempotent retry contract.",
+      "followups": [
+        "Как проверить перевод?",
+        "Чем timeout отличается от reset?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net24-question-3",
+      "lessonId": "net24",
+      "title": "Что приложить к сетевому багу?",
+      "level": "Middle",
+      "answer": "Reproduction, environment/build/browser, timestamp/timezone, safe URL/method, redacted headers/body, status/error, timing, trace/correlation ID и последний подтверждённый этап.",
+      "followups": [
+        "Как не раскрыть PII?",
+        "Почему wall clock важен?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net24-question-4",
+      "lessonId": "net24",
+      "title": "CORS или backend 500?",
+      "level": "Middle",
+      "answer": "Проверить OPTIONS и actual request наличие, response headers/status, browser console и server logs. CORS может скрыть response от script; фактический backend запрос мог всё же вернуть 500.",
+      "followups": [
+        "Что видит fetch?",
+        "Что покажет curl?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    },
+    {
+      "id": "net24-question-5",
+      "lessonId": "net24",
+      "title": "Как подтвердить первопричину?",
+      "level": "Middle+",
+      "answer": "Сформировать гипотезу, собрать независимые evidence на client/gateway/backend, воспроизвести контролируемо и исключить альтернативы. Root cause подтверждается владельцами систем, а QA report отделяет факт от inference.",
+      "followups": [
+        "Как использовать trace?",
+        "Что если нет backend access?"
+      ],
+      "mistakes": [
+        "Объявлять наблюдаемый симптом доказанной первопричиной.",
+        "Считать упрощённую модель универсальной гарантией."
+      ],
+      "criteria": [
+        "Понятие сформулировано корректно.",
+        "Ответ связан с QA диагностикой.",
+        "Названы границы вывода."
+      ]
+    }
+  ]
+}

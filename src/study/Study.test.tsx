@@ -74,7 +74,7 @@ describe('Учебный Markdown', () => {
 })
 
 describe('Навигация и прогресс', () => {
-  it('открывает заметки по ссылке, сохраняет конспект и меняет отметки независимо от самооценки', () => {
+  it('открывает заметки по ссылке, сохраняет конспект и меняет отметки независимо от самооценки', async () => {
     const lesson = lessons[0]
     const show = () =>
       render(
@@ -85,7 +85,7 @@ describe('Навигация и прогресс', () => {
         </MemoryRouter>,
       )
     const first = show()
-    fireEvent.change(screen.getByLabelText('Ваш конспект'), {
+    fireEvent.change(await screen.findByLabelText('Ваш конспект'), {
       target: { value: 'Проверить расчёт на границе доставки.' },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Сохранить заметку' }))
@@ -94,7 +94,7 @@ describe('Навигация и прогресс', () => {
     expect(useProgress.getState().data.lessons[lesson.id].flags.practice).toBe(false)
     first.unmount()
     show()
-    expect(screen.getByLabelText('Ваш конспект')).toHaveValue('Проверить расчёт на границе доставки.')
+    expect(await screen.findByLabelText('Ваш конспект')).toHaveValue('Проверить расчёт на границе доставки.')
     expect(screen.getByLabelText('Теория изучена')).toBeChecked()
     fireEvent.click(screen.getByLabelText('Теория изучена'))
     expect(useProgress.getState().data.lessons[lesson.id].rating).toBe(3)

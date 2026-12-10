@@ -1,0 +1,339 @@
+{
+  "lesson": {
+    "id": "oas07",
+    "moduleId": "m07",
+    "topicId": "oas-topic-7",
+    "topic": "Структура OpenAPI",
+    "title": "Структура OpenAPI",
+    "description": "Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта.",
+    "minutes": 28,
+    "markdown": "",
+    "markdownFile": "openapi/oas07.md"
+  },
+  "tasks": [
+    {
+      "id": "oas07-task-1",
+      "lessonId": "oas07",
+      "title": "Структура OpenAPI: Корректный вывод",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Какой вывод корректен в условиях темы «Структура OpenAPI»? Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema.",
+      "hint": "Сопоставьте Info, Servers, Paths, Components с конкретным запросом и проверяемым условием.",
+      "solution": "Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch.",
+        "Подставлять любой servers URL в тестовый proxy.",
+        "Любая валидная схема доказывает правильный финансовый результат."
+      ],
+      "correct": [
+        "Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch."
+      ]
+    },
+    {
+      "id": "oas07-task-2",
+      "lessonId": "oas07",
+      "title": "Структура OpenAPI: Чтение YAML",
+      "kind": "contract",
+      "level": "Junior",
+      "prompt": "Прочитайте Info, Servers, Paths, Components:\n\n```yaml\ninfo:\n  title: Testing Bank\n  version: 1.0.0\nservers:\n  - url: /\n```\nОбъясните место фрагмента, связанный HTTP и ожидаемую проверку.",
+      "hint": "Сопоставьте Info, Servers, Paths, Components с конкретным запросом и проверяемым условием.",
+      "solution": "Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта. Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch. Фрагмент требуется поместить в корректный parent object; operation/status/media/schema выбираются последовательно.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas07-task-3",
+      "lessonId": "oas07",
+      "title": "Структура OpenAPI: Исправление",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега предлагает: «Подставлять любой servers URL в тестовый proxy.». Исправьте его решение для ситуации: Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema.",
+      "hint": "Сопоставьте Info, Servers, Paths, Components с конкретным запросом и проверяемым условием.",
+      "solution": "Ошибка: Подставлять любой servers URL в тестовый proxy. Корректное направление: Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch. Сначала сохраняется исходная версия и уточняется ожидаемое поведение; исправление учебной копии не должно скрывать дефект сервера.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas07-task-4",
+      "lessonId": "oas07",
+      "title": "Структура OpenAPI: Контрактный автотест",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите API-тест темы «Структура OpenAPI» для Testing Bank. Условия: Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema. Покажите schema selection, positive/negative и business oracle.",
+      "hint": "Сопоставьте Info, Servers, Paths, Components с конкретным запросом и проверяемым условием.",
+      "solution": "Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch. Использовать canonical /openapi.json и validateExchange, synthetic token и isolated data. Проверить method/path/status/media/schema, затем конкретное бизнес-правило. Неподдержанную конструкцию обозначить Unsupported; примеры — server/openapi.node.ts.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas07-task-5",
+      "lessonId": "oas07",
+      "title": "Структура OpenAPI: Ревью и риск",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте review «Структура OpenAPI»: Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema. Разделите формальную ошибку, бизнес-неоднозначность и риск потребителя.",
+      "hint": "Сопоставьте Info, Servers, Paths, Components с конкретным запросом и проверяемым условием.",
+      "solution": "Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта. Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch. Допустимы разные реализации при явных условиях. Подставлять любой servers URL в тестовый proxy. — не доказательство. В отчёте указать source/version и вопросы владельцу требования.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ]
+    },
+    {
+      "id": "oas07-task-6",
+      "lessonId": "oas07",
+      "title": "Структура OpenAPI: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для темы «Структура OpenAPI»?",
+      "hint": "Сопоставьте Info, Servers, Paths, Components с конкретным запросом и проверяемым условием.",
+      "solution": "Подставлять любой servers URL в тестовый proxy. Правильное объяснение: Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта.",
+      "criteria": [
+        "Явно описаны условия и версия документа.",
+        "Выбраны операция, schema и ожидаемое поведение.",
+        "Факты отделены от предположений.",
+        "Есть позитивный и адресный негативный oracle.",
+        "Названы ограничения проверки."
+      ],
+      "options": [
+        "Подставлять любой servers URL в тестовый proxy.",
+        "Сохранить исходный документ и проверить точную schema операции.",
+        "Разделить runtime validation и проверку бизнес-правил."
+      ],
+      "correct": [
+        "Подставлять любой servers URL в тестовый proxy."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "oas07-question-1",
+      "lessonId": "oas07",
+      "title": "Что означает Info, Servers, Paths, Components в OpenAPI?",
+      "level": "Junior",
+      "answer": "Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта.",
+      "expanded": "Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта. Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта. Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema.",
+      "example": "info:\n  title: Testing Bank\n  version: 1.0.0\nservers:\n  - url: /",
+      "keywords": [
+        "Info, Servers, Paths, Components",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Подставлять любой servers URL в тестовый proxy."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas07-question-2",
+      "lessonId": "oas07",
+      "title": "Как применить «Структура OpenAPI» к Testing Bank?",
+      "level": "Junior",
+      "answer": "Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema. Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch.",
+      "expanded": "Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema. Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch. Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта. Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema.",
+      "example": "info:\n  title: Testing Bank\n  version: 1.0.0\nservers:\n  - url: /",
+      "keywords": [
+        "Info, Servers, Paths, Components",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Подставлять любой servers URL в тестовый proxy."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas07-question-3",
+      "lessonId": "oas07",
+      "title": "Как прочитать YAML темы «Структура OpenAPI»?",
+      "level": "Middle",
+      "answer": "Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта.\n\n```yaml\ninfo:\n  title: Testing Bank\n  version: 1.0.0\nservers:\n  - url: /\n```",
+      "expanded": "Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта.\n\n```yaml\ninfo:\n  title: Testing Bank\n  version: 1.0.0\nservers:\n  - url: /\n``` Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта. Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema.",
+      "example": "info:\n  title: Testing Bank\n  version: 1.0.0\nservers:\n  - url: /",
+      "keywords": [
+        "Info, Servers, Paths, Components",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Подставлять любой servers URL в тестовый proxy."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas07-question-4",
+      "lessonId": "oas07",
+      "title": "Как автоматизировать «Структура OpenAPI»?",
+      "level": "Middle",
+      "answer": "Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts.",
+      "expanded": "Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch. Выбрать реальную операцию/response/schema, выполнить runtime validation и business assertion отдельно; использовать helpers server/openapi-validation.ts. Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта. Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema.",
+      "example": "info:\n  title: Testing Bank\n  version: 1.0.0\nservers:\n  - url: /",
+      "keywords": [
+        "Info, Servers, Paths, Components",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Подставлять любой servers URL в тестовый proxy."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas07-question-5",
+      "lessonId": "oas07",
+      "title": "Какая ошибка опасна при изучении «Структура OpenAPI»?",
+      "level": "Middle+",
+      "answer": "Подставлять любой servers URL в тестовый proxy. Корректный подход: Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта. Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch.",
+      "expanded": "Подставлять любой servers URL в тестовый proxy. Корректный подход: Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта. Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch. Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта. Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema.",
+      "example": "info:\n  title: Testing Bank\n  version: 1.0.0\nservers:\n  - url: /",
+      "keywords": [
+        "Info, Servers, Paths, Components",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Подставлять любой servers URL в тестовый proxy."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "oas07-question-6",
+      "lessonId": "oas07",
+      "title": "Как ограничить выводы по теме «Структура OpenAPI»?",
+      "level": "Middle+",
+      "answer": "Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch. Формальные constraints не описывают весь бизнес-контракт. Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema. При неоднозначности нужны owner, consumer context и уточняющие вопросы.",
+      "expanded": "Версия документа не смешана с версией OAS; server URL не является разрешением произвольного fetch. Формальные constraints не описывают весь бизнес-контракт. Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema. При неоднозначности нужны owner, consumer context и уточняющие вопросы. Info описывает документ, servers — адреса, paths — операции, components — переиспользуемые определения. info.version — версия API-документа, openapi — версия стандарта. Укажите title и version, затем проверьте связь Path → Operation → Response → Component Schema.",
+      "example": "info:\n  title: Testing Bank\n  version: 1.0.0\nservers:\n  - url: /",
+      "keywords": [
+        "Info, Servers, Paths, Components",
+        "contract",
+        "runtime validation"
+      ],
+      "followups": [
+        "Откуда выбрана schema конкретного response?",
+        "Что произойдёт при strict consumer и изменении версии?",
+        "Может ли schema-valid ответ нарушать бизнес-правило?"
+      ],
+      "mistakes": [
+        "Подставлять любой servers URL в тестовый proxy."
+      ],
+      "criteria": [
+        "Корректное понятие.",
+        "Связь с HTTP и источником.",
+        "Явный oracle и границы."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Пример",
+        "Аргументы",
+        "Ясность"
+      ]
+    }
+  ]
+}

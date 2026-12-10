@@ -1,0 +1,355 @@
+{
+  "lesson": {
+    "id": "pm11",
+    "moduleId": "m08",
+    "topicId": "pm-topic-11",
+    "topic": "Динамические переменные",
+    "title": "Динамические переменные",
+    "description": "Динамическая переменная создаёт значение во время runtime. Повторный idempotency key должен сохраняться между first/replay; генерация нового на каждом запросе ломает проверку.",
+    "minutes": 30,
+    "markdown": "",
+    "markdownFile": "postman/pm11.md"
+  },
+  "tasks": [
+    {
+      "id": "pm11-task-1",
+      "lessonId": "pm11",
+      "title": "Динамические переменные: Корректное наблюдение",
+      "kind": "single",
+      "level": "Junior",
+      "prompt": "Выберите корректное направление проверки темы «Динамические переменные». Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay.",
+      "hint": "Укажите Dynamic values, runtime и проверяемое правило.",
+      "solution": "Один логический перевод использует один key, новый сценарий — новый.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Один логический перевод использует один key, новый сценарий — новый.",
+        "Генерировать новый key перед каждым retry.",
+        "Достаточно открыть раздел без самостоятельной попытки."
+      ],
+      "correct": [
+        "Один логический перевод использует один key, новый сценарий — новый."
+      ]
+    },
+    {
+      "id": "pm11-task-2",
+      "lessonId": "pm11",
+      "title": "Динамические переменные: Разбор кода",
+      "kind": "code-analysis",
+      "level": "Junior",
+      "prompt": "Объясните существенные строки примера и scope/runtime:\n\n```javascript\npm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\"));\n```\nУсловия: Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay.",
+      "expected": "Один логический перевод использует один key, новый сценарий — новый.",
+      "mistakes": [
+        "Генерировать новый key перед каждым retry."
+      ],
+      "hint": "Укажите Dynamic values, runtime и проверяемое правило.",
+      "solution": "Динамическая переменная создаёт значение во время runtime. Повторный idempotency key должен сохраняться между first/replay; генерация нового на каждом запросе ломает проверку. Один логический перевод использует один key, новый сценарий — новый. Важно отличить assertion, изменение переменной и комментарий. Браузерная платформа этот script не исполняет. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm11-task-3",
+      "lessonId": "pm11",
+      "title": "Динамические переменные: Исправление сценария",
+      "kind": "debug",
+      "level": "Middle",
+      "prompt": "Коллега делает так: «Генерировать новый key перед каждым retry.». Исправьте сценарий для условий: Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay.",
+      "expected": "Один логический перевод использует один key, новый сценарий — новый.",
+      "mistakes": [
+        "Генерировать новый key перед каждым retry."
+      ],
+      "hint": "Укажите Dynamic values, runtime и проверяемое правило.",
+      "solution": "Ошибка: Генерировать новый key перед каждым retry. Корректный expected: Один логический перевод использует один key, новый сценарий — новый. Сделайте минимальное воспроизведение, проверьте источник данных и runtime, а затем повторите на Reference. Не меняйте API, пока причина не установлена. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm11-task-4",
+      "lessonId": "pm11",
+      "title": "Динамические переменные: Практический script",
+      "kind": "api-test",
+      "level": "Middle",
+      "prompt": "Напишите request/script или терминальную проверку для темы «Динамические переменные». Включите setup, целевые assertions и cleanup: Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay.",
+      "expected": "Один логический перевод использует один key, новый сценарий — новый.",
+      "mistakes": [
+        "Генерировать новый key перед каждым retry."
+      ],
+      "hint": "Укажите Dynamic values, runtime и проверяемое правило.",
+      "solution": "pm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\"));\n\nОдин логический перевод использует один key, новый сценарий — новый. Для actual run используйте экспортируемые fixtures postman/ и Newman; assertions должны проверять факты и конечное состояние, credentials остаются synthetic. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm11-task-5",
+      "lessonId": "pm11",
+      "title": "Динамические переменные: Риск и диагностика",
+      "kind": "strategy",
+      "level": "Middle+",
+      "prompt": "Спроектируйте независимую проверку «Динамические переменные» и evidence для отчёта: Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay. Разделите syntax/request/HTTP/assertion failures.",
+      "expected": "Один логический перевод использует один key, новый сценарий — новый.",
+      "mistakes": [
+        "Генерировать новый key перед каждым retry."
+      ],
+      "hint": "Укажите Dynamic values, runtime и проверяемое правило.",
+      "solution": "Динамическая переменная создаёт значение во время runtime. Повторный idempotency key должен сохраняться между first/replay; генерация нового на каждом запросе ломает проверку. Один логический перевод использует один key, новый сценарий — новый. Укажите owner данных, scope переменных, positive/negative классы, источники actual results и остаточные риски. Варианты допустимы при явных условиях. Допустимы иные имена variables, группировка requests и эквивалентные assertions, если явно сохранены типы, prerequisites, oracle и cleanup. Альтернатива browser декларации — внешний Postman/Newman с фактическим отчётом; источники результатов не смешиваются.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ]
+    },
+    {
+      "id": "pm11-task-6",
+      "lessonId": "pm11",
+      "title": "Динамические переменные: Ошибка интерпретации",
+      "kind": "single",
+      "level": "Middle",
+      "prompt": "Какой подход ошибочен для «Динамические переменные»?",
+      "hint": "Укажите Dynamic values, runtime и проверяемое правило.",
+      "solution": "Генерировать новый key перед каждым retry. Правильная модель: Динамическая переменная создаёт значение во время runtime. Повторный idempotency key должен сохраняться между first/replay; генерация нового на каждом запросе ломает проверку.",
+      "criteria": [
+        "Условия и выбранная среда явны.",
+        "Правильно выбраны scope/runtime и формат.",
+        "Есть предметный expected и наблюдаемое evidence.",
+        "Секреты скрыты, данные изолированы.",
+        "Ограничения и альтернативы объяснены."
+      ],
+      "options": [
+        "Генерировать новый key перед каждым retry.",
+        "Сопоставить expected с actual и явно указать источник отчёта.",
+        "Изолировать данные и проверить ограничения используемой версии."
+      ],
+      "correct": [
+        "Генерировать новый key перед каждым retry."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pm11-question-1",
+      "lessonId": "pm11",
+      "title": "Как объяснить Dynamic values в Postman?",
+      "level": "Junior",
+      "answer": "Динамическая переменная создаёт значение во время runtime. Повторный idempotency key должен сохраняться между first/replay; генерация нового на каждом запросе ломает проверку.",
+      "expanded": "Динамическая переменная создаёт значение во время runtime. Повторный idempotency key должен сохраняться между first/replay; генерация нового на каждом запросе ломает проверку. Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay.",
+      "example": "pm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\"));",
+      "keywords": [
+        "Dynamic values",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Генерировать новый key перед каждым retry."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm11-question-2",
+      "lessonId": "pm11",
+      "title": "Как применить «Динамические переменные» к банку?",
+      "level": "Junior",
+      "answer": "Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay. Один логический перевод использует один key, новый сценарий — новый.",
+      "expanded": "Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay. Один логический перевод использует один key, новый сценарий — новый. Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay.",
+      "example": "pm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\"));",
+      "keywords": [
+        "Dynamic values",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Генерировать новый key перед каждым retry."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm11-question-3",
+      "lessonId": "pm11",
+      "title": "Как прочитать script темы «Динамические переменные»?",
+      "level": "Middle",
+      "answer": "Динамическая переменная создаёт значение во время runtime. Повторный idempotency key должен сохраняться между first/replay; генерация нового на каждом запросе ломает проверку.\n\n```javascript\npm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\"));\n```",
+      "expanded": "Динамическая переменная создаёт значение во время runtime. Повторный idempotency key должен сохраняться между first/replay; генерация нового на каждом запросе ломает проверку.\n\n```javascript\npm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\"));\n``` Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay.",
+      "example": "pm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\"));",
+      "keywords": [
+        "Dynamic values",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Генерировать новый key перед каждым retry."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm11-question-4",
+      "lessonId": "pm11",
+      "title": "Как диагностировать сбой в теме «Динамические переменные»?",
+      "level": "Middle",
+      "answer": "Генерировать новый key перед каждым retry. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Один логический перевод использует один key, новый сценарий — новый.",
+      "expanded": "Генерировать новый key перед каждым retry. — ошибочный подход. Сначала определить script/request/HTTP/assertion слой, проверить scope и data, затем воспроизвести. Один логический перевод использует один key, новый сценарий — новый. Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay.",
+      "example": "pm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\"));",
+      "keywords": [
+        "Dynamic values",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Генерировать новый key перед каждым retry."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm11-question-5",
+      "lessonId": "pm11",
+      "title": "Как автоматизировать «Динамические переменные» безопасно?",
+      "level": "Middle+",
+      "answer": "Один логический перевод использует один key, новый сценарий — новый. pm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными.",
+      "expanded": "Один логический перевод использует один key, новый сценарий — новый. pm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\")); Unknown code не исполняется в основной платформе; реальный Sandbox запускается внешним Postman/Newman. Cleanup ограничен собственными данными. Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay.",
+      "example": "pm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\"));",
+      "keywords": [
+        "Dynamic values",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Генерировать новый key перед каждым retry."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    },
+    {
+      "id": "pm11-question-6",
+      "lessonId": "pm11",
+      "title": "Какие ограничения проверки «Динамические переменные»?",
+      "level": "Middle+",
+      "answer": "Динамическая переменная создаёт значение во время runtime. Повторный idempotency key должен сохраняться между first/replay; генерация нового на каждом запросе ломает проверку. Один логический перевод использует один key, новый сценарий — новый. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях.",
+      "expanded": "Динамическая переменная создаёт значение во время runtime. Повторный idempotency key должен сохраняться между first/replay; генерация нового на каждом запросе ломает проверку. Один логический перевод использует один key, новый сценарий — новый. Успешный статус или schema check не доказывает бизнес-корректность. Укажите окружение, version и независимый oracle; рассмотрите иной подход при других условиях. Создайте guid только в Create transfer pre-request и используйте тот же environment key в Replay.",
+      "example": "pm.environment.set(\"idempotencyKey\", pm.variables.replaceIn(\"{{$guid}}\"));",
+      "keywords": [
+        "Dynamic values",
+        "runtime",
+        "evidence"
+      ],
+      "followups": [
+        "Что изменится в другой версии runtime?",
+        "Какие данные могут перекрыть environment?",
+        "Как подтвердить конечный бизнес-эффект?"
+      ],
+      "mistakes": [
+        "Генерировать новый key перед каждым retry."
+      ],
+      "criteria": [
+        "Понятие точно.",
+        "Есть практический пример.",
+        "Указаны oracle и ограничения."
+      ],
+      "rubric": [
+        "Точность",
+        "Полнота",
+        "Применение",
+        "Аргументация",
+        "Ясность"
+      ]
+    }
+  ]
+}

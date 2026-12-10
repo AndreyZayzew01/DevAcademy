@@ -3,14 +3,18 @@ import {readFile} from 'node:fs/promises'
 
 test('home loads navigation metadata without lecture or solution catalog modules',async({page})=>{
  const heavy:string[]=[]
- page.on('request',request=>{const url=request.url();if(url.includes('/src/content/index.ts')||/\/src\/content\/.*\.md\?/.test(url))heavy.push(url)})
+ const bundles:string[]=[]
+ page.on('request',request=>{const url=request.url();if(url.includes('/src/content/index.ts')||/\/src\/content\/.*\.md\?/.test(url))heavy.push(url);if(/\/generated\/lessons\/.*\.json/.test(url))bundles.push(url)})
  await page.goto('/')
  await expect(page.getByRole('link',{name:'Начать обучение',exact:true})).toBeVisible()
  expect(heavy).toEqual([])
+ expect(bundles).toEqual([])
  await page.getByRole('link',{name:'Начать обучение',exact:true}).click()
  await expect(page).toHaveURL(/\/lessons\//)
  await expect(page.getByLabel('Теория изучена')).toBeVisible()
- expect(heavy.some(url=>url.includes('/src/content/index.ts'))).toBe(true)
+ await expect(page.locator('.study-markdown').first()).toBeVisible()
+ expect(heavy.some(url=>url.includes('/src/content/index.ts'))).toBe(false)
+ expect(bundles).toHaveLength(1)
 })
 
 test('direct practice link restores drafts and preserves help provenance across reload',async({page})=>{
