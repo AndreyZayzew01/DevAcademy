@@ -90,5 +90,29 @@ export function exportProject(workspace:QaWorkspace, projectId:string): string {
 export function importProject(raw:string): QaWorkspace {
   let value:unknown; try { value=JSON.parse(raw,(key,v)=>{if(['__proto__','constructor','prototype'].includes(key)) throw new Error(); return v}) } catch { throw new Error('Файл проекта содержит некорректный JSON.') }
   const result=qaWorkspaceSchema.safeParse(value); if(!result.success) throw new Error('Проверьте структуру резервной копии рабочего пространства.')
-  const errors=validateWorkspace(result.data); if(errors.length) throw new Error(errors.join('\n')); return result.data
+  const errors=[...validateWorkspace(result.data),...validateProjectOwnership(result.data)]; if(errors.length) throw new Error(errors.join('\n')); return result.data
+}
+
+// New project imports must not link independent projects together. Keep the released
+// profile decoder's validation unchanged so previously readable profiles retain all data.
+function validateProjectOwnership(workspace:QaWorkspace):string[]{
+ const errors:string[]=[]
+ const requirements=new Map(workspace.requirements.map(row=>[row.id,row.projectId]))
+ const cases=new Map(workspace.cases.map(row=>[row.id,row.projectId]))
+ const runs=new Map(workspace.runs.map(row=>[row.id,row.projectId]))
+ const defects=new Map(workspace.defects.map(row=>[row.id,row.projectId]))
+ const check=(owner:{id:string;projectId:string},id:string|null,parents:Map<string,string>,label:string)=>{
+  if(id!==null&&parents.has(id)&&parents.get(id)!==owner.projectId)errors.push(`${owner.id}: ${label} ${id} относится к другому проекту`)
+ }
+ for(const owner of [...workspace.cases,...workspace.checklists,...workspace.defects])for(const id of owner.requirementIds)check(owner,id,requirements,'требование')
+ for(const defect of workspace.defects){check(defect,defect.caseId,cases,'кейс');check(defect,defect.runId,runs,'запуск')}
+ for(const report of workspace.reports)check(report,report.runId,runs,'запуск')
+ for(const run of workspace.runs)for(const item of run.cases){
+  check(run,item.caseId,cases,'кейс снимка')
+  if(item.snapshot.projectId!==run.projectId)errors.push(`${run.id}: снимок кейса ${item.caseId} относится к другому проекту`)
+  for(const id of item.snapshot.requirementIds)check(run,id,requirements,'требование снимка')
+  // A snapshot is historical: do not require its case definition to still exist.
+  for(const attempt of item.attempts)check(run,attempt.defectId,defects,'дефект')
+ }
+ return errors
 }
