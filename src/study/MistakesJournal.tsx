@@ -1,6 +1,6 @@
 import {useState} from 'react'
 import {Link} from 'react-router-dom'
-import {tasks} from '../content'
+import {tasks} from '../content/catalog-summary'
 import {useProgress} from '../domain'
 import {learningAttemptLabel,type LearningAttempt} from '../domain/learning-progress'
 const categories=['Пробел в теории','Неверная модель области','Неверный ожидаемый результат','Пропущенное условие','Ошибка в коде','Неверная стратегия','Другое']

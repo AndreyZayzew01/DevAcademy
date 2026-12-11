@@ -6,7 +6,8 @@ export const weakPracticeExplanation='Учебная эвристика: тем�
 
 function rank(value:string){let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619)}return hash>>>0}
 /** Missing legacy provenance stays unknown: an old correct answer is not evidence of no help. */
-export function queryPractice(tasks:Task[],data:UserData,params:URLSearchParams):Task[]{
+export type PracticePreview=Pick<Task,'id'|'lessonId'> & {kind:string;learning?:{mode:string;skills:string[];technologies:string[]}}
+export function queryPractice<T extends PracticePreview>(tasks:T[],data:UserData,params:URLSearchParams):T[]{
  const latest=(id:string)=>data.learningProgress.attempts[id]?.[0]
  const lastAt=(id:string)=>latest(id)?.at??data.tasks[id]?.attempts?.[0]?.at??''
  const hasErrors=(id:string)=>data.tasks[id]?.result==='incorrect'||(data.learningProgress.attempts[id]??[]).some(item=>item.result==='incorrect'||!!data.learningProgress.mistakeNotes[item.id]?.category||!!data.learningProgress.mistakeNotes[item.id]?.comment)

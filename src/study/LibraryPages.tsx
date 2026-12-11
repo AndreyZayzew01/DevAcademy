@@ -1,16 +1,19 @@
 import { ArrowLeft, ChevronRight, CodeXml, MessageSquareText, Mic, Search, Shuffle } from 'lucide-react'
+import {lazy,Suspense} from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { lessons, modules, questions, tasks, type Question, type Task } from '../content'
+import { lessons, modules, questions, tasks } from '../content/catalog-summary'
+import type {Task} from '../content/types'
 import { useProgress } from '../domain'
-import { Interview } from './Interview'
-import { QuestionWork } from './QuestionWork'
-import { TaskWork } from './TaskWork'
+import {LibraryWork} from './LibraryWork'
+import {LoadingSkeleton} from '../ui/LoadingSkeleton'
 import { Empty, Favorite, resultNames, taskLabel } from './shared'
 import {practiceSelections,queryPractice,weakPracticeExplanation} from '../domain/practice-query'
 import {PracticeFilters} from './PracticeFilters'
 import {MistakesJournal} from './MistakesJournal'
 
 type Mode = 'practice' | 'questions'
+type LibraryItem=(typeof tasks)[number]|(typeof questions)[number]
+const Interview=lazy(()=>import('./Interview').then(module=>({default:module.Interview})))
 const questionStatus: Record<string, string> = {
   new: 'Не начат',
   studied: 'Изучен',
@@ -24,7 +27,7 @@ function Library({ mode }: { mode: Mode }) {
   const [params, setParams] = useSearchParams()
   const data = useProgress((state) => state.data)
   const practice = mode === 'practice'
-  const items: (Task | Question)[] = practice ? tasks : questions
+  const items: LibraryItem[] = practice ? tasks : questions
   const statusNames = practice ? taskStatus : questionStatus
   const id = params.get('id')
   const interview = practice ? params.get('session') === 'interview' : params.get('view') === 'interview'
@@ -33,7 +36,7 @@ function Library({ mode }: { mode: Mode }) {
   const status = params.get('status') ?? ''
   const moduleId = params.get('module') ?? ''
   const selected = items.find((item) => item.id === id)
-  const moduleFor = (item: Task | Question) => lessonModules.get(item.lessonId)
+  const moduleFor = (item: Pick<Task,'lessonId'>) => lessonModules.get(item.lessonId)
   const availableModules = new Set(items.map(moduleFor))
 
   function statusFor(itemId: string) {
@@ -118,7 +121,7 @@ function Library({ mode }: { mode: Mode }) {
         {interview&&<p className="study-muted">Вопросы общего каталога. Темы, сложность и размер интервью выбираются ниже; фильтры списка задач к интервью не применяются.</p>}
       </section>}
       {practice&&params.get('view')==='mistakes'?<MistakesJournal/>:interview ? (
-        <Interview moduleId={moduleId||undefined}/>
+        <Suspense fallback={<LoadingSkeleton section/>}><Interview moduleId={moduleId||undefined}/></Suspense>
       ) : id ? (
         <div className="study-stack">
           <div className="study-toolbar">
@@ -145,11 +148,7 @@ function Library({ mode }: { mode: Mode }) {
                   {!filtered.length?<p>В текущей подборке нет задач.</p>:selectedIndex>=0&&!nextTask?<p>Последняя задача текущей подборки.</p>:null}
                 </div>
               </section>}
-              {'prompt' in selected ? (
-                <TaskWork key={id} task={selected} />
-              ) : (
-                <QuestionWork key={id} question={selected} />
-              )}
+              <LibraryWork key={mode+':'+selected.id} id={selected.id} lessonId={selected.lessonId} mode={mode}/>
               {selectedLesson && (
                 <Link className="study-link" to={'/lessons/' + selectedLesson.id}>
                   {'Урок «' + selectedLesson.title + '»'}

@@ -152,7 +152,7 @@ lesson('topic-partitions', {
 
 V9 добавляет learningProgress, сохраняя V1–V8 через прежние валидаторы. Новая история хранит objective/self-assessment/draft, уровни помощи, просмотр эталона и неизменяемый snapshot ответа. Старым результатам provenance не назначается. ID команды создавайте до change reducer: адаптер повторно применяет reducer под write lock. Журнал ошибок ссылается на стабильный ID попытки.
 
-Лёгкий catalog-summary.json формируется командой npm run catalog:summary перед dev/build. Это производные метаданные из typed catalog, без Markdown/solutions/correct answers. Домашние страницы используют catalog-summary.ts, учебные — полный каталог. Staleness test сравнивает IDs и поля; не исправляйте generated summary вручную. Учебный каталог пока загружается целиком при входе в study, дальнейшее разделение по модулям остаётся задачей. expanded Markdown загружается через закрытый import.meta.glob manifest.
+Лёгкий catalog-summary.json формируется командой npm run catalog:summary перед dev/build. Это производные метаданные из typed catalog, без Markdown/solutions/correct answers. В preview задачи входят mode/skills/technologies для фильтров, но не условия, подсказки и эталоны. Главная, обзор модуля, списки практики/вопросов и журнал ошибок используют catalog-summary.ts; LessonPage и LibraryWork загружают bundle выбранного урока. Staleness test сравнивает IDs и поля; не исправляйте generated summary вручную. Интервью пока сохраняет внутренний полный каталог за отдельной lazy boundary; это следующий шаг разделения. Markdown загружается через закрытый import.meta.glob manifest.
 
 ### Учебные сценарии CORS и повторение задач
 

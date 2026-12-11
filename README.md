@@ -1,5 +1,7 @@
 # DevAcademy
 
+Этап 9.1 в работе: расширены «Основы тестирования» (18 тем, 294 задания, 185 вопросов) и «Техники тест-дизайна» (15 тем, 250 заданий, 158 вопросов). Начато расширение тестовой документации; далее идут остальные модули и итоговая приёмка. Требования к материалам — [единый стандарт](LEARNING_CONTENT_STANDARD.md), фактические результаты и следующий шаг — [журнал этапа](CONTENT_EXPANSION_PROGRESS.md).
+
 Этап 9 реализован: 30 тем «Postman и Newman», 180 заданий и 180 вопросов, Postman Lab, редакторы коллекций/окружений/переменных/scripts/assertions, workflow/chaining, Runner, JSON/CSV datasets, отчёты и QA traceability. Добавлены 26 настоящих Collection v2.1, девять парных Bug Hunt oracle, банковский проект, Sandbox API reference, snippets и экзамен из семи частей. [Запуск коллекций](postman/README.md), [поддержка и ограничения](docs/postman-lab.md), [проверки и прогресс](MODULE_08_PROGRESS.md). Профиль V8 сохраняет прежние данные. Реальные прогоны выполнялись Newman; CLI и cloud CI представлены документированными примерами без заявления об их исполнении.
 
 Этап 8 реализован: 25 тем Swagger/OpenAPI, 150 заданий и 150 вопросов; OpenAPI Lab с отдельным редактором копии, Explorer/refs, runtime Contract Validator, composition/nullable/examples/review/diff и настоящей генерацией TypeScript. Канонический источник — `server/openapi.ts`, OAS 3.1.1. [Инструкции, поддержка и ограничения](docs/openapi-lab.md), [прогресс этапа](MODULE_07_PROGRESS.md). Профиль V7 сохраняет старые данные V1–V6 и новые черновики.

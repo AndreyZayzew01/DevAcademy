@@ -1,4 +1,4 @@
-import {lessons,tasks} from '../content'
+import {lessons,tasks} from '../content/catalog-summary'
 import {taskLabel} from './shared'
 import {practiceModeLabels as practiceModes,skillLabels} from './learning-labels'
 export {practiceModeLabels as practiceModes} from './learning-labels'

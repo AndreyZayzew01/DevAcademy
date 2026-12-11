@@ -100,7 +100,7 @@ describe('Навигация и прогресс', () => {
     expect(useProgress.getState().data.lessons[lesson.id].rating).toBe(3)
   })
 
-  it('фильтрует вопросы и выбирает случайный вопрос только среди совпадений', () => {
+  it('фильтрует вопросы и выбирает случайный вопрос только среди совпадений', async () => {
     const question = questions[0]
     render(
       <MemoryRouter initialEntries={['/questions']}>
@@ -110,7 +110,7 @@ describe('Навигация и прогресс', () => {
     fireEvent.change(screen.getByLabelText('Поиск вопросов'), { target: { value: question.title } })
     expect(screen.getByText('Найдено вопросов — 1')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Случайный вопрос' }))
-    expect(screen.getByRole('heading', { name: question.title })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: question.title })).toBeTruthy()
     expect(screen.queryByText('Эталонный ответ')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Добавить в избранное — ' + question.title }))
     expect(useProgress.getState().data.favorites).toContain(question.id)
