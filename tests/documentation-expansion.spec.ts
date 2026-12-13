@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test'
 
-for(const [index,ids] of [['doc01','doc02','doc03'],['doc04','doc05','doc06']].entries())test(`documentation worked cases remain usable on mobile, batch ${index+1}`,async({page})=>{
+for(const [index,ids] of [['doc01','doc02','doc03'],['doc04','doc05','doc06'],['doc07','doc08','doc09'],['doc10','doc11','doc12']].entries())test(`documentation worked cases remain usable on mobile, batch ${index+1}`,async({page})=>{
  await page.setViewportSize({width:375,height:812})
  for(const [position,id] of ids.entries()){
   await page.goto(`/lessons/${id}?tab=examples`)
-  if(index===1&&position===0)await page.getByRole('button',{name:'Включить тёмную тему',exact:true}).click()
+  if(index%2===1&&position===0)await page.getByRole('button',{name:'Включить тёмную тему',exact:true}).click()
   await expect(page.getByRole('heading',{name:/^Разбор \d+\./})).toHaveCount(5)
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   await expect(page.getByLabel('Практические задания выполнены')).not.toBeChecked()
@@ -37,4 +37,22 @@ test('a clarified interview rubric preserves the existing answer and self-rating
  await page.getByRole('button',{name:'Показать эталонный ответ',exact:true}).click()
  await expect(page.getByText(/^Условный выбор: Подготовлены управляемые часы/)).toBeVisible()
  await expect(page.getByLabel('Вопрос изучен')).not.toBeChecked()
+})
+
+test('a new planning checkpoint keeps the unfinished requirements attempt separate',async({page})=>{
+ await page.goto('/lessons/doc02?tab=checkpoint')
+ await page.getByRole('button',{name:'Начать экзамен',exact:true}).click()
+ await page.getByRole('textbox').nth(0).fill('Сохранённый разбор требования до начала контрольной по планированию.')
+ await page.goto('/lessons/doc10?tab=checkpoint')
+ await page.getByRole('button',{name:'Начать экзамен',exact:true}).click()
+ await page.getByRole('radio',{name:'Не обязательно: проверить полноту договора и внешние обязательства',exact:true}).check()
+ await page.getByRole('textbox').nth(0).fill('Exit criteria подтверждают согласованные проверки и остаточный риск, но не отсутствие всех дефектов.')
+ await page.getByRole('textbox').nth(1).fill('Область с недоступной средой остаётся Blocked; независимые проверки можно продолжать по согласованному плану.')
+ await page.reload()
+ await expect(page.getByRole('textbox').nth(0)).toHaveValue(/Exit criteria/)
+ await page.getByRole('button',{name:'Завершить попытку',exact:true}).click()
+ await expect(page.getByText('Теория: 1 / 1 верно. Открытые ответы оцените по критериям.',{exact:true})).toBeVisible()
+ await page.goto('/lessons/doc02?tab=checkpoint')
+ await expect(page.getByRole('textbox').nth(0)).toHaveValue(/Сохранённый разбор требования/)
+ await expect(page.getByRole('button',{name:'Завершить попытку',exact:true})).toBeVisible()
 })
