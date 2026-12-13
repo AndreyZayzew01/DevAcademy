@@ -2,15 +2,16 @@ export interface KafkaMessage { id: string; payload: string; partition: number; 
 export interface KafkaModel { messages: KafkaMessage[]; committedOffset: number; cursor: number; delivery: KafkaMessage | null; events: string[] }
 export function createKafkaModel(): KafkaModel { return { messages: [], committedOffset: 0, cursor: 0, delivery: null, events: [] } }
 export function produceKafka(state: KafkaModel, payload: string): KafkaModel {
-  const offset = state.messages.length
+  const offset = state.messages.reduce((next, item) => Math.max(next, item.offset + 1), 0)
   const message = { id: `event-${offset + 1}`, payload, partition: 0, offset }
   return { ...state, messages: [...state.messages, message], events: [...state.events, `Producer записал ${message.id} в partition 0, offset ${offset}.`] }
 }
 export function deliverKafka(state: KafkaModel): KafkaModel {
   if (state.delivery) return { ...state, events: [...state.events, `Повторно получен неподтверждённый ${state.delivery.id}.`] }
-  const message = state.messages.find((item) => item.offset === state.cursor)
+  const message = state.messages.find((item) => item.offset >= state.cursor)
   if (!message) return { ...state, events: [...state.events, 'Новых записей после текущего offset нет.'] }
-  return { ...state, cursor: state.cursor + 1, delivery: message, events: [...state.events, `Consumer получил ${message.id}; commit offset пока ${state.committedOffset}.`] }
+  const gap = message.offset > state.cursor ? `В учебном окне записи с позиции ${state.cursor} до ${message.offset - 1} недоступны. ` : ''
+  return { ...state, cursor: message.offset + 1, delivery: message, events: [...state.events, `${gap}Consumer получил ${message.id}; commit offset пока ${state.committedOffset}.`] }
 }
 export function acknowledgeKafka(state: KafkaModel): KafkaModel {
   if (!state.delivery) return state

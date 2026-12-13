@@ -87,3 +87,18 @@ describe('учебные модели брокеров и распределён
     expect(state.failures).toBe(0)
   })
 })
+
+it('continues Kafka offsets and delivers retained records when the workshop trims history',()=>{
+  let state=createKafkaModel()
+  for(let i=0;i<102;i++){
+    state=produceKafka(state,String(i))
+    state.messages=state.messages.slice(-100)
+  }
+  expect(new Set(state.messages.map(item=>item.id)).size).toBe(100)
+  expect(state.messages.at(-1)?.offset).toBe(101)
+  const first=deliverKafka(restartKafkaConsumer(state))
+  expect(first.delivery?.offset).toBe(2)
+  expect(first.committedOffset).toBe(0)
+  expect(first.events.join(' ')).toContain('недоступны')
+  expect(deliverKafka(acknowledgeKafka(first)).delivery?.offset).toBe(3)
+})

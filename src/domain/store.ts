@@ -13,7 +13,7 @@ import { nextReviewAt } from './learning'
 import {beginLearningAttempt,recordLearningDraft,recordLearningHelp,submitLearningAttempt,learningProgressSchema} from './learning-progress'
 import { decodeData, localProgressRepository, type ProgressRepository } from './storage'
 import { qaWorkspaceSchema, validateWorkspace, type QaWorkspace } from './qa-workspace'
-import { architectureLabSchema, validateArchitectureLab, type ArchitectureLabData } from './architecture-lab'
+import { architectureLabSchema, validateArchitectureLab, type ArchitectureLabData, type ArchitectureDiagram } from './architecture-lab'
 import { addNetworkExperiment, type NetworkingProgress } from './networking-progress'
 import {apiWorkspaceSchema,type ApiWorkspace} from './api-workspace'
 import {openapiWorkspaceSchema,type OpenapiWorkspace} from './openapi-workspace'
@@ -48,6 +48,8 @@ export interface ProgressState {
   scoreExam(examId: string, itemId: string, points: Points): void
   saveQaWorkspace(workspace: QaWorkspace, eventId?: string, kind?: string): void
   saveArchitectureLab(lab: ArchitectureLabData, eventId?: string, kind?: string): void
+  upsertArchitectureDiagram(diagram: ArchitectureDiagram): Promise<ArchitectureDiagramWriteResult>
+  deleteArchitectureDiagram(id: string): Promise<ArchitectureDiagramWriteResult>
   saveNetworkExperiment(record: Omit<NetworkingProgress['experiments'][number], 'id' | 'at'> & {id?:string;at?:string}):void
   reset(): void
   saveApiWorkspace(workspace:ApiWorkspace):void
@@ -55,7 +57,14 @@ export interface ProgressState {
   savePostmanWorkspace(workspace:PostmanWorkspace):void
 }
 
-type Change = (data: UserData) => UserData
+export type ArchitectureDiagramWriteResult = {ok:true} | {ok:false;error:string}
+type Change = ((data: UserData) => UserData) & {completeArchitectureWrite?:(result:ArchitectureDiagramWriteResult)=>void}
+class ArchitectureMutationError extends Error {}
+function finishArchitectureWrite(update:Change,result:ArchitectureDiagramWriteResult) {
+  const complete=update.completeArchitectureWrite
+  delete update.completeArchitectureWrite
+  complete?.(result)
+}
 
 function recordQuestionAnswer(
   previous: UserData['questions'][string] | undefined,
@@ -115,9 +124,21 @@ export function createProgressStore(repository: ProgressRepository) {
       data = replaceSnapshot ? emptyData() : read()
     } catch {
       store.setState({ error: readError })
+      pending.forEach(update=>finishArchitectureWrite(update,{ok:false,error:readError}))
       return
     }
-    const next = pending.reduce((snapshot, change) => change(snapshot), data)
+    const batch=pending
+    let next = data
+    let rejectedArchitectureChange: string | null = null
+    const rejected=new Map<Change,string>()
+    for (const update of batch) {
+      try { next = update(next) }
+      catch (error) {
+        if (!(error instanceof ArchitectureMutationError)) throw error
+        rejectedArchitectureChange = error.message
+        rejected.set(update,error.message)
+      }
+    }
     try {
       if (next !== data || replaceSnapshot) {
         const raw = JSON.stringify(next)
@@ -127,15 +148,18 @@ export function createProgressStore(repository: ProgressRepository) {
       }
       pending = []
       replaceSnapshot = false
-      store.setState({ data: next, error: null })
+      store.setState({ data: next, error: rejectedArchitectureChange })
+      batch.forEach(update=>finishArchitectureWrite(update,rejected.has(update)?{ok:false,error:rejected.get(update)!}:{ok:true}))
     } catch {
       store.setState({ data: next, error: writeError })
+      batch.forEach(update=>finishArchitectureWrite(update,{ok:false,error:writeError}))
     }
   }
 
   function change(update: Change, replace = false) {
     const next = update(store.getState().data)
     if (replace) {
+      pending.forEach(update=>finishArchitectureWrite(update,{ok:false,error:'Запись схемы отменена заменой профиля.'}))
       pending = []
       replaceSnapshot = true
     }
@@ -155,6 +179,28 @@ export function createProgressStore(repository: ProgressRepository) {
           flush()
         })
     }
+  }
+
+  // Replayed against freshly read storage under the write lock, not a component snapshot.
+  function mutateArchitectureLab(update: (lab: ArchitectureLabData) => ArchitectureLabData, id: string, kind: string) {
+    const at = new Date().toISOString()
+    return new Promise<ArchitectureDiagramWriteResult>(resolve=>{
+      const mutation:Change=data=>{
+        try {
+          const lab = update(data.architectureLab)
+          if (lab.diagrams.length > 20) throw new Error('Достигнут предел в 20 схем. Удалите ненужную схему перед добавлением новой.')
+          const parsed = architectureLabSchema.parse(lab)
+          const errors = validateArchitectureLab(parsed, new Set(data.qaWorkspace.projects.map(project => project.id)), data.qaWorkspace)
+          if (errors.length) throw new Error(errors.join('\n'))
+          return log({ ...data, architectureLab: parsed }, id, kind, at)
+        } catch (error) {
+          throw new ArchitectureMutationError(error instanceof Error ? error.message : 'Не удалось изменить архитектурную схему.')
+        }
+      }
+      mutation.completeArchitectureWrite=resolve
+      try { change(mutation) }
+      catch(error) { finishArchitectureWrite(mutation,{ok:false,error:error instanceof Error?error.message:'Не удалось изменить архитектурную схему.'}) }
+    })
   }
 
   let initialError: string | null = null
@@ -417,6 +463,17 @@ export function createProgressStore(repository: ProgressRepository) {
       if (errors.length) throw new Error(errors.join('\n'))
       const at = new Date().toISOString()
       change((data) => log({ ...data, architectureLab: parsed }, eventId, kind, at))
+    },
+    upsertArchitectureDiagram(diagram) {
+      try {
+        const record = structuredClone(diagram)
+        return mutateArchitectureLab(lab => ({ ...lab, diagrams: [record, ...lab.diagrams.filter(row => row.id !== record.id)] }), record.id, 'architecture-diagram-saved')
+      } catch(error) {
+        return Promise.resolve<ArchitectureDiagramWriteResult>({ok:false,error:error instanceof Error?error.message:'Не удалось изменить архитектурную схему.'})
+      }
+    },
+    deleteArchitectureDiagram(id) {
+      return mutateArchitectureLab(lab => ({ ...lab, diagrams: lab.diagrams.filter(row => row.id !== id) }), id, 'architecture-diagram-deleted')
     },
     saveNetworkExperiment(record) {
       const safeRecord={...record,id:record.id??crypto.randomUUID(),at:record.at??new Date().toISOString()}

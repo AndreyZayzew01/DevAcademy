@@ -1,4 +1,4 @@
-import { useMemo, useState, type PointerEvent } from 'react'
+import { useMemo, useRef, useState, type PointerEvent } from 'react'
 import { ArrowDownToLine, Plus, Redo2, Save, Trash2, Undo2, ZoomIn, ZoomOut } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { architectureDiagramSchema, architectureEdgeKinds, architectureNodeTypes, architectureTestLevels, emptyArchitectureLab, validateArchitectureLab, useProgress, type ArchitectureDiagram, type ArchitectureEdge, type ArchitectureNode, type QaWorkspace } from '../domain'
@@ -9,9 +9,11 @@ const makeDiagram = (): ArchitectureDiagram => ({ id:newId(),title:'Новая �
 const nodeLabels:Record<(typeof architectureNodeTypes)[number],string>={user:'Пользователь',browser:'Браузер',mobile:'Мобильное приложение',frontend:'Frontend',backend:'Backend',gateway:'API Gateway',proxy:'Reverse Proxy', 'load-balancer':'Балансировщик',service:'Сервис',database:'База данных',cache:'Кэш',broker:'Брокер',queue:'Очередь', 'object-storage':'Объектное хранилище','external-api':'Внешнее API',auth:'Сервис авторизации',monitoring:'Мониторинг'}
 
 export function ArchitectureDesigner() {
-  const profile=useProgress(state=>state.data),lab=profile.architectureLab,save=useProgress(state=>state.saveArchitectureLab)
+  const profile=useProgress(state=>state.data),lab=profile.architectureLab,upsert=useProgress(state=>state.upsertArchitectureDiagram),remove=useProgress(state=>state.deleteArchitectureDiagram)
   const [diagramId,setDiagramId]=useState(lab.diagrams[0]?.id??'draft')
   const [draft,setDraft]=useState<ArchitectureDiagram>(()=>lab.diagrams[0]??makeDiagram())
+  const draftRef=useRef(draft);draftRef.current=draft
+  const [writePending,setWritePending]=useState(false),[writeError,setWriteError]=useState('')
   const [history,setHistory]=useState<ArchitectureDiagram[]>([]),[future,setFuture]=useState<ArchitectureDiagram[]>([])
   const [zoom,setZoom]=useState(100),[message,setMessage]=useState(''),[from,setFrom]=useState(''),[to,setTo]=useState(''),[nodeType,setNodeType]=useState<ArchitectureNode['type']|''>('')
   const saved=lab.diagrams
@@ -31,8 +33,33 @@ export function ArchitectureDesigner() {
   function addEdge(){if(!from||!to||from===to){setMessage('Выберите два разных компонента для направленной связи.');return}const edge:ArchitectureEdge={id:newId(),from,to,label:'Новый вызов',kind:'http',protocol:'HTTPS',mode:'sync',payload:'',timeoutMs:null,errors:''};commit({...draft,edges:[...draft.edges,edge]})}
   function patchEdge(id:string,patch:Partial<ArchitectureEdge>){commit({...draft,edges:draft.edges.map(edge=>edge.id===id?{...edge,...patch}:edge)})}
   function moveNode(id:string,event:PointerEvent<HTMLButtonElement>){event.currentTarget.setPointerCapture(event.pointerId);const origin={x:event.clientX,y:event.clientY},node=nodeMap.get(id);if(!node)return;const move=(moveEvent:globalThis.PointerEvent)=>{setDraft(current=>({...current,nodes:current.nodes.map(item=>item.id===id?{...item,x:Math.max(0,Math.min(850,node.x+(moveEvent.clientX-origin.x)*100/zoom)),y:Math.max(0,Math.min(600,node.y+(moveEvent.clientY-origin.y)*100/zoom))}:item)}))};const done=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',done);setDraft(current=>({...current,updatedAt:stamp()}));setHistory(items=>[...items.slice(-29),draft]);setFuture([])};window.addEventListener('pointermove',move);window.addEventListener('pointerup',done,{once:true})}
-  function persist(){const existing=saved.some(row=>row.id===draft.id);if(!existing&&saved.length>=20){setMessage('Достигнут предел в 20 схем. Удалите ненужную схему перед добавлением новой.');return}const diagrams=saved.filter(row=>row.id!==draft.id);const next={...draft,updatedAt:stamp()};try{save({...emptyArchitectureLab(),diagrams:[next,...diagrams]},draft.id,'architecture-diagram-saved');setDiagramId(draft.id);setDraft(next);setMessage('Схема сохранена в профиле.')}catch(error){setMessage(error instanceof Error?error.message:'Не удалось сохранить схему.')}}
-  function removeDiagram(){if(!saved.some(row=>row.id===draft.id))return;const diagrams=saved.filter(row=>row.id!==draft.id);save({...emptyArchitectureLab(),diagrams},draft.id,'architecture-diagram-deleted');create();setMessage('Схема удалена из профиля.')}
+  async function persist(){
+    if(writePending)return
+    setMessage('');setWriteError('')
+    const existing=saved.some(row=>row.id===draft.id)
+    if(!existing&&saved.length>=20){setWriteError('Достигнут предел в 20 схем. Удалите ненужную схему перед добавлением новой.');return}
+    const source=draft,next={...draft,updatedAt:stamp()}
+    setWritePending(true)
+    try{
+      const result=await upsert(next)
+      if(!result.ok){setWriteError(result.error);return}
+      if(draftRef.current===source){setDiagramId(next.id);setDraft(next);setMessage('Схема сохранена в профиле.')}
+      else setMessage('Схема «'+next.title+'» сохранена в профиле. Последующие изменения черновика ещё не сохранены.')
+    }catch(error){setWriteError(error instanceof Error?error.message:'Не удалось сохранить схему.')}
+    finally{setWritePending(false)}
+  }
+  async function removeDiagram(){
+    if(writePending||!saved.some(row=>row.id===draft.id))return
+    const source=draft
+    setMessage('');setWriteError('');setWritePending(true)
+    try{
+      const result=await remove(source.id)
+      if(!result.ok){setWriteError(result.error);return}
+      if(draftRef.current===source){create();setMessage('Схема удалена из профиля.')}
+      else setMessage('Схема «'+source.title+'» удалена из профиля. Текущий черновик остался в редакторе.')
+    }catch(error){setWriteError(error instanceof Error?error.message:'Не удалось удалить схему.')}
+    finally{setWritePending(false)}
+  }
   const mermaid=`flowchart LR\n${draft.nodes.map(node=>`  ${safe(node.id)}["${node.name.replaceAll('"','\\"')}"]`).join('\n')}\n${draft.edges.map(edge=>`  ${safe(edge.from)} -->|${edge.label.replaceAll('|','/')}| ${safe(edge.to)}`).join('\n')}`
   function exportJson(){const blob=new Blob([JSON.stringify(draft,null,2)],{type:'application/json'});download(blob,`${safe(draft.title)}.json`)}
   async function importJson(file:File|null){if(!file)return;if(saved.length>=20){setMessage('Достигнут предел в 20 схем. Удалите ненужную схему перед импортом.');return}try{const raw:unknown=JSON.parse(await file.text());const parsed=architectureDiagramSchema.safeParse(raw);if(!parsed.success)throw new Error('Файл не соответствует формату архитектурной схемы.');const source=parsed.data,nodeIds=new Map(source.nodes.map(node=>[node.id,newId()])),imported:ArchitectureDiagram={...source,id:newId(),title:`${source.title} · копия`,createdAt:stamp(),updatedAt:stamp(),nodes:source.nodes.map(node=>({...node,id:nodeIds.get(node.id)!})),edges:source.edges.map(edge=>({...edge,id:newId(),from:nodeIds.get(edge.from)!,to:nodeIds.get(edge.to)!})),groups:source.groups.map(group=>({...group,id:newId(),nodeIds:group.nodeIds.map(id=>nodeIds.get(id)!)})),faultPoints:source.faultPoints.map(id=>nodeIds.get(id)!)};const errors=validateArchitectureLab({...emptyArchitectureLab(),diagrams:[imported]},new Set(profile.qaWorkspace.projects.map(project=>project.id)),profile.qaWorkspace);if(errors.length)throw new Error(errors.join('\n'));setDiagramId('draft');setDraft(imported);setHistory([]);setFuture([]);setMessage('JSON прочитан как новая схема. Нажмите «Сохранить», чтобы добавить её в профиль.')}catch(error){setMessage(error instanceof Error?error.message:'Не удалось прочитать JSON схемы.')}}
@@ -40,7 +67,9 @@ export function ArchitectureDesigner() {
   return <main className="study study-stack architecture-designer">
     <Link className="study-link" to="/modules/m04">← Архитектура программных систем</Link>
     <header className="study-page-head"><span className="study-kicker">Architecture Lab · локальная рабочая область</span><h1>Конструктор архитектуры</h1><p>Соберите схему из компонентов, направленных взаимодействий и тестовых границ. Это учебный артефакт в локальном профиле, он не описывает подключённую инфраструктуру.</p></header>
-    <div className="arch-designer-toolbar"><label>Сохранённые схемы<select value={saved.some(row=>row.id===diagramId)?diagramId:''} onChange={event=>load(event.target.value)}><option value="">Черновик</option>{saved.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label><button className="study-button" onClick={create}><Plus size={15}/>Новая схема</button><button className="study-button study-primary" onClick={persist}><Save size={15}/>Сохранить</button><button className="study-button" disabled={!history.length} onClick={undo} aria-label="Отменить"><Undo2 size={15}/></button><button className="study-button" disabled={!future.length} onClick={redo} aria-label="Повторить"><Redo2 size={15}/></button><button className="study-button" onClick={exportJson}><ArrowDownToLine size={15}/>JSON экспорт</button><label className="study-button arch-import-button">JSON импорт<input type="file" accept="application/json,.json" onChange={event=>{void importJson(event.target.files?.[0]??null);event.currentTarget.value=''}}/></label><button className="study-button" onClick={exportMermaid}><ArrowDownToLine size={15}/>Mermaid</button>{saved.some(row=>row.id===draft.id)&&<button className="study-button" onClick={removeDiagram}><Trash2 size={15}/>Удалить</button>}</div>
+    <div className="arch-designer-toolbar"><label>Сохранённые схемы<select value={saved.some(row=>row.id===diagramId)?diagramId:''} onChange={event=>load(event.target.value)}><option value="">Черновик</option>{saved.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label><button className="study-button" onClick={create}><Plus size={15}/>Новая схема</button><button className="study-button study-primary" disabled={writePending} aria-busy={writePending} onClick={persist}><Save size={15}/>Сохранить</button><button className="study-button" disabled={!history.length} onClick={undo} aria-label="Отменить"><Undo2 size={15}/></button><button className="study-button" disabled={!future.length} onClick={redo} aria-label="Повторить"><Redo2 size={15}/></button><button className="study-button" onClick={exportJson}><ArrowDownToLine size={15}/>JSON экспорт</button><label className="study-button arch-import-button">JSON импорт<input type="file" accept="application/json,.json" onChange={event=>{void importJson(event.target.files?.[0]??null);event.currentTarget.value=''}}/></label><button className="study-button" onClick={exportMermaid}><ArrowDownToLine size={15}/>Mermaid</button>{saved.some(row=>row.id===draft.id)&&<button className="study-button" disabled={writePending} aria-busy={writePending} onClick={removeDiagram}><Trash2 size={15}/>Удалить</button>}</div>
+    {writePending&&<p className="study-notice" role="status">Запись изменения схемы…</p>}
+    {writeError&&<p className="study-notice" role="alert">{writeError} Черновик остался в редакторе.</p>}
     {message&&<p className="study-notice" role="status">{message}</p>}
     <section className="study-card study-section"><div className="arch-diagram-fields"><label>Название<input value={draft.title} maxLength={160} onChange={event=>commit({...draft,title:event.target.value})}/></label><label>Тип схемы<select value={draft.kind} onChange={event=>commit({...draft,kind:event.target.value as ArchitectureDiagram['kind']})}><option value="context">Контекст</option><option value="container">Контейнеры</option><option value="sequence">Последовательность</option><option value="deployment">Развёртывание</option><option value="custom">Свободная</option></select></label><label>Связать с проектом QA Workspace<select value={draft.qaProjectId??''} onChange={event=>commit({...draft,qaProjectId:event.target.value||null})}><option value="">Без проекта QA Workspace</option>{profile.qaWorkspace.projects.map(project=><option key={project.id} value={project.id}>{project.name}</option>)}</select></label><label className="wide">Описание границ системы<textarea value={draft.description} maxLength={2000} onChange={event=>commit({...draft,description:event.target.value})}/></label></div>{draft.qaProjectId&&<Link className="study-link" to={`/modules/m03/workspace?project=${encodeURIComponent(draft.qaProjectId)}`}>Открыть связанный проект QA Workspace →</Link>}</section>
     <section className="study-card study-section"><div className="arch-section-head"><div><h2>Компоненты и потоки</h2><p>Перетаскивайте блоки мышью или клавиатурой. Стрелка обозначает направление взаимодействия.</p></div><label className="arch-zoom">Масштаб <button className="study-button" onClick={()=>setZoom(Math.max(50,zoom-10))} aria-label="Уменьшить масштаб"><ZoomOut size={15}/></button><input type="range" min="50" max="150" step="10" value={zoom} onChange={event=>setZoom(Number(event.target.value))}/><button className="study-button" onClick={()=>setZoom(Math.min(150,zoom+10))} aria-label="Увеличить масштаб"><ZoomIn size={15}/></button> {zoom}%</label></div>

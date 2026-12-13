@@ -3,11 +3,11 @@ import {lessons,tasks,questions} from '../../index'
 import {lessonLearningSchema} from '../../learning-schema'
 import {documentationLearning,documentationExpansionTasks,documentationExpansionQuestions} from './module'
 
-it('publishes twelve reviewed documentation topics without reassigning legacy IDs',()=>{
+it('publishes eighteen reviewed documentation topics without reassigning legacy IDs',()=>{
  expect(lessons.filter(lesson=>lesson.moduleId==='m03')).toHaveLength(18)
- expect(Object.keys(documentationLearning)).toEqual(Array.from({length:12},(_,index)=>'doc'+String(index+1).padStart(2,'0')))
- expect(documentationExpansionTasks).toHaveLength(120)
- expect(documentationExpansionQuestions).toHaveLength(60)
+ expect(Object.keys(documentationLearning)).toEqual(Array.from({length:18},(_,index)=>'doc'+String(index+1).padStart(2,'0')))
+ expect(documentationExpansionTasks).toHaveLength(180)
+ expect(documentationExpansionQuestions).toHaveLength(90)
  for(const [id,learning] of Object.entries(documentationLearning)){
   expect(lessons.find(lesson=>lesson.id===id)?.learning).toBe(learning)
   expect(lessonLearningSchema.safeParse(learning).success,id).toBe(true)

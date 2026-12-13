@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test'
 
-for(const [index,ids] of [['doc01','doc02','doc03'],['doc04','doc05','doc06'],['doc07','doc08','doc09'],['doc10','doc11','doc12']].entries())test(`documentation worked cases remain usable on mobile, batch ${index+1}`,async({page})=>{
+for(const [index,ids] of [['doc01','doc02','doc03'],['doc04','doc05','doc06'],['doc07','doc08','doc09'],['doc10','doc11','doc12'],['doc13','doc14','doc15'],['doc16','doc17','doc18']].entries())test(`documentation worked cases remain usable on mobile, batch ${index+1}`,async({page})=>{
  await page.setViewportSize({width:375,height:812})
  for(const [position,id] of ids.entries()){
   await page.goto(`/lessons/${id}?tab=examples`)
