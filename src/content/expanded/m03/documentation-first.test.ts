@@ -45,6 +45,8 @@ it('keeps the six published tasks and questions per topic while adding independe
    expect(q.keywords?.length,q.id).toBeGreaterThan(0)
    expect(q.mistakes?.length,q.id).toBeGreaterThan(0)
    expect(q.followups?.length,q.id).toBeGreaterThan(0)
+   expect(q.rubric![4],q.id).not.toContain(q.followups![0])
+   expect(q.criteria[4],q.id).not.toContain(q.followups![0])
   }
   expect(learning.checkpointTaskIds,id).toHaveLength(3)
   for(const checkpoint of learning.checkpointTaskIds){const t=tasks.find(t=>t.id===checkpoint);expect(t?.learning?.mode,checkpoint).toBe('checkpoint');expect(['single','theory','debug','strategy'],checkpoint).toContain(t!.kind)}

@@ -25,3 +25,16 @@ test('requirements checkpoint preserves answers and keeps open references hidden
  await page.getByRole('button',{name:'Завершить попытку',exact:true}).click()
  await expect(page.getByText('Теория: 1 / 1 верно. Открытые ответы оцените по критериям.',{exact:true})).toBeVisible()
 })
+
+test('a clarified interview rubric preserves the existing answer and self-rating without marking study complete',async({page})=>{
+ await page.goto('/questions?id=doc02-v2-question-unknown')
+ await page.getByLabel('Ваш ответ').fill('До согласования TTL подготовлю событие старта, управляемые часы и проверки относительно будущей границы.')
+ await page.getByLabel('Уровень владения вопросом').selectOption('3')
+ await page.getByRole('button',{name:'Сохранить ответ',exact:true}).click()
+ await page.reload()
+ await expect(page.getByLabel('Ваш ответ')).toHaveValue(/До согласования TTL/)
+ await expect(page.getByLabel('Уровень владения вопросом')).toHaveValue('3')
+ await page.getByRole('button',{name:'Показать эталонный ответ',exact:true}).click()
+ await expect(page.getByText(/^Условный выбор: Подготовлены управляемые часы/)).toBeVisible()
+ await expect(page.getByLabel('Вопрос изучен')).not.toBeChecked()
+})

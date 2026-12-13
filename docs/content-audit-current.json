@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T17:20:25.953Z",
+  "at": "2026-12-13T05:22:53.425Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
@@ -2159,7 +2159,7 @@
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
       "declaredReviewStatus": "reviewed",
-      "declaredReviewAt": "2026-12-11T17:16:17.247Z",
+      "declaredReviewAt": "2026-12-13T05:22:34.040Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -2199,7 +2199,7 @@
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
       "declaredReviewStatus": "reviewed",
-      "declaredReviewAt": "2026-12-11T17:16:17.247Z",
+      "declaredReviewAt": "2026-12-13T05:22:34.040Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -2239,7 +2239,7 @@
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
       "declaredReviewStatus": "reviewed",
-      "declaredReviewAt": "2026-12-11T17:16:17.247Z",
+      "declaredReviewAt": "2026-12-13T05:22:34.040Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -2280,7 +2280,7 @@
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
       "declaredReviewStatus": "reviewed",
-      "declaredReviewAt": "2026-12-11T17:16:17.247Z",
+      "declaredReviewAt": "2026-12-13T05:22:34.040Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -2320,7 +2320,7 @@
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
       "declaredReviewStatus": "reviewed",
-      "declaredReviewAt": "2026-12-11T17:16:17.247Z",
+      "declaredReviewAt": "2026-12-13T05:22:34.040Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -2361,7 +2361,7 @@
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
       "declaredReviewStatus": "reviewed",
-      "declaredReviewAt": "2026-12-11T17:16:17.247Z",
+      "declaredReviewAt": "2026-12-13T05:22:34.040Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
