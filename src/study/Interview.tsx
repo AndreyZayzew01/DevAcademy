@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect,useRef,useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronDown, ListChecks, Mic, Play } from 'lucide-react'
-import { lessons, modules, questions, tracks, type Question } from '../content'
+import { lessons, modules, questions, tracks } from '../content/catalog-summary'
+import type {Question} from '../content/types'
+import {loadLessonBundle} from '../content/lesson-bundles'
 import { useProgress } from '../domain'
 import { QuestionReference } from './QuestionWork'
 import { RatingSelect } from './shared'
@@ -15,7 +17,13 @@ interface ResponseEntry {
   points?: Points
 }
 
-function InterviewSetup({ onStart, moduleId }: { onStart: (pool: Question[]) => void; moduleId?: string }) {
+type QuestionPreview=(typeof questions)[number]
+async function resolveQuestions(selected:QuestionPreview[]):Promise<Question[]>{
+ const bundles=await Promise.all([...new Set(selected.map(item=>item.lessonId))].map(loadLessonBundle))
+ const loaded=new Map(bundles.flatMap(bundle=>bundle.questions).map(item=>[item.id,item]))
+ return selected.map(item=>{const question=loaded.get(item.id);if(!question||question.lessonId!==item.lessonId)throw new Error('Вопрос не найден');return question})
+}
+function InterviewSetup({ onStart, moduleId,busy }: { onStart: (pool: QuestionPreview[]) => void; moduleId?: string;busy:boolean }) {
   const availableTracks = tracks.filter((track) => track.available)
   const [track, setTrack] = useState(availableTracks[0]?.id ?? '')
   const [level, setLevel] = useState('')
@@ -122,7 +130,7 @@ function InterviewSetup({ onStart, moduleId }: { onStart: (pool: Question[]) => 
       <button
         type="button"
         className="study-button study-primary"
-        disabled={!count || count < 1 || !Number.isInteger(count)}
+        disabled={busy || !count || count < 1 || !Number.isInteger(count)}
         onClick={start}
       >
         <Play size={15} />
@@ -183,6 +191,18 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
   const [review, setReview] = useState(false)
   const [saved, setSaved] = useState(false)
   const [scenario,setScenario]=useState<InterviewScenario|null>(null)
+  const [loading,setLoading]=useState(false),[loadError,setLoadError]=useState(false)
+  const mounted=useRef(true),request=useRef(0),busy=useRef(false)
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;request.current++}},[])
+  async function withQuestions(selected:QuestionPreview[],apply:(items:Question[])=>void){
+    if(busy.current)return
+    busy.current=true;setLoading(true);setLoadError(false)
+    const current=++request.current
+    try{const items=await resolveQuestions(selected);if(mounted.current&&current===request.current)apply(items)}
+    catch{if(mounted.current&&current===request.current)setLoadError(true)}
+    finally{if(mounted.current&&current===request.current){busy.current=false;setLoading(false)}}
+  }
+  const loadingNotice=<>{loading&&<p role="status">Загружаем вопросы…</p>}{loadError&&<section><p role="alert">Не удалось загрузить вопросы. Обновите страницу и попробуйте снова.</p><button className="study-button" onClick={()=>window.location.reload()}>Обновить страницу</button></section>}</>
   const question = pool[index]
   function start(items: Question[]) {
     setScenario(null)
@@ -195,13 +215,13 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
   function startScenario(next:InterviewScenario){
     const root=questions.find(question=>question.id===next.rootQuestionId)
     if(!root)return
-    start([root]);setScenario(next)
+    void withQuestions([root],items=>{start(items);setScenario(next)})
   }
   function advanceScenario(nextId:string|null){
     if(!nextId){setReview(true);return}
     const next=questions.find(question=>question.id===nextId)
     if(!next||pool.some(question=>question.id===next.id))return
-    setPool([...pool,next]);setRecords([...records,{id:next.id,answer:'',level:''}]);setIndex(index+1)
+    void withQuestions([next],items=>{setPool(current=>[...current,items[0]]);setRecords(current=>[...current,{id:next.id,answer:'',level:''}]);setIndex(current=>current+1)})
   }
   function update(recordIndex: number, change: Partial<ResponseEntry>) {
     setRecords((previous) =>
@@ -225,8 +245,9 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
             Результат собеседования сохранён в истории.
           </p>
         )}
-        <InterviewSetup onStart={start} moduleId={moduleId} />
-        {interviewScenarios.filter(item=>!moduleId||item.moduleId===moduleId).map(item=><section className="study-card study-section" key={item.id}><h2>Подготовленное интервью: {item.shortTitle}</h2><p>{item.title}. Маршрут выбираете вы; это заранее подготовленные ветвления без автоматической оценки текста. Эталоны откроются в разборе.</p><button className="study-button" onClick={()=>startScenario(item)}>Начать подготовленный сценарий {item.shortTitle}</button></section>)}
+        {loadingNotice}
+        <InterviewSetup onStart={items=>void withQuestions(items,start)} moduleId={moduleId} busy={loading} />
+        {interviewScenarios.filter(item=>!moduleId||item.moduleId===moduleId).map(item=><section className="study-card study-section" key={item.id}><h2>Подготовленное интервью: {item.shortTitle}</h2><p>{item.title}. Маршрут выбираете вы; это заранее подготовленные ветвления без автоматической оценки текста. Эталоны откроются в разборе.</p><button className="study-button" disabled={loading} onClick={()=>startScenario(item)}>Начать подготовленный сценарий {item.shortTitle}</button></section>)}
         <InterviewHistory />
       </div>
     )
@@ -277,6 +298,7 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
         <span>{question.level}</span>
       </div>
       <h2>{question.title}</h2>
+      {loadingNotice}
       {scenario&&<p>Подготовленный сценарий «{scenario.title}». Выберите следующую ветвь после ответа; программа не оценивает его содержание.</p>}
       <label className="study-field">
         Ваш ответ
@@ -294,7 +316,7 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
             Назад
           </button>
         )}
-        {scenario?scenario.steps[question.id].map(choice=><button key={choice.label} className="study-button study-primary" disabled={!records[index].answer.trim()} onClick={()=>advanceScenario(choice.nextId)}>{choice.label}</button>):<button
+        {scenario?scenario.steps[question.id].map(choice=><button key={choice.label} className="study-button study-primary" disabled={loading||!records[index].answer.trim()} onClick={()=>advanceScenario(choice.nextId)}>{choice.label}</button>):<button
           type="button"
           className="study-button study-primary"
           disabled={!records[index].answer.trim()}

@@ -1,4 +1,10 @@
 import {it,expect} from 'vitest'
+
+it('recognizes numbered worked analyses without counting a generic solution heading or code text',()=>{
+ const result=auditContent({modules:[{id:'m01',title:'Модуль'}],topics:[{id:'topic',moduleId:'m01',title:'Тема'}],lessons:[{...lesson,markdown:'## Разбор 1. Состояние после повтора\nУсловия и проверяемый вывод.\n\n## Разбор решения\nОбщее пояснение.\n\n```text\n## Разбор 2. Только строка кода\n```'}],tasks:[task],questions:[]})
+ expect(result.lessons[0].exampleSections).toBe(1)
+ expect(result.lessons[0].reviewStatus).toBe('manual-review-required')
+})
 import {auditContent} from './audit'
 import type {Lesson,Task} from './types'
 import {boundaryTasks,boundaryLearning} from './expanded/m02/l02'

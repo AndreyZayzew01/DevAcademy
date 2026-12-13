@@ -39,7 +39,7 @@ describe('Практикум', () => {
 })
 
 describe('Собеседование', () => {
-  it('до конца тренировки скрывает эталон, затем сохраняет оценённые ответы в историю', () => {
+  it('до конца тренировки скрывает эталон, затем сохраняет оценённые ответы в историю', async () => {
     render(
       <MemoryRouter>
         <Interview />
@@ -47,6 +47,7 @@ describe('Собеседование', () => {
     )
     fireEvent.change(screen.getByLabelText('Количество вопросов'), { target: { value: '1' } })
     fireEvent.click(screen.getByRole('button', { name: 'Начать собеседование' }))
+    await screen.findByLabelText('Ваш ответ')
     const question = questions.find((item) => screen.queryByRole('heading', { name: item.title }))!
     expect(screen.queryByText(question.answer)).toBeNull()
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Объясню на примере из проекта' } })

@@ -1,0 +1,25 @@
+import {it,expect} from 'vitest'
+import {lessons,tasks,questions} from '../../index'
+import {lessonLearningSchema} from '../../learning-schema'
+import {documentationLearning,documentationExpansionTasks,documentationExpansionQuestions} from './module'
+
+it('publishes the reviewed first six documentation topics without reassigning legacy IDs',()=>{
+ expect(lessons.filter(lesson=>lesson.moduleId==='m03')).toHaveLength(18)
+ expect(Object.keys(documentationLearning)).toEqual(['doc01','doc02','doc03','doc04','doc05','doc06'])
+ expect(documentationExpansionTasks).toHaveLength(60)
+ expect(documentationExpansionQuestions).toHaveLength(30)
+ for(const [id,learning] of Object.entries(documentationLearning)){
+  expect(lessons.find(lesson=>lesson.id===id)?.learning).toBe(learning)
+  expect(lessonLearningSchema.safeParse(learning).success,id).toBe(true)
+  expect(learning.review.status).toBe('reviewed')
+  expect(tasks.filter(task=>task.lessonId===id),id).toHaveLength(16)
+  expect(questions.filter(question=>question.lessonId===id),id).toHaveLength(11)
+  expect(tasks.find(task=>task.id===id+'-task-01')?.lessonId).toBe(id)
+  expect(questions.find(question=>question.id===id+'-question-01')?.lessonId).toBe(id)
+  for(const check of learning.checkpointTaskIds){
+   const task=tasks.find(task=>task.id===check)
+   expect(task?.lessonId,check).toBe(id)
+   expect(task?.kind==='single'||!task?.options&&!task?.fields,check).toBe(true)
+  }
+ }
+})

@@ -46,7 +46,7 @@ export function auditContent(catalog:AuditCatalog){
  for(const lesson of catalog.lessons)for(const key of paragraphKeys(lesson.markdown)){const entries=paragraphs.get(key)??new Set<string>();entries.add(lesson.id);paragraphs.set(key,entries)}
  const lessons=catalog.lessons.map(lesson=>{
   const text=lesson.markdown??'',plain=prose(text),pool=catalog.tasks.filter(task=>task.lessonId===lesson.id),questions=catalog.questions.filter(question=>question.lessonId===lesson.id)
-  const exampleSections=(plain.match(/^#{2,4}\s+(?:(?:Разобранный|Практический)\s+)?(?:пример|сценарий|кейс)(?:\s|:|\d)/gim)??[]).length
+  const exampleSections=(plain.match(/^#{2,4}\s+(?:разбор\s+\d+\.|(?:(?:Разобранный|Практический)\s+)?(?:пример|сценарий|кейс)(?:\s|:|\d))/gim)??[]).length
   const sources=[...new Set(text.match(/https?:\/\/[^\s)<>"`]+/g)??[])]
   const repeated=paragraphKeys(text).filter(key=>(paragraphs.get(key)?.size??0)>1)
   if(!moduleIds.has(lesson.moduleId))add('error','missing-module',lesson.id,`Модуль ${lesson.moduleId} не существует`)

@@ -1,0 +1,27 @@
+import {test,expect} from '@playwright/test'
+
+for(const [index,ids] of [['doc01','doc02','doc03'],['doc04','doc05','doc06']].entries())test(`documentation worked cases remain usable on mobile, batch ${index+1}`,async({page})=>{
+ await page.setViewportSize({width:375,height:812})
+ for(const [position,id] of ids.entries()){
+  await page.goto(`/lessons/${id}?tab=examples`)
+  if(index===1&&position===0)await page.getByRole('button',{name:'Включить тёмную тему',exact:true}).click()
+  await expect(page.getByRole('heading',{name:/^Разбор \d+\./})).toHaveCount(5)
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  await expect(page.getByLabel('Практические задания выполнены')).not.toBeChecked()
+ }
+})
+
+test('requirements checkpoint preserves answers and keeps open references hidden before submission',async({page})=>{
+ await page.goto('/lessons/doc02?tab=checkpoint')
+ await page.getByRole('button',{name:'Начать экзамен',exact:true}).click()
+ await page.getByRole('radio',{name:'Цель понятна, но нужны условия приёмки',exact:true}).check()
+ await page.getByRole('textbox').nth(0).fill('Фактический отказ не устанавливает политику. Нужен владелец требования и согласованные условия.')
+ await page.getByRole('textbox').nth(1).fill('До решения разделю проверки инвариантов и спорного правила, явно запишу альтернативы и риск.')
+ await page.reload()
+ await expect(page.getByRole('textbox').nth(0)).toHaveValue(/не устанавливает политику/)
+ const references=page.getByText('Критерии и ориентир',{exact:true})
+ await expect(references).toHaveCount(2)
+ for(const reference of await references.all())await expect(reference).toBeHidden()
+ await page.getByRole('button',{name:'Завершить попытку',exact:true}).click()
+ await expect(page.getByText('Теория: 1 / 1 верно. Открытые ответы оцените по критериям.',{exact:true})).toBeVisible()
+})
