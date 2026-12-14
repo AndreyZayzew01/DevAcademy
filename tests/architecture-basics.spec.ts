@@ -1,21 +1,21 @@
 import {test,expect} from '@playwright/test'
 
-test('arch01 mobile examples and checkpoint preserve the answer across reload',async({page})=>{
+for(const [id,choice] of [['arch01','98,8%'],['arch02','Результат C']])test(id+' mobile examples and checkpoint preserve the answer across reload',async({page})=>{
  await page.setViewportSize({width:375,height:812})
- await page.goto('/lessons/arch01?tab=examples')
+ await page.goto('/lessons/'+id+'?tab=examples')
  await expect(page.getByRole('heading',{name:/^Разбор \d+\./})).toHaveCount(5)
  await page.getByRole('button',{name:'Включить тёмную тему',exact:true}).click()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await expect(page.getByLabel('Практические задания выполнены')).not.toBeChecked()
- await page.goto('/lessons/arch01?tab=checkpoint')
+ await page.goto('/lessons/'+id+'?tab=checkpoint')
  await page.getByRole('button',{name:'Начать экзамен',exact:true}).click()
- const answer=page.getByRole('radio',{name:'98,8%',exact:true})
+ const answer=page.getByRole('radio',{name:choice,exact:true})
  await answer.check()
- await page.getByRole('textbox').first().fill('Сверю читателя и сообщение.')
- await page.getByRole('textbox').last().fill('Даже 98 из 100 недостаточно.')
+ await page.getByRole('textbox').first().fill(id==='arch01'?'Сверю читателя и сообщение.':'Проверю номер операции.')
+ await page.getByRole('textbox').last().fill(id==='arch01'?'Даже 98 из 100 недостаточно.':'Сравню ответ и имя профиля.')
  await page.reload()
  await expect(answer).toBeChecked()
- await expect(page.getByRole('textbox').last()).toHaveValue(/98 из 100/)
+ await expect(page.getByRole('textbox').last()).toHaveValue(id==='arch01'?/98 из 100/:/имя профиля/)
  const guides=page.getByText('Критерии и ориентир',{exact:true})
  await expect(guides).toHaveCount(2)
  for(const guide of await guides.all())await expect(guide).toBeHidden()
