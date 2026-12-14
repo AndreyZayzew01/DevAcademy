@@ -30,6 +30,7 @@ import * as openapiCourse from './openapi'
 import * as postmanCourse from './postman'
 import {boundaryLearning,boundaryTasks,boundaryQuestions} from './expanded/m02/l02'
 import {corsLearning,corsTasks,corsQuestions} from './expanded/m05/net17'
+import {layerLearning,layerTasks,layerQuestions} from './expanded/m04/arch03'
 import {clientLearning,clientTasks,clientQuestions} from './expanded/m04/arch02'
 import {architectureBasics,architectureBasicsTasks,architectureBasicsQuestions} from './expanded/m04/arch01'
 import {brokerLearning,brokerTasks,brokerQuestions} from './expanded/m04/arch14'
@@ -60,7 +61,7 @@ const publishedLessons = [
   ...openapiCourse.lessons,
   ...postmanCourse.lessons,
 ]
-export const lessons=publishedLessons.map(lesson=>foundationsLearning[lesson.id]?{...lesson,learning:foundationsLearning[lesson.id],minutes:70}:designLearning[lesson.id]?{...lesson,learning:designLearning[lesson.id],minutes:70}:documentationLearning[lesson.id]?{...lesson,learning:documentationLearning[lesson.id],minutes:70}:lesson.id==='l02'?{...lesson,learning:boundaryLearning,minutes:70}:lesson.id==='net17'?{...lesson,learning:corsLearning,minutes:85}:lesson.id==='arch01'?{...lesson,learning:architectureBasics,minutes:70}:lesson.id==='arch02'?{...lesson,learning:clientLearning,minutes:70}:lesson.id==='arch14'?{...lesson,learning:brokerLearning,minutes:100}:lesson.id==='api19'?{...lesson,learning:idempotencyLearning,minutes:100}:lesson.id==='oas12'?{...lesson,learning:schemaLearning,minutes:100}:lesson.id==='pm09'?{...lesson,learning:postmanScopesLearning,minutes:90}:lesson)
+export const lessons=publishedLessons.map(lesson=>foundationsLearning[lesson.id]?{...lesson,learning:foundationsLearning[lesson.id],minutes:70}:designLearning[lesson.id]?{...lesson,learning:designLearning[lesson.id],minutes:70}:documentationLearning[lesson.id]?{...lesson,learning:documentationLearning[lesson.id],minutes:70}:lesson.id==='l02'?{...lesson,learning:boundaryLearning,minutes:70}:lesson.id==='net17'?{...lesson,learning:corsLearning,minutes:85}:lesson.id==='arch01'?{...lesson,learning:architectureBasics,minutes:70}:lesson.id==='arch02'?{...lesson,learning:clientLearning,minutes:70}:lesson.id==='arch03'?{...lesson,learning:layerLearning,minutes:70}:lesson.id==='arch14'?{...lesson,learning:brokerLearning,minutes:100}:lesson.id==='api19'?{...lesson,learning:idempotencyLearning,minutes:100}:lesson.id==='oas12'?{...lesson,learning:schemaLearning,minutes:100}:lesson.id==='pm09'?{...lesson,learning:postmanScopesLearning,minutes:90}:lesson)
 export const tasks = [
   ...originalTasks,
   ...foundations.flatMap((section) => section.tasks),
@@ -81,6 +82,7 @@ export const tasks = [
   ...corsTasks,
   ...architectureBasicsTasks,
   ...clientTasks,
+  ...layerTasks,
   ...brokerTasks,
   ...idempotencyTasks,
   ...schemaTasks,
@@ -89,4 +91,4 @@ export const tasks = [
   ...designExpansionTasks,
   ...documentationExpansionTasks,
 ]
-export const questions = [...originalQuestions, ...foundations.flatMap((section) => section.questions), ...testDesign.questions, ...interviewCases, ...practicalInterview, ...decisionInterview, ...extendedInterview, ...documentation.questions, ...architecture.questions, ...networking.questions, ...api.questions, ...openapiCourse.questions, ...postmanCourse.questions, ...boundaryQuestions, ...corsQuestions, ...architectureBasicsQuestions, ...clientQuestions, ...brokerQuestions, ...idempotencyQuestions, ...schemaQuestions, ...postmanScopesQuestions, ...foundationsExpansionQuestions, ...designExpansionQuestions, ...documentationExpansionQuestions]
+export const questions = [...originalQuestions, ...foundations.flatMap((section) => section.questions), ...testDesign.questions, ...interviewCases, ...practicalInterview, ...decisionInterview, ...extendedInterview, ...documentation.questions, ...architecture.questions, ...networking.questions, ...api.questions, ...openapiCourse.questions, ...postmanCourse.questions, ...boundaryQuestions, ...corsQuestions, ...architectureBasicsQuestions, ...clientQuestions, ...layerQuestions, ...brokerQuestions, ...idempotencyQuestions, ...schemaQuestions, ...postmanScopesQuestions, ...foundationsExpansionQuestions, ...designExpansionQuestions, ...documentationExpansionQuestions]

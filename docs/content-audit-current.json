@@ -1,22 +1,22 @@
 {
-  "at": "2026-12-14T03:22:51.805Z",
+  "at": "2026-12-14T03:31:20.072Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
     "lessons": 186,
-    "tasks": 1713,
-    "questions": 1372,
-    "proseWords": 176734,
-    "exampleSections": 313,
+    "tasks": 1723,
+    "questions": 1377,
+    "proseWords": 178113,
+    "exampleSections": 318,
     "errors": 0,
     "warnings": 0,
-    "reviewItems": 476,
+    "reviewItems": 474,
     "taskLevels": {
       "Introduction": 2,
-      "Junior": 522,
-      "Junior+": 114,
+      "Junior": 524,
+      "Junior+": 116,
       "Middle": 670,
-      "Middle+": 396,
+      "Middle+": 402,
       "Базовый": 4,
       "Продвинутый": 1,
       "Средний": 4
@@ -34,10 +34,10 @@
       "multiple": 27,
       "output": 2,
       "playwright": 4,
-      "single": 336,
+      "single": 339,
       "strategy": 409,
       "test-cases": 188,
-      "theory": 265,
+      "theory": 272,
       "unit-test": 14
     },
     "qualityAssessment": "not-automated; subject review required"
@@ -2928,34 +2928,36 @@
       "id": "arch03",
       "moduleId": "m04",
       "title": "Многоуровневая архитектура",
-      "proseWords": 607,
-      "exampleSections": 1,
+      "proseWords": 1986,
+      "exampleSections": 6,
       "codeBlocks": 1,
       "diagrams": 1,
-      "taskCount": 5,
-      "objectiveTasks": 0,
+      "taskCount": 15,
+      "objectiveTasks": 3,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 5,
-      "questionCount": 5,
-      "sourceCount": 1,
-      "hasAdvancedSection": false,
-      "hasTopicCheck": false,
-      "hasSummary": false,
+      "questionCount": 10,
+      "sourceCount": 2,
+      "hasAdvancedSection": true,
+      "hasTopicCheck": true,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 2,
+        "Junior": 4,
+        "Junior+": 2,
         "Middle": 2,
-        "Middle+": 1
+        "Middle+": 7
       },
       "taskFormats": {
+        "single": 3,
         "strategy": 1,
         "test-cases": 3,
-        "theory": 1
+        "theory": 8
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-14T03:30:44.128Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -7265,18 +7267,6 @@
       "code": "interview-below-guideline",
       "id": "l15",
       "message": "3 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "arch03",
-      "message": "5 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "arch03",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
     },
     {
       "severity": "review",
