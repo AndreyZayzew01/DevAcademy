@@ -2,13 +2,13 @@
 
 - modulesWithLessons: 9
 - lessons: 186
-- tasks: 1763
-- questions: 1397
-- proseWords: 184144
-- exampleSections: 338
+- tasks: 1773
+- questions: 1402
+- proseWords: 185713
+- exampleSections: 343
 - errors: 0
 - warnings: 0
-- reviewItems: 462
+- reviewItems: 459
 - qualityAssessment: not-automated; subject review required
 
 Слова, заголовки примеров и количество задач — структурные наблюдения, не оценка качества. Аудитор не выполняет предметное review (technicalReview=not-performed-by-auditor); declaredReviewStatus/At отдельно показывают зафиксированную ручную проверку, а не автоматическую оценку; самостоятельный режим не выводится автоматически из сложности или открытого формата. Не распознанный заголовок не доказывает отсутствие примеров. Все issues, distributions и IDs находятся в соседнем JSON.
@@ -99,7 +99,7 @@
 | arch05 | m04 | Микросервисная архитектура | 2018 | 5 | 15 | 10 | 0 | 2 |
 | arch06 | m04 | Синхронное взаимодействие | 1965 | 5 | 15 | 10 | 0 | 1 |
 | arch07 | m04 | Асинхронное взаимодействие | 1843 | 5 | 15 | 10 | 0 | 3 |
-| arch08 | m04 | Протоколы и способы взаимодействия | 410 | 0 | 5 | 5 | 0 | 3 |
+| arch08 | m04 | Протоколы и способы взаимодействия | 1979 | 5 | 15 | 10 | 0 | 8 |
 | arch09 | m04 | API Gateway | 310 | 0 | 5 | 5 | 0 | 1 |
 | arch10 | m04 | Reverse Proxy и Load Balancer | 340 | 0 | 5 | 5 | 0 | 1 |
 | arch11 | m04 | Масштабирование и высокая доступность | 287 | 0 | 5 | 5 | 0 | 1 |

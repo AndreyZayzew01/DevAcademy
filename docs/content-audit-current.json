@@ -1,22 +1,22 @@
 {
-  "at": "2026-12-14T04:57:53.017Z",
+  "at": "2026-12-14T07:00:26.735Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
     "lessons": 186,
-    "tasks": 1763,
-    "questions": 1397,
-    "proseWords": 184144,
-    "exampleSections": 338,
+    "tasks": 1773,
+    "questions": 1402,
+    "proseWords": 185713,
+    "exampleSections": 343,
     "errors": 0,
     "warnings": 0,
-    "reviewItems": 462,
+    "reviewItems": 459,
     "taskLevels": {
       "Introduction": 2,
-      "Junior": 532,
-      "Junior+": 124,
+      "Junior": 534,
+      "Junior+": 126,
       "Middle": 670,
-      "Middle+": 426,
+      "Middle+": 432,
       "Базовый": 4,
       "Продвинутый": 1,
       "Средний": 4
@@ -34,10 +34,10 @@
       "multiple": 27,
       "output": 2,
       "playwright": 4,
-      "single": 352,
+      "single": 355,
       "strategy": 409,
       "test-cases": 188,
-      "theory": 299,
+      "theory": 306,
       "unit-test": 14
     },
     "qualityAssessment": "not-automated; subject review required"
@@ -3108,34 +3108,36 @@
       "id": "arch08",
       "moduleId": "m04",
       "title": "Протоколы и способы взаимодействия",
-      "proseWords": 410,
-      "exampleSections": 0,
-      "codeBlocks": 0,
+      "proseWords": 1979,
+      "exampleSections": 5,
+      "codeBlocks": 1,
       "diagrams": 0,
-      "taskCount": 5,
-      "objectiveTasks": 0,
+      "taskCount": 15,
+      "objectiveTasks": 3,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 5,
-      "questionCount": 5,
-      "sourceCount": 3,
-      "hasAdvancedSection": false,
-      "hasTopicCheck": false,
-      "hasSummary": false,
+      "questionCount": 10,
+      "sourceCount": 8,
+      "hasAdvancedSection": true,
+      "hasTopicCheck": true,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 2,
+        "Junior": 4,
+        "Junior+": 2,
         "Middle": 2,
-        "Middle+": 1
+        "Middle+": 7
       },
       "taskFormats": {
+        "single": 3,
         "strategy": 1,
         "test-cases": 3,
-        "theory": 1
+        "theory": 8
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-14T06:59:57.820Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -7275,24 +7277,6 @@
       "code": "interview-below-guideline",
       "id": "l15",
       "message": "3 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "arch08",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "arch08",
-      "message": "5 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "arch08",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
     },
     {
       "severity": "review",
