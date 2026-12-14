@@ -15,6 +15,7 @@ export const skillLabels:Record<string,string>={
  'cache-freshness':'Свежесть кэша',
  'event-replay':'Восстановление проекций',
  'consistency-history':'Согласованность чтений',
+ 'transaction-boundaries':'Границы транзакции и ACID',
  'gateway-aggregation':'Маршрутизация и сборка ответа шлюза',
  'protocol-recovery':'Выбор канала и восстановление потока',
  'async-outcomes':'Результаты фоновой обработки',
