@@ -1,22 +1,22 @@
 {
-  "at": "2026-12-14T09:22:55.721Z",
+  "at": "2026-12-14T10:56:03.890Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
     "lessons": 186,
-    "tasks": 1873,
-    "questions": 1452,
-    "proseWords": 199309,
-    "exampleSections": 393,
+    "tasks": 1883,
+    "questions": 1457,
+    "proseWords": 200890,
+    "exampleSections": 398,
     "errors": 0,
     "warnings": 0,
-    "reviewItems": 429,
+    "reviewItems": 426,
     "taskLevels": {
       "Introduction": 2,
-      "Junior": 554,
-      "Junior+": 146,
+      "Junior": 556,
+      "Junior+": 148,
       "Middle": 670,
-      "Middle+": 492,
+      "Middle+": 498,
       "Базовый": 4,
       "Продвинутый": 1,
       "Средний": 4
@@ -34,10 +34,10 @@
       "multiple": 27,
       "output": 2,
       "playwright": 4,
-      "single": 385,
+      "single": 388,
       "strategy": 409,
       "test-cases": 188,
-      "theory": 376,
+      "theory": 383,
       "unit-test": 14
     },
     "qualityAssessment": "not-automated; subject review required"
@@ -3544,34 +3544,36 @@
       "id": "arch20",
       "moduleId": "m04",
       "title": "Конкурентность и параллельные операции",
-      "proseWords": 341,
-      "exampleSections": 0,
+      "proseWords": 1922,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 0,
-      "taskCount": 5,
-      "objectiveTasks": 0,
+      "taskCount": 15,
+      "objectiveTasks": 3,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 5,
-      "questionCount": 5,
-      "sourceCount": 1,
-      "hasAdvancedSection": false,
-      "hasTopicCheck": false,
-      "hasSummary": false,
+      "questionCount": 10,
+      "sourceCount": 2,
+      "hasAdvancedSection": true,
+      "hasTopicCheck": true,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 2,
+        "Junior": 4,
+        "Junior+": 2,
         "Middle": 2,
-        "Middle+": 1
+        "Middle+": 7
       },
       "taskFormats": {
+        "single": 3,
         "strategy": 1,
         "test-cases": 3,
-        "theory": 1
+        "theory": 8
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-14T10:55:23.746Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -7297,24 +7299,6 @@
       "code": "interview-below-guideline",
       "id": "l15",
       "message": "3 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "arch20",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "arch20",
-      "message": "5 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "arch20",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
     },
     {
       "severity": "review",

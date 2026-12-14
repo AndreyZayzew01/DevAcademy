@@ -120,3 +120,31 @@ it('continues Kafka offsets and delivers retained records when the workshop trim
   expect(first.events.join(' ')).toContain('недоступны')
   expect(deliverKafka(acknowledgeKafka(first)).delivery?.offset).toBe(3)
 })
+
+it('проверяет все 20 порядков двух списаний из урока arch20', () => {
+  const schedules: ('A' | 'B')[][] = []
+  function enumerate(prefix: ('A' | 'B')[], a: number, b: number) {
+    if (!a && !b) schedules.push(prefix)
+    if (a) enumerate([...prefix, 'A'], a - 1, b)
+    if (b) enumerate([...prefix, 'B'], a, b - 1)
+  }
+  enumerate([], 3, 3)
+  expect(new Set(schedules.map(order => order.join(''))).size).toBe(20)
+  const conflicts: string[] = []
+  for (const order of schedules) {
+    const safe = order.reduce(advanceRace, createRaceModel('conditional'))
+    const unsafe = order.reduce(advanceRace, createRaceModel('unsafe'))
+    expect(safe.operations.map(op => op.phase).sort()).toEqual(['done', 'rejected'])
+    expect(safe.balance).toBe(200)
+    expect(safe.recordedOutgoing).toBe(800)
+    expect(unsafe.balance).toBe(200)
+    if (unsafe.balance + unsafe.recordedOutgoing !== 1000) {
+      expect(unsafe.recordedOutgoing).toBe(1600)
+      conflicts.push(order.join(''))
+    }
+  }
+  expect(conflicts).toHaveLength(18)
+  expect(conflicts).toContain('ABABAB')
+  expect(conflicts).not.toContain('AAABBB')
+  expect(conflicts).not.toContain('BBBAAA')
+})
