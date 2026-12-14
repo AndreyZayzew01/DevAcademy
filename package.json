@@ -35,6 +35,7 @@
     "learning:boundaries": "node --test examples/learning/boundaries.node.ts",
     "learning:idempotency": "node --test examples/learning/idempotency.node.ts",
     "learning:schema": "node --test examples/learning/schema.node.ts",
+    "learning:sync": "node --test examples/learning/sync.node.ts",
     "learning:microservices": "node --test examples/learning/microservices.node.ts",
     "learning:design-coverage": "node --test examples/learning/design-coverage.node.ts"
   },
