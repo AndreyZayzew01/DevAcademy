@@ -1,22 +1,22 @@
 {
-  "at": "2026-12-14T03:40:47.261Z",
+  "at": "2026-12-14T04:03:34.076Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
     "lessons": 186,
-    "tasks": 1733,
-    "questions": 1382,
-    "proseWords": 179662,
-    "exampleSections": 323,
+    "tasks": 1743,
+    "questions": 1387,
+    "proseWords": 181103,
+    "exampleSections": 328,
     "errors": 0,
     "warnings": 0,
-    "reviewItems": 471,
+    "reviewItems": 468,
     "taskLevels": {
       "Introduction": 2,
-      "Junior": 526,
-      "Junior+": 118,
+      "Junior": 528,
+      "Junior+": 120,
       "Middle": 670,
-      "Middle+": 408,
+      "Middle+": 414,
       "Базовый": 4,
       "Продвинутый": 1,
       "Средний": 4
@@ -34,10 +34,10 @@
       "multiple": 27,
       "output": 2,
       "playwright": 4,
-      "single": 342,
+      "single": 345,
       "strategy": 409,
       "test-cases": 188,
-      "theory": 279,
+      "theory": 286,
       "unit-test": 14
     },
     "qualityAssessment": "not-automated; subject review required"
@@ -3000,34 +3000,36 @@
       "id": "arch05",
       "moduleId": "m04",
       "title": "Микросервисная архитектура",
-      "proseWords": 577,
-      "exampleSections": 0,
-      "codeBlocks": 0,
+      "proseWords": 2018,
+      "exampleSections": 5,
+      "codeBlocks": 1,
       "diagrams": 1,
-      "taskCount": 5,
-      "objectiveTasks": 0,
+      "taskCount": 15,
+      "objectiveTasks": 3,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 5,
-      "questionCount": 5,
+      "questionCount": 10,
       "sourceCount": 2,
-      "hasAdvancedSection": false,
-      "hasTopicCheck": false,
-      "hasSummary": false,
+      "hasAdvancedSection": true,
+      "hasTopicCheck": true,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 2,
+        "Junior": 4,
+        "Junior+": 2,
         "Middle": 2,
-        "Middle+": 1
+        "Middle+": 7
       },
       "taskFormats": {
+        "single": 3,
         "strategy": 1,
         "test-cases": 3,
-        "theory": 1
+        "theory": 8
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-14T04:03:02.722Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -7269,24 +7271,6 @@
       "code": "interview-below-guideline",
       "id": "l15",
       "message": "3 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "arch05",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "arch05",
-      "message": "5 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "arch05",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
     },
     {
       "severity": "review",
