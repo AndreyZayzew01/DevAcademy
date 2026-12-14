@@ -16,6 +16,7 @@ export const skillLabels:Record<string,string>={
  'event-replay':'Восстановление проекций',
  'consistency-history':'Согласованность чтений',
  'transaction-boundaries':'Границы транзакции и ACID',
+ 'saga-recovery':'Восстановление распределённого процесса',
  'gateway-aggregation':'Маршрутизация и сборка ответа шлюза',
  'protocol-recovery':'Выбор канала и восстановление потока',
  'async-outcomes':'Результаты фоновой обработки',

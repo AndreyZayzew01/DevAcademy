@@ -3,7 +3,7 @@ import {lessons,tasks,questions} from '../../index'
 import {lessonLearningSchema,taskLearningSchema} from '../../learning-schema'
 import {loadLearningSection} from '../../load-material'
 
-it.each(['arch16','arch17','arch10','arch11','arch12','arch13','arch15'])('%s preserves published records and provides mixed practice',async id=>{
+it.each(['arch10','arch11','arch12','arch13','arch15','arch16','arch17','arch18'])('%s preserves published records and provides mixed practice',async id=>{
  const lesson=lessons.find(l=>l.id===id)!
  const meta=lessonLearningSchema.parse(lesson.learning)
  const lecture=await loadLearningSection(meta.sectionFiles.lecture)

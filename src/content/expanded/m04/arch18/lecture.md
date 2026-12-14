@@ -40,3 +40,11 @@ Outbox relay → broker → Inventory: reserve
 [Microsoft Azure — Saga Design Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
 
 Сравните координацию через события и выделенного координатора. Для каждого варианта найдите место, где можно подтвердить завершение компенсации.
+
+[Chris Richardson — Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html)
+
+Найдите момент, когда сообщение уже принято каналом, но отправитель ещё не отметил публикацию. Укажите, какой ключ увидит получатель при повторе.
+
+[PostgreSQL — Two-Phase Transactions](https://www.postgresql.org/docs/current/two-phase.html)
+
+Сопоставьте подготовку транзакции и применение окончательного решения. Объясните, почему готовность одного участника не гарантирует общий успех.
