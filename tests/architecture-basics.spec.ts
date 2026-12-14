@@ -3,7 +3,8 @@ import {test,expect} from '@playwright/test'
 for(const [id,choice,first,last] of [
  ['arch01','98,8%','Сверю читателя и сообщение.','Даже 98 из 100 недостаточно.'],
  ['arch02','Результат C','Проверю номер операции.','Сравню ответ и имя профиля.'],
- ['arch03','2 физических узла','После отката ожидаю 90 и 30.','Проверю корпус по исходным данным.']
+ ['arch03','2 физических узла','После отката ожидаю 90 и 30.','Проверю корпус по исходным данным.'],
+ ['arch04','Сначала расширить схему','В phone осталось 222, в contact 111.','Через 10 секунд заказ должен прийти от B.']
 ])test(id+' mobile examples and checkpoint preserve the answer across reload',async({page})=>{
  await page.setViewportSize({width:375,height:812})
  await page.goto('/lessons/'+id+'?tab=examples')
