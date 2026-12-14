@@ -27,3 +27,9 @@
 3. Чем jitter помогает backoff?
 4. Когда fallback ухудшает корректность?
 5. Чем readiness отличается от liveness?
+
+### Источник для самостоятельного разбора
+
+[Microsoft Azure — Circuit Breaker Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)
+
+Проследите переход от отказов к пробным вызовам после паузы. Укажите наблюдение, которое отличает отказ на месте от ошибки удалённого сервиса.

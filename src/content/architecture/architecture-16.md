@@ -27,3 +27,9 @@
 3. Как объяснить CAP без лозунга «любые два»?
 4. Чем CAP consistency отличается от ACID consistency?
 5. Как тестировать read-after-write?
+
+### Источник для самостоятельного разбора
+
+[Seth Gilbert и Nancy Lynch — Perspectives on the CAP Theorem](https://dspace.mit.edu/entities/publication/dfcb6512-af44-4fc9-8e8b-1a8f28f1b53a)
+
+Сопоставьте определения доступности и согласованности с опытом разрыва связи между двумя узлами. Запишите, как меняется вывод, если запрос завершился ошибкой вместо выдачи значения.

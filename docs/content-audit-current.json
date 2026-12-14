@@ -1,15 +1,15 @@
 {
-  "at": "2026-12-14T03:14:54.296Z",
+  "at": "2026-12-14T03:16:09.887Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
     "lessons": 186,
     "tasks": 1703,
     "questions": 1367,
-    "proseWords": 174959,
+    "proseWords": 175316,
     "exampleSections": 308,
     "errors": 0,
-    "warnings": 9,
+    "warnings": 0,
     "reviewItems": 479,
     "taskLevels": {
       "Introduction": 2,
@@ -2926,7 +2926,7 @@
       "id": "arch03",
       "moduleId": "m04",
       "title": "Многоуровневая архитектура",
-      "proseWords": 563,
+      "proseWords": 607,
       "exampleSections": 1,
       "codeBlocks": 1,
       "diagrams": 1,
@@ -2936,7 +2936,7 @@
       "explicitIndependentTasks": 0,
       "unclassifiedPracticeModes": 5,
       "questionCount": 5,
-      "sourceCount": 0,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
@@ -3028,7 +3028,7 @@
       "id": "arch06",
       "moduleId": "m04",
       "title": "Синхронное взаимодействие",
-      "proseWords": 373,
+      "proseWords": 414,
       "exampleSections": 0,
       "codeBlocks": 0,
       "diagrams": 1,
@@ -3038,7 +3038,7 @@
       "explicitIndependentTasks": 0,
       "unclassifiedPracticeModes": 5,
       "questionCount": 5,
-      "sourceCount": 0,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
@@ -3130,7 +3130,7 @@
       "id": "arch09",
       "moduleId": "m04",
       "title": "API Gateway",
-      "proseWords": 271,
+      "proseWords": 310,
       "exampleSections": 0,
       "codeBlocks": 0,
       "diagrams": 1,
@@ -3140,7 +3140,7 @@
       "explicitIndependentTasks": 0,
       "unclassifiedPracticeModes": 5,
       "questionCount": 5,
-      "sourceCount": 0,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
@@ -3164,7 +3164,7 @@
       "id": "arch10",
       "moduleId": "m04",
       "title": "Reverse Proxy и Load Balancer",
-      "proseWords": 299,
+      "proseWords": 340,
       "exampleSections": 0,
       "codeBlocks": 0,
       "diagrams": 0,
@@ -3174,7 +3174,7 @@
       "explicitIndependentTasks": 0,
       "unclassifiedPracticeModes": 5,
       "questionCount": 5,
-      "sourceCount": 0,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
@@ -3374,7 +3374,7 @@
       "id": "arch16",
       "moduleId": "m04",
       "title": "Согласованность данных и CAP",
-      "proseWords": 348,
+      "proseWords": 392,
       "exampleSections": 0,
       "codeBlocks": 0,
       "diagrams": 0,
@@ -3384,7 +3384,7 @@
       "explicitIndependentTasks": 0,
       "unclassifiedPracticeModes": 5,
       "questionCount": 5,
-      "sourceCount": 0,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
@@ -3408,7 +3408,7 @@
       "id": "arch17",
       "moduleId": "m04",
       "title": "Транзакции и свойства ACID",
-      "proseWords": 260,
+      "proseWords": 293,
       "exampleSections": 0,
       "codeBlocks": 0,
       "diagrams": 1,
@@ -3418,7 +3418,7 @@
       "explicitIndependentTasks": 0,
       "unclassifiedPracticeModes": 5,
       "questionCount": 5,
-      "sourceCount": 0,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
@@ -3442,7 +3442,7 @@
       "id": "arch18",
       "moduleId": "m04",
       "title": "Распределённые транзакции",
-      "proseWords": 283,
+      "proseWords": 318,
       "exampleSections": 0,
       "codeBlocks": 0,
       "diagrams": 1,
@@ -3452,7 +3452,7 @@
       "explicitIndependentTasks": 0,
       "unclassifiedPracticeModes": 5,
       "questionCount": 5,
-      "sourceCount": 0,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
@@ -3476,7 +3476,7 @@
       "id": "arch19",
       "moduleId": "m04",
       "title": "Надёжность и отказоустойчивость",
-      "proseWords": 241,
+      "proseWords": 279,
       "exampleSections": 0,
       "codeBlocks": 0,
       "diagrams": 0,
@@ -3486,7 +3486,7 @@
       "explicitIndependentTasks": 0,
       "unclassifiedPracticeModes": 5,
       "questionCount": 5,
-      "sourceCount": 0,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
@@ -3510,7 +3510,7 @@
       "id": "arch20",
       "moduleId": "m04",
       "title": "Конкурентность и параллельные операции",
-      "proseWords": 299,
+      "proseWords": 341,
       "exampleSections": 0,
       "codeBlocks": 0,
       "diagrams": 0,
@@ -3520,7 +3520,7 @@
       "explicitIndependentTasks": 0,
       "unclassifiedPracticeModes": 5,
       "questionCount": 5,
-      "sourceCount": 0,
+      "sourceCount": 1,
       "hasAdvancedSection": false,
       "hasTopicCheck": false,
       "hasSummary": false,
@@ -7283,12 +7283,6 @@
       "message": "5 вопросов; проверить применимость ориентира 10–15"
     },
     {
-      "severity": "warning",
-      "code": "missing-sources",
-      "id": "arch03",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
-    },
-    {
       "severity": "review",
       "code": "practice-below-guideline",
       "id": "arch03",
@@ -7335,12 +7329,6 @@
       "code": "interview-below-guideline",
       "id": "arch05",
       "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "warning",
-      "code": "missing-sources",
-      "id": "arch06",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
     },
     {
       "severity": "review",
@@ -7397,12 +7385,6 @@
       "message": "5 вопросов; проверить применимость ориентира 10–15"
     },
     {
-      "severity": "warning",
-      "code": "missing-sources",
-      "id": "arch09",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
-    },
-    {
       "severity": "review",
       "code": "missing-examples",
       "id": "arch09",
@@ -7419,12 +7401,6 @@
       "code": "interview-below-guideline",
       "id": "arch09",
       "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "warning",
-      "code": "missing-sources",
-      "id": "arch10",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
     },
     {
       "severity": "review",
@@ -7517,12 +7493,6 @@
       "message": "5 вопросов; проверить применимость ориентира 10–15"
     },
     {
-      "severity": "warning",
-      "code": "missing-sources",
-      "id": "arch16",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
-    },
-    {
       "severity": "review",
       "code": "missing-examples",
       "id": "arch16",
@@ -7539,12 +7509,6 @@
       "code": "interview-below-guideline",
       "id": "arch16",
       "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "warning",
-      "code": "missing-sources",
-      "id": "arch17",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
     },
     {
       "severity": "review",
@@ -7565,12 +7529,6 @@
       "message": "5 вопросов; проверить применимость ориентира 10–15"
     },
     {
-      "severity": "warning",
-      "code": "missing-sources",
-      "id": "arch18",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
-    },
-    {
       "severity": "review",
       "code": "missing-examples",
       "id": "arch18",
@@ -7589,12 +7547,6 @@
       "message": "5 вопросов; проверить применимость ориентира 10–15"
     },
     {
-      "severity": "warning",
-      "code": "missing-sources",
-      "id": "arch19",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
-    },
-    {
       "severity": "review",
       "code": "missing-examples",
       "id": "arch19",
@@ -7611,12 +7563,6 @@
       "code": "interview-below-guideline",
       "id": "arch19",
       "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "warning",
-      "code": "missing-sources",
-      "id": "arch20",
-      "message": "Не найдены внешние источники; проверить необходимость первоисточников"
     },
     {
       "severity": "review",

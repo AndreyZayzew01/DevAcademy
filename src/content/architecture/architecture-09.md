@@ -31,3 +31,9 @@ Gateway может централизовать общие edge-функции, 
 3. Как тестировать rate limiting?
 4. Что делать при частичном отказе агрегации?
 5. Как различить authentication и authorization?
+
+### Источник для самостоятельного разбора
+
+[Microsoft Azure — Gateway Routing](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing)
+
+Найдите правило выбора внутреннего сервиса по входящему запросу. Составьте пару запросов, которые должны попасть в разные сервисы, и укажите, как подтвердите получателя.

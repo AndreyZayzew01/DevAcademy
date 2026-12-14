@@ -34,3 +34,9 @@ Outbox relay → broker → Inventory: reserve
 3. Почему компенсация не всегда является обратной операцией?
 4. Как Transactional Outbox снижает dual write и какой риск остаётся?
 5. Как тестировать сбой и повтор компенсации?
+
+### Источник для самостоятельного разбора
+
+[Microsoft Azure — Saga Design Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
+
+Сравните координацию через события и выделенного координатора. Для каждого варианта найдите место, где можно подтвердить завершение компенсации.

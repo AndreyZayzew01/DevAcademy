@@ -86,3 +86,9 @@ async function transfer(input: TransferInput, accounts: AccountRepository) {
 5. Какие риски вы видите в приведённом сокращённом примере перевода?
 
 Допустимы разные границы, если кандидат явно называет вход, зависимость, наблюдаемое свойство и остаточный риск.
+
+### Источник для самостоятельного разбора
+
+[Microsoft Azure — N-tier Architecture Style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier)
+
+Проследите, как логические слои соотносятся с физическими узлами. Попробуйте разместить два слоя в одном процессе и назовите проверку, для которой всё ещё нужна настоящая сеть.
