@@ -4,7 +4,8 @@ import * as arch11 from './arch11'
 import * as arch12 from './arch12'
 import * as arch13 from './arch13'
 import * as arch15 from './arch15'
-const authored={arch10,arch11,arch12,arch13,arch15}
+import * as arch16 from "./arch16"
+const authored={arch16,arch10,arch11,arch12,arch13,arch15}
 export const operationsLearning:Partial<Record<string,LessonLearning>>=Object.fromEntries(Object.entries(authored).map(([id,row])=>[id,row.learning]))
 export const operationsTasks=Object.values(authored).flatMap(row=>row.tasks)
 export const operationsQuestions=Object.values(authored).flatMap(row=>row.questions)

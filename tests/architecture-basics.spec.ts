@@ -14,7 +14,8 @@ for(const [id,choice,first,last] of [
  ['arch11','4 копии','Оценю пропуски.','Посчитаю отказы.'],
  ['arch12','1 объект','Проверю источник.','Сопоставлю ключи.'],
  ['arch13','1000','Приостановлю заполнение.','Сравню версии.'],
- ['arch15','70','Проверю приёмник.','Изменю задержки.']
+ ['arch15','70','Проверю приёмник.','Изменю задержки.'],
+ ['arch16','Только 1','Сверю подтверждения.','Запрошу время применения.']
 ])test(id+' mobile examples and checkpoint preserve the answer across reload',async({page})=>{
  await page.setViewportSize({width:375,height:812})
  await page.goto('/lessons/'+id+'?tab=examples')

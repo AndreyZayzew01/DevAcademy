@@ -14,6 +14,7 @@ export const skillLabels:Record<string,string>={
  'storage-evidence':'Сверка реестра и файлов',
  'cache-freshness':'Свежесть кэша',
  'event-replay':'Восстановление проекций',
+ 'consistency-history':'Согласованность чтений',
  'gateway-aggregation':'Маршрутизация и сборка ответа шлюза',
  'protocol-recovery':'Выбор канала и восстановление потока',
  'async-outcomes':'Результаты фоновой обработки',
