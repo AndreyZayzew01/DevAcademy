@@ -6,7 +6,8 @@ for(const [id,choice,first,last] of [
  ['arch03','2 физических узла','После отката ожидаю 90 и 30.','Проверю корпус по исходным данным.'],
  ['arch04','Сначала расширить схему','В phone осталось 222, в contact 111.','Через 10 секунд заказ должен прийти от B.'],
  ['arch05','Одна запись с версией 3','Проверю обработку E4 и запись T9.','Сверю 2 секунды и 2000 миллисекунд.'],
- ['arch06','260 мс','После паузы осталось 70 мс.','Сверю заявку по K9.']
+ ['arch06','260 мс','После паузы осталось 70 мс.','Сверю заявку по K9.'],
+ ['arch07','Завершить с ошибкой','Сверю O4 и событие E4.','Проверю DONE и CANCELLED.']
 ])test(id+' mobile examples and checkpoint preserve the answer across reload',async({page})=>{
  await page.setViewportSize({width:375,height:812})
  await page.goto('/lessons/'+id+'?tab=examples')
