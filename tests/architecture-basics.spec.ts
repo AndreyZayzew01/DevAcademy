@@ -8,7 +8,8 @@ for(const [id,choice,first,last] of [
  ['arch05','Одна запись с версией 3','Проверю обработку E4 и запись T9.','Сверю 2 секунды и 2000 миллисекунд.'],
  ['arch06','260 мс','После паузы осталось 70 мс.','Сверю заявку по K9.'],
  ['arch07','Завершить с ошибкой','Сверю O4 и событие E4.','Проверю DONE и CANCELLED.'],
- ['arch08','Запросить событие 42','Сверю путь order.eta.','После версии 8 должна остаться 9.']
+ ['arch08','Запросить событие 42','Сверю путь order.eta.','После версии 8 должна остаться 9.'],
+ ['arch09','История недоступна','Сверю final и price.','Начну сборку к 370 мс.']
 ])test(id+' mobile examples and checkpoint preserve the answer across reload',async({page})=>{
  await page.setViewportSize({width:375,height:812})
  await page.goto('/lessons/'+id+'?tab=examples')

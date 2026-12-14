@@ -9,6 +9,7 @@ export const skillLabels:Record<string,string>={
  'state-oracle':'Проверка конечного состояния',
  'schema-arrays':'Ограничения массивов','schema-authoring':'Создание схем','schema-boundaries':'Границы значений схемы','schema-business-oracle':'Схема и бизнес-результат','schema-compatibility':'Совместимость схем','schema-composition':'Композиция схем','schema-dependencies':'Зависимости полей','schema-enum':'Допустимые значения','schema-evaluation':'Оценка свойств объекта','schema-pattern':'Шаблоны строк','schema-presence':'Наличие полей','schema-references':'Ссылки схем','schema-scope':'Границы проверки схемой','schema-testing':'Тестирование схем','schema-types':'Типы данных схемы','schema-validator-config':'Настройки валидатора',
  'postman-variable-resolution':'Разрешение переменных Postman','runtime-evidence':'Доказательства выполнения',
+ 'gateway-aggregation':'Маршрутизация и сборка ответа шлюза',
  'protocol-recovery':'Выбор канала и восстановление потока',
  'async-outcomes':'Результаты фоновой обработки',
  'sync-deadline':'Задержки и общий срок запроса',
