@@ -10,6 +10,23 @@ for(const [index,ids] of batches.entries())test(`expanded foundations cases rema
   await expect(page.getByLabel('Теория изучена')).not.toBeChecked()
  }
 })
+test('поле открытого ответа занимает ширину карточки контрольной работы', async ({ page }) => {
+  await page.goto('/lessons/f01?tab=checkpoint')
+  await page.getByRole('button', { name: 'Начать экзамен' }).click()
+  const field = page.getByRole('textbox', { name: /Напишите сообщение о дефекте/ })
+  await expect(field).toBeVisible()
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 812 })
+    const gap = await field.evaluate((element) => {
+      const card = element.closest('article')!
+      const style = getComputedStyle(card)
+      const innerWidth = card.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+      return Math.abs(innerWidth - element.getBoundingClientRect().width)
+    })
+    expect(gap).toBeLessThan(2)
+  }
+})
+
 test('a topic checkpoint preserves notes, favorites and hidden open references through reload',async({page})=>{
  await page.goto('/lessons/f08?tab=notes')
  await page.getByLabel('Ваш конспект').fill('Мой вопрос о политике доступа до расширения практики.')

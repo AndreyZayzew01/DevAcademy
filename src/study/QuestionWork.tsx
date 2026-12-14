@@ -1,3 +1,4 @@
+import { AnswerField } from '../ui/AnswerField'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { Question } from '../content'
@@ -52,15 +53,12 @@ export function QuestionWork({ question }: { question: Question }) {
         </div>
         <Favorite id={question.id} name={question.title} />
       </div>
-      <label className="study-field">
-        Ваш ответ
-        <textarea
-          rows={4}
-          value={answer}
-          onChange={(event) => setAnswer(event.target.value)}
-          placeholder="Как бы вы ответили интервьюеру?"
-        />
-      </label>
+      <AnswerField
+        rows={4}
+        value={answer}
+        onChange={(event) => setAnswer(event.target.value)}
+        placeholder="Как бы вы ответили интервьюеру?"
+      />
       <div className="study-actions">
         <button
           type="button"
