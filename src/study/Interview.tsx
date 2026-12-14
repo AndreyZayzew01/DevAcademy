@@ -1,3 +1,4 @@
+import { AnswerField } from '../ui/AnswerField'
 import { useEffect,useRef,useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronDown, ListChecks, Mic, Play } from 'lucide-react'
 import { lessons, modules, questions, tracks } from '../content/catalog-summary'
@@ -300,15 +301,12 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
       <h2>{question.title}</h2>
       {loadingNotice}
       {scenario&&<p>Подготовленный сценарий «{scenario.title}». Выберите следующую ветвь после ответа; программа не оценивает его содержание.</p>}
-      <label className="study-field">
-        Ваш ответ
-        <textarea
-          rows={6}
-          value={records[index].answer}
-          placeholder="Сформулируйте ответ своими словами…"
-          onChange={(event) => update(index, { answer: event.target.value })}
-        />
-      </label>
+      <AnswerField
+        rows={6}
+        value={records[index].answer}
+        placeholder="Сформулируйте ответ своими словами…"
+        onChange={(event) => update(index, { answer: event.target.value })}
+      />
       <div className="study-actions">
         {index > 0 && !scenario && (
           <button type="button" className="study-button" onClick={() => setIndex(index - 1)}>
