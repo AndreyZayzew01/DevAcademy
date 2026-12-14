@@ -16,7 +16,7 @@
 
 ### Учебный trace viewer
 
-В локальном viewer используются только синтетические события: поисковый фильтр по trace ID, service, времени/уровню, таблица логов и дерево spans с duration и ошибкой. Сравните два трассирования одного учебного перевода: нормальный запрос и timeout в Account Service. Записи не поступают с сервера и не хранят реальные сведения.
+В локальном viewer используются только синтетические события: поисковый фильтр по trace ID, service, времени/уровню, таблица логов и дерево spans с duration и ошибкой. Сравните две разные операции. В trace-demo-42 перевод завершился для шлюза ошибкой ожидания, а в trace-demo-77 успешно запрошен баланс. Для вывода о скорости переводов понадобится контрольный перевод. Записи не поступают с сервера и не хранят реальные сведения.
 
 ### Практика
 
@@ -39,3 +39,9 @@
 ### Источник
 
 - [OpenTelemetry: концепции traces, metrics и logs](https://opentelemetry.io/docs/concepts/)
+
+- [OpenTelemetry — Traces](https://opentelemetry.io/docs/concepts/signals/traces/)
+- [OpenTelemetry — Sampling](https://opentelemetry.io/docs/concepts/sampling/)
+- [Prometheus — Histograms and summaries](https://prometheus.io/docs/practices/histograms/)
+
+Сравните правила сохранения трасс и расчёта процентилей. Для каждой цифры в отчёте укажите, какая группа запросов попала в измерение.

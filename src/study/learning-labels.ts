@@ -18,6 +18,7 @@ export const skillLabels:Record<string,string>={
  'transaction-boundaries':'Границы транзакции и ACID',
  'saga-recovery':'Восстановление распределённого процесса',
  'resilience-recovery':'Проверка отказоустойчивости',
+ 'observability-evidence':'Диагностика по журналам, метрикам и трассировкам',
  'concurrent-updates':'Конкурентные изменения данных',
  'gateway-aggregation':'Маршрутизация и сборка ответа шлюза',
  'protocol-recovery':'Выбор канала и восстановление потока',
