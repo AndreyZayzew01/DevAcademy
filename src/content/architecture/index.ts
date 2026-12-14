@@ -34,7 +34,7 @@ export const lessons: Lesson[] = records.map((item) => ({
   moduleId: 'm04',
   topicId: `topic-${item.id}`,
   topic: item.title,
-  markdown:'', markdownFile:['arch01','arch02','arch03','arch04','arch05','arch06','arch07','arch08','arch09','arch10','arch11','arch12','arch13','arch15','arch16','arch17','arch18'].includes(item.id)?`expanded/m04/${item.id}/lecture.md`:`architecture/architecture-${item.id.slice(-2)}.md`,
+  markdown:'', markdownFile:['arch01','arch02','arch03','arch04','arch05','arch06','arch07','arch08','arch09','arch10','arch11','arch12','arch13','arch15','arch16','arch17','arch18','arch19'].includes(item.id)?`expanded/m04/${item.id}/lecture.md`:`architecture/architecture-${item.id.slice(-2)}.md`,
 }))
 
 const exercises: Record<string, { title: string; prompt: string; hint: string; solution: string; criteria: string[] }[]> = {

@@ -33,3 +33,11 @@
 [Microsoft Azure — Circuit Breaker Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)
 
 Проследите переход от отказов к пробным вызовам после паузы. Укажите наблюдение, которое отличает отказ на месте от ошибки удалённого сервиса.
+
+[AWS — Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
+Сравните два источника нагрузки. Как изменятся число попыток и время их начала, если добавить разброс пауз или убрать повторы на одном уровне?
+
+[Microsoft Azure — Bulkhead Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead)
+
+Выберите общий ресурс, который может связать две функции при отказе, и предложите способ измерить цену его разделения.
