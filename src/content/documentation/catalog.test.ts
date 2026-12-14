@@ -1,7 +1,7 @@
 import {resolveLessonForAudit} from '../load-material'
 import { describe, expect, it } from 'vitest'
 import { lessons, questions, tasks } from '../index'
-import { documentationExamBank } from '../../study/DocumentationExam'
+import { documentationExamBank } from './exam'
 
 describe('Модуль тестовой документации', () => {
   const course = lessons.filter((lesson) => lesson.moduleId === 'm03')

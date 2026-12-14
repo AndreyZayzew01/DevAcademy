@@ -29,6 +29,7 @@ test('direct practice link restores drafts and preserves help provenance across 
  expect(snapshot.version).toBe(9)
  expect(snapshot.learningProgress.attempts['l02-v2-choose-domain'][0].assistance).toBe('major-help')
  await page.getByRole('button',{name:'Сверить с эталоном',exact:true}).click()
+ await page.getByRole('button',{name:'Новая попытка',exact:true}).click()
  await page.getByRole('button',{name:'Новая попытка без подсказок',exact:true}).click()
  await page.reload()
  await expect(page.getByRole('button',{name:'Подсказка 1',exact:true})).toBeDisabled()
