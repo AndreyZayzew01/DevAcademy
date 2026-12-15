@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { Check, ChevronDown, Lightbulb, RotateCcw, Save } from 'lucide-react'
+import { Check, ChevronDown, Lightbulb, Pencil, RotateCcw, Save } from 'lucide-react'
 import type { Task } from '@/content'
 import { checkAnswer, useProgress } from '@/domain'
 import { Markdown } from '@/shared/markdown'
@@ -11,6 +11,8 @@ import type {TaskResult} from '@/domain'
 import {CodeDraftTools} from './CodeDraftTools'
 
 import { Button, Input, Select, AnswerField, ActionMenu, HistorySection } from '@/shared/ui'
+import { TaskDescriptionEditor } from './TaskDescriptionEditor'
+import { taskDescriptions } from './github-task-description'
 import './task-panel.css'
 
 export function TaskWork({ task }: { task: Task }) {
@@ -30,6 +32,9 @@ export function TaskWork({ task }: { task: Task }) {
   const [showSolution, setShowSolution] = useState(false)
   const [checked, setChecked] = useState<string[]>([])
   const [confidence,setConfidence]=useState<number|undefined>(undefined)
+  const [editingDescription, setEditingDescription] = useState(false)
+  const [description, setDescription] = useState(() => taskDescriptions[task.id])
+  const [descriptionPublished, setDescriptionPublished] = useState(false)
   const id = useId()
   const objective = task.kind === 'single' || task.kind === 'multiple' || task.kind === 'classification'
   const current =
@@ -76,10 +81,30 @@ export function TaskWork({ task }: { task: Task }) {
           </div>
           <h3>{task.title}</h3>
         </div>
-        <Favorite id={task.id} name={task.title} />
+        <div className="task-description-controls">
+          <Favorite id={task.id} name={task.title} />
+          <Button type="button" variant="icon" title="Редактировать" aria-label="Редактировать"
+            aria-expanded={editingDescription} onClick={() => {
+              setDescriptionPublished(false)
+              setEditingDescription(true)
+            }}>
+            <Pencil size={18} aria-hidden="true" />
+          </Button>
+        </div>
       </div>
       {task.learning&&<div className="study-muted"><p>Режим: {practiceModeLabels[task.learning.mode]}</p><p>Проверяемые навыки: {task.learning.skills.map(skill=>skillLabels[skill]??skill).join(' · ')}</p>{task.learning.technologies.length>0&&<p>Технологии: {task.learning.technologies.join(' · ')}</p>}</div>}
-      <Markdown value={task.prompt} />
+      {editingDescription ? (
+        <TaskDescriptionEditor taskId={task.id} original={description ?? task.prompt}
+          previous={description} onCancel={() => setEditingDescription(false)}
+          onSave={value => {
+            setDescription(value)
+            setEditingDescription(false)
+            setDescriptionPublished(true)
+          }} />
+      ) : <Markdown value={description ?? task.prompt} />}
+      {descriptionPublished && (
+        <p className="study-small" role="status">Правка сохранена в GitHub. Сборка GitHub Pages запущена.</p>
+      )}
       {task.expected && <p className="study-muted">Результат работы · {task.expected}</p>}
       {task.fields ? (
         <div className="study-stack">

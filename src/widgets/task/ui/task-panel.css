@@ -105,3 +105,21 @@
     max-width: none;
   }
 }
+
+.task-description-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.task-description-editor {
+  padding: 14px;
+  border: 1px solid var(--st-border);
+  border-radius: 10px;
+}
+
+.task-description-actions {
+  margin-top: 0;
+}
