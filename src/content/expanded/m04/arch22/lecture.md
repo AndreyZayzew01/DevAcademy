@@ -42,3 +42,9 @@ diagrams.net/Draw.io, Excalidraw, Mermaid и PlantUML — инструменты
 ### Источник
 
 - [C4 model — официальные диаграммы и уровни](https://c4model.com/)
+
+- [C4 — контейнеры](https://c4model.com/diagrams/container)
+- [C4 — взаимодействие во времени](https://c4model.com/diagrams/dynamic)
+- [C4 — развёртывание](https://c4model.com/diagrams/deployment)
+
+Сравните три представления одной системы. Выберите то, на котором можно увидеть два экземпляра приложения на одном узле.
