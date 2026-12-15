@@ -389,6 +389,22 @@
   font-size: 12px;
   line-height: 1.5;
 }
+html:has(.lesson-tabs) {
+  --lesson-tabs-height: 48px;
+  --lesson-header-height: calc(var(--topbar-height) + var(--lesson-tabs-height));
+  scroll-padding-top: calc(var(--lesson-header-height) + var(--lesson-progress-offset, 0px));
+}
+.lesson-tabs {
+  position: sticky;
+  top: var(--topbar-height);
+  z-index: 6;
+  height: var(--lesson-tabs-height);
+  background: var(--bg);
+  scrollbar-width: thin;
+}
+.lesson-tabs button:focus-visible {
+  outline-offset: -3px;
+}
 .study-tabs {
   display: flex;
   overflow-x: auto;

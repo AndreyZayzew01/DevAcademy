@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Activity, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   BookOpen,
   Check,
@@ -43,6 +43,26 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
     ...(lesson.learning?.sectionFiles.summary?[{id:'summary',label:'Конспект',icon:BookOpen}]:[]),
   ]
   const tab = sectionTabs.find((item) => item.id === params.get('tab'))?.id ?? 'theory'
+  const navigation = useRef<HTMLElement>(null)
+  const questionScroll = useRef<number | null>(null)
+  useLayoutEffect(() => {
+    const nav = navigation.current
+    if (!nav) return
+    const active = nav.querySelector<HTMLElement>('[aria-current]')
+    if (active && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2
+    }
+    if (tab === 'questions') {
+      if (questionScroll.current !== null && questionScroll.current !== window.scrollY) {
+        window.scrollTo(0, questionScroll.current)
+      }
+      const remember = () => { questionScroll.current = window.scrollY }
+      remember()
+      window.addEventListener('scroll', remember, { passive: true })
+      return () => window.removeEventListener('scroll', remember)
+    }
+    if (tab === 'notes' && window.scrollY) window.scrollTo(0, 0)
+  }, [tab])
   const openLesson = useProgress((state) => state.openLesson)
   useEffect(() => {
     openLesson(lesson.id)
@@ -85,13 +105,16 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
           <Favorite name={lesson.title} id={lesson.id} />
         </div>
       </header>
-      <nav className="study-tabs" aria-label="Разделы урока">
+      <nav ref={navigation} className="study-tabs lesson-tabs" aria-label="Разделы урока">
         {sectionTabs.map(({ id, label, icon: Icon }) => (
           <Button variant="plain"
             type="button"
             key={id}
             aria-current={id === tab ? 'page' : undefined}
-            onClick={() => setParams(id === 'theory' ? {} : { tab: id })}
+            onClick={() => {
+              if (tab === 'questions') questionScroll.current = window.scrollY
+              setParams(id === 'theory' ? {} : { tab: id })
+            }}
           >
             <Icon size={16} />
             {label}
@@ -125,13 +148,20 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
             ) : lesson.id === 'td04' || lesson.id === 'td05' || lesson.id === 'td06' || lesson.id === 'td12' || lesson.id === 'l02' ? null : (
               <Empty title="Для этого урока пока нет задач" />
             ))}
-          {tab === 'questions' &&
-            (interview.length ? (
-              interview.map((item) => <QuestionWork key={item.id} question={item} />)
-            ) : (
-              <Empty title="Для этого урока пока нет вопросов" />
-            ))}
-          {tab === 'notes' && <LessonNotes key={lesson.id} id={lesson.id} />}
+          {(tab === 'questions' || tab === 'notes') && (
+            <>
+              <Activity mode={tab === 'questions' ? 'visible' : 'hidden'}>
+                {interview.length ? (
+                  interview.map((item) => <QuestionWork key={item.id} question={item} />)
+                ) : (
+                  <Empty title="Для этого урока пока нет вопросов" />
+                )}
+              </Activity>
+              <Activity mode={tab === 'notes' ? 'visible' : 'hidden'}>
+                <LessonNotes id={lesson.id} />
+              </Activity>
+            </>
+          )}
           {(siblings[index - 1] || siblings[index + 1]) && (
             <nav className="lesson-neighbors" aria-label="Соседние уроки">
               {siblings[index - 1] && (
