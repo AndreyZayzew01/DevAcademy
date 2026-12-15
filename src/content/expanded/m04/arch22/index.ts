@@ -32,7 +32,7 @@ export const learning:LessonLearning={
  sectionFiles:{lecture:path+'lecture.md',advanced:path+'advanced.md',examples:path+'examples.md',summary:path+'summary.md'},
  workedExamples:["Граница сервиса выдачи","Два приложения или две копии","Стрелка без подтверждения","Пропавший читатель","Отказ в другой версии"].map((title,i)=>({id:id+'-v2-example-'+(i+1),title,sectionFile:path+'examples.md'})),
  checkpointTaskIds:["decision","diagnose","recovery"].map(k=>id+'-v2-'+k),
- review:{status:'pending',notes:'Ожидается проверка контрольной.'}
+ review:{status:'reviewed',at:'2026-12-15T04:06:26.214Z',notes:'Проверены границы, порядок сообщений и размещение. Контрольная проверена на мобильной ширине.'}
 }
 export const tasks=practice(id,skills,[
   {

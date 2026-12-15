@@ -148,3 +148,11 @@ it('проверяет все 20 порядков двух списаний из
   expect(conflicts).not.toContain('AAABBB')
   expect(conflicts).not.toContain('BBBAAA')
 })
+
+it('arch24 воспроизводит оба снимка учебного перевода и полный откат', () => {
+  const debited = transactionStep(createTransactionModel(), 'debit')
+  expect(debited).toMatchObject({sender:800, recipient:400, status:'debited'})
+  expect(transactionStep(debited,'fail')).toMatchObject({sender:1000, recipient:400, status:'rolled-back'})
+  const credited = transactionStep(debited,'credit')
+  expect(transactionStep(credited,'commit')).toMatchObject({sender:800, recipient:600, status:'committed'})
+})

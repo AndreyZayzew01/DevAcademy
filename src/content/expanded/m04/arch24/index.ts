@@ -27,7 +27,7 @@ export const learning:LessonLearning={
  sectionFiles:{lecture:path+'lecture.md',advanced:path+'advanced.md',examples:path+'examples.md',summary:path+'summary.md'},
  workedExamples:["Сумма сошлась, получатель чужой","Заявка на весь остаток","Одна операция в двух ответах","Остановленный получатель","Возврат среды"].map((title,i)=>({id:id+'-v2-example-'+(i+1),title,sectionFile:path+'examples.md'})),
  checkpointTaskIds:["decision","diagnose","recovery"].map(k=>id+'-v2-'+k),
- review:{status:'pending',notes:'Ожидается проверка контрольной.'}
+ review:{status:'reviewed',at:'2026-12-15T04:06:26.216Z',notes:'Сверены остатки по сценариям и ограничения тренажёра. Контрольная проверена на мобильной ширине.'}
 }
 export const tasks=practice(id,skills,[
   {

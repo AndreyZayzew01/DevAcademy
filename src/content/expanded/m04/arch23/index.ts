@@ -22,7 +22,7 @@ export const learning:LessonLearning={
  sectionFiles:{lecture:path+'lecture.md',advanced:path+'advanced.md',examples:path+'examples.md',summary:path+'summary.md'},
  workedExamples:["Неверная граница","Старый получатель","Ложная уверенность","Один стенд на двоих","Пробел в доказательствах"].map((title,i)=>({id:id+'-v2-example-'+(i+1),title,sectionFile:path+'examples.md'})),
  checkpointTaskIds:["decision","diagnose","recovery"].map(k=>id+'-v2-'+k),
- review:{status:'pending',notes:'Ожидается проверка контрольной.'}
+ review:{status:'reviewed',at:'2026-12-15T04:06:26.215Z',notes:'Сверены бюджет времени, совместимость версий и условия выпуска. Контрольная проверена на мобильной ширине.'}
 }
 export const tasks=practice(id,skills,[
   {
@@ -89,7 +89,7 @@ export const tasks=practice(id,skills,[
     "key": "time",
     "mode": "independent",
     "title": "План на полчаса",
-    "input": "Есть 30 минут. Подготовка 4, сверка двойного списания 12, контракт 6, проверка цвета 8, отчёт 5. Выполнение последовательное. Критичны первые два риска в списке проверок.",
+    "input": "Есть 30 минут. Подготовка 4, сверка двойного списания 12, контракт 6, проверка цвета 8, отчёт 5. Выполнение последовательное. Обязательны сверка списания и контракт.",
     "ask": "Что поместится с отчётом?",
     "output": "План и остаток.",
     "hints": [

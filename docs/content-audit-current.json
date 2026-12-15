@@ -1,22 +1,22 @@
 {
-  "at": "2026-12-14T14:47:00.282Z",
+  "at": "2026-12-15T04:08:33.575Z",
   "scope": "published catalog; structural metrics only",
   "summary": {
     "modulesWithLessons": 9,
     "lessons": 186,
-    "tasks": 1893,
-    "questions": 1462,
-    "proseWords": 202563,
-    "exampleSections": 403,
+    "tasks": 1923,
+    "questions": 1477,
+    "proseWords": 206099,
+    "exampleSections": 418,
     "errors": 0,
     "warnings": 0,
-    "reviewItems": 423,
+    "reviewItems": 414,
     "taskLevels": {
       "Introduction": 2,
-      "Junior": 558,
-      "Junior+": 150,
+      "Junior": 564,
+      "Junior+": 156,
       "Middle": 670,
-      "Middle+": 504,
+      "Middle+": 522,
       "Базовый": 4,
       "Продвинутый": 1,
       "Средний": 4
@@ -34,10 +34,10 @@
       "multiple": 27,
       "output": 2,
       "playwright": 4,
-      "single": 391,
+      "single": 400,
       "strategy": 409,
       "test-cases": 188,
-      "theory": 390,
+      "theory": 411,
       "unit-test": 14
     },
     "qualityAssessment": "not-automated; subject review required"
@@ -3324,7 +3324,7 @@
       "id": "arch14",
       "moduleId": "m04",
       "title": "Брокеры сообщений — Kafka и RabbitMQ",
-      "proseWords": 3726,
+      "proseWords": 3779,
       "exampleSections": 8,
       "codeBlocks": 0,
       "diagrams": 1,
@@ -3336,7 +3336,7 @@
       "questionCount": 17,
       "sourceCount": 9,
       "hasAdvancedSection": true,
-      "hasTopicCheck": false,
+      "hasTopicCheck": true,
       "hasSummary": true,
       "taskLevels": {
         "Junior": 4,
@@ -3616,102 +3616,108 @@
       "id": "arch22",
       "moduleId": "m04",
       "title": "Моделирование архитектуры и технические схемы",
-      "proseWords": 351,
-      "exampleSections": 0,
+      "proseWords": 1607,
+      "exampleSections": 5,
       "codeBlocks": 0,
-      "diagrams": 1,
-      "taskCount": 5,
-      "objectiveTasks": 0,
+      "diagrams": 2,
+      "taskCount": 15,
+      "objectiveTasks": 3,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 5,
-      "questionCount": 5,
-      "sourceCount": 1,
-      "hasAdvancedSection": false,
-      "hasTopicCheck": false,
-      "hasSummary": false,
+      "questionCount": 10,
+      "sourceCount": 4,
+      "hasAdvancedSection": true,
+      "hasTopicCheck": true,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 2,
+        "Junior": 4,
+        "Junior+": 2,
         "Middle": 2,
-        "Middle+": 1
+        "Middle+": 7
       },
       "taskFormats": {
+        "single": 3,
         "strategy": 1,
         "test-cases": 3,
-        "theory": 1
+        "theory": 8
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-15T04:06:26.214Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch23",
       "moduleId": "m04",
       "title": "Архитектурная стратегия тестирования",
-      "proseWords": 726,
-      "exampleSections": 0,
+      "proseWords": 1756,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 0,
-      "taskCount": 5,
-      "objectiveTasks": 0,
+      "taskCount": 15,
+      "objectiveTasks": 3,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 5,
-      "questionCount": 5,
+      "questionCount": 10,
       "sourceCount": 2,
-      "hasAdvancedSection": false,
-      "hasTopicCheck": false,
-      "hasSummary": false,
+      "hasAdvancedSection": true,
+      "hasTopicCheck": true,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 2,
+        "Junior": 4,
+        "Junior+": 2,
         "Middle": 2,
-        "Middle+": 1
+        "Middle+": 7
       },
       "taskFormats": {
+        "single": 3,
         "strategy": 1,
         "test-cases": 3,
-        "theory": 1
+        "theory": 8
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-15T04:06:26.215Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
       "id": "arch24",
       "moduleId": "m04",
       "title": "Практический проект: банковский перевод",
-      "proseWords": 719,
-      "exampleSections": 0,
+      "proseWords": 1916,
+      "exampleSections": 5,
       "codeBlocks": 0,
       "diagrams": 0,
-      "taskCount": 5,
-      "objectiveTasks": 0,
+      "taskCount": 15,
+      "objectiveTasks": 3,
       "codeWritingTasks": 0,
-      "explicitIndependentTasks": 0,
+      "explicitIndependentTasks": 2,
       "unclassifiedPracticeModes": 5,
-      "questionCount": 5,
+      "questionCount": 10,
       "sourceCount": 3,
-      "hasAdvancedSection": false,
-      "hasTopicCheck": false,
-      "hasSummary": false,
+      "hasAdvancedSection": true,
+      "hasTopicCheck": true,
+      "hasSummary": true,
       "taskLevels": {
-        "Junior": 2,
+        "Junior": 4,
+        "Junior+": 2,
         "Middle": 2,
-        "Middle+": 1
+        "Middle+": 7
       },
       "taskFormats": {
+        "single": 3,
         "strategy": 1,
         "test-cases": 3,
-        "theory": 1
+        "theory": 8
       },
       "repeatedParagraphs": 0,
       "reviewStatus": "manual-review-required",
-      "declaredReviewStatus": "unrecorded",
-      "declaredReviewAt": null,
+      "declaredReviewStatus": "reviewed",
+      "declaredReviewAt": "2026-12-15T04:06:26.216Z",
       "technicalReview": "not-performed-by-auditor"
     },
     {
@@ -7301,60 +7307,6 @@
       "code": "interview-below-guideline",
       "id": "l15",
       "message": "3 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "arch22",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "arch22",
-      "message": "5 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "arch22",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "arch23",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "arch23",
-      "message": "5 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "arch23",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
-    },
-    {
-      "severity": "review",
-      "code": "missing-examples",
-      "id": "arch24",
-      "message": "Не распознаны разделы примеров; проверить вручную, это не доказательство отсутствия примеров"
-    },
-    {
-      "severity": "review",
-      "code": "practice-below-guideline",
-      "id": "arch24",
-      "message": "5 заданий; проверить разные аспекты темы и применимость ориентира 15–25"
-    },
-    {
-      "severity": "review",
-      "code": "interview-below-guideline",
-      "id": "arch24",
-      "message": "5 вопросов; проверить применимость ориентира 10–15"
     },
     {
       "severity": "review",
