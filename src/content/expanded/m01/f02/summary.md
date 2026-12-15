@@ -1,4 +1,4 @@
-## QA, QC и Testing
+# Часть 7. Краткий конспект
 
 ### Главное различие
 
@@ -25,3 +25,17 @@
 - Успешные тесты не доказывают отсутствие всех дефектов.
 - Качество является общей ответственностью команды.
 - Эффективность процессов необходимо подтверждать фактами.
+
+### Источник
+
+ISTQB Certified Tester Foundation Level Syllabus v4.0.1:
+
+- Раздел 1.1 — What is Testing?
+- Раздел 1.2.2 — Testing and Quality Assurance.
+- Раздел 1.3 — Testing Principles.
+- Раздел 2.1 — Testing in the Context of a Software Development Life Cycle.
+- Раздел 3.1 — Static Testing Basics.
+
+https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+
+Определения изложены в учебной форме. Практические примеры и схемы являются дополнительными пояснениями к материалу.

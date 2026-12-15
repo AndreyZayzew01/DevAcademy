@@ -20,4 +20,4 @@ const questions: Interview[]=[
 ]
 export const f02Tasks=authorTasks('f02','quality-process-product',['f01'], rows)
 export const f02Questions=authorQuestions('f02','quality-process-product', questions)
-export const f02Learning=authorLearning('f02','quality-process-product',['f01'],['Классифицировать по объекту и цели.','Различать продуктовый evidence и процессную гипотезу.','Оценивать метрики и улучшения с ограничениями.'],['Повтор перевода','Проверка интерфейса','Тип баланса в API','Нестабильные тесты','Возвраты и роли'],['check-classify','check-report','check-improve'],'D1 f02: legacy сохранён; 10 новых задач/5 вопросов. Review ожидается.')
+export const f02Learning=authorLearning('f02','quality-process-product',['f01'],['Классифицировать по объекту и цели.','Различать продуктовый evidence и процессную гипотезу.','Оценивать метрики и улучшения с ограничениями.'],['Повтор перевода','Проверка интерфейса','Тип баланса в API','Нестабильные тесты','Двойная скидка после обновления корзины'],['check-classify','check-report','check-improve'],'D1 f02: legacy сохранён; 10 новых задач/5 вопросов. Review ожидается.')
