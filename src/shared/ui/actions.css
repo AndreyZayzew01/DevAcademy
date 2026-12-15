@@ -1,0 +1,54 @@
+.action-menu {
+  position: relative;
+}
+.action-menu-options {
+  position: absolute;
+  z-index: 6;
+  inset: calc(100% + 5px) 0 auto auto;
+  width: min(240px, 100cqi);
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
+  background: var(--surface);
+}
+.action-menu-options button {
+  display: block;
+  width: 100%;
+  padding: 11px 10px;
+  text-align: left;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.action-menu-options button:is(:hover, :focus-visible) {
+  background: var(--soft);
+  color: var(--green);
+}
+.history-section {
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.history-section summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.history-section summary:hover,
+.history-section[open] summary {
+  color: var(--green);
+}
+.history-section summary svg:last-child {
+  margin-left: auto;
+}
+.history-section[open] summary svg:last-child,
+.action-menu button[aria-expanded="true"] svg:last-child {
+  rotate: 180deg;
+}
+.history-section li {
+  padding: 8px 0 14px;
+}

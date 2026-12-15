@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test'
 test('a lesson route avoids importing unrelated study screens through the barrel',async({page})=>{
  const unrelated:string[]=[]
- page.on('request',request=>{if(/\/src\/study\/(?:index\.ts|PostmanLab\.tsx|OpenapiLab\.tsx|QAWorkspace\.tsx|ArchitectureLab\.tsx)/.test(request.url()))unrelated.push(request.url())})
+ page.on('request',request=>{if(/\/src\/pages\/(?:index\.ts|postman-lab\/|openapi-lab\/|qa-workspace\/|architecture-lab\/)/.test(request.url()))unrelated.push(request.url())})
  await page.goto('/lessons/api01')
  await expect(page.getByRole('heading',{name:'Зачем это нужно',exact:true})).toBeVisible()
  expect(unrelated).toEqual([])
