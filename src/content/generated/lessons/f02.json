@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f02-v2-example-1",
-          "title": "Review конкретного файла",
+          "title": "Повтор перевода",
           "sectionFile": "expanded/m01/f02/examples.md"
         },
         {
           "id": "f02-v2-example-2",
-          "title": "CI прогон и договор",
+          "title": "Проверка интерфейса",
           "sectionFile": "expanded/m01/f02/examples.md"
         },
         {
           "id": "f02-v2-example-3",
-          "title": "Ошибочная метрика",
+          "title": "Тип баланса в API",
           "sectionFile": "expanded/m01/f02/examples.md"
         },
         {
           "id": "f02-v2-example-4",
-          "title": "Процессный эксперимент",
+          "title": "Нестабильные тесты",
           "sectionFile": "expanded/m01/f02/examples.md"
         },
         {
           "id": "f02-v2-example-5",
-          "title": "Смешанное событие",
+          "title": "Возвраты и роли",
           "sectionFile": "expanded/m01/f02/examples.md"
         }
       ],
