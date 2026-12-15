@@ -1,4 +1,4 @@
-import { AnswerField, RatingSelect } from '@/shared/ui'
+import { Button, Input, Select, AnswerField, RatingSelect } from '@/shared/ui'
 import { useEffect,useRef,useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronDown, ListChecks, Mic, Play } from 'lucide-react'
 import { lessons, modules, questions, tracks } from '@/content/catalog-summary'
@@ -67,7 +67,7 @@ function InterviewSetup({ onStart, moduleId,busy }: { onStart: (pool: QuestionPr
       <div className="study-filter-grid">
         {!moduleId&&<label className="study-field">
           Направление
-          <select
+          <Select
             value={track}
             onChange={(event) => {
               setTrack(event.target.value)
@@ -79,16 +79,16 @@ function InterviewSetup({ onStart, moduleId,busy }: { onStart: (pool: QuestionPr
                 {item.title}
               </option>
             ))}
-          </select>
+          </Select>
         </label>}
         <label className="study-field">
           Уровень сложности
-          <select value={level} onChange={(event) => setLevel(event.target.value)}>
+          <Select value={level} onChange={(event) => setLevel(event.target.value)}>
             <option value="">Все уровни</option>
             {['Junior', 'Middle', 'Middle+', 'Senior'].map((item) => (
               <option key={item}>{item}</option>
             ))}
-          </select>
+          </Select>
         </label>
       </div>
       <fieldset className="study-checks study-topic-picks">
@@ -96,7 +96,7 @@ function InterviewSetup({ onStart, moduleId,busy }: { onStart: (pool: QuestionPr
         <span className="study-small">Без отметок в подборку входят все темы направления.</span>
         {topicList.map(([id, title]) => (
           <label key={id}>
-            <input
+            <Input
               type="checkbox"
               checked={topics.includes(id)}
               onChange={(event) =>
@@ -112,7 +112,7 @@ function InterviewSetup({ onStart, moduleId,busy }: { onStart: (pool: QuestionPr
       {pool.length > 0 ? (
         <label className="study-field study-count">
           Количество вопросов
-          <input
+          <Input
             aria-label="Количество вопросов"
             type="number"
             min={1}
@@ -127,15 +127,15 @@ function InterviewSetup({ onStart, moduleId,busy }: { onStart: (pool: QuestionPr
           По выбранным темам и уровню вопросов пока нет.
         </p>
       )}
-      <button
+      <Button
         type="button"
-        className="study-button study-primary"
+        variant="primary"
         disabled={busy || !count || count < 1 || !Number.isInteger(count)}
         onClick={start}
       >
         <Play size={15} />
         Начать собеседование
-      </button>
+      </Button>
     </section>
   )
 }
@@ -202,7 +202,7 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
     catch{if(mounted.current&&current===request.current)setLoadError(true)}
     finally{if(mounted.current&&current===request.current){busy.current=false;setLoading(false)}}
   }
-  const loadingNotice=<>{loading&&<p role="status">Загружаем вопросы…</p>}{loadError&&<section><p role="alert">Не удалось загрузить вопросы. Обновите страницу и попробуйте снова.</p><button className="study-button" onClick={()=>window.location.reload()}>Обновить страницу</button></section>}</>
+  const loadingNotice=<>{loading&&<p role="status">Загружаем вопросы…</p>}{loadError&&<section><p role="alert">Не удалось загрузить вопросы. Обновите страницу и попробуйте снова.</p><Button onClick={()=>window.location.reload()}>Обновить страницу</Button></section>}</>
   const question = pool[index]
   function start(items: Question[]) {
     setScenario(null)
@@ -247,7 +247,7 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
         )}
         {loadingNotice}
         <InterviewSetup onStart={items=>void withQuestions(items,start)} moduleId={moduleId} busy={loading} />
-        {interviewScenarios.filter(item=>!moduleId||item.moduleId===moduleId).map(item=><section className="study-card study-section" key={item.id}><h2>Подготовленное интервью: {item.shortTitle}</h2><p>{item.title}. Маршрут выбираете вы; это заранее подготовленные ветвления без автоматической оценки текста. Эталоны откроются в разборе.</p><button className="study-button" disabled={loading} onClick={()=>startScenario(item)}>Начать подготовленный сценарий {item.shortTitle}</button></section>)}
+        {interviewScenarios.filter(item=>!moduleId||item.moduleId===moduleId).map(item=><section className="study-card study-section" key={item.id}><h2>Подготовленное интервью: {item.shortTitle}</h2><p>{item.title}. Маршрут выбираете вы; это заранее подготовленные ветвления без автоматической оценки текста. Эталоны откроются в разборе.</p><Button disabled={loading} onClick={()=>startScenario(item)}>Начать подготовленный сценарий {item.shortTitle}</Button></section>)}
         <InterviewHistory />
       </div>
     )
@@ -278,14 +278,14 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
           </article>
         ))}
         <div className="study-actions">
-          <button
+          <Button
             type="button"
-            className="study-button study-primary"
+            variant="primary"
             disabled={records.some((item) => item.level === '')}
             onClick={finish}
           >
             Сохранить результат
-          </button>
+          </Button>
         </div>
       </section>
     )
@@ -308,20 +308,20 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
       />
       <div className="study-actions">
         {index > 0 && !scenario && (
-          <button type="button" className="study-button" onClick={() => setIndex(index - 1)}>
+          <Button type="button" onClick={() => setIndex(index - 1)}>
             <ArrowLeft size={15} />
             Назад
-          </button>
+          </Button>
         )}
-        {scenario?scenario.steps[question.id].map(choice=><button key={choice.label} className="study-button study-primary" disabled={loading||!records[index].answer.trim()} onClick={()=>advanceScenario(choice.nextId)}>{choice.label}</button>):<button
+        {scenario?scenario.steps[question.id].map(choice=><Button key={choice.label} variant="primary" disabled={loading||!records[index].answer.trim()} onClick={()=>advanceScenario(choice.nextId)}>{choice.label}</Button>):<Button
           type="button"
-          className="study-button study-primary"
+          variant="primary"
           disabled={!records[index].answer.trim()}
           onClick={() => (index + 1 === pool.length ? setReview(true) : setIndex(index + 1))}
         >
           {index + 1 === pool.length ? 'Завершить ответы' : 'Следующий вопрос'}
           <ArrowRight size={15} />
-        </button>}
+        </Button>}
       </div>
     </article>
   )

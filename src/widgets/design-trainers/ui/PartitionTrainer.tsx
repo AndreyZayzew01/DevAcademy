@@ -1,3 +1,4 @@
+import { Button, Input, Select } from '@/shared/ui'
 import { useState } from 'react'
 import { assessPartitions, type Interval, type ProposedInterval, type Span } from '@/domain/partitions'
 import { useProgress } from '@/domain'
@@ -40,19 +41,19 @@ export function PartitionTrainer() {
   }
   function changeScenario(value: number) { setIndex(value); setRows(readDraft(data.tasks[scenarios[value].id]?.answer)); setResult(null); setError('') }
   return <section className="study-card study-section"><h2>Тренажёр классов эквивалентности</h2>
-    <label className="study-field">Учебная ситуация<select value={index} onChange={(event) => changeScenario(Number(event.target.value))}>{scenarios.map((item, i) => <option value={i} key={item.id}>{item.title}</option>)}</select></label>
+    <label className="study-field">Учебная ситуация<Select value={index} onChange={(event) => changeScenario(Number(event.target.value))}>{scenarios.map((item, i) => <option value={i} key={item.id}>{item.title}</option>)}</Select></label>
     <p>{scenario.requirement}</p><p>Укажите целочисленные включительные границы, категорию, представителя и ожидаемый результат каждого класса.</p>
     {rows.map((row, i) => <fieldset className="study-strip" key={i}><legend>Класс {i + 1}</legend>
-      <label className="study-field">От<input type="number" aria-label={`От, класс ${i + 1}`} value={row.from} onChange={(event) => update(i, { from: event.target.value })} /></label>
-      <label className="study-field">До<input type="number" aria-label={`До, класс ${i + 1}`} value={row.to} onChange={(event) => update(i, { to: event.target.value })} /></label>
-      <label className="study-field">Категория<select aria-label={`Категория, класс ${i + 1}`} value={String(row.valid)} onChange={(event) => update(i, { valid: event.target.value === 'true' })}><option value="true">Допустимый</option><option value="false">Недопустимый</option></select></label>
-      <label className="study-field">Представитель<input type="number" aria-label={`Представитель, класс ${i + 1}`} value={row.representative} onChange={(event) => update(i, { representative: event.target.value })} /></label>
-      <label className="study-field">Ожидаемый результат<input aria-label={`Ожидаемый результат, класс ${i + 1}`} value={row.expected} onChange={(event) => update(i, { expected: event.target.value })} /></label>
-      <button className="study-button" disabled={rows.length === 1} onClick={() => { setRows(rows.filter((_, n) => n !== i)); setResult(null) }}>Удалить класс {i + 1}</button>
+      <label className="study-field">От<Input type="number" aria-label={`От, класс ${i + 1}`} value={row.from} onChange={(event) => update(i, { from: event.target.value })} /></label>
+      <label className="study-field">До<Input type="number" aria-label={`До, класс ${i + 1}`} value={row.to} onChange={(event) => update(i, { to: event.target.value })} /></label>
+      <label className="study-field">Категория<Select aria-label={`Категория, класс ${i + 1}`} value={String(row.valid)} onChange={(event) => update(i, { valid: event.target.value === 'true' })}><option value="true">Допустимый</option><option value="false">Недопустимый</option></Select></label>
+      <label className="study-field">Представитель<Input type="number" aria-label={`Представитель, класс ${i + 1}`} value={row.representative} onChange={(event) => update(i, { representative: event.target.value })} /></label>
+      <label className="study-field">Ожидаемый результат<Input aria-label={`Ожидаемый результат, класс ${i + 1}`} value={row.expected} onChange={(event) => update(i, { expected: event.target.value })} /></label>
+      <Button disabled={rows.length === 1} onClick={() => { setRows(rows.filter((_, n) => n !== i)); setResult(null) }}>Удалить класс {i + 1}</Button>
     </fieldset>)}
-    <div className="study-actions"><button className="study-button" onClick={() => { setRows([...rows, empty()]); setResult(null) }}>Добавить класс</button><button className="study-button study-primary" onClick={check}>Проверить классы</button></div>
+    <div className="study-actions"><Button onClick={() => { setRows([...rows, empty()]); setResult(null) }}>Добавить класс</Button><Button variant="primary" onClick={check}>Проверить классы</Button></div>
     {error && <p role="alert">{error}</p>}
-    {result && <div className="study-reference" role="status"><p>Не покрыто: {display(result.gaps)}</p><p>Пересечения: {display(result.overlaps)}</p><p>Неверная категория: {display(result.wrong)}</p><p>Представитель вне класса или отсутствует: {result.missingRepresentatives.map((i) => i + 1).join(', ') || 'нет'}</p><p>Ожидаемый результат сверяется самостоятельно по требованию. Дополнительное корректное деление класса допускается.</p><details><summary>Показать эталон</summary><ul>{scenario.model.map((row) => <li key={row.from}>{row.from}–{row.to}: {row.valid ? 'допустимый' : 'недопустимый'}</li>)}</ul></details><button className="study-button" disabled={!!result.gaps.length || !!result.overlaps.length || !!result.wrong.length || !!result.missingRepresentatives.length || rows.some((row) => !row.expected.trim())} onClick={() => saveTask(scenario.id, [JSON.stringify(rows)], 'self-checked')}>Отметить самопроверку выполненной</button></div>}
+    {result && <div className="study-reference" role="status"><p>Не покрыто: {display(result.gaps)}</p><p>Пересечения: {display(result.overlaps)}</p><p>Неверная категория: {display(result.wrong)}</p><p>Представитель вне класса или отсутствует: {result.missingRepresentatives.map((i) => i + 1).join(', ') || 'нет'}</p><p>Ожидаемый результат сверяется самостоятельно по требованию. Дополнительное корректное деление класса допускается.</p><details><summary>Показать эталон</summary><ul>{scenario.model.map((row) => <li key={row.from}>{row.from}–{row.to}: {row.valid ? 'допустимый' : 'недопустимый'}</li>)}</ul></details><Button disabled={!!result.gaps.length || !!result.overlaps.length || !!result.wrong.length || !!result.missingRepresentatives.length || rows.some((row) => !row.expected.trim())} onClick={() => saveTask(scenario.id, [JSON.stringify(rows)], 'self-checked')}>Отметить самопроверку выполненной</Button></div>}
     <AttemptHistory id={scenario.id} />
   </section>
 }

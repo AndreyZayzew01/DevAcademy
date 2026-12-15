@@ -1,3 +1,4 @@
+import { Button } from '@/shared/ui'
 import { useState } from 'react'
 import { assessTransitionSequences, assessTransitions } from '@/domain/transitions'
 import { useProgress } from '@/domain'
@@ -28,14 +29,14 @@ export function StateTrainer() {
     <p>Исследуйте учебный перевод. Выберите события по порядку. Запрещённое событие оставляет состояние прежним.</p>
     <ol className="study-diagram" aria-label="Основной путь перевода"><li>Создан → Ожидает → Обрабатывается → Завершён</li><li>Ожидает → Отменён</li><li>Обрабатывается → Ошибка</li><li>Завершён → Сторнирован</li></ol>
     <p><strong>Текущее состояние: {result.state}</strong></p>
-    <div className="study-actions">{events.map((event) => <button className="study-button" key={event} onClick={() => { setSequence([...sequence, event]); setSavedMessage(false) }}>{event}</button>)}</div>
+    <div className="study-actions">{events.map((event) => <Button key={event} onClick={() => { setSequence([...sequence, event]); setSavedMessage(false) }}>{event}</Button>)}</div>
     <p>Покрыто переходов: {unique.size} из {transitions.length}</p>
     <p>Покрыто переходов во всех сохранённых последовательностях и текущем пути: {cumulative.visited.length} из {transitions.length}</p>
     <p>Осталось в наборе последовательностей: {cumulative.missing.map((edge) => `${edge.from} — ${edge.event} → ${edge.to}`).join('; ') || 'нет'}</p>
     <p>Не пройдены: {result.missing.map((edge) => `${edge.from} — ${edge.event} → ${edge.to}`).join('; ') || 'нет'}</p>
     {result.rejected.length > 0 && <p role="status">Запрещено: {result.rejected.map((entry) => `${entry.event} из состояния ${entry.state}`).join('; ')}</p>}
     <p>Последовательность: {sequence.join(' → ') || 'нет событий'}</p>
-    <div className="study-actions"><button className="study-button study-primary" disabled={!sequence.length} onClick={() => { saveTask(storageId, sequence, 'saved'); setSavedMessage(true) }}>Сохранить последовательность</button><button className="study-button" onClick={() => { setSequence([]); setSavedMessage(false) }}>Начать заново</button>{savedMessage && <span role="status">Последовательность сохранена</span>}</div>
+    <div className="study-actions"><Button variant="primary" disabled={!sequence.length} onClick={() => { saveTask(storageId, sequence, 'saved'); setSavedMessage(true) }}>Сохранить последовательность</Button><Button onClick={() => { setSequence([]); setSavedMessage(false) }}>Начать заново</Button>{savedMessage && <span role="status">Последовательность сохранена</span>}</div>
     <AttemptHistory id={storageId} />
   </section>
 }

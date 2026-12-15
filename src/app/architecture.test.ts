@@ -22,6 +22,7 @@ it('соблюдает направление зависимостей и пуб
           : posix.join(posix.dirname(source), fileName)
         const [dependency, targetSlice, internal] = target.split('/')
         if (dependency === layer && (layer === 'app' || targetSlice === slice)) continue
+        if (layer === 'shared' && target === 'shared/ui') continue
         if (dependency === 'domain' || dependency === 'content') {
           if (layer === 'shared') violations.push(source + ' → ' + target)
           continue
@@ -31,6 +32,17 @@ it('соблюдает направление зависимостей и пуб
         }
       }
     }
+  }
+  expect(violations).toEqual([])
+})
+
+it('создаёт элементы управления через UI Kit', () => {
+  const violations: string[] = []
+  for (const path of readdirSync('src', { recursive: true, encoding: 'utf8' })) {
+    const file = path.replaceAll('\\', '/')
+    if (!file.endsWith('.tsx') || file.endsWith('.test.tsx') || file === 'shared/ui/Controls.tsx') continue
+    const source = readFileSync('src/' + file, 'utf8')
+    if (/<(?:button|input|textarea|select)\b/.test(source)) violations.push(file)
   }
   expect(violations).toEqual([])
 })

@@ -200,7 +200,7 @@ export function ModulePage() {
                 done={interview.filter((item) => data.questions[item.id]?.studied).length}
                 total={interview.length}
               />
-              <Link className="study-button study-primary" to={'/lessons/' + next.id}>
+              <Link className="ui-button ui-primary" to={'/lessons/' + next.id}>
                 {latest ? 'Продолжить обучение' : 'Начать обучение'}
                 <ArrowRight size={16} />
               </Link>

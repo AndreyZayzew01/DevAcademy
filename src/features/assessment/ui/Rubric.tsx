@@ -1,3 +1,4 @@
+import { Button, Select } from '@/shared/ui'
 import { useState } from 'react'
 import { maxima, sumPoints, type Points } from '@/domain/assessment'
 import { useProgress } from '@/domain'
@@ -33,7 +34,7 @@ export function Rubric({
                     : 'Условие применено к описанному примеру.')}
             </small>
           </span>
-          <select
+          <Select
             aria-label={label}
             disabled={!!saved}
             value={current[i] ?? ''}
@@ -45,23 +46,22 @@ export function Rubric({
             {Array.from({ length: maxima[i] + 1 }, (_, n) => (
               <option key={n}>{n}</option>
             ))}
-          </select>
+          </Select>
           <small>/ {maxima[i]}</small>
         </label>
       ))}
       {saved ? (
         <strong>Ваша оценка · {sumPoints(saved)} / 10</strong>
       ) : (
-        <button
+        <Button
           type="button"
-          className="study-button"
           disabled={!complete}
           onClick={() => {
             if (complete) onSave(local as Points)
           }}
         >
           Сохранить самооценку{complete ? ' · ' + sumPoints(local as Points) + ' / 10' : ''}
-        </button>
+        </Button>
       )}
     </fieldset>
   )

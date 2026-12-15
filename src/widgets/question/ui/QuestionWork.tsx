@@ -1,4 +1,4 @@
-import { AnswerField, RatingSelect, ratingText } from '@/shared/ui'
+import { Button, Input, AnswerField, RatingSelect, ratingText } from '@/shared/ui'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { Question } from '@/content'
@@ -35,14 +35,13 @@ export function QuestionWork({ question }: { question: Question }) {
         placeholder="Как бы вы ответили интервьюеру?"
       />
       <div className="study-actions">
-        <button
+        <Button
           type="button"
-          className="study-button"
           aria-expanded={showReference}
           onClick={() => setShowReference(!showReference)}
         >
           {showReference ? 'Скрыть эталон' : 'Показать эталонный ответ'}
-        </button>
+        </Button>
       </div>
       {showReference && (
         <>
@@ -58,7 +57,7 @@ export function QuestionWork({ question }: { question: Question }) {
       )}
       <div className="study-checks">
         <label>
-          <input
+          <Input
             type="checkbox"
             checked={!!entry?.studied}
             onChange={(e) => markQuestion(question.id, e.target.checked)}
@@ -68,14 +67,14 @@ export function QuestionWork({ question }: { question: Question }) {
       </div>
       <RatingSelect label="Уровень владения вопросом" value={level} onChange={setLevel} />
       <div className="study-actions">
-        <button
+        <Button
           type="button"
-          className="study-button study-primary"
+          variant="primary"
           disabled={!answer.trim() || saved}
           onClick={() => save(question.id, answer, level)}
         >
           Сохранить ответ
-        </button>
+        </Button>
       </div>
       {savedAnswers.length > 0 && (
         <details className="study-reference study-answer-history">

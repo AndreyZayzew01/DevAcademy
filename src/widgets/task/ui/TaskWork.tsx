@@ -10,7 +10,7 @@ import {learningAttemptLabel} from '@/domain/learning-progress'
 import type {TaskResult} from '@/domain'
 import {CodeDraftTools} from './CodeDraftTools'
 
-import { ActionMenu, HistorySection } from '@/shared/ui'
+import { Button, Input, Select, Textarea, ActionMenu, HistorySection } from '@/shared/ui'
 import './task-panel.css'
 
 export function TaskWork({ task }: { task: Task }) {
@@ -90,16 +90,16 @@ export function TaskWork({ task }: { task: Task }) {
               <label key={f.label} className="study-field">
                 {f.label}
                 {f.choices ? (
-                  <select value={answer[i] ?? ''} onChange={(e) => update(e.target.value)}>
+                  <Select value={answer[i] ?? ''} onChange={(e) => update(e.target.value)}>
                     <option value="" disabled>
                       Выберите вариант
                     </option>
                     {f.choices.map((c) => (
                       <option key={c}>{c}</option>
                     ))}
-                  </select>
+                  </Select>
                 ) : (
-                  <textarea rows={3} value={answer[i] ?? ''} onChange={(e) => update(e.target.value)} />
+                  <Textarea rows={3} value={answer[i] ?? ''} onChange={(e) => update(e.target.value)} />
                 )}
               </label>
             )
@@ -112,7 +112,7 @@ export function TaskWork({ task }: { task: Task }) {
           </legend>
           {(task.options ?? []).map((option) => (
             <label key={option}>
-              <input
+              <Input
                 type={task.kind === 'single' ? 'radio' : 'checkbox'}
                 name={id}
                 checked={answer.includes(option)}
@@ -133,7 +133,7 @@ export function TaskWork({ task }: { task: Task }) {
       ) : (
         <label className="study-field">
           {isCodeTask(task.kind) ? 'Ваш код' : 'Ваше решение'}
-          <textarea
+          <Textarea
             className={isCodeTask(task.kind) ? 'study-code-input' : ''}
             rows={6}
             maxLength={task.learning?50000:undefined}
@@ -161,10 +161,9 @@ export function TaskWork({ task }: { task: Task }) {
                 const used = active?.hintLevels.includes(number)
                 const open = openHints.includes(index)
                 return (
-                  <button
+                  <Button
                     key={index}
                     type="button"
-                    className="study-button"
                     disabled={noHints}
                     aria-label={`Подсказка ${number}`}
                     aria-expanded={open}
@@ -177,7 +176,7 @@ export function TaskWork({ task }: { task: Task }) {
                   >
                     {number}
                     {used && <Check size={11} aria-label="Использована" />}
-                  </button>
+                  </Button>
                 )
               })}
             </div>
@@ -212,47 +211,44 @@ export function TaskWork({ task }: { task: Task }) {
         {task.learning && (
           <label className="study-field">
             Уверенность в решении
-            <select
-              className="study-rating-select"
+            <Select
               aria-label="Уверенность перед сохранением (самооценка)"
               value={confidence ?? ''}
               onChange={event => setConfidence(event.target.value === '' ? undefined : Number(event.target.value))}
             >
               <option value="">Не указывать</option>
               {[0, 1, 2, 3, 4, 5].map(value => <option key={value} value={value}>{value}/5</option>)}
-            </select>
+            </Select>
           </label>
         )}
         {(objective || (task.fields && !hasAnswer)) && (
-          <button
+          <Button
             type="button"
-            className="study-button"
             disabled={!answer.length || !!current}
             onClick={() => save(task.id, answer, 'saved')}
           >
             Сохранить черновик
-          </button>
+          </Button>
         )}
         {current && hasAnswer && (!objective || entry.result !== 'saved') && (
-          <button
+          <Button
             type="button"
-            className="study-button"
             aria-expanded={showSolution}
             disabled={!!task.learning&&noHints}
             onClick={() => {if(task.learning&&!showSolution)help(task.id,'solution');setShowSolution(!showSolution)}}
           >
             {showSolution ? 'Скрыть эталон' : 'Сверить с эталоном'}
-          </button>
+          </Button>
         )}
-        <button
+        <Button
           type="button"
-          className="study-button study-primary"
+          variant="primary"
           disabled={!hasAnswer || (!objective && !!current)}
           onClick={submit}
         >
           {!objective && <Save size={16} aria-hidden="true" />}
           {objective ? 'Проверить ответ' : 'Сохранить решение'}
-        </button>
+        </Button>
         {current && (
           <span role="status" className={'study-result study-result-' + entry.result}>
             {entry.result !== 'incorrect' && <Check size={14} />}
@@ -276,9 +272,8 @@ export function TaskWork({ task }: { task: Task }) {
           )}
           {scored && <AnswerScore id={task.id} answer={answer.join('\n')} criteria={task.criteria} />}
           {scored && scores?.some((s) => s.answer === answer.join('\n')) && (
-            <button
+            <Button
               type="button"
-              className="study-button"
               onClick={() =>
                 save(task.id, answer, entry.result === 'self-checked' ? 'saved' : 'self-checked')
               }
@@ -286,7 +281,7 @@ export function TaskWork({ task }: { task: Task }) {
               {entry.result === 'self-checked'
                 ? 'Снять отметку выполнения'
                 : 'Отметить задачу выполненной'}
-            </button>
+            </Button>
           )}
           {!scored && task.criteria.length > 0 && (
             <fieldset className="study-checks">
@@ -296,7 +291,7 @@ export function TaskWork({ task }: { task: Task }) {
                   <p key={item}>• {item}</p>
                 ) : (
                   <label key={item}>
-                    <input
+                    <Input
                       type="checkbox"
                       checked={entry.result === 'self-checked' || checked.includes(item)}
                       disabled={entry.result === 'self-checked'}
@@ -315,14 +310,13 @@ export function TaskWork({ task }: { task: Task }) {
             </fieldset>
           )}
           {!objective && !scored && entry.result !== 'self-checked' && (
-            <button
+            <Button
               type="button"
-              className="study-button"
               disabled={checked.length !== task.criteria.length}
               onClick={() => save(task.id, answer, 'self-checked')}
             >
               Завершить самопроверку
-            </button>
+            </Button>
           )}
         </section>
       )}

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Check } from 'lucide-react'
 import { useProgress } from '@/domain'
-import { AnswerField } from '@/shared/ui'
+import { Button, AnswerField } from '@/shared/ui'
 
 export function LessonNotes({ id }: { id: string }) {
   const note = useProgress((state) => state.data.lessons[id]?.note ?? '')
@@ -22,9 +22,9 @@ export function LessonNotes({ id }: { id: string }) {
         }}
       />
       <div className="study-actions">
-        <button
+        <Button
           type="button"
-          className="study-button study-primary"
+          variant="primary"
           disabled={draft === note}
           onClick={() => {
             save(id, draft)
@@ -32,7 +32,7 @@ export function LessonNotes({ id }: { id: string }) {
           }}
         >
           Сохранить заметку
-        </button>
+        </Button>
         {saved && (
           <span className="study-result" role="status">
             <Check size={15} />

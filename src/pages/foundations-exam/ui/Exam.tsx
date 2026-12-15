@@ -1,3 +1,4 @@
+import { Button } from '@/shared/ui'
 import { Link, useSearchParams } from 'react-router-dom'
 import { caseBank, drawExam, theoryBank } from '@/content/foundations/exam'
 import { useProgress } from '@/domain'
@@ -21,9 +22,9 @@ export function ExamPage() {
       {current ? (
         <>
           <Attempt key={current.id} exam={current} />
-          <button className="study-button" onClick={() => setParams({})}>
+          <Button onClick={() => setParams({})}>
             К списку попыток
-          </button>
+          </Button>
         </>
       ) : (
         <>
@@ -38,25 +39,25 @@ export function ExamPage() {
               Ответы сохраняются по ходу работы. После сдачи откроются объяснения и шкала самооценки от 0
               до 10.
             </p>
-            <button
-              className="study-button study-primary"
+            <Button
+              variant="primary"
               onClick={() => setParams({ attempt: draft?.id ?? startExam('m01', drawExam()) })}
             >
               {draft ? 'Продолжить экзамен' : 'Начать новую попытку'}
-            </button>
+            </Button>
           </section>
           <section className="study-card study-section">
             <h2>История попыток</h2>
             {history.length ? (
               history.map((e) => (
-                <button key={e.id} className="exam-history" onClick={() => setParams({ attempt: e.id })}>
+                <Button variant="plain" key={e.id} className="exam-history" onClick={() => setParams({ attempt: e.id })}>
                   {new Date(e.at).toLocaleString('ru-RU')}
                   <span>
                     {e.submitted
                       ? 'Сдан · ' + e.items.filter((i) => i.correct).length + '/20'
                       : 'В процессе'}
                   </span>
-                </button>
+                </Button>
               ))
             ) : (
               <p className="study-muted">Попыток пока нет.</p>

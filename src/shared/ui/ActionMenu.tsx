@@ -1,3 +1,4 @@
+import { Button } from './Controls'
 import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronDown, type LucideIcon } from 'lucide-react'
 import './actions.css'
@@ -38,16 +39,16 @@ export function ActionMenu({ label, icon: Icon, actions }: {
         if (open && event.key === 'Escape') close()
       }}
     >
-      <button type="button" className="study-button" ref={trigger} aria-expanded={open}
+      <Button type="button" ref={trigger} aria-expanded={open}
         aria-controls={id} onClick={() => setOpen(!open)}>
         <Icon size={16} aria-hidden="true" />{label}<ChevronDown size={15} aria-hidden="true" />
-      </button>
+      </Button>
       <div id={id} hidden={!open} className="action-menu-options">
         {actions.map(action => (
-          <button type="button" key={action.label} onClick={() => {
+          <Button variant="plain" type="button" key={action.label} onClick={() => {
             close()
             action.run()
-          }}>{action.label}</button>
+          }}>{action.label}</Button>
         ))}
       </div>
     </div>

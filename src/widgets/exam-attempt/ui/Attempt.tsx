@@ -1,3 +1,4 @@
+import { Button, Input, Textarea } from '@/shared/ui'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { lessons } from '@/content'
@@ -135,7 +136,7 @@ export function Attempt({ exam }: { exam: ExamAttempt }) {
           <legend>Выберите один ответ</legend>
           {item.options.map((opt) => (
             <label key={opt}>
-              <input
+              <Input
                 type="radio"
                 name={item.id}
                 checked={item.answer === opt}
@@ -148,7 +149,7 @@ export function Attempt({ exam }: { exam: ExamAttempt }) {
       ) : (
         <label className="study-field">
           Ваш ответ
-          <textarea
+          <Textarea
             rows={7}
             value={item.answer}
             onChange={(e) => answerExam(exam.id, item.id, e.target.value)}
@@ -156,25 +157,25 @@ export function Attempt({ exam }: { exam: ExamAttempt }) {
         </label>
       )}
       <div className="study-actions">
-        <button className="study-button" disabled={index === 0} onClick={() => setIndex(index - 1)}>
+        <Button disabled={index === 0} onClick={() => setIndex(index - 1)}>
           Назад
-        </button>
+        </Button>
         {index < total - 1 ? (
-          <button
-            className="study-button study-primary"
+          <Button
+            variant="primary"
             disabled={!item.answer.trim()}
             onClick={() => setIndex(index + 1)}
           >
             Далее
-          </button>
+          </Button>
         ) : (
-          <button
-            className="study-button study-primary"
+          <Button
+            variant="primary"
             disabled={exam.items.some((i) => !i.answer.trim())}
             onClick={() => submitExam(exam.id)}
           >
             Завершить экзамен
-          </button>
+          </Button>
         )}
       </div>
     </section>

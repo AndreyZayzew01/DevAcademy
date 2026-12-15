@@ -1,3 +1,4 @@
+import { Button, Select } from '@/shared/ui'
 import {useMemo,useState} from 'react'
 import type {QaWorkspace} from '@/domain/qa-workspace'
 import {latestTraceabilityRunId,traceabilityMatrix,traceabilityCsv,type CoverageFilter,type TraceabilityResult} from '@/domain/qa-traceability'
@@ -18,8 +19,8 @@ export function TraceabilityPanel({workspace,projectId,onExportCsv,onSelfCheck}:
   <h2>Матрица трассировки требований</h2>
   <p>Текущие связи показывают план проверок. Снимки выбранного прогона сохраняют его историю; применимость прежнего результата к изменённому требованию проверяется отдельно. Статусы отражают вручную записанные результаты учебного прогона.</p>
   <div className="study-filter-grid">
-   <label className="study-field">Связи с тест-кейсами<select value={coverage} onChange={event=>setCoverage(event.target.value as CoverageFilter)}><option value="all">Все требования</option><option value="linked">Со связанными кейсами</option><option value="gap">Без связанных кейсов</option></select></label>
-   <label className="study-field">Прогон для результатов<select value={sourceId} onChange={event=>setSourceId(event.target.value)}><option value="">Только план покрытия</option>{!validSource&&<option value={sourceId}>Источник недоступен</option>}{runs.map(run=><option key={run.id} value={run.id}>{run.title} · {run.build||'без сборки'} · {run.environment||'без среды'} · {run.id}{run.archived?' · Архив':''}</option>)}</select></label>
+   <label className="study-field">Связи с тест-кейсами<Select value={coverage} onChange={event=>setCoverage(event.target.value as CoverageFilter)}><option value="all">Все требования</option><option value="linked">Со связанными кейсами</option><option value="gap">Без связанных кейсов</option></Select></label>
+   <label className="study-field">Прогон для результатов<Select value={sourceId} onChange={event=>setSourceId(event.target.value)}><option value="">Только план покрытия</option>{!validSource&&<option value={sourceId}>Источник недоступен</option>}{runs.map(run=><option key={run.id} value={run.id}>{run.title} · {run.build||'без сборки'} · {run.environment||'без среды'} · {run.id}{run.archived?' · Архив':''}</option>)}</Select></label>
   </div>
   {!validSource&&<p role="alert">Выбранный прогон больше недоступен. Выберите источник результатов.</p>}
   {matrix.source?<p className="study-plaintext">Источник: {matrix.source.runId} · сборка {matrix.source.build||'не указана'} · среда {matrix.source.environment||'не указана'} · {runNames[matrix.source.status]}{matrix.source.archived?' · Архив':''}</p>:<p>Источник результатов не выбран. Отображается текущее плановое покрытие.</p>}
@@ -31,12 +32,12 @@ export function TraceabilityPanel({workspace,projectId,onExportCsv,onSelfCheck}:
    <td>{row.defects.length?row.defects.map(defect=><div key={defect.id}>{defect.id} · {defect.title}</div>):'—'}</td>
   </tr>)}</tbody></table></div>
   {!matrix.rows.length&&<p role="status">В выбранном фильтре нет требований.</p>}
-  <div className="qa-actions"><button disabled={!validSource||!matrix.rows.length} onClick={()=>onExportCsv(traceabilityCsv(matrix))}>Экспортировать матрицу в CSV</button></div>
+  <div className="qa-actions"><Button disabled={!validSource||!matrix.rows.length} onClick={()=>onExportCsv(traceabilityCsv(matrix))}>Экспортировать матрицу в CSV</Button></div>
   <p className="study-muted">CSV: UTF-8, разделитель — запятая. Для формулоподобных значений добавляется текстовый апостроф; исходные строки сохраняет JSON-экспорт проекта в «Обзоре».</p>
   <h3>Кейсы без связи с текущими требованиями проекта</h3>
   {matrix.orphanCases.length?matrix.orphanCases.map(test=><p key={test.id}>{test.id} · {test.title} · нет связи</p>):<p>Кейсов без связей нет.</p>}
-  <label className="qa-field">Impact analysis · изменённое требование<select aria-label="Изменённое требование" value={changedId} onChange={event=>setChangedId(event.target.value)}><option value="">Выбрать требование</option>{requirements.map(row=><option key={row.id} value={row.id}>{row.title}</option>)}</select></label>
+  <label className="qa-field">Impact analysis · изменённое требование<Select aria-label="Изменённое требование" value={changedId} onChange={event=>setChangedId(event.target.value)}><option value="">Выбрать требование</option>{requirements.map(row=><option key={row.id} value={row.id}>{row.title}</option>)}</Select></label>
   {changedId&&<p>По текущим связям затрагиваются кейсы: {impacted.map(test=>test.title).join(', ')||'нет связанных кейсов'} · наборы: {suites.map(suite=>suite.title).join(', ')||'нет связанных наборов'}. Скрытые зависимости требуют отдельного анализа.</p>}
-  <button onClick={onSelfCheck}>Самооценка матрицы</button>
+  <Button onClick={onSelfCheck}>Самооценка матрицы</Button>
  </section>
 }

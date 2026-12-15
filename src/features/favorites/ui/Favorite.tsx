@@ -1,3 +1,4 @@
+import { Button } from '@/shared/ui'
 import { Bookmark } from 'lucide-react'
 import { useProgress } from '@/domain'
 
@@ -6,15 +7,14 @@ export function Favorite({ id, name }: { id: string; name: string }) {
   const toggle = useProgress((state) => state.toggleFavorite)
   const label = (active ? 'Убрать из избранного' : 'Добавить в избранное') + ' — ' + name
   return (
-    <button
+    <Button variant="icon"
       type="button"
-      className="study-icon-button"
       aria-label={label}
       title={label}
       aria-pressed={active}
       onClick={() => toggle(id)}
     >
       <Bookmark size={18} fill={active ? 'currentColor' : 'none'} aria-hidden="true" />
-    </button>
+    </Button>
   )
 }

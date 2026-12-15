@@ -1,3 +1,4 @@
+import { Button, Input, Textarea } from '@/shared/ui'
 import { useState } from 'react'
 import { enumerateCombinations, generatePairwise, pairCoverage, type Combination, type Parameter } from '@/domain/combinations'
 import { useProgress } from '@/domain'
@@ -60,14 +61,14 @@ export function PairwiseTrainer() {
   }
   return <section className="study-card study-section"><h2>Тренажёр Pairwise</h2>
     <p>Измените параметры и ограничения, затем составьте набор вручную или сгенерируйте его. Каждое ограничение запрещает совместное присутствие указанных значений.</p>
-    <label className="study-field">Параметры<textarea rows={4} value={parameters} onChange={(event) => { setParameters(event.target.value); setSelected([]); setMessage('') }} /></label>
-    <label className="study-field">Запрещённые сочетания<textarea rows={3} value={restrictions} onChange={(event) => { setRestrictions(event.target.value); setSelected([]); setMessage('') }} /></label>
+    <label className="study-field">Параметры<Textarea rows={4} value={parameters} onChange={(event) => { setParameters(event.target.value); setSelected([]); setMessage('') }} /></label>
+    <label className="study-field">Запрещённые сочетания<Textarea rows={3} value={restrictions} onChange={(event) => { setRestrictions(event.target.value); setSelected([]); setMessage('') }} /></label>
     <p className="study-small">Формат параметра: имя: значение 1, значение 2. Формат ограничения: параметр=значение; параметр=значение. Каждое правило вводится с новой строки.</p>
-    <div className="study-actions"><button className="study-button" onClick={() => calculate(false)}>Проверить модель</button><button className="study-button study-primary" onClick={() => calculate(true)}>Сгенерировать набор</button><button className="study-button" disabled={!coverage || !rows.length} onClick={() => { saveTask(id, [parameters, restrictions, ...selected], coverage?.missing.length === 0 ? 'correct' : 'saved'); setMessage('Набор сохранён.') }}>Сохранить набор</button><button className="study-button" disabled={!selected.length} onClick={() => exportRows('json')}>Экспорт JSON</button><button className="study-button" disabled={!selected.length} onClick={() => exportRows('csv')}>Экспорт CSV</button></div>
+    <div className="study-actions"><Button onClick={() => calculate(false)}>Проверить модель</Button><Button variant="primary" onClick={() => calculate(true)}>Сгенерировать набор</Button><Button disabled={!coverage || !rows.length} onClick={() => { saveTask(id, [parameters, restrictions, ...selected], coverage?.missing.length === 0 ? 'correct' : 'saved'); setMessage('Набор сохранён.') }}>Сохранить набор</Button><Button disabled={!selected.length} onClick={() => exportRows('json')}>Экспорт JSON</Button><Button disabled={!selected.length} onClick={() => exportRows('csv')}>Экспорт CSV</Button></div>
     {error && <p role="alert">{error}</p>}{message && <p role="status">{message}</p>}
     {coverage && <><p><strong>Покрыто пар: {coverage.covered} из {coverage.total}</strong></p><p>Допустимых полных комбинаций: {rows.length}. Выбрано: {selected.length}.</p>
       {coverage.missing.length > 0 && <details><summary>Пропущенные пары ({coverage.missing.length})</summary><ul>{coverage.missing.map((pair, i) => <li key={i}>{pair.first.parameter} = {pair.first.value}; {pair.second.parameter} = {pair.second.value}</li>)}</ul></details>}
-      <div className="study-table-wrap"><table><thead><tr><th>Выбрать</th>{names.map((name) => <th key={name}>{name}</th>)}</tr></thead><tbody>{rows.map((row) => { const key = JSON.stringify(row); return <tr key={key}><td><input type="checkbox" aria-label={'Выбрать ' + names.map((name) => row[name]).join(', ')} checked={selected.includes(key)} onChange={(event) => { setSelected(event.target.checked ? [...selected, key] : selected.filter((entry) => entry !== key)); setMessage('') }} /></td>{names.map((name) => <td key={name}>{row[name]}</td>)}</tr> })}</tbody></table></div>
+      <div className="study-table-wrap"><table><thead><tr><th>Выбрать</th>{names.map((name) => <th key={name}>{name}</th>)}</tr></thead><tbody>{rows.map((row) => { const key = JSON.stringify(row); return <tr key={key}><td><Input type="checkbox" aria-label={'Выбрать ' + names.map((name) => row[name]).join(', ')} checked={selected.includes(key)} onChange={(event) => { setSelected(event.target.checked ? [...selected, key] : selected.filter((entry) => entry !== key)); setMessage('') }} /></td>{names.map((name) => <td key={name}>{row[name]}</td>)}</tr> })}</tbody></table></div>
       <p className="study-small">Генератор выбирает строки жадным алгоритмом. Покрытие пар проверяется отдельно; минимальное число строк не гарантируется.</p></>}
     <AttemptHistory id={id} />
   </section>

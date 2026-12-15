@@ -5,7 +5,7 @@ import { lessons, modules, questions, tasks } from '@/content/catalog-summary'
 import type {Task} from '@/content/types'
 import { useProgress } from '@/domain'
 import {LibraryWork} from './LibraryWork'
-import { LoadingSkeleton, StudyEmpty as Empty } from '@/shared/ui'
+import { Button, Input, Select, LoadingSkeleton, StudyEmpty as Empty } from '@/shared/ui'
 import { Favorite } from '@/features/favorites'
 import { resultNames, taskLabel } from '@/entities/task'
 import {practiceSelections,queryPractice,weakPracticeExplanation} from '@/domain/practice-query'
@@ -89,15 +89,15 @@ function Library({ mode }: { mode: Mode }) {
       </header>
       {!practice && (
         <nav className="study-tabs" aria-label="Режим подготовки">
-          <button
+          <Button variant="plain"
             type="button"
             aria-current={!interview ? 'page' : undefined}
             onClick={() => setParams(urlWith('view', ''))}
           >
             <MessageSquareText size={16} />
             Банк вопросов
-          </button>
-          <button
+          </Button>
+          <Button variant="plain"
             type="button"
             aria-current={interview ? 'page' : undefined}
             onClick={() => {
@@ -108,16 +108,16 @@ function Library({ mode }: { mode: Mode }) {
           >
             <Mic size={16} />
             Собеседование
-          </button>
+          </Button>
         </nav>
       )}
       {practice&&<nav className="study-tabs" aria-label="Центр практики"><Link className="study-link" to="/practice">Задачи и фильтры</Link><Link className="study-link" to="/practice?view=mistakes">Журнал ошибок</Link><Link className="study-link" to="/review">Повторение</Link></nav>}
       {practice&&<section className="study-card study-section">
-        <label className="study-field">Подборка практики<select aria-label="Подборка практики" value={params.get('session')??''} onChange={event=>changeFilter('session',event.target.value)}><option value="">Все задачи</option>{Object.entries(practiceSelections).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+        <label className="study-field">Подборка практики<Select aria-label="Подборка практики" value={params.get('session')??''} onChange={event=>changeFilter('session',event.target.value)}><option value="">Все задачи</option>{Object.entries(practiceSelections).map(([value,label])=><option key={value} value={value}>{label}</option>)}</Select></label>
         {params.get('session')==='weak'&&<p className="study-muted">{weakPracticeExplanation}</p>}
         {params.get('session')==='errors'&&<p className="study-muted">Все задачи с ошибкой в истории или записью в журнале, включая уже исправленные.</p>}
         {params.get('session')==='assisted'&&<p className="study-muted">Задачи с зарегистрированной помощью или просмотром эталона. Старым ответам происхождение не назначается.</p>}
-        {params.get('session')==='random'&&<><p className="study-muted">Порядок сохраняется в ссылке и не меняется при открытии задачи или возвращении к списку. Остальные фильтры продолжают действовать.</p><button type="button" className="study-button" onClick={()=>changeFilter('seed',crypto.randomUUID())}><Shuffle size={15}/>Обновить случайный порядок</button></>}
+        {params.get('session')==='random'&&<><p className="study-muted">Порядок сохраняется в ссылке и не меняется при открытии задачи или возвращении к списку. Остальные фильтры продолжают действовать.</p><Button type="button" onClick={()=>changeFilter('seed',crypto.randomUUID())}><Shuffle size={15}/>Обновить случайный порядок</Button></>}
         {params.get('session')==='live'&&<p className="study-muted">Live Coding: задачи написания кода из каталога. Код сохраняется как ответ; выполнение зависит от доступного предметного тренажёра. Режим без подсказок включается в задаче.</p>}
         {interview&&<p className="study-muted">Вопросы общего каталога. Темы, сложность и размер интервью выбираются ниже; фильтры списка задач к интервью не применяются.</p>}
       </section>}
@@ -131,10 +131,10 @@ function Library({ mode }: { mode: Mode }) {
               {practice ? 'К списку задач' : 'К списку вопросов'}
             </Link>
             {!practice && filtered.length > 1 && (
-              <button type="button" className="study-button" onClick={random}>
+              <Button type="button" onClick={random}>
                 <Shuffle size={15} />
                 Случайный вопрос
-              </button>
+              </Button>
             )}
           </div>
           {selected ? (
@@ -168,7 +168,7 @@ function Library({ mode }: { mode: Mode }) {
             <div className="study-toolbar">
               <label className="study-search">
                 <Search size={17} />
-                <input
+                <Input
                   type="search"
                   aria-label={practice ? 'Поиск задач' : 'Поиск вопросов'}
                   placeholder={practice ? 'Найти задачу…' : 'Найти вопрос…'}
@@ -177,21 +177,20 @@ function Library({ mode }: { mode: Mode }) {
                 />
               </label>
               {!practice && (
-                <button
+                <Button
                   type="button"
-                  className="study-button"
                   disabled={!filtered.length}
                   onClick={random}
                 >
                   <Shuffle size={15} />
                   Случайный вопрос
-                </button>
+                </Button>
               )}
             </div>
             <div className="study-filter-grid">
               <label className="study-field">
                 Модуль
-                <select
+                <Select
                   value={moduleId}
                   onChange={(event) => changeFilter('module', event.target.value)}
                 >
@@ -203,27 +202,27 @@ function Library({ mode }: { mode: Mode }) {
                         {item.title}
                       </option>
                     ))}
-                </select>
+                </Select>
               </label>
               <label className="study-field">
                 Сложность
-                <select value={level} onChange={(event) => changeFilter('level', event.target.value)}>
+                <Select value={level} onChange={(event) => changeFilter('level', event.target.value)}>
                   <option value="">Все уровни</option>
                   {[...new Set(items.map((item) => item.level))].map((item) => (
                     <option key={item}>{item}</option>
                   ))}
-                </select>
+                </Select>
               </label>
               <label className="study-field">
                 Статус
-                <select value={status} onChange={(event) => changeFilter('status', event.target.value)}>
+                <Select value={status} onChange={(event) => changeFilter('status', event.target.value)}>
                   <option value="">Любой статус</option>
                   {Object.entries(statusNames).map(([key, label]) => (
                     <option key={key} value={key}>
                       {label}
                     </option>
                   ))}
-                </select>
+                </Select>
               </label>
             </div>
           </div>
@@ -232,9 +231,9 @@ function Library({ mode }: { mode: Mode }) {
               Найдено {practice ? 'задач' : 'вопросов'} — {filtered.length}
             </span>
             {Boolean(params.size) && (
-              <button type="button" onClick={() => setParams({}, { replace: true })}>
+              <Button type="button" onClick={() => setParams({}, { replace: true })}>
                 Сбросить фильтры
-              </button>
+              </Button>
             )}
           </div>
           {filtered.length ? (
@@ -269,7 +268,7 @@ function Library({ mode }: { mode: Mode }) {
               <p>Попробуйте изменить запрос или фильтры.</p>
             </Empty>
           )}
-          {filtered.length>visible&&<button className="study-button" onClick={()=>setParams(urlWith('visible',String(visible+50)),{replace:true})}>Показать ещё 50 ({visible} из {filtered.length})</button>}
+          {filtered.length>visible&&<Button onClick={()=>setParams(urlWith('visible',String(visible+50)),{replace:true})}>Показать ещё 50 ({visible} из {filtered.length})</Button>}
         </section>
       )}
     </div>

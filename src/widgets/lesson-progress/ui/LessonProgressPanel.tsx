@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BookmarkCheck, ChevronDown } from 'lucide-react'
 import { lessonPercent, useProgress, type Flag } from '@/domain'
-import { RatingSelect } from '@/shared/ui'
+import { Button, Input, RatingSelect } from '@/shared/ui'
 import './progress.css'
 
 const flags: [Flag, string][] = [
@@ -22,7 +22,7 @@ export function LessonProgressPanel({ id }: { id: string }) {
         <BookmarkCheck size={18} />
         Мой прогресс
       </h2>
-      <button
+      <Button variant="plain"
         type="button"
         className="lesson-progress-toggle"
         aria-expanded={expanded}
@@ -33,7 +33,7 @@ export function LessonProgressPanel({ id }: { id: string }) {
         Мой прогресс
         <strong>{percent}%</strong>
         <ChevronDown size={18} aria-hidden="true" />
-      </button>
+      </Button>
       <div id="lesson-progress-content">
         <div className="study-progress">
           <div>
@@ -46,7 +46,7 @@ export function LessonProgressPanel({ id }: { id: string }) {
           <legend className="study-sr">Отметки урока</legend>
           {flags.map(([key, text]) => (
             <label key={key}>
-              <input
+              <Input
                 type="checkbox"
                 checked={entry?.flags[key] ?? false}
                 onChange={(event) => setFlag(id, key, event.target.checked)}
@@ -60,9 +60,9 @@ export function LessonProgressPanel({ id }: { id: string }) {
           value={entry?.rating ?? 0}
           onChange={(score) => rateLesson(id, score)}
         />
-        <button className="study-button" onClick={() => scheduleReview(id)}>
+        <Button onClick={() => scheduleReview(id)}>
           Отметить для повторения
-        </button>
+        </Button>
         {entry?.nextReview && (
           <p className="study-small">
             Следующее повторение —{' '}

@@ -1,3 +1,4 @@
+import { Select } from '@/shared/ui'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import handbook from '@/content/test-design/reference.md?raw'
@@ -39,7 +40,7 @@ export function DesignReference() {
   return <div className="study study-stack"><Link to="/modules/m02" className="study-link">← Техники тест-дизайна</Link>
     <header className="study-page-head"><h1>Справочник тест-дизайна</h1><p>Термины, сравнение техник и подготовка к собеседованию.</p></header>
     <section className="study-card study-section"><h2>Какую технику выбрать?</h2><p>Выберите характер задачи, чтобы увидеть подходящие направления. Рекомендации зависят от контекста и могут сочетаться.</p>
-      <label className="study-field">Характер задачи<select value={selected} onChange={(event) => setSelected(event.target.value)}>{choices.map((item) => <option value={item.id} key={item.id}>{item.label}</option>)}</select></label>
+      <label className="study-field">Характер задачи<Select value={selected} onChange={(event) => setSelected(event.target.value)}>{choices.map((item) => <option value={item.id} key={item.id}>{item.label}</option>)}</Select></label>
       <div aria-live="polite">{choice.recommendations.map((recommendation) => <div className="study-strip" key={recommendation.lesson}><h3><Link className="study-link" to={'/lessons/' + recommendation.lesson}>{recommendation.name}</Link></h3><p>{recommendation.reason}</p></div>)}</div>
     </section>
     <article className="study-card study-reading"><Markdown value={handbook} contents /></article>

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { lessons, modules, tasks } from '@/content/catalog-summary'
 import { useProgress } from '@/domain'
 import { ActivityGrid, ActivityList } from '@/widgets/activity'
-import { Bar, Metric, PageTitle, PanelTitle } from '@/shared/ui'
+import { Button, Bar, Metric, PageTitle, PanelTitle } from '@/shared/ui'
 import {
   completedTasks,
   dayKey,
@@ -55,9 +55,9 @@ export function Statistics() {
             [7, 'Неделя'],
             [30, 'Месяц'],
           ].map(([n, label]) => (
-            <button key={n} onClick={() => setPeriod(Number(n))} aria-pressed={period === n}>
+            <Button variant="plain" key={n} onClick={() => setPeriod(Number(n))} aria-pressed={period === n}>
               {label}
-            </button>
+            </Button>
           ))}
         </div>
       </div>

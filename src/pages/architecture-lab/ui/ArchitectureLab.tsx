@@ -1,3 +1,4 @@
+import { Button, Input } from '@/shared/ui'
 import { useState } from 'react'
 import { ArrowRight, RotateCcw, TriangleAlert } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -24,10 +25,10 @@ export function ArchitectureLab() {
         <h2>Где произойдёт сбой?</h2>
         <p>Укажите одну границу до запуска. Модель остановит процесс, когда запрос дойдёт до выбранного компонента.</p>
         <div className="arch-fault-options">
-          <label><input type="radio" name="request-fault" checked={failureAt === null} onChange={() => reset(null)} /> Без сбоя</label>
+          <label><Input type="radio" name="request-fault" checked={failureAt === null} onChange={() => reset(null)} /> Без сбоя</label>
           {requestComponents.map((component) => (
             <label key={component}>
-              <input type="radio" name="request-fault" checked={failureAt === component} onChange={() => reset(component)} />
+              <Input type="radio" name="request-fault" checked={failureAt === component} onChange={() => reset(component)} />
               {component}
             </label>
           ))}
@@ -49,10 +50,10 @@ export function ArchitectureLab() {
         <div className="arch-lab-controls">
           <p role="status">{simulation.outcome === 'ready' ? 'Готово к запуску.' : simulation.outcome === 'completed' ? 'Учебный путь завершён: интерфейс получил результат.' : simulation.outcome === 'failed' ? `Симуляция остановлена в компоненте «${failureAt}».` : `Обработано шагов: ${simulation.events.length}.`}</p>
           <div>
-            <button className="study-button study-primary" disabled={!currentStep || faultInjected} onClick={() => setSimulation((state) => advanceRequest(state))}>
+            <Button variant="primary" disabled={!currentStep || faultInjected} onClick={() => setSimulation((state) => advanceRequest(state))}>
               {simulation.step === 0 ? 'Начать / следующий шаг' : 'Следующий шаг'} <ArrowRight size={15} />
-            </button>
-            <button className="study-button" onClick={() => reset()}><RotateCcw size={15} /> Сбросить</button>
+            </Button>
+            <Button onClick={() => reset()}><RotateCcw size={15} /> Сбросить</Button>
           </div>
         </div>
       </section>

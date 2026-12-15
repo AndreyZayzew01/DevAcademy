@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Database, Download, Moon, RotateCcw, Sun, Upload } from 'lucide-react'
 import { exportData, useProgress } from '@/domain'
-import { PageTitle, PanelTitle } from '@/shared/ui'
+import { Button, Input, PageTitle, PanelTitle } from '@/shared/ui'
 import { dayKey } from '@/entities/course'
 
 export function Settings() {
@@ -31,9 +31,9 @@ export function Settings() {
           <p className="panel-sub">Выберите тему для учебного пространства.</p>
           <div className="theme-options">
             {(['light', 'dark'] as const).map((t, i) => (
-              <button key={t} aria-pressed={data.theme === t} onClick={() => setTheme(t)}>
+              <Button variant="toggle" key={t} aria-pressed={data.theme === t} onClick={() => setTheme(t)}>
                 {i ? <Moon size={18} /> : <Sun size={18} />} {i ? 'Тёмная' : 'Светлая'}
-              </button>
+              </Button>
             ))}
           </div>
         </section>
@@ -47,15 +47,15 @@ export function Settings() {
             </p>
           </div>
           <div className="button-row">
-            <button className="btn-primary" onClick={download}>
+            <Button variant="primary" onClick={download}>
               <Download size={16} />
               Экспортировать JSON
-            </button>
-            <button className="btn-secondary" onClick={() => upload.current?.click()}>
+            </Button>
+            <Button onClick={() => upload.current?.click()}>
               <Upload size={16} />
               Импортировать JSON
-            </button>
-            <input
+            </Button>
+            <Input
               ref={upload}
               type="file"
               accept=".json,application/json"
@@ -81,8 +81,8 @@ export function Settings() {
           <p className="panel-sub">
             Удаляет сохранённые результаты, конспекты, избранное и историю этого профиля.
           </p>
-          <button
-            className="btn-danger"
+          <Button
+            variant="danger"
             onClick={() => {
               setBackup(null)
               dialog.current?.showModal()
@@ -90,7 +90,7 @@ export function Settings() {
           >
             <RotateCcw size={16} />
             Сбросить прогресс
-          </button>
+          </Button>
         </section>
         {message && (
           <div className="notice" role="status">
@@ -106,11 +106,11 @@ export function Settings() {
             : 'Конспекты и история занятий будут удалены с этого устройства. Восстановление возможно из экспортированной копии.'}
         </p>
         <div className="button-row">
-          <button className="btn-secondary" autoFocus onClick={() => dialog.current?.close()}>
+          <Button autoFocus onClick={() => dialog.current?.close()}>
             Отмена
-          </button>
-          <button
-            className={backup ? 'btn-primary' : 'btn-danger'}
+          </Button>
+          <Button
+            variant={backup ? 'primary' : 'danger'}
             onClick={() => {
               try {
                 if (backup) {
@@ -128,7 +128,7 @@ export function Settings() {
             }}
           >
             {backup ? 'Заменить данные' : 'Подтвердить сброс'}
-          </button>
+          </Button>
         </div>
       </dialog>
     </>

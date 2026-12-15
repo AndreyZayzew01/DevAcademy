@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { LoadingSkeleton } from '@/shared/ui'
+import { Button, LoadingSkeleton } from '@/shared/ui'
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
 import {
   BarChart3,
@@ -123,7 +123,7 @@ export function Shell() {
         Перейти к содержимому
       </a>
       {mobile && (
-        <button
+        <Button variant="plain"
           className="scrim"
           aria-label="Закрыть навигацию"
           onClick={() => {
@@ -141,9 +141,9 @@ export function Shell() {
             Dev<span>Academy</span>
           </span>
         </Link>
-        <button
+        <Button variant="icon"
           ref={close}
-          className="mobile-close icon-button"
+          className="mobile-close"
           aria-label="Закрыть меню"
           onClick={() => {
             setMobile(false)
@@ -151,7 +151,7 @@ export function Shell() {
           }}
         >
           <X size={19} />
-        </button>
+        </Button>
         <nav className="navigation" aria-label="Главное меню">
           {groups.map((g) => (
             <div className="nav-group" key={g.title}>
@@ -172,7 +172,7 @@ export function Shell() {
           </div>
         </nav>
         <div className="sidebar-foot">
-          <button
+          <Button variant="plain"
             className="collapse-btn"
             onClick={() => setClosed(!closed)}
             aria-label={closed ? 'Развернуть меню' : 'Свернуть меню'}
@@ -180,7 +180,7 @@ export function Shell() {
           >
             {closed ? <ChevronsRight size={17} /> : <ChevronsLeft size={17} />}
             <span>Свернуть меню</span>
-          </button>
+          </Button>
           <div className="profile">
             <span className="avatar">
               <CircleUserRound size={22} />
@@ -195,14 +195,14 @@ export function Shell() {
       <div className="workspace">
         <header className="topbar">
           <div className="breadcrumbs">
-            <button
-              className="mobile-trigger icon-button"
+            <Button variant="icon"
+              className="mobile-trigger"
               ref={menu}
               onClick={() => setMobile(true)}
               aria-label="Открыть меню"
             >
               <Menu size={22} />
-            </button>
+            </Button>
             <PanelLeft size={16} className="crumb-icon" />
             <span>Платформа</span>
             <ChevronRight size={13} />
@@ -210,7 +210,7 @@ export function Shell() {
           </div>
           <div className="top-tools">
             <div ref={trackArea} className="track-control">
-              <button
+              <Button variant="plain"
                 className="track-button"
                 ref={trackTrigger}
                 aria-expanded={track}
@@ -219,16 +219,16 @@ export function Shell() {
                 <i className="live-dot" />
                 QA / AQA Engineer
                 <ChevronDown size={14} />
-              </button>
+              </Button>
               {track && (
                 <div className="track-popup">
                   <strong>Направление обучения</strong>
                   {tracks.map((t) =>
                     t.available ? (
-                      <button key={t.id} onClick={() => setTrack(false)}>
+                      <Button variant="plain" key={t.id} onClick={() => setTrack(false)}>
                         <span>{t.title}</span>
                         <Check size={16} />
-                      </button>
+                      </Button>
                     ) : (
                       <div key={t.id}>
                         <span>{t.title}</span>
@@ -240,14 +240,14 @@ export function Shell() {
               )}
             </div>
             <span className="tool-divider" />
-            <button
-              className="icon-button theme-btn"
+            <Button variant="icon"
+              className="theme-btn"
               aria-label={data.theme === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему'}
               title={data.theme === 'light' ? 'Тёмная тема' : 'Светлая тема'}
               onClick={() => setTheme(data.theme === 'light' ? 'dark' : 'light')}
             >
               {data.theme === 'light' ? <Sun size={19} /> : <Moon size={19} />}
-            </button>
+            </Button>
           </div>
         </header>
         <main id="main" tabIndex={-1} className="main">

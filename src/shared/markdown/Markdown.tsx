@@ -1,3 +1,4 @@
+import { Button, Input } from '@/shared/ui'
 import { useId, useRef, useState, type ReactNode } from 'react'
 import {ReaderSearch} from './ReaderSearch'
 import { ArrowDown, Copy, List } from 'lucide-react'
@@ -17,7 +18,7 @@ function CodeBlock({ text, children }: { text: string; children: ReactNode }) {
   const [state, setState] = useState('Копировать код')
   return (
     <div className="code-wrapper">
-      <button
+      <Button variant="plain"
         className="code-copy"
         type="button"
         onClick={async () => {
@@ -31,7 +32,7 @@ function CodeBlock({ text, children }: { text: string; children: ReactNode }) {
       >
         <Copy size={13} />
         {state}
-      </button>
+      </Button>
       <pre>{children}</pre>
     </div>
   )
@@ -60,7 +61,7 @@ export function Markdown({ value, contents = false }: { value: string; contents?
             <List size={17} />
             Оглавление урока
           </summary>
-          <label className="study-field">Поиск раздела в оглавлении<input type="search" value={query} onChange={event=>setQuery(event.target.value)}/></label>
+          <label className="study-field">Поиск раздела в оглавлении<Input type="search" value={query} onChange={event=>setQuery(event.target.value)}/></label>
           <ol>
             {headings.filter(h=>h.title.toLocaleLowerCase('ru').includes(query.trim().toLocaleLowerCase('ru'))).map((h) => (
               <li key={h.line}>

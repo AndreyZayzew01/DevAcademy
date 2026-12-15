@@ -12,7 +12,7 @@ import {
 import { Link } from 'react-router-dom'
 import { modules, tasks } from '@/content/catalog-summary'
 import { useProgress } from '@/domain'
-import { Bar, Empty, PageTitle } from '@/shared/ui'
+import { Button, Input, Bar, Empty, PageTitle } from '@/shared/ui'
 import { moduleIcon, moduleLessons, modulePercent, moduleTone, noun } from '@/entities/course'
 
 export function Program({ roadmap = false }: { roadmap?: boolean }) {
@@ -41,14 +41,14 @@ export function Program({ roadmap = false }: { roadmap?: boolean }) {
             ['ready', 'Доступны'],
             ['planned', 'В разработке'],
           ].map(([id, label]) => (
-            <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>
+            <Button variant="plain" key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>
               {label}
-            </button>
+            </Button>
           ))}
         </div>
         <label className="search-input">
           <Search size={17} />
-          <input
+          <Input
             type="search"
             placeholder="Найти модуль"
             aria-label="Найти модуль"

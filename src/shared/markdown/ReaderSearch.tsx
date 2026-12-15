@@ -1,3 +1,4 @@
+import { Button, Input } from '@/shared/ui'
 import {useCallback,useEffect,useRef,useState,type RefObject} from 'react'
 
 export function ReaderSearch({root,text}:{root:RefObject<HTMLDivElement|null>;text:string}){
@@ -30,5 +31,5 @@ export function ReaderSearch({root,text}:{root:RefObject<HTMLDivElement|null>;te
   }
   setMatches(items);setIndex(-1);setSearched(true);if(items.length)show(items,0)
  }
- return <section aria-label="Поиск в открытом материале"><form className="study-toolbar" onSubmit={event=>{event.preventDefault();search()}}><label className="study-field">Поиск по тексту раздела<input type="search" maxLength={200} value={query} onChange={event=>{clearOwned();setQuery(event.target.value);setMatches([]);setIndex(-1);setSearched(false)}}/></label><button className="study-button" type="submit">Найти в материале</button><button className="study-button" type="button" disabled={index<=0} onClick={()=>show(matches,index-1)}>Предыдущее совпадение</button><button className="study-button" type="button" disabled={index<0||index>=matches.length-1} onClick={()=>show(matches,index+1)}>Следующее совпадение</button></form>{searched&&<p role="status">{matches.length?`Совпадение ${index+1} из ${matches.length}.`:'Совпадений не найдено.'}</p>}<p className="study-small">Поиск по открытому разделу. Весь текст остаётся доступен.</p></section>
+ return <section aria-label="Поиск в открытом материале"><form className="study-toolbar" onSubmit={event=>{event.preventDefault();search()}}><label className="study-field">Поиск по тексту раздела<Input type="search" maxLength={200} value={query} onChange={event=>{clearOwned();setQuery(event.target.value);setMatches([]);setIndex(-1);setSearched(false)}}/></label><Button type="submit">Найти в материале</Button><Button type="button" disabled={index<=0} onClick={()=>show(matches,index-1)}>Предыдущее совпадение</Button><Button type="button" disabled={index<0||index>=matches.length-1} onClick={()=>show(matches,index+1)}>Следующее совпадение</Button></form>{searched&&<p role="status">{matches.length?`Совпадение ${index+1} из ${matches.length}.`:'Совпадений не найдено.'}</p>}<p className="study-small">Поиск по открытому разделу. Весь текст остаётся доступен.</p></section>
 }

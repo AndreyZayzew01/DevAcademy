@@ -10,7 +10,7 @@ import {
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {lessons,modules} from '@/content/catalog-summary'
 import {loadLessonBundle,type LessonBundle} from '@/content/lesson-bundles'
-import { LoadingSkeleton, Crumbs, StudyEmpty as Empty } from '@/shared/ui'
+import { Button, LoadingSkeleton, Crumbs, StudyEmpty as Empty } from '@/shared/ui'
 import { useProgress } from '@/domain'
 import { Markdown } from '@/shared/markdown'
 import { BoundaryTrainer, StateTrainer, DecisionTrainer, PairwiseTrainer, CoverageTrainer, PartitionTrainer } from '@/widgets/design-trainers'
@@ -87,7 +87,7 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
       </header>
       <nav className="study-tabs" aria-label="Разделы урока">
         {sectionTabs.map(({ id, label, icon: Icon }) => (
-          <button
+          <Button variant="plain"
             type="button"
             key={id}
             aria-current={id === tab ? 'page' : undefined}
@@ -96,7 +96,7 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
             <Icon size={16} />
             {label}
             {counts[id] !== undefined && <small>{counts[id]}</small>}
-          </button>
+          </Button>
         ))}
       </nav>
       <div className="study-columns study-lesson-columns">
@@ -169,7 +169,7 @@ export function LessonPage() {
       </div>
     )
   if(state.id!==id)return <div className="study"><LoadingSkeleton section/></div>
-  if(state.error)return <div className="study"><p role="alert">Не удалось загрузить урок. Обновите страницу и попробуйте снова.</p><button className="study-button" onClick={()=>window.location.reload()}>Обновить страницу</button></div>
+  if(state.error)return <div className="study"><p role="alert">Не удалось загрузить урок. Обновите страницу и попробуйте снова.</p><Button onClick={()=>window.location.reload()}>Обновить страницу</Button></div>
   if(!state.bundle)return <div className="study"><LoadingSkeleton section/></div>
   return <LessonContent key={lesson.id} {...state.bundle} />
 }

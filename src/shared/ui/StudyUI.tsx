@@ -1,3 +1,4 @@
+import { Select } from './Controls'
 import { ChevronRight, SearchX } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -23,7 +24,7 @@ export function RatingSelect({
   return (
     <label className="study-field">
       {label}
-      <select className="study-rating-select" value={value} onChange={(event) => onChange(Number(event.target.value))}>
+      <Select value={value} onChange={(event) => onChange(Number(event.target.value))}>
         {value === '' && (
           <option value="" disabled>
             Выберите оценку
@@ -34,7 +35,7 @@ export function RatingSelect({
             {score} — {description}
           </option>
         ))}
-      </select>
+      </Select>
     </label>
   )
 }

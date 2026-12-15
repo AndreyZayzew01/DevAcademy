@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Bookmark, CalendarClock, FilePenLine, RotateCcw, Star, X } from 'lucide-react'
 import { lessons, tasks, questions } from '@/content/catalog-summary'
 import { useProgress } from '@/domain'
-import { Empty, PageTitle } from '@/shared/ui'
+import { Button, Select, Empty, PageTitle } from '@/shared/ui'
 import { dateText, dayKey, weaknesses } from '@/entities/course'
 import {TaskReviews} from './TaskReviews'
 
@@ -67,13 +67,12 @@ export function Favorites() {
                 <small>{i.type}</small>
                 <strong>{i.title}</strong>
               </Link>
-              <button
-                className="icon-button"
+              <Button variant="icon"
                 aria-label={'Убрать из избранного: ' + i.title}
                 onClick={() => toggleFavorite(i.id)}
               >
                 <X size={16} />
-              </button>
+              </Button>
             </div>
           ))}
         </section>
@@ -154,16 +153,16 @@ export function Reviews() {
                         >
                           <label>
                             Уровень знаний
-                            <select value={score} onChange={(e) => setScore(Number(e.target.value))}>
+                            <Select value={score} onChange={(e) => setScore(Number(e.target.value))}>
                               {[1, 2, 3, 4, 5].map((n) => (
                                 <option key={n}>{n}</option>
                               ))}
-                            </select>
+                            </Select>
                           </label>
-                          <button className="btn-primary">Сохранить оценку</button>
+                          <Button variant="primary">Сохранить оценку</Button>
                         </form>
                       ) : (
-                        <button
+                        <Button variant="plain"
                           className="text-link"
                           onClick={() => {
                             setScore(p?.rating || 3)
@@ -172,7 +171,7 @@ export function Reviews() {
                         >
                           <RotateCcw size={15} />
                           Оценить после повторения
-                        </button>
+                        </Button>
                       )}
                     </div>
                   )

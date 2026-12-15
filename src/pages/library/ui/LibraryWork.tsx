@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react'
 import type {Task,Question} from '@/content/types'
 import {loadLessonBundle} from '@/content/lesson-bundles'
-import {LoadingSkeleton} from '@/shared/ui'
+import { Button, LoadingSkeleton } from '@/shared/ui'
 import {TaskWork} from '@/widgets/task'
 import {QuestionWork} from '@/widgets/question'
 
@@ -17,6 +17,6 @@ export function LibraryWork({id,lessonId,mode}:{id:string;lessonId:string;mode:'
   return()=>{active=false}
  },[id,lessonId,mode,key])
  if(state.key!==key)return <LoadingSkeleton section/>
- if(state.error||!state.item)return <section><p role="alert">Не удалось загрузить материал. Обновите страницу и попробуйте снова.</p><button className="study-button" onClick={()=>window.location.reload()}>Обновить страницу</button></section>
+ if(state.error||!state.item)return <section><p role="alert">Не удалось загрузить материал. Обновите страницу и попробуйте снова.</p><Button onClick={()=>window.location.reload()}>Обновить страницу</Button></section>
  return 'prompt' in state.item?<TaskWork key={key} task={state.item}/>:<QuestionWork key={key} question={state.item}/>
 }

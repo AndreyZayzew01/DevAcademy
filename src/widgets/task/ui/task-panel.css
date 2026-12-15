@@ -24,13 +24,7 @@
   color: var(--muted);
   margin-right: 4px;
 }
-.task-tools .study-button,
-.task-submit .study-button,
-.task-submit .study-rating-select {
-  min-height: 40px;
-  border-radius: 8px;
-}
-.task-hints .study-button {
+.task-hints .ui-button {
   width: 40px;
   padding: 0;
   gap: 2px;
@@ -66,9 +60,7 @@
   max-width: 240px;
   margin-right: auto;
 }
-.task-submit .study-rating-select {
-  padding-block: 7px;
-}
+
 .task-submit .study-result {
   flex-basis: 100%;
 }
@@ -80,7 +72,7 @@
     flex-basis: 100%;
     max-width: none;
   }
-  .task-submit .study-button {
+  .task-submit .ui-button {
     flex: 1 1 145px;
   }
   .task-tools .action-menu,
@@ -95,13 +87,13 @@
   .task-hints span {
     margin-right: auto;
   }
-  .task-hints .study-button {
+  .task-hints .ui-button {
     flex: 1 0 36px;
     max-width: 48px;
   }
 }
 @container task (max-width: 365px) {
-  .task-submit .study-button {
+  .task-submit .ui-button {
     flex-basis: 100%;
   }
 }
@@ -109,7 +101,7 @@
   .task-hints span {
     flex-basis: 100%;
   }
-  .task-hints .study-button {
+  .task-hints .ui-button {
     max-width: none;
   }
 }

@@ -1,3 +1,4 @@
+import { Button } from '@/shared/ui'
 import { useSearchParams, Link } from 'react-router-dom'
 import { trainers, trainerTasks } from '@/content/foundations/trainers'
 import handbook from '@/content/foundations/reference.md?raw'
@@ -19,9 +20,9 @@ export function Workshop() {
       </header>
       {chosen ? (
         <>
-          <button className="study-button" onClick={() => setParams({})}>
+          <Button onClick={() => setParams({})}>
             Все тренажёры
-          </button>
+          </Button>
           {trainerTasks
             .filter((t) => t.id.startsWith('lab-' + chosen.id + '-'))
             .map((t) => (
@@ -34,9 +35,9 @@ export function Workshop() {
             <article className="study-card study-section" key={t.id}>
               <h2>{t.title}</h2>
               <p>{t.description}</p>
-              <button className="study-button study-primary" onClick={() => setParams({ lab: t.id })}>
+              <Button variant="primary" onClick={() => setParams({ lab: t.id })}>
                 Открыть тренажёр
-              </button>
+              </Button>
             </article>
           ))}
         </div>
