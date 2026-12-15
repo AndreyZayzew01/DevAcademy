@@ -31,7 +31,7 @@ export function QuestionWork({ question }: { question: Question }) {
       <AnswerField
         rows={4}
         value={answer}
-        onChange={(event) => setAnswer(event.target.value)}
+        onValueChange={setAnswer}
         placeholder="Как бы вы ответили интервьюеру?"
       />
       <div className="study-actions">

@@ -1,4 +1,4 @@
-import { Button, Input, Textarea } from '@/shared/ui'
+import { Button, Input, AnswerField } from '@/shared/ui'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { lessons } from '@/content'
@@ -147,14 +147,8 @@ export function Attempt({ exam }: { exam: ExamAttempt }) {
           ))}
         </fieldset>
       ) : (
-        <label className="study-field">
-          Ваш ответ
-          <Textarea
-            rows={7}
-            value={item.answer}
-            onChange={(e) => answerExam(exam.id, item.id, e.target.value)}
-          />
-        </label>
+        <AnswerField key={item.id} rows={7} value={item.answer}
+          onValueChange={text => answerExam(exam.id, item.id, text)} />
       )}
       <div className="study-actions">
         <Button disabled={index === 0} onClick={() => setIndex(index - 1)}>

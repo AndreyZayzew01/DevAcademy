@@ -16,8 +16,8 @@ export function LessonNotes({ id }: { id: string }) {
         rows={10}
         value={draft}
         placeholder="Запишите выводы, примеры или вопросы по уроку…"
-        onChange={(event) => {
-          setDraft(event.target.value)
+        onValueChange={text => {
+          setDraft(text)
           setSaved(false)
         }}
       />

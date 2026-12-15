@@ -300,11 +300,11 @@ export function Interview({moduleId}: {moduleId?:string}={}) {
       <h2>{question.title}</h2>
       {loadingNotice}
       {scenario&&<p>Подготовленный сценарий «{scenario.title}». Выберите следующую ветвь после ответа; программа не оценивает его содержание.</p>}
-      <AnswerField
+      <AnswerField key={index}
         rows={6}
         value={records[index].answer}
         placeholder="Сформулируйте ответ своими словами…"
-        onChange={(event) => update(index, { answer: event.target.value })}
+        onValueChange={answer => update(index, { answer })}
       />
       <div className="study-actions">
         {index > 0 && !scenario && (

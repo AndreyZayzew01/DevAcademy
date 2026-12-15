@@ -1,0 +1,18 @@
+.answer-heading, .dictation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.answer-heading {
+  justify-content: space-between;
+}
+.dictation {
+  margin-left: auto;
+  flex-direction: row-reverse;
+  max-width: 100%;
+}
+.dictation small {
+  max-width: min(42ch, 100%);
+  overflow-wrap: anywhere;
+}

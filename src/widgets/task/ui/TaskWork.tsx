@@ -10,7 +10,7 @@ import {learningAttemptLabel} from '@/domain/learning-progress'
 import type {TaskResult} from '@/domain'
 import {CodeDraftTools} from './CodeDraftTools'
 
-import { Button, Input, Select, Textarea, ActionMenu, HistorySection } from '@/shared/ui'
+import { Button, Input, Select, AnswerField, ActionMenu, HistorySection } from '@/shared/ui'
 import './task-panel.css'
 
 export function TaskWork({ task }: { task: Task }) {
@@ -86,10 +86,12 @@ export function TaskWork({ task }: { task: Task }) {
           {task.fields.map((f, i) => {
             const update = (text: string) =>
               edit(task.fields!.map((_, j) => (i === j ? text : (answer[j] ?? ''))))
+            if (!f.choices) return (
+              <AnswerField key={f.label} label={f.label} rows={3} value={answer[i] ?? ''} onValueChange={update} />
+            )
             return (
               <label key={f.label} className="study-field">
                 {f.label}
-                {f.choices ? (
                   <Select value={answer[i] ?? ''} onChange={(e) => update(e.target.value)}>
                     <option value="" disabled>
                       Выберите вариант
@@ -98,9 +100,6 @@ export function TaskWork({ task }: { task: Task }) {
                       <option key={c}>{c}</option>
                     ))}
                   </Select>
-                ) : (
-                  <Textarea rows={3} value={answer[i] ?? ''} onChange={(e) => update(e.target.value)} />
-                )}
               </label>
             )
           })}
@@ -131,20 +130,17 @@ export function TaskWork({ task }: { task: Task }) {
           ))}
         </fieldset>
       ) : (
-        <label className="study-field">
-          {isCodeTask(task.kind) ? 'Ваш код' : 'Ваше решение'}
-          <Textarea
-            className={isCodeTask(task.kind) ? 'study-code-input' : ''}
-            rows={6}
-            maxLength={task.learning?50000:undefined}
-            value={answer[0] ?? ''}
-            spellCheck={!isCodeTask(task.kind)}
-            placeholder={
-              isCodeTask(task.kind) ? 'Введите код решения…' : 'Опишите решение и ход рассуждений…'
-            }
-            onChange={(event) => edit([event.target.value])}
-          />
-        </label>
+        <AnswerField
+          key={task.id}
+          label={isCodeTask(task.kind) ? 'Ваш код' : 'Ваше решение'}
+          dictation={!isCodeTask(task.kind)}
+          className={isCodeTask(task.kind) ? 'study-code-input' : ''}
+          maxLength={task.learning ? 50000 : undefined}
+          value={answer[0] ?? ''}
+          spellCheck={!isCodeTask(task.kind)}
+          placeholder={isCodeTask(task.kind) ? 'Введите код решения…' : 'Опишите решение и ход рассуждений…'}
+          onValueChange={text => edit([text])}
+        />
       )}
       {task.learning&&isCodeTask(task.kind)&&<CodeDraftTools id={task.id} text={answer.join('\n')} onReset={()=>{restart(false);edit([])}}/>}
       {task.learning && (
