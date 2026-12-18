@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f07-v2-example-1",
-          "title": "Анализ до реализации",
+          "title": "Задача SHOP-125",
           "sectionFile": "expanded/m01/f07/examples.md"
         },
         {
           "id": "f07-v2-example-2",
-          "title": "Данные и конфликт прогонов",
+          "title": "Граница 24 часов",
           "sectionFile": "expanded/m01/f07/examples.md"
         },
         {
           "id": "f07-v2-example-3",
-          "title": "Версия правила и run",
+          "title": "Банк недоступен",
           "sectionFile": "expanded/m01/f07/examples.md"
         },
         {
           "id": "f07-v2-example-4",
-          "title": "Мониторинг и перепланирование",
+          "title": "Повторная доставка события",
           "sectionFile": "expanded/m01/f07/examples.md"
         },
         {
           "id": "f07-v2-example-5",
-          "title": "Завершение отменённого релиза",
+          "title": "Отчёт о покрытии",
           "sectionFile": "expanded/m01/f07/examples.md"
         }
       ],
