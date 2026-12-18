@@ -41,27 +41,27 @@
       "workedExamples": [
         {
           "id": "f05-v2-example-1",
-          "title": "Конечное пространство",
+          "title": "Отчёт без единой ошибки",
           "sectionFile": "expanded/m01/f05/examples.md"
         },
         {
           "id": "f05-v2-example-2",
-          "title": "Ранняя отмена",
+          "title": "Порог бесплатной доставки",
           "sectionFile": "expanded/m01/f05/examples.md"
         },
         {
           "id": "f05-v2-example-3",
-          "title": "Hotspot и новизна",
+          "title": "Модуль без истории дефектов",
           "sectionFile": "expanded/m01/f05/examples.md"
         },
         {
           "id": "f05-v2-example-4",
-          "title": "Два редактора",
+          "title": "Потерянное изменение",
           "sectionFile": "expanded/m01/f05/examples.md"
         },
         {
           "id": "f05-v2-example-5",
-          "title": "24 комбинации и 10 прогонов",
+          "title": "Десять проверок перед выпуском",
           "sectionFile": "expanded/m01/f05/examples.md"
         }
       ],
