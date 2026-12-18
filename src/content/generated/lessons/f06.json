@@ -54,27 +54,27 @@
       "workedExamples": [
         {
           "id": "f06-v2-example-1",
-          "title": "Поиск как итерация и инкремент",
+          "title": "Доступ к тестовой системе банка",
           "sectionFile": "expanded/m01/f06/examples.md"
         },
         {
           "id": "f06-v2-example-2",
-          "title": "Ранний контракт возврата",
+          "title": "Backend готов раньше Frontend",
           "sectionFile": "expanded/m01/f06/examples.md"
         },
         {
           "id": "f06-v2-example-3",
-          "title": "Данные к последнему дню",
+          "title": "Риски выпуска после успешных тестов",
           "sectionFile": "expanded/m01/f06/examples.md"
         },
         {
           "id": "f06-v2-example-4",
-          "title": "DoD и выпуск",
+          "title": "Граница срока возврата",
           "sectionFile": "expanded/m01/f06/examples.md"
         },
         {
           "id": "f06-v2-example-5",
-          "title": "Смешанные версии БД",
+          "title": "Очередь перед тестированием",
           "sectionFile": "expanded/m01/f06/examples.md"
         }
       ],
