@@ -103,6 +103,7 @@ export function Reviews() {
     [editing, setEditing] = useState<string | null>(null),
     [score, setScore] = useState(3),
     [message, setMessage] = useState('')
+  const repeatQuestions=questions.filter(q=>data.guides?.[q.id]?.review)
   const weak = new Set(weaknesses(data).map((l) => l.id))
   return (
     <>
@@ -110,6 +111,10 @@ export function Reviews() {
         title="Повторение материала"
         description="Вернитесь к теме и оцените понимание, чтобы назначить следующее повторение."
       />
+      {repeatQuestions.length>0 && <section className="study-card">
+        <h2>Повторить вопросы · Модуль 01</h2>
+        {repeatQuestions.map(q=><p key={q.id}><Link className="study-link" to={'/lessons/'+q.lessonId+'?tab=questions&guide='+q.id}>{q.title}</Link></p>)}
+      </section>}
       <TaskReviews/>
       <p className="sr-only" role="status">
         {message}

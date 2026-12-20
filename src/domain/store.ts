@@ -1,3 +1,4 @@
+import {guideSchema,migrateGuides,type GuideState} from './questionGuide'
 import { create } from 'zustand'
 import { finishExam, scoreSchema, type ExamItem, type Points } from './assessment'
 import {
@@ -35,6 +36,7 @@ export interface ProgressState {
   saveLearningTask(id:string,lessonId:string,answer:string[],result:TaskResult,feedback:string,confidence?:number):void
   saveMistakeNote(attemptId:string,category:string,comment:string):void
   saveReadingPosition(id:string,section:string,scrollTop:number):void
+  saveGuide(id:string, value:GuideState):void
   saveQuestion(id: string, answer: string, level: number): void
   markQuestion(id: string, studied: boolean): void
   saveInterview(entries: InterviewEntry[]): void
@@ -105,13 +107,17 @@ export function createProgressStore(repository: ProgressRepository) {
   let pending: Change[] = []
   let replaceSnapshot = false
   let writing = false
-  let cachedRaw: string | null = null
+  let cachedRaw: string | null | undefined
   let cachedData = emptyData()
 
   function read(): UserData {
     const raw = repository.read()
     if (raw !== cachedRaw) {
       cachedData = raw === null ? emptyData() : decodeData(raw)
+      if (!cachedData.guides && repository.readLegacyGuide) {
+        const guides=migrateGuides(repository.readLegacyGuide)
+        if(Object.keys(guides).length) cachedData={...cachedData,guides}
+      }
       cachedRaw = raw
     }
     return cachedData
@@ -333,6 +339,10 @@ export function createProgressStore(repository: ProgressRepository) {
         )
       })
     },
+    saveGuide(id,value) {
+      const entry=guideSchema.parse(value)
+      change(data=>({...data,guides:{...data.guides,[id]:entry}}))
+    },
     saveQuestion(id, answer, level) {
       const at = new Date().toISOString()
       change((data) => {
@@ -484,10 +494,10 @@ export function createProgressStore(repository: ProgressRepository) {
     },
     importData(raw) {
       const parsed = decodeData(raw)
-      change(() => parsed, true)
+      change(() => repository.readLegacyGuide && !parsed.guides ? {...parsed,guides:{}} : parsed, true)
     },
     reset() {
-      change(emptyData, true)
+      change(() => repository.readLegacyGuide ? {...emptyData(),guides:{}} : emptyData(), true)
     },
     saveApiWorkspace(workspace){const parsed=apiWorkspaceSchema.parse(workspace);change(data=>({...data,apiWorkspace:parsed}))},
     saveOpenapiWorkspace(workspace){const parsed=openapiWorkspaceSchema.parse(workspace);change(data=>({...data,openapiWorkspace:parsed}))},

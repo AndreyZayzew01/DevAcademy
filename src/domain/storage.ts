@@ -82,6 +82,7 @@ export function decodeData(raw:string):UserData {
  return {...previous,version:9,learningProgress:emptyLearningProgress()}
 }
 export interface ProgressRepository {
+  readLegacyGuide?(key:string):string|null
   read(): string | null
   write(raw: string): void
   subscribe(onChange: () => void): () => void
@@ -90,6 +91,7 @@ export interface ProgressRepository {
 
 export function localProgressRepository(): ProgressRepository {
   return {
+    readLegacyGuide: key => window.localStorage.getItem(key),
     read: () => window.localStorage.getItem(storageKey),
     write: (raw) => window.localStorage.setItem(storageKey, raw),
     subscribe(onChange) {
