@@ -1,5 +1,7 @@
 import { Button, Input, AnswerField, RatingSelect, ratingText } from '@/shared/ui'
-import { useState } from 'react'
+import { QuestionGuide } from './QuestionGuide'
+import { guideFor } from '@/content/expanded/m01/adaptive'
+import { useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { Question } from '@/content'
 import { useProgress } from '@/domain'
@@ -7,7 +9,9 @@ import { Favorite } from '@/features/favorites'
 import { QuestionReference } from '@/entities/question'
 import { AnswerScore } from '@/features/assessment'
 
-export function QuestionWork({ question }: { question: Question }) {
+export function QuestionWork({ question, allowGuide }: { question: Question, allowGuide?: boolean }) {
+  const article = useRef<HTMLElement>(null)
+  const guide = allowGuide && guideFor(question)
   const entry = useProgress((state) => state.data.questions[question.id])
   const save = useProgress((state) => state.saveQuestion)
   const markQuestion = useProgress((state) => state.markQuestion)
@@ -20,7 +24,7 @@ export function QuestionWork({ question }: { question: Question }) {
     ? [{ answer: entry.answer, level: entry.level, at: entry.savedAt ?? null }, ...previousAnswers]
     : previousAnswers
   return (
-    <article className="study-work study-card">
+    <article ref={article} className="study-work study-card">
       <div className="study-work-head">
         <div>
           <span className="study-tag">{question.level}</span>
@@ -42,6 +46,10 @@ export function QuestionWork({ question }: { question: Question }) {
         >
           {showReference ? 'Скрыть эталон' : 'Показать эталонный ответ'}
         </Button>
+        {guide && <QuestionGuide id={question.id} guide={guide} onReturn={() => {
+          setShowReference(false)
+          article.current?.querySelector("textarea")?.focus()
+        }} />}
       </div>
       {showReference && (
         <>

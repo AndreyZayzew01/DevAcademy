@@ -1,3 +1,4 @@
+import { guideMap } from './questionGuide'
 import { z } from 'zod'
 import { examSchema, scoreSchema } from './assessment'
 import { emptyQaWorkspace, qaWorkspaceSchema } from './qa-workspace'
@@ -60,6 +61,7 @@ const savedQuestion = question.extend({
 })
 export const schemaV9=schemaV8.extend({
   version:z.literal(9),
+  guides:guideMap.optional(),
   learningProgress:learningProgressSchema,
   questions: z.record(id, savedQuestion),
 })

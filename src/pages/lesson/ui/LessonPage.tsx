@@ -152,7 +152,7 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
             <>
               <Activity mode={tab === 'questions' ? 'visible' : 'hidden'}>
                 {interview.length ? (
-                  interview.map((item) => <QuestionWork key={item.id} question={item} />)
+                  interview.map((item) => <QuestionWork allowGuide={lesson.moduleId === 'm01'} key={item.id} question={item} />)
                 ) : (
                   <Empty title="Для этого урока пока нет вопросов" />
                 )}
