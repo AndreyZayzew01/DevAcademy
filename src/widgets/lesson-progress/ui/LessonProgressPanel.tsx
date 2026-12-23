@@ -1,3 +1,4 @@
+import { StudyGuide } from './StudyGuide'
 import { useState } from 'react'
 import { BookmarkCheck, ChevronDown } from 'lucide-react'
 import { lessonPercent, useProgress, type Flag } from '@/domain'
@@ -12,6 +13,7 @@ const flags: [Flag, string][] = [
   ['explain', 'Могу объяснить материал'],
 ]
 export function LessonProgressPanel({ id }: { id: string }) {
+  const [guideOpen, setGuideOpen] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const { data, rateLesson, setFlag, scheduleReview } = useProgress()
   const entry = data.lessons[id]
@@ -27,7 +29,10 @@ export function LessonProgressPanel({ id }: { id: string }) {
         className="lesson-progress-toggle"
         aria-expanded={expanded}
         aria-controls="lesson-progress-content"
-        onClick={() => setExpanded(!expanded)}
+        onClick={() => {
+          setGuideOpen(false)
+          setExpanded(!expanded)
+        }}
       >
         <BookmarkCheck size={18} aria-hidden="true" />
         Мой прогресс
@@ -75,6 +80,10 @@ export function LessonProgressPanel({ id }: { id: string }) {
           </p>
         )}
       </div>
+      <StudyGuide open={guideOpen} toggle={() => {
+        setExpanded(false)
+        setGuideOpen(!guideOpen)
+      }} />
     </aside>
   )
 }

@@ -6,7 +6,7 @@
 }
 @media (max-width: 900px) {
   html:has(.study-lesson-progress) {
-    --lesson-progress-offset: 64px;
+    --lesson-progress-offset: 111px;
   }
   .study-lesson-columns > .study-lesson-progress {
     order: -1;
@@ -39,7 +39,7 @@
     rotate: 180deg;
   }
   #lesson-progress-content {
-    max-height: min(50dvh, calc(100dvh - var(--lesson-header-height) - 72px));
+    max-height: min(50dvh, calc(100dvh - var(--lesson-header-height) - 119px));
     overflow-y: auto;
     padding: 12px 16px 16px;
     border-top: 1px solid var(--border);
@@ -73,4 +73,43 @@
 }
 .study-lesson-progress .study-field + p {
   margin-top: 10px;
+}
+
+.study-guide {
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.study-guide > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  gap: 8px;
+  color: var(--green);
+  font-weight: 650;
+  font-size: 14px;
+  text-align: left;
+}
+.study-guide > button svg:last-child { margin-left: auto; }
+.study-guide > button[aria-expanded="true"] svg:last-child { rotate: 180deg; }
+#study-guide-body {
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#study-guide-body h3 { font-size: 15px; margin: 6px 0; }
+#study-guide-body :is(ol, ul) { padding-left: 20px; margin: 10px 0 18px; }
+#study-guide-body ol { list-style: decimal; }
+#study-guide-body ul { list-style: disc; }
+#study-guide-body li { margin-bottom: 8px; }
+#study-guide-body li::marker { color: var(--green); font-weight: 700; }
+.guide-tip { padding: 12px; border-radius: 8px; background: var(--soft); }
+@media (max-width: 900px) {
+  .study-guide { margin-top: 0; }
+  .study-guide > button { padding: 8px 14px; }
+  #study-guide-body {
+    max-height: min(48dvh, calc(100dvh - var(--lesson-header-height) - 112px));
+    overflow-y: auto;
+    padding: 0 14px 14px;
+  }
 }
