@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f08-v2-example-1",
-          "title": "Быстрый поиск без порога",
+          "title": "Сценарии денежного перевода",
           "sectionFile": "expanded/m01/f08/examples.md"
         },
         {
           "id": "f08-v2-example-2",
-          "title": "Два срока одного заказа",
+          "title": "Дефекты требования к изображению",
           "sectionFile": "expanded/m01/f08/examples.md"
         },
         {
           "id": "f08-v2-example-3",
-          "title": "Время и календарная семантика",
+          "title": "Срок хранения заказа",
           "sectionFile": "expanded/m01/f08/examples.md"
         },
         {
           "id": "f08-v2-example-4",
-          "title": "Проверяемая история уведомления",
+          "title": "Баланс с учётом комиссии",
           "sectionFile": "expanded/m01/f08/examples.md"
         },
         {
           "id": "f08-v2-example-5",
-          "title": "Изменение правила в трёх каналах",
+          "title": "Изменение лимита загрузки",
           "sectionFile": "expanded/m01/f08/examples.md"
         }
       ],
