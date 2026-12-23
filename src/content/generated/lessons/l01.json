@@ -43,27 +43,27 @@
       "workedExamples": [
         {
           "id": "l01-v2-example-1",
-          "title": "HTTP handler и doubles",
+          "title": "Расчёт комиссии",
           "sectionFile": "expanded/m01/f09/examples.md"
         },
         {
           "id": "l01-v2-example-2",
-          "title": "Реальная DB и rollback",
+          "title": "Сервис переводов и база данных",
           "sectionFile": "expanded/m01/f09/examples.md"
         },
         {
           "id": "l01-v2-example-3",
-          "title": "Системный mock и partner sandbox",
+          "title": "Контракт API",
           "sectionFile": "expanded/m01/f09/examples.md"
         },
         {
           "id": "l01-v2-example-4",
-          "title": "Приёмка того же пути",
+          "title": "Приложение и внешний банк",
           "sectionFile": "expanded/m01/f09/examples.md"
         },
         {
           "id": "l01-v2-example-5",
-          "title": "Portfolio без универсальной квоты",
+          "title": "Путь пользователя и приёмка",
           "sectionFile": "expanded/m01/f09/examples.md"
         }
       ],
