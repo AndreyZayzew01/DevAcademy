@@ -20,4 +20,4 @@ const interviews: Interview[]=[
 ]
 export const f01Tasks=authorTasks('f01','testing-evidence',[], rows)
 export const f01Questions=authorQuestions('f01','testing-evidence', interviews)
-export const f01Learning=authorLearning('f01','testing-evidence',[],['Связать риск с человеком и решением.','Выбрать независимый oracle.','Разделить факт, гипотезу и границу вывода.'],['Новая корзина','Отложенное сохранение','Спорный oracle','Сводка выпуска','Автоматизация по критерию'],['check-goal','check-observer','check-automation'],'D1: сохранены legacy5+5; добавлены 10 задач/5 вопросов и 4 раздела. Независимое review ожидается; это только f01, не завершение m01.')
+export const f01Learning=authorLearning('f01','testing-evidence',[],['Связать риск с человеком и решением.','Выбрать независимый oracle.','Разделить факт, гипотезу и границу вывода.'],['Потерянный заказ','Два перевода в истории','Передача результатов команде','Сохранение адреса','Проверка скидки'],['check-goal','check-observer','check-automation'],'D1: сохранены legacy5+5; добавлены 10 задач/5 вопросов и 4 раздела. Независимое review ожидается; это только f01, не завершение m01.')

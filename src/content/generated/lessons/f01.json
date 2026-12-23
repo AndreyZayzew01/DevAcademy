@@ -38,27 +38,27 @@
       "workedExamples": [
         {
           "id": "f01-v2-example-1",
-          "title": "Новая корзина",
+          "title": "Потерянный заказ",
           "sectionFile": "expanded/m01/f01/examples.md"
         },
         {
           "id": "f01-v2-example-2",
-          "title": "Отложенное сохранение",
+          "title": "Два перевода в истории",
           "sectionFile": "expanded/m01/f01/examples.md"
         },
         {
           "id": "f01-v2-example-3",
-          "title": "Спорный oracle",
+          "title": "Передача результатов команде",
           "sectionFile": "expanded/m01/f01/examples.md"
         },
         {
           "id": "f01-v2-example-4",
-          "title": "Сводка выпуска",
+          "title": "Сохранение адреса",
           "sectionFile": "expanded/m01/f01/examples.md"
         },
         {
           "id": "f01-v2-example-5",
-          "title": "Автоматизация по критерию",
+          "title": "Проверка скидки",
           "sectionFile": "expanded/m01/f01/examples.md"
         }
       ],
