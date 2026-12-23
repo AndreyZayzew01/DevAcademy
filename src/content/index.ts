@@ -1,3 +1,4 @@
+import { sdlcPractice } from './expanded/m01/f06/practice'
 import {documentationLearning,documentationExpansionTasks,documentationExpansionQuestions} from './expanded/m03/module'
 import {designLearning,designExpansionTasks,designExpansionQuestions} from './expanded/m02/module'
 import {foundationsLearning,foundationsExpansionTasks,foundationsExpansionQuestions} from './expanded/m01/module'
@@ -71,7 +72,7 @@ const publishedLessons = [
 export const lessons=publishedLessons.map(lesson=>foundationsLearning[lesson.id]?{...lesson,learning:foundationsLearning[lesson.id],minutes:70}:designLearning[lesson.id]?{...lesson,learning:designLearning[lesson.id],minutes:70}:documentationLearning[lesson.id]?{...lesson,learning:documentationLearning[lesson.id],minutes:70}:lesson.id==='l02'?{...lesson,learning:boundaryLearning,minutes:70}:lesson.id==='net17'?{...lesson,learning:corsLearning,minutes:85}:lesson.id==='arch01'?{...lesson,learning:architectureBasics,minutes:70}:lesson.id==='arch02'?{...lesson,learning:clientLearning,minutes:70}:lesson.id==='arch03'?{...lesson,learning:layerLearning,minutes:70}:lesson.id==='arch04'?{...lesson,learning:monolithLearning,minutes:70}:lesson.id==='arch05'?{...lesson,learning:microserviceLearning,minutes:70}:lesson.id==='arch06'?{...lesson,learning:syncLearning,minutes:70}:lesson.id==='arch07'?{...lesson,learning:asyncLearning,minutes:70}:lesson.id==='arch08'?{...lesson,learning:protocolLearning,minutes:70}:lesson.id==='arch09'?{...lesson,learning:gatewayLearning,minutes:70}:operationsLearning[lesson.id]?{...lesson,learning:operationsLearning[lesson.id],minutes:70}:lesson.id==='arch14'?{...lesson,learning:brokerLearning,minutes:100}:lesson.id==='api19'?{...lesson,learning:idempotencyLearning,minutes:100}:lesson.id==='oas12'?{...lesson,learning:schemaLearning,minutes:100}:lesson.id==='pm09'?{...lesson,learning:postmanScopesLearning,minutes:90}:lesson)
 export const tasks = [
   ...originalTasks,
-  ...foundations.flatMap((section) => section.tasks),
+  ...foundations.flatMap((section) => section.tasks).flatMap(task => task.id === 'f06-t3' ? sdlcPractice : [task]),
   ...trainerTasks,
   ...testDesign.tasks,
   ...practiceCases,

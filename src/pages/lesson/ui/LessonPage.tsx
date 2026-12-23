@@ -72,7 +72,9 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
   const module = modules.find((item) => item.id === lesson.moduleId)
   const practice = tasks.filter((item) => item.lessonId === lesson.id)
   const interview = questions.filter((item) => item.lessonId === lesson.id)
-  const counts: Record<string, number> = { practice: practice.length, questions: interview.length }
+  const main = lesson.id === 'f06' ? practice.filter(task => task.practice) : practice
+  const archive = lesson.id === 'f06' ? practice.filter(task => !task.practice && !['advanced','checkpoint'].includes(task.learning?.mode ?? '')) : []
+  const counts: Record<string, number> = { practice: main.length, questions: interview.length }
   return (
     <div className="study">
       <Crumbs
@@ -143,8 +145,14 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
           {tab === 'practice' && lesson.id === 'td12' && <CoverageTrainer />}
           {tab === 'practice' && lesson.id === 'td02' && <PartitionTrainer />}
           {tab === 'practice' &&
-            (practice.length ? (
-              practice.map((item) => <TaskWork key={item.id} task={item} />)
+            (main.length ? (
+              <>
+                {main.map((item) => <TaskWork key={item.id} task={item} />)}
+                {!!archive.length && <details className="study-card">
+                  <summary>Прежние задания и сохранённые решения ({archive.length})</summary>
+                  {archive.map(item => <TaskWork key={item.id} task={item} />)}
+                </details>}
+              </>
             ) : lesson.id === 'td04' || lesson.id === 'td05' || lesson.id === 'td06' || lesson.id === 'td12' || lesson.id === 'l02' ? null : (
               <Empty title="Для этого урока пока нет задач" />
             ))}

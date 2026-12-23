@@ -73,6 +73,7 @@ export function TaskWork({ task }: { task: Task }) {
   }
   return (
     <article className="study-work study-card">
+      {task.practice && <strong>{task.practice.number <= 4 ? 'Закрепление материала' : task.practice.number <= 8 ? 'Понимание процессов' : task.practice.number <= 12 ? 'Рабочие ситуации' : 'Техническое собеседование'} · №{task.practice.number} · {task.practice.time} мин</strong>}
       <div className="study-work-head">
         <div>
           <div className="study-meta">
@@ -277,6 +278,7 @@ export function TaskWork({ task }: { task: Task }) {
           </span>
         )}
       </div>
+      {current && task.practice?.followUp && <p><strong>Дополнительный вопрос. </strong>{task.practice.followUp}</p>}
       {current && showSolution && (
         <section className="study-reference">
           <h4>Эталонное решение</h4>
@@ -291,7 +293,7 @@ export function TaskWork({ task }: { task: Task }) {
               </ul>
             </>
           )}
-          {scored && <AnswerScore id={task.id} answer={answer.join('\n')} criteria={task.criteria} />}
+          {scored && <AnswerScore scale={task.practice ? task.practice.number <= 8 ? 5 : 10 : undefined} id={task.id} answer={answer.join('\n')} criteria={task.criteria} />}
           {scored && scores?.some((s) => s.answer === answer.join('\n')) && (
             <Button
               type="button"
