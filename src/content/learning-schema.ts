@@ -5,7 +5,7 @@ const refs=z.array(text)
 export const taskLearningSchema=z.object({
  version:z.literal(1),mode:z.enum(['guided','independent','advanced','live-coding','cumulative','checkpoint']),
  skills:texts,technologies:refs,prerequisites:refs,input:text,preconditions:texts,constraints:texts,output:text,
- hints:z.tuple([text,text,text,text]),solutionSteps:texts,rationale:text,
+ hints:z.union([z.tuple([text,text,text]),z.tuple([text,text,text,text])]),solutionSteps:texts,rationale:text,
  alternatives:z.array(z.object({approach:text,when:text})).min(1),
  scenarios:z.array(z.object({input:text,expected:text})).min(1),relatedLessonIds:refs,supersedes:text.optional(),
 })

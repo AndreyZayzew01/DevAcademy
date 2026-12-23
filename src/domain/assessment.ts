@@ -11,6 +11,11 @@ export const scoreSchema = z.tuple(
   ],
 )
 export type Points = z.infer<typeof scoreSchema>
+const pair = z.number().int().min(0).max(2)
+export const practiceScoreSchema = z.union([
+  z.object({ balanced: z.literal(true), points: z.tuple([pair,pair,pair,pair,pair]) }),
+  z.object({ balanced: z.undefined().optional(), points: scoreSchema }),
+])
 export const examPart = z.enum(['theory', 'practice', 'interview', 'design', 'automation'])
 export const examItem = z.object({
   id: z.string().min(1),

@@ -4,11 +4,13 @@ import { maxima, sumPoints, type Points } from '@/domain/assessment'
 import { useProgress } from '@/domain'
 const labels = ['Точность понятий', 'Полнота', 'Практическое применение', 'Аргументация', 'Ясность']
 export function Rubric({
+  balanced,
   scale,
   criteria,
   onSave,
   saved,
 }: {
+  balanced?: boolean
   scale?: 5 | 10
   criteria: string[]
   onSave: (p: Points) => void
@@ -21,7 +23,8 @@ export function Rubric({
     <fieldset className="rubric">
       <legend>Самооценка по критериям · до {scale ?? 10} баллов</legend>
       {scale === 5 && <p>За каждый выполненный критерий поставьте 1 балл.</p>}
-      {scale === 10 && <p>1 — частичный ответ, 2 — полный. Для первого критерия 2 означает полный ответ без обоснования, 3 — с обоснованием. Для последнего достаточно 1 балла за выполнение. Итоговые ориентиры — 0–3 повторите тему, 4–5 устраните пробелы, 6–7 уточните детали, 8–9 уверенный ответ, 10 полное обоснование.</p>}
+      {balanced && <p>По каждому критерию поставь 0, если пропустил его или ответ неверен, 1 за частичное выполнение и 2 за полное.</p>}
+      {scale === 10 && !balanced && <p>1 — частичный ответ, 2 — полный. Для первого критерия 2 означает полный ответ без обоснования, 3 — с обоснованием. Для последнего достаточно 1 балла за выполнение. Итоговые ориентиры — 0–3 повторите тему, 4–5 устраните пробелы, 6–7 уточните детали, 8–9 уверенный ответ, 10 полное обоснование.</p>}
       <p>
         Выберите баллы за каждый признак в собственном ответе. Ноль означает, что признак отсутствует.
       </p>
@@ -47,11 +50,11 @@ export function Rubric({
             <option value="" disabled>
               —
             </option>
-            {Array.from({ length: scale === 5 ? 2 : maxima[i] + 1 }, (_, n) => (
+            {Array.from({ length: balanced ? 3 : scale === 5 ? 2 : maxima[i] + 1 }, (_, n) => (
               <option key={n}>{n}</option>
             ))}
           </Select>
-          <small>/ {scale === 5 ? 1 : maxima[i]}</small>
+          <small>/ {balanced ? 2 : scale === 5 ? 1 : maxima[i]}</small>
         </label>
       ))}
       {saved ? (
@@ -71,12 +74,14 @@ export function Rubric({
   )
 }
 export function AnswerScore({
+  balanced,
   scale,
   id,
   answer,
   criteria,
   onScored,
 }: {
+  balanced?: boolean
   scale?: 5 | 10
   id: string
   answer: string
@@ -85,17 +90,19 @@ export function AnswerScore({
 }) {
   const { data, saveScore } = useProgress()
   const attempts = data.scores[id] ?? []
+  const saved = attempts.find(s => s.answer === answer)
   return (
     <>
       <Rubric
+        balanced={saved ? saved.balanced : balanced}
         scale={scale}
         key={answer}
         criteria={criteria}
         onSave={(p) => {
-          saveScore(id, answer, p)
+          saveScore(id, answer, p, balanced || undefined)
           onScored?.()
         }}
-        saved={attempts.find((s) => s.answer === answer)?.points}
+        saved={saved?.points}
       />
       {attempts.length > 0 && (
         <details className="study-hint">

@@ -72,8 +72,10 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
   const module = modules.find((item) => item.id === lesson.moduleId)
   const practice = tasks.filter((item) => item.lessonId === lesson.id)
   const interview = questions.filter((item) => item.lessonId === lesson.id)
-  const main = lesson.id === 'f06' ? practice.filter(task => task.practice) : practice
-  const archive = lesson.id === 'f06' ? practice.filter(task => !task.practice && !['advanced','checkpoint'].includes(task.learning?.mode ?? '')) : []
+  const revised = practice.some(task => task.practice)
+  const main = revised ? practice.filter(task => task.practice && task.learning?.mode !== 'advanced') : practice
+  const advanced = practice.filter(task => task.learning?.mode === 'advanced' && (lesson.id !== 'l01' || task.practice))
+  const archive = revised ? practice.filter(task => !task.practice && task.learning?.mode !== 'checkpoint' && !advanced.includes(task)) : []
   const counts: Record<string, number> = { practice: main.length, questions: interview.length }
   return (
     <div className="study">
@@ -135,7 +137,7 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
             </article>
           )}
           {(['advanced','examples','summary'] as const).map(section=>tab===section&&lesson.learning?.sectionFiles[section]?<LearningSection key={lesson.learning.sectionFiles[section]} file={lesson.learning.sectionFiles[section]!} lessonId={lesson.id} section={section}/>:null)}
-          {tab==='advanced-practice'&&practice.filter(task=>task.learning?.mode==='advanced').map(task=><TaskWork key={task.id} task={task}/>)}
+          {tab==='advanced-practice'&&advanced.map(task=><TaskWork key={task.id} task={task}/>)}
           {tab==='live'&&practice.filter(task=>task.learning?.mode==='live-coding').map(task=><TaskWork key={task.id} task={task}/>)}
           {tab==='checkpoint'&&<TopicCheckpoint lesson={lesson} tasks={practice}/>}
           {tab === 'practice' && lesson.id === 'l02' && <BoundaryTrainer />}

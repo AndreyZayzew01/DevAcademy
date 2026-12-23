@@ -1,6 +1,6 @@
 import { guideMap } from './questionGuide'
 import { z } from 'zod'
-import { examSchema, scoreSchema } from './assessment'
+import { examSchema, scoreSchema, practiceScoreSchema } from './assessment'
 import { emptyQaWorkspace, qaWorkspaceSchema } from './qa-workspace'
 import { architectureLabSchema, emptyArchitectureLab } from './architecture-lab'
 import { emptyNetworkingProgress, networkingProgressSchema } from './networking-progress'
@@ -46,7 +46,7 @@ export const schemaV1 = z.object({
 
 export const schemaV2 = schemaV1.extend({
   version: z.literal(2),
-  scores: z.record(id, z.array(z.object({ at: timestamp, answer: z.string(), points: scoreSchema }))),
+  scores: z.record(id, z.array(z.object({ at: timestamp, answer: z.string() }).and(practiceScoreSchema))),
   exams: z.array(examSchema),
 })
 export const schemaV3 = schemaV2.extend({ version: z.literal(3), qaWorkspace: qaWorkspaceSchema })

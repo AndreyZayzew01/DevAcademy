@@ -73,7 +73,7 @@ export function TaskWork({ task }: { task: Task }) {
   }
   return (
     <article className="study-work study-card">
-      {task.practice && <strong>{task.practice.number <= 4 ? 'Закрепление материала' : task.practice.number <= 8 ? 'Понимание процессов' : task.practice.number <= 12 ? 'Рабочие ситуации' : 'Техническое собеседование'} · №{task.practice.number} · {task.practice.time} мин</strong>}
+      {task.practice && <strong>{task.practice.number > 15 ? 'Продвинутая практика' : task.practice.number <= 4 ? 'Закрепление материала' : task.practice.number <= 8 ? (task.lessonId === 'l01' ? 'Анализ проверок' : 'Понимание процессов') : task.practice.number <= 12 ? 'Рабочие ситуации' : 'Техническое собеседование'} · №{task.practice.number} · {task.practice.time} мин</strong>}
       <div className="study-work-head">
         <div>
           <div className="study-meta">
@@ -278,7 +278,10 @@ export function TaskWork({ task }: { task: Task }) {
           </span>
         )}
       </div>
-      {current && task.practice?.followUp && <p><strong>Дополнительный вопрос. </strong>{task.practice.followUp}</p>}
+      {task.practice?.followUp && (task.lessonId === 'l01' ? entry && !newAttempt : current) &&
+        <section><strong>{task.practice.number >= 13 ? 'Уточнения интервьюера' : 'Дополнительный вопрос'}</strong>
+          <Markdown value={task.practice.followUp} />
+        </section>}
       {current && showSolution && (
         <section className="study-reference">
           <h4>Эталонное решение</h4>
@@ -293,7 +296,7 @@ export function TaskWork({ task }: { task: Task }) {
               </ul>
             </>
           )}
-          {scored && <AnswerScore scale={task.practice ? task.practice.number <= 8 ? 5 : 10 : undefined} id={task.id} answer={answer.join('\n')} criteria={task.criteria} />}
+          {scored && <AnswerScore balanced={task.lessonId==='l01' && !!task.practice && task.practice.number >= 9} scale={task.practice ? task.practice.number <= 8 ? 5 : 10 : undefined} id={task.id} answer={answer.join('\n')} criteria={task.criteria} />}
           {scored && scores?.some((s) => s.answer === answer.join('\n')) && (
             <Button
               type="button"

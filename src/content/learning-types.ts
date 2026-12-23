@@ -13,7 +13,7 @@ export interface TaskLearning {
  preconditions:string[]
  constraints:string[]
  output:string
- hints:[string,string,string,string]
+ hints:[string,string,string] | [string,string,string,string]
  solutionSteps:string[]
  rationale:string
  alternatives:{approach:string;when:string}[]

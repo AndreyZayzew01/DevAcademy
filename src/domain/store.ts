@@ -1,6 +1,6 @@
 import {guideSchema,migrateGuides,type GuideState} from './questionGuide'
 import { create } from 'zustand'
-import { finishExam, scoreSchema, type ExamItem, type Points } from './assessment'
+import { finishExam, scoreSchema, practiceScoreSchema, type ExamItem, type Points } from './assessment'
 import {
   emptyData,
   initialLesson,
@@ -43,7 +43,7 @@ export interface ProgressState {
   setTheme(theme: UserData['theme']): void
   importData(raw: string): void
   scheduleReview(id: string): void
-  saveScore(id: string, answer: string, points: Points): void
+  saveScore(id: string, answer: string, points: Points, balanced?: true): void
   startExam(moduleId: string, items: ExamItem[]): string
   answerExam(examId: string, itemId: string, answer: string): void
   submitExam(examId: string): void
@@ -382,9 +382,9 @@ export function createProgressStore(repository: ProgressRepository) {
         changeLesson(data, id, at, 'review-requested', (prev) => ({ ...prev, nextReview: at })),
       )
     },
-    saveScore(id, answer, points) {
+    saveScore(id, answer, points, balanced) {
       const at = new Date().toISOString(),
-        assessed = { at, answer, points: scoreSchema.parse(points) }
+        assessed = { at, answer, ...practiceScoreSchema.parse(balanced ? {points, balanced} : {points}) }
       change((data) =>
         log(
           { ...data, scores: { ...data.scores, [id]: [assessed, ...(data.scores[id] ?? [])] } },
