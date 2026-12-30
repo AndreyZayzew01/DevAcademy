@@ -74,7 +74,8 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
   const interview = questions.filter((item) => item.lessonId === lesson.id)
   const revised = practice.some(task => task.practice)
   const main = revised ? practice.filter(task => task.practice && task.learning?.mode !== 'advanced') : practice
-  const advanced = practice.filter(task => task.learning?.mode === 'advanced' && (lesson.id !== 'l01' || task.practice))
+  const revisedAdvanced = practice.some(task => task.practice && task.learning?.mode === 'advanced')
+  const advanced = practice.filter(task => task.learning?.mode === 'advanced' && (!revisedAdvanced || task.practice))
   const archive = revised ? practice.filter(task => !task.practice && task.learning?.mode !== 'checkpoint' && !advanced.includes(task)) : []
   const counts: Record<string, number> = { practice: main.length, questions: interview.length }
   return (

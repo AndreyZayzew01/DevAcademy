@@ -45,6 +45,9 @@ export function TaskWork({ task }: { task: Task }) {
     ? task.fields.every((_, i) => answer[i]?.trim())
     : answer.some((item) => item.trim())
   const scored = !objective && !!task.expected
+  const requirements = task.lessonId === 'f08' && !!task.practice
+  const complex = task.practice && (task.practice.number >= 9 || (requirements && [6,8].includes(task.practice.number)))
+  const interview = requirements && !!task.practice?.followUp
   const noHints=!!active?.noHints
   function save(id:string,value:string[],result:TaskResult) {
     if(task.learning)learningSave(id,task.lessonId,value,result,result==='self-checked'?'Самооценка по критериям; код не запускался':result==='saved'?'Ответ сохранён; выполнение не подтверждено':'Сверка с формальным ключом',confidence)
@@ -73,7 +76,7 @@ export function TaskWork({ task }: { task: Task }) {
   }
   return (
     <article className="study-work study-card">
-      {task.practice && <strong>{task.practice.number > 15 ? 'Продвинутая практика' : task.practice.number <= 4 ? 'Закрепление материала' : task.practice.number <= 8 ? (task.lessonId === 'l01' ? 'Анализ проверок' : 'Понимание процессов') : task.practice.number <= 12 ? 'Рабочие ситуации' : 'Техническое собеседование'} · №{task.practice.number} · {task.practice.time} мин</strong>}
+      {task.practice && <strong>{task.practice.number > 15 ? 'Продвинутая практика' : task.practice.number <= 4 ? 'Закрепление материала' : task.practice.number <= 8 ? (requirements ? 'Анализ требований' : task.lessonId === 'l01' ? 'Анализ проверок' : 'Понимание процессов') : task.practice.number <= 12 ? 'Рабочие ситуации' : 'Техническое собеседование'} · №{task.practice.number} · {task.practice.time} мин</strong>}
       <div className="study-work-head">
         <div>
           <div className="study-meta">
@@ -106,7 +109,7 @@ export function TaskWork({ task }: { task: Task }) {
       {descriptionPublished && (
         <p className="study-small" role="status">Правка сохранена в GitHub. Сборка GitHub Pages запущена.</p>
       )}
-      {task.expected && <p className="study-muted">Результат работы · {task.expected}</p>}
+      {task.expected && !interview && <p className="study-muted">Результат работы · {task.expected}</p>}
       {task.fields ? (
         <div className="study-stack">
           {task.fields.map((f, i) => {
@@ -278,7 +281,7 @@ export function TaskWork({ task }: { task: Task }) {
           </span>
         )}
       </div>
-      {task.practice?.followUp && (task.lessonId === 'l01' ? entry && !newAttempt : current) &&
+      {task.practice?.followUp && (task.lessonId === 'l01' || interview ? entry && !newAttempt : current) &&
         <section><strong>{task.practice.number >= 13 ? 'Уточнения интервьюера' : 'Дополнительный вопрос'}</strong>
           <Markdown value={task.practice.followUp} />
         </section>}
@@ -296,7 +299,7 @@ export function TaskWork({ task }: { task: Task }) {
               </ul>
             </>
           )}
-          {scored && <AnswerScore balanced={task.lessonId==='l01' && !!task.practice && task.practice.number >= 9} scale={task.practice ? task.practice.number <= 8 ? 5 : 10 : undefined} id={task.id} answer={answer.join('\n')} criteria={task.criteria} />}
+          {scored && <AnswerScore balanced={(requirements || task.lessonId==='l01') && complex} scale={task.practice ? complex ? 10 : 5 : undefined} id={task.id} answer={answer.join('\n')} criteria={task.criteria} />}
           {scored && scores?.some((s) => s.answer === answer.join('\n')) && (
             <Button
               type="button"
