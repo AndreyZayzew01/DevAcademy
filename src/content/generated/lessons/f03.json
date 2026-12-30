@@ -41,27 +41,27 @@
       "workedExamples": [
         {
           "id": "f03-v2-example-1",
-          "title": "Скрытый дефект на тёзках",
+          "title": "Редактирование чужой задачи",
           "sectionFile": "expanded/m01/f03/examples.md"
         },
         {
           "id": "f03-v2-example-2",
-          "title": "Отказ поставщика",
+          "title": "Двойной возврат денежных средств",
           "sectionFile": "expanded/m01/f03/examples.md"
         },
         {
           "id": "f03-v2-example-3",
-          "title": "Две строки возврата",
+          "title": "Пустая корзина",
           "sectionFile": "expanded/m01/f03/examples.md"
         },
         {
           "id": "f03-v2-example-4",
-          "title": "Конфликт test data",
+          "title": "Дефект на границе скидки",
           "sectionFile": "expanded/m01/f03/examples.md"
         },
         {
           "id": "f03-v2-example-5",
-          "title": "Root cause разных правил",
+          "title": "Устаревшее ожидание теста",
           "sectionFile": "expanded/m01/f03/examples.md"
         }
       ],
