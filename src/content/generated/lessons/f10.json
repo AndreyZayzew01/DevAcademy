@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f10-v2-example-1",
-          "title": "Правильность и скорость",
+          "title": "Быстрый поиск с ошибками",
           "sectionFile": "expanded/m01/f10/examples.md"
         },
         {
           "id": "f10-v2-example-2",
-          "title": "Cached workload",
+          "title": "Автоматическая проверка доступности",
           "sectionFile": "expanded/m01/f10/examples.md"
         },
         {
           "id": "f10-v2-example-3",
-          "title": "403 с запрещёнными данными",
+          "title": "Проверки авторизации",
           "sectionFile": "expanded/m01/f10/examples.md"
         },
         {
           "id": "f10-v2-example-4",
-          "title": "Динамический keyboard path",
+          "title": "Время до появления списка",
           "sectionFile": "expanded/m01/f10/examples.md"
         },
         {
           "id": "f10-v2-example-5",
-          "title": "Health без всех результатов",
+          "title": "Восстановление заказов",
           "sectionFile": "expanded/m01/f10/examples.md"
         }
       ],
