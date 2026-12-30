@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f11-v2-example-1",
-          "title": "Confirmation с существенными условиями",
+          "title": "Исправление промокода",
           "sectionFile": "expanded/m01/f11/examples.md"
         },
         {
           "id": "f11-v2-example-2",
-          "title": "Общий форматтер",
+          "title": "Новый дефект после исправления",
           "sectionFile": "expanded/m01/f11/examples.md"
         },
         {
           "id": "f11-v2-example-3",
-          "title": "Smoke с сохранением",
+          "title": "25 минут до релиза",
           "sectionFile": "expanded/m01/f11/examples.md"
         },
         {
           "id": "f11-v2-example-4",
-          "title": "Разные определения sanity",
+          "title": "Сборка или тестовые данные",
           "sectionFile": "expanded/m01/f11/examples.md"
         },
         {
           "id": "f11-v2-example-5",
-          "title": "Миграция как изменение",
+          "title": "Что входит в Sanity",
           "sectionFile": "expanded/m01/f11/examples.md"
         }
       ],
