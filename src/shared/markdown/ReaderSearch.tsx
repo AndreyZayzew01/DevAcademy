@@ -8,6 +8,8 @@ export function ReaderSearch({root,text}:{root:RefObject<HTMLDivElement|null>;te
  useEffect(()=>{clearOwned();setMatches([]);setIndex(-1);setSearched(false);return clearOwned},[text,clearOwned])
  function show(items:Range[],position:number){
   const range=items[position];if(!range)return
+  const answer=range.startContainer.parentElement?.closest<HTMLDetailsElement>('details[data-study-answer]')
+  if(answer)answer.open=true
   const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range)
   owned.current=selection?.rangeCount===1?selection.getRangeAt(0):null
   range.startContainer.parentElement?.scrollIntoView?.({block:'center',behavior:'instant'})

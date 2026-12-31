@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f12-v2-example-1",
-          "title": "API по матрице ролей",
+          "title": "Авторизация",
           "sectionFile": "expanded/m01/f12/examples.md"
         },
         {
           "id": "f12-v2-example-2",
-          "title": "Пустой список в структуре",
+          "title": "Скидка от 5 000 ₽",
           "sectionFile": "expanded/m01/f12/examples.md"
         },
         {
           "id": "f12-v2-example-3",
-          "title": "Очередь и индекс поиска",
+          "title": "Создание пользователя через API",
           "sectionFile": "expanded/m01/f12/examples.md"
         },
         {
           "id": "f12-v2-example-4",
-          "title": "100% statements и missing role",
+          "title": "Закрытие задачи",
           "sectionFile": "expanded/m01/f12/examples.md"
         },
         {
           "id": "f12-v2-example-5",
-          "title": "DB row против доступного чтения",
+          "title": "Очередь и поисковый индекс",
           "sectionFile": "expanded/m01/f12/examples.md"
         }
       ],

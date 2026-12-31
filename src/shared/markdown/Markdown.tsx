@@ -1,5 +1,5 @@
 import { Button, Input } from '@/shared/ui'
-import { useId, useRef, useState, type ReactNode } from 'react'
+import { Children, useId, useRef, useState, type ReactNode } from 'react'
 import {ReaderSearch} from './ReaderSearch'
 import { ArrowDown, Copy, List } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
@@ -78,6 +78,20 @@ export function Markdown({ value, contents = false }: { value: string; contents?
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[[rehypeHighlight, { plainText: ['diagram'] }]]}
         components={{
+          blockquote({ node, children }) {
+            const first = node?.children.find(child => child.type === 'element')
+            if (!first || source(first).trim() !== 'Показать ответ') {
+              return <blockquote>{children}</blockquote>
+            }
+            const items = Children.toArray(children)
+            const marker = items.findIndex(item => typeof item !== 'string')
+            return (
+              <details className="lesson-toc" data-study-answer="">
+                <summary>Показать ответ</summary>
+                {items.slice(marker + 1)}
+              </details>
+            )
+          },
           h2({ node, children }) {
             return <h2 id={anchor(node?.position?.start.line ?? 0)}>{children}</h2>
           },
