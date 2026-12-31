@@ -1,0 +1,48 @@
+import {test,expect} from '@playwright/test'
+
+test('Виды тестирования — профили, интервью, сохранённые решения и необязательные задания',async({page})=>{
+  test.setTimeout(90000)
+  await page.goto('/lessons/f10?tab=practice')
+  const cards=page.locator('article.study-work:visible')
+  await expect(cards).toHaveCount(10)
+  const load=cards.nth(2)
+  for(const [i,name] of ['Load','Stress','Spike','Endurance'].entries()){
+    await load.getByRole('combobox').nth(i).selectOption({label:name+' Testing'})
+  }
+  await expect(load.locator('figure')).toHaveCount(0)
+  await load.getByText('Проверить ответ').click()
+  await load.getByText('Сверить с эталоном').click()
+  await expect(load.locator('figure svg')).toHaveCount(4)
+  await page.evaluate(()=>{
+    const data=JSON.parse(localStorage.getItem('devacademy.progress')!)
+    data.tasks['f10-t5']={answer:['Старый план проверки квитанции'],result:'saved'}
+    data.tasks['f10-v2-p95-errors']={answer:['Старый выбор'],result:'correct'}
+    localStorage.setItem('devacademy.progress',JSON.stringify(data))
+  })
+  await page.reload()
+  await expect(cards.nth(6).getByRole('textbox')).toHaveValue('Старый план проверки квитанции')
+  await expect(cards.nth(5).getByRole('textbox')).toHaveValue('')
+  await page.setViewportSize({width:375,height:812})
+  await page.getByRole('button',{name:'Включить тёмную тему',exact:true}).click()
+  const card=cards.nth(9)
+  await expect(card.getByText('Уточнения интервьюера')).toHaveCount(0)
+  await card.getByRole('button',{name:'Подсказка 1',exact:true}).click()
+  await expect(card.getByText(/завершить перевод без/)).toBeVisible()
+  await card.getByRole('textbox').fill('Сравню устройства')
+  await page.reload()
+  await expect(card.getByRole('textbox')).toHaveValue('Сравню устройства')
+  await expect(card.getByText('Уточнения интервьюера')).toHaveCount(0)
+  await card.getByText('Сохранить решение').click()
+  await expect(card.getByText('Уточнения интервьюера')).toBeVisible()
+  await card.getByRole('textbox').fill('Сравню устройства и версии')
+  await card.getByText('Сохранить решение').click()
+  await card.getByText('Сверить с эталоном').click()
+  await card.getByText('Подробный разбор и ответы на уточнения').click()
+  await expect(card.getByRole('table')).toBeVisible()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('devacademy.progress')!).tasks['f10-quality-10'].attempts.length)).toBe(2)
+  await page.goto('/lessons/f10?tab=advanced-practice')
+  await expect(cards).toHaveCount(5)
+  await expect(cards.last().getByText(/1,4 секунды/)).toHaveCount(0)
+  await expect(page.getByText(/по желанию/).first()).toBeVisible()
+})

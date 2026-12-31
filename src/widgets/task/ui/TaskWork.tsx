@@ -1,3 +1,4 @@
+import { LoadProfiles } from './LoadProfiles'
 import { useId, useState } from 'react'
 import { Check, ChevronDown, Lightbulb, Pencil, RotateCcw, Save } from 'lucide-react'
 import type { Task } from '@/content'
@@ -46,8 +47,17 @@ export function TaskWork({ task }: { task: Task }) {
     : answer.some((item) => item.trim())
   const scored = !objective && !!task.expected
   const requirements = task.lessonId === 'f08' && !!task.practice
-  const complex = task.practice && (task.practice.number >= 9 || (requirements && [6,8].includes(task.practice.number)))
-  const interview = requirements && !!task.practice?.followUp
+  const quality = task.lessonId === 'f10' && !!task.practice
+  const complex = task.practice && (task.practice.number >= (quality ? 7 : 9) || (requirements && [6,8].includes(task.practice.number)))
+  const interview = (requirements || quality) && !!task.practice?.followUp
+  const n = task.practice?.number ?? 0
+  const block = task.learning?.mode === 'advanced' ? 'Продвинутая практика'
+    : interview || n >= 13 ? 'Техническое собеседование'
+    : n <= 4 ? 'Закрепление материала'
+    : quality ? 'Практическое применение'
+    : n > 8 ? 'Рабочие ситуации'
+    : requirements ? 'Анализ требований'
+    : task.lessonId === 'l01' ? 'Анализ проверок' : 'Понимание процессов'
   const noHints=!!active?.noHints
   function save(id:string,value:string[],result:TaskResult) {
     if(task.learning)learningSave(id,task.lessonId,value,result,result==='self-checked'?'Самооценка по критериям; код не запускался':result==='saved'?'Ответ сохранён; выполнение не подтверждено':'Сверка с формальным ключом',confidence)
@@ -76,7 +86,7 @@ export function TaskWork({ task }: { task: Task }) {
   }
   return (
     <article className="study-work study-card">
-      {task.practice && <strong>{task.practice.number > 15 ? 'Продвинутая практика' : task.practice.number <= 4 ? 'Закрепление материала' : task.practice.number <= 8 ? (requirements ? 'Анализ требований' : task.lessonId === 'l01' ? 'Анализ проверок' : 'Понимание процессов') : task.practice.number <= 12 ? 'Рабочие ситуации' : 'Техническое собеседование'} · №{task.practice.number} · {task.practice.time} мин</strong>}
+      {task.practice && <strong>{block} · №{n} · {task.practice.time} мин</strong>}
       <div className="study-work-head">
         <div>
           <div className="study-meta">
@@ -282,13 +292,21 @@ export function TaskWork({ task }: { task: Task }) {
         )}
       </div>
       {task.practice?.followUp && (task.lessonId === 'l01' || interview ? entry && !newAttempt : current) &&
-        <section><strong>{task.practice.number >= 13 ? 'Уточнения интервьюера' : 'Дополнительный вопрос'}</strong>
+        <section><strong>{interview || n >= 13 ? 'Уточнения интервьюера' : 'Дополнительный вопрос'}</strong>
           <Markdown value={task.practice.followUp} />
         </section>}
       {current && showSolution && (
         <section className="study-reference">
           <h4>Эталонное решение</h4>
-          <Markdown value={task.solution} />
+          {quality && interview && task.learning ? <>
+            <h4>Краткий ответ</h4>
+            <Markdown value={task.learning.solutionSteps[0]} />
+            <details className="study-hint">
+              <summary>Подробный разбор и ответы на уточнения</summary>
+              <Markdown value={task.solution.slice(task.learning.solutionSteps[0].length).trim()} />
+            </details>
+          </> : <Markdown value={task.solution} />}
+          {task.id === 'f10-quality-3' && <LoadProfiles />}
           {task.mistakes && (
             <>
               <h4>Типичные ошибки</h4>
@@ -299,7 +317,7 @@ export function TaskWork({ task }: { task: Task }) {
               </ul>
             </>
           )}
-          {scored && <AnswerScore balanced={(requirements || task.lessonId==='l01') && complex} scale={task.practice ? complex ? 10 : 5 : undefined} id={task.id} answer={answer.join('\n')} criteria={task.criteria} />}
+          {scored && <AnswerScore balanced={(quality || requirements || task.lessonId==='l01') && complex} scale={task.practice ? complex ? 10 : 5 : undefined} id={task.id} answer={answer.join('\n')} criteria={task.criteria} />}
           {scored && scores?.some((s) => s.answer === answer.join('\n')) && (
             <Button
               type="button"

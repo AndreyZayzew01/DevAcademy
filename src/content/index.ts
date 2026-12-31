@@ -72,7 +72,8 @@ const publishedLessons = [
 export const lessons=publishedLessons.map(lesson=>foundationsLearning[lesson.id]?{...lesson,learning:foundationsLearning[lesson.id],minutes:70}:designLearning[lesson.id]?{...lesson,learning:designLearning[lesson.id],minutes:70}:documentationLearning[lesson.id]?{...lesson,learning:documentationLearning[lesson.id],minutes:70}:lesson.id==='l02'?{...lesson,learning:boundaryLearning,minutes:70}:lesson.id==='net17'?{...lesson,learning:corsLearning,minutes:85}:lesson.id==='arch01'?{...lesson,learning:architectureBasics,minutes:70}:lesson.id==='arch02'?{...lesson,learning:clientLearning,minutes:70}:lesson.id==='arch03'?{...lesson,learning:layerLearning,minutes:70}:lesson.id==='arch04'?{...lesson,learning:monolithLearning,minutes:70}:lesson.id==='arch05'?{...lesson,learning:microserviceLearning,minutes:70}:lesson.id==='arch06'?{...lesson,learning:syncLearning,minutes:70}:lesson.id==='arch07'?{...lesson,learning:asyncLearning,minutes:70}:lesson.id==='arch08'?{...lesson,learning:protocolLearning,minutes:70}:lesson.id==='arch09'?{...lesson,learning:gatewayLearning,minutes:70}:operationsLearning[lesson.id]?{...lesson,learning:operationsLearning[lesson.id],minutes:70}:lesson.id==='arch14'?{...lesson,learning:brokerLearning,minutes:100}:lesson.id==='api19'?{...lesson,learning:idempotencyLearning,minutes:100}:lesson.id==='oas12'?{...lesson,learning:schemaLearning,minutes:100}:lesson.id==='pm09'?{...lesson,learning:postmanScopesLearning,minutes:90}:lesson)
 import { levelsPractice } from './expanded/m01/f09/practice'
 import { requirementsPractice } from './expanded/m01/f08/practice'
-const revisedPractice = [...requirementsPractice, ...levelsPractice]
+import { qualityPractice } from './expanded/m01/f10/practice'
+const revisedPractice = [...requirementsPractice, ...levelsPractice, ...qualityPractice]
 const revisedIds = new Set(revisedPractice.map(task => task.id))
 export const tasks = [
   ...originalTasks,

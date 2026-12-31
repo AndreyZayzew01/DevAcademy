@@ -138,6 +138,7 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
             </article>
           )}
           {(['advanced','examples','summary'] as const).map(section=>tab===section&&lesson.learning?.sectionFiles[section]?<LearningSection key={lesson.learning.sectionFiles[section]} file={lesson.learning.sectionFiles[section]!} lessonId={lesson.id} section={section}/>:null)}
+          {tab==='advanced-practice'&&lesson.id==='f10'&&<p>Эти пять заданий можно пройти по желанию. Для завершения основной практики они не нужны.</p>}
           {tab==='advanced-practice'&&advanced.map(task=><TaskWork key={task.id} task={task}/>)}
           {tab==='live'&&practice.filter(task=>task.learning?.mode==='live-coding').map(task=><TaskWork key={task.id} task={task}/>)}
           {tab==='checkpoint'&&<TopicCheckpoint lesson={lesson} tasks={practice}/>}
