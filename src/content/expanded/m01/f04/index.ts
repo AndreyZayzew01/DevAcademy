@@ -20,4 +20,4 @@ const questions: Interview[]=[
 ]
 export const f04Tasks=authorTasks('f04','verification-validation',['f01','f03'], rows)
 export const f04Questions=authorQuestions('f04','verification-validation', questions)
-export const f04Learning=authorLearning('f04','verification-validation',['f01','f03'],['Различать цели и методы проверки.','Проектировать наблюдаемую пользовательскую задачу.','Согласовывать требования нескольких потребителей.'],['CSV и одинаковые оплаты','Макет списка','Ручной успех и broken contract','Смещённая выборка','Миграция формата'],['check-axis','check-oracle','check-release'],'D1 f04: legacy сохранён; 10 новых задач/5 вопросов. Review ожидается.')
+export const f04Learning=authorLearning('f04','verification-validation',['f01','f03'],['Различать цели и методы проверки.','Проектировать наблюдаемую пользовательскую задачу.','Согласовывать требования нескольких потребителей.'],['Выгрузка платежей в CSV','Разные задачи пользователей','Место чтения в DevAcademy','Кого пригласили на проверку','Совместимость версий'],['check-axis','check-oracle','check-release'],'D1 f04: legacy сохранён; 10 новых задач/5 вопросов. Review ожидается.')

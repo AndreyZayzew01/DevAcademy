@@ -41,27 +41,27 @@
       "workedExamples": [
         {
           "id": "f04-v2-example-1",
-          "title": "CSV и одинаковые оплаты",
+          "title": "Выгрузка платежей в CSV",
           "sectionFile": "expanded/m01/f04/examples.md"
         },
         {
           "id": "f04-v2-example-2",
-          "title": "Макет списка",
+          "title": "Разные задачи пользователей",
           "sectionFile": "expanded/m01/f04/examples.md"
         },
         {
           "id": "f04-v2-example-3",
-          "title": "Ручной успех и broken contract",
+          "title": "Место чтения в DevAcademy",
           "sectionFile": "expanded/m01/f04/examples.md"
         },
         {
           "id": "f04-v2-example-4",
-          "title": "Смещённая выборка",
+          "title": "Кого пригласили на проверку",
           "sectionFile": "expanded/m01/f04/examples.md"
         },
         {
           "id": "f04-v2-example-5",
-          "title": "Миграция формата",
+          "title": "Совместимость версий",
           "sectionFile": "expanded/m01/f04/examples.md"
         }
       ],
