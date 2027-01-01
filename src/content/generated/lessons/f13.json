@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f13-v2-example-1",
-          "title": "Миссия и oracle",
+          "title": "Корзина после обновления",
           "sectionFile": "expanded/m01/f13/examples.md"
         },
         {
           "id": "f13-v2-example-2",
-          "title": "Два представления",
+          "title": "Дублирование комментария",
           "sectionFile": "expanded/m01/f13/examples.md"
         },
         {
           "id": "f13-v2-example-3",
-          "title": "Прерванная сессия",
+          "title": "Частичный возврат и отчёт",
           "sectionFile": "expanded/m01/f13/examples.md"
         },
         {
           "id": "f13-v2-example-4",
-          "title": "Неизвестное требование",
+          "title": "Повтор банковского перевода",
           "sectionFile": "expanded/m01/f13/examples.md"
         },
         {
           "id": "f13-v2-example-5",
-          "title": "Артефакт для команды",
+          "title": "Сценарий для Playwright",
           "sectionFile": "expanded/m01/f13/examples.md"
         }
       ],
