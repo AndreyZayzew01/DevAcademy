@@ -37,3 +37,45 @@ test('credentialed mode rejects wildcard even without cookies and preflight omit
  expect(events[1].cookie).toContain('demo_session=synthetic')
  expect(events[1].authorization).toBe('Bearer synthetic')
 })
+
+test('one HTTP 401 can be readable or hidden from a page',async({page})=>{
+ for(const path of ['/session-readable','/session-hidden']){
+  const url=lab.apiOrigin+path
+  const result=await page.evaluate(async target=>{
+   const response=await fetch(target).catch((error:Error)=>error.name)
+   if(typeof response==='string')return response
+   return {status:response.status,ok:response.ok,id:response.headers.get('X-Request-ID'),body:await response.json()}
+  },url)
+  await expect.poll(()=>lab.events.find(event=>event.path===path)?.status).toBe(401)
+  expect(lab.events.filter(event=>event.path===path).map(event=>event.method)).toEqual(['GET'])
+  expect(result).toEqual(path==='/session-readable'
+   ?{status:401,ok:false,id:'lab-session',body:{reason:'session-required'}}
+   :'TypeError')
+ }
+})
+
+test('missing permission for a request header stops PUT despite OPTIONS 204',async({page})=>{
+ const before=lab.writes()
+ const result=await page.evaluate(async url=>{
+  try{await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json','X-Trace-ID':'lab'},body:'{}'});return 'readable'}
+  catch(error){return (error as Error).name}
+ },lab.apiOrigin+'/missing-field')
+ expect(result).toBe('TypeError')
+ expect(lab.events.filter(event=>event.path==='/missing-field').map(event=>event.method)).toEqual(['OPTIONS'])
+ await expect.poll(()=>lab.events.find(event=>event.path==='/missing-field')?.status).toBe(204)
+ expect(lab.writes()).toBe(before)
+})
+
+test('preflight cache lifetime is independent of HTTP no-store',async({page})=>{
+ for(const path of ['/cached-put','/uncached-put']){
+  const before=lab.writes()
+  const statuses=await page.evaluate(async url=>{
+   const send=async()=> (await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:'{}'})).status
+   return [await send(),await send()]
+  },lab.apiOrigin+path)
+  expect(statuses).toEqual([200,200])
+  expect(lab.events.filter(event=>event.path===path).map(event=>event.method)).toEqual(
+   path==='/cached-put'?['OPTIONS','PUT','PUT']:['OPTIONS','PUT','OPTIONS','PUT'])
+  expect(lab.writes()-before).toBe(2)
+ }
+})

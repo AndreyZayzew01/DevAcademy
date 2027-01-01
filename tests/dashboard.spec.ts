@@ -29,7 +29,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   test(`верхняя панель остаётся доступной при прокрутке урока (${viewport.width}px)`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await page.goto('/lessons/f01')
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('.study-page-head').getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.locator('.study-reading .study-markdown')).toBeVisible()
 
     const topbar = page.getByRole('banner')

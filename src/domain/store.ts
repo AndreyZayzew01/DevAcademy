@@ -1,4 +1,5 @@
 import {guideSchema,migrateGuides,type GuideState} from './questionGuide'
+import {emptyKnowledge,knowledgeSchema,type KnowledgeState} from './learning-progress'
 import { create } from 'zustand'
 import { finishExam, scoreSchema, practiceScoreSchema, type ExamItem, type Points } from './assessment'
 import {
@@ -27,6 +28,7 @@ export interface ProgressState {
   setFlag(id: string, flag: Flag, checked: boolean): void
   rateLesson(id: string, score: number): void
   saveNote(id: string, text: string): void
+  updateKnowledge(fn:(prev:KnowledgeState)=>KnowledgeState):void
   toggleFavorite(id: string): void
   saveTask(id: string, answer: string[], result: TaskResult): void
   recordHint(id: string): void
@@ -266,6 +268,10 @@ export function createProgressStore(repository: ProgressRepository) {
           previous.note === text ? previous : { ...previous, note: text },
         ),
       )
+    },
+    updateKnowledge(fn){
+      change(data=>({...data,learningProgress:{...data.learningProgress,
+        knowledge:knowledgeSchema.parse(fn(data.learningProgress.knowledge??emptyKnowledge))}}))
     },
     toggleFavorite(id) {
       change((data) => ({

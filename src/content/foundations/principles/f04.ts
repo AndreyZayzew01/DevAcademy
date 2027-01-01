@@ -1,6 +1,7 @@
+import {upgradeReasoning} from '../../knowledge/reasoning'
 import type { Task, Question } from '../../types'
 
-export const tasks: Task[] = [
+const original: Task[] = [
   {
     id: 'f04-t1',
     lessonId: 'f04',
@@ -119,6 +120,8 @@ export const tasks: Task[] = [
     mistakes: ['Отвергнуть жалобы, сославшись на подпись менеджера.'],
   },
 ]
+
+export const tasks: Task[] = original.map(upgradeReasoning)
 
 export const questions: Question[] = [
   {

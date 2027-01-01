@@ -5,7 +5,17 @@ const answer=z.array(z.string().max(50000)).max(40)
 const hintLevel=z.number().int().min(1).max(4)
 const activeSchema=z.object({id:safeId,startedAt:timestamp,noHints:z.boolean(),hintLevels:z.array(hintLevel).max(4),solutionViewed:z.boolean(),referencePreviouslyViewed:z.boolean(),answer,closed:z.boolean()})
 const attemptSchema=z.object({id:safeId,sessionId:safeId,taskId:safeId,lessonId:safeId,at:timestamp,startedAt:timestamp,answer,result:z.enum(['correct','incorrect','saved','self-checked']),source:z.enum(['objective','self-assessment','draft']),assistance:z.enum(['none','minor-help','major-help','reference-studied']),hintLevels:z.array(hintLevel).max(4),solutionViewed:z.boolean(),referencePreviouslyViewed:z.boolean(),noHints:z.boolean(),feedback:z.string().max(10000),expected:z.string().max(50000).optional(),confidence:z.number().int().min(0).max(5).optional()})
-export const learningProgressSchema=z.object({active:z.record(safeId,activeSchema),attempts:z.record(safeId,z.array(attemptSchema)),referenceViews:z.record(safeId,timestamp),mistakeNotes:z.record(safeId,z.object({category:z.string().max(120),comment:z.string().max(10000),updatedAt:timestamp})),reading:z.record(safeId,z.object({section:z.string().max(80),scrollTop:z.number().finite().nonnegative(),updatedAt:timestamp}))})
+const step=z.object({
+ id:safeId,rule:z.string().max(240),fact:z.string().max(10000),why:z.string().max(10000),
+ result:z.string().max(10000),next:z.string().max(10000),question:z.string().max(10000)
+})
+export const knowledgeSchema=z.object({
+ bookmark:z.array(safeId),review:z.array(safeId),studied:z.array(safeId),
+ chains:z.record(safeId,z.array(step))
+})
+export type KnowledgeState=z.infer<typeof knowledgeSchema>
+export const emptyKnowledge:KnowledgeState={bookmark:[],review:[],studied:[],chains:{}}
+export const learningProgressSchema=z.object({knowledge:knowledgeSchema.optional(),active:z.record(safeId,activeSchema),attempts:z.record(safeId,z.array(attemptSchema)),referenceViews:z.record(safeId,timestamp),mistakeNotes:z.record(safeId,z.object({category:z.string().max(120),comment:z.string().max(10000),updatedAt:timestamp})),reading:z.record(safeId,z.object({section:z.string().max(80),scrollTop:z.number().finite().nonnegative(),updatedAt:timestamp}))})
 export type LearningProgress=z.infer<typeof learningProgressSchema>
 export type LearningAttempt=z.infer<typeof attemptSchema>
 export function emptyLearningProgress():LearningProgress{return {active:{},attempts:{},referenceViews:{},mistakeNotes:{},reading:{}}}

@@ -1,0 +1,11 @@
+.knowledge-item{min-width:0;overflow-wrap:anywhere;padding-block:.85rem;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.knowledge-item summary{cursor:pointer;line-height:1.6}
+.knowledge-item[open]>summary{margin-bottom:1rem}
+.knowledge-item ol{list-style:decimal;padding-inline-start:1.5rem}
+.knowledge-actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+.knowledge-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem}
+.knowledge-filters>*{min-width:0;max-width:100%}
+.knowledge-actions [aria-pressed=true]{outline:2px solid currentColor}
+
+.knowledge-results{overflow:auto;max-height:55vh;overscroll-behavior:contain}
+.study-stack fieldset.study-stack select{max-width:100%;width:100%;min-width:0}

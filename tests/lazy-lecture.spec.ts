@@ -17,12 +17,16 @@ test('an API lesson requests its own lecture without eagerly requesting other AP
  await page.reload()
  await expect(page.getByRole('heading',{name:'Зачем это нужно',exact:true})).toBeVisible()
 })
-test('the published levels lesson retains both source documents in their original order',async({page})=>{
+test('l01 показывает разделы действующей расширенной лекции в исходном порядке',async({page})=>{
+ const lecture=page.waitForResponse(r=>r.url().includes('/expanded/m01/f09/lecture.md?'))
  await page.goto('/lessons/l01')
- const first=page.getByRole('heading',{name:'Один перевод, шесть вопросов к качеству',exact:true})
- const second=page.getByRole('heading',{name:'Где проверять оформление заказа',exact:true})
+ expect((await lecture).ok()).toBe(true)
+ const start='1. Зачем нужны уровни тестирования', end='8.2. Пример E2E-теста на Playwright'
+ const first=page.getByRole('heading',{name:start,exact:true})
+ const second=page.getByRole('heading',{name:end,exact:true})
  await expect(first).toBeVisible()
  await expect(second).toBeVisible()
  const headings=await page.locator('.study-markdown h2').allTextContents()
- expect(headings.indexOf('Один перевод, шесть вопросов к качеству')).toBeLessThan(headings.indexOf('Где проверять оформление заказа'))
+ expect(headings.indexOf(start)).toBeGreaterThanOrEqual(0)
+ expect(headings.indexOf(start)).toBeLessThan(headings.indexOf(end))
 })

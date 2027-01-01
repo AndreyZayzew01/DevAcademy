@@ -2,6 +2,7 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { Button, LoadingSkeleton } from '@/shared/ui'
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
 import {
+  BookOpen,
   BarChart3,
   Bookmark,
   Check,
@@ -35,6 +36,7 @@ const groups = [
       { url: '/', name: 'Главная', icon: House },
       { url: '/roadmap', name: 'Карта обучения', icon: Route },
       { url: '/modules', name: 'Учебные модули', icon: Layers3 },
+      { url: '/knowledge', name: 'Справочник', icon: BookOpen },
       { url: '/practice', name: 'Практика', icon: CodeXml },
       { url: '/questions', name: 'Банк вопросов', icon: MessagesSquare },
     ],
@@ -69,7 +71,7 @@ export function Shell() {
       ? 'Урок'
       : location.pathname === '/settings'
         ? 'Настройки'
-        : 'Страница')
+        : location.pathname === '/playground/sql' ? 'SQL-тренажёр' : 'Страница')
   useEffect(() => {
     document.documentElement.dataset.theme = data.theme
     document.documentElement.style.colorScheme = data.theme

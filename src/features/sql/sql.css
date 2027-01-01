@@ -1,0 +1,163 @@
+.sql-lab {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.sql-lab h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.sql-lab h2 {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+.sql-lab h3,
+.sql-lab .ui-plain {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sql-lab h3 {
+  font-size: 16px;
+  font-weight: 750;
+}
+.sql-lab small {
+  color: var(--accent);
+  font-weight: 750;
+  letter-spacing: 0.06em;
+}
+.sql-head,
+.sql-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sql-head {
+  justify-content: space-between;
+}
+.sql-head label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 650;
+  max-width: 100%;
+}
+.sql-layout,
+.sql-stack {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sql-layout {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  margin-top: 18px;
+}
+.sql-lab article {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(14px, 1.6vw, 24px);
+}
+.sql-info,
+.sql-lab pre {
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 12px;
+  margin: 12px 0;
+  white-space: pre-wrap;
+}
+.sql-error {
+  background: var(--danger-fill);
+  color: var(--danger-text);
+}
+.sql-actions,
+.sql-lab p,
+.sql-lab details,
+.sql-log > div {
+  margin-top: 12px;
+}
+.sql-lab details,
+.sql-log > div {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+.sql-lab summary,
+.sql-lab .ui-plain,
+.sql-status {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 650;
+}
+.sql-lab summary,
+.sql-lab code,
+.sql-scroll {
+  font:
+    13px/1.65 Consolas,
+    monospace;
+}
+.sql-lab code {
+  display: block;
+  margin: 6px 0;
+}
+.sql-muted,
+.sql-lab .ui-plain,
+.sql-status {
+  font-size: 12px;
+}
+.sql-muted {
+  color: var(--muted);
+}
+.sql-status {
+  cursor: auto;
+  margin: 4px 0 10px;
+}
+.sql-scroll,
+.sql-log {
+  overflow: auto;
+  max-height: 340px;
+  margin-top: 10px;
+}
+.sql-scroll table {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+.sql-scroll th,
+.sql-scroll td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.sql-scroll th {
+  position: sticky;
+  top: 0;
+  background: var(--soft);
+}
+.sql-editor {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.sql-editor .cm-editor {
+  height: 210px;
+  font-size: 15px;
+}
+.sql-editor .cm-scroller {
+  overflow: auto;
+}
+.sql-editor .cm-editor.cm-focused {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+.sql-wide .cm-editor {
+  height: 52vh;
+}
+@media (max-width: 1040px) {
+  .sql-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

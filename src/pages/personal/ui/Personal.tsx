@@ -58,6 +58,7 @@ export function Favorites() {
   return (
     <>
       <PageTitle title="Избранное" description="Сохранённые материалы для быстрого доступа." />
+      <Link className="study-link" to="/knowledge?filter=bookmark">Избранные карточки знаний</Link>
       {items.length ? (
         <section className="panel list-panel">
           {items.map((i) => (
@@ -111,6 +112,7 @@ export function Reviews() {
         title="Повторение материала"
         description="Вернитесь к теме и оцените понимание, чтобы назначить следующее повторение."
       />
+      <Link className="study-link" to="/knowledge?filter=review">Повторить карточки знаний</Link>
       {repeatQuestions.length>0 && <section className="study-card">
         <h2>Повторить вопросы · Модуль 01</h2>
         {repeatQuestions.map(q=><p key={q.id}><Link className="study-link" to={'/lessons/'+q.lessonId+'?tab=questions&guide='+q.id}>{q.title}</Link></p>)}

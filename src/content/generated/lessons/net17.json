@@ -122,6 +122,11 @@
         "Различены browser и CLI.",
         "CORS не подменяет authorization.",
         "Собраны browser evidence."
+      ],
+      "knowledgeIds": [
+        "COR-D02",
+        "COR-D03",
+        "COR-A06"
       ]
     },
     {
@@ -137,6 +142,11 @@
         "OPTIONS предваряет запрос.",
         "Method/headers названы.",
         "Уточнена browser policy."
+      ],
+      "knowledgeIds": [
+        "COR-C01",
+        "COR-R01",
+        "COR-A01"
       ]
     },
     {
@@ -152,6 +162,9 @@
         "Несовместимость выявлена.",
         "Нужен explicit origin.",
         "Allow-list проверяется безопасно."
+      ],
+      "knowledgeIds": [
+        "COR-R02"
       ]
     },
     {
@@ -167,6 +180,10 @@
         "Requested/allowed headers сравнены.",
         "Actual request может не уйти.",
         "Проверяется UI feedback."
+      ],
+      "knowledgeIds": [
+        "COR-A01",
+        "COR-A02"
       ]
     },
     {
@@ -182,6 +199,11 @@
         "Origin и headers указаны.",
         "Секреты не сохраняются.",
         "Browser context включён."
+      ],
+      "knowledgeIds": [
+        "COR-A02",
+        "COR-A06",
+        "CKI-A04"
       ]
     },
     {
@@ -262,7 +284,10 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-D01"
+      ]
     },
     {
       "id": "net17-v2-preflight-inputs",
@@ -343,7 +368,11 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-C01",
+        "COR-A01"
+      ]
     },
     {
       "id": "net17-v2-include-empty",
@@ -422,7 +451,10 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-R02"
+      ]
     },
     {
       "id": "net17-v2-post-effect",
@@ -495,7 +527,11 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-A02",
+        "COR-P01"
+      ]
     },
     {
       "id": "net17-v2-actual-headers",
@@ -568,7 +604,12 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-A01",
+        "COR-C02",
+        "COR-A02"
+      ]
     },
     {
       "id": "net17-v2-exposure",
@@ -647,7 +688,10 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-R04"
+      ]
     },
     {
       "id": "net17-v2-cookie-missing",
@@ -720,7 +764,12 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-R02",
+        "CKI-A01",
+        "CKI-R03"
+      ]
     },
     {
       "id": "net17-v2-cli-evidence",
@@ -792,7 +841,11 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-D03",
+        "COR-A06"
+      ]
     },
     {
       "id": "net17-v2-readable-401",
@@ -871,7 +924,11 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-C02",
+        "STS-R05"
+      ]
     },
     {
       "id": "net17-v2-cache",
@@ -943,7 +1000,12 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-D04",
+        "COR-A05",
+        "COR-R05"
+      ]
     },
     {
       "id": "net17-v2-allowlist",
@@ -1015,7 +1077,11 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-D01",
+        "COR-A03"
+      ]
     },
     {
       "id": "net17-v2-preflight-auth",
@@ -1088,7 +1154,12 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-R03",
+        "COR-A01",
+        "IAM-D02"
+      ]
     },
     {
       "id": "net17-v2-csrf",
@@ -1160,7 +1231,11 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-P01",
+        "CKI-C02"
+      ]
     },
     {
       "id": "net17-v2-error-matrix",
@@ -1232,7 +1307,12 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-A04",
+        "COR-A02",
+        "IAM-A02"
+      ]
     },
     {
       "id": "net17-v2-browser-code",
@@ -1304,7 +1384,11 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-A06",
+        "COR-A01"
+      ]
     },
     {
       "id": "net17-v2-allowlist-code",
@@ -1376,7 +1460,11 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-D01",
+        "COR-A03"
+      ]
     },
     {
       "id": "net17-v2-transfer-case",
@@ -1451,7 +1539,12 @@
           "net16",
           "api19"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-A02",
+        "MTH-A02",
+        "STS-A03"
+      ]
     },
     {
       "id": "net17-v2-check-preflight",
@@ -1530,7 +1623,11 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-R01",
+        "COR-A01"
+      ]
     },
     {
       "id": "net17-v2-check-retry",
@@ -1602,7 +1699,11 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-A02",
+        "MTH-A02"
+      ]
     },
     {
       "id": "net17-v2-check-exposure",
@@ -1681,7 +1782,11 @@
           "net17",
           "net16"
         ]
-      }
+      },
+      "knowledgeIds": [
+        "COR-R04",
+        "COR-R02"
+      ]
     }
   ],
   "questions": [

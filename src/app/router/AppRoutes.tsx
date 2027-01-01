@@ -19,6 +19,7 @@ function lazyStudy<Key extends string, Module extends Record<Key, ComponentType>
 }
 
 const ModulePage = lazyStudy(() => import('@/pages/module'), 'ModulePage')
+const KnowledgeBase = lazyStudy(() => import('@/features/knowledge'), 'KnowledgeBase')
 const LessonPage = lazyStudy(() => import('@/pages/lesson'), 'LessonPage')
 const PracticePage = lazyStudy(() => import('@/pages/library'), 'PracticePage')
 const QuestionsPage = lazyStudy(() => import('@/pages/library'), 'QuestionsPage')
@@ -48,10 +49,13 @@ const NetworkToolsPage = lazyStudy(() => import('@/pages/network-tools-page'), '
 const NetworkExam = lazyStudy(() => import('@/widgets/exam'), 'NetworkExam')
 const Interview = lazyStudy(() => import('@/widgets/interview'), 'Interview')
 
+const SqlPlayground = lazy(() => import('@/features/sql'))
+
 export function AppRoutes() {
   return (
     <Routes>
       <Route element={<Shell />}>
+        <Route path="playground/sql" element={<SqlPlayground />} />
         <Route index element={<Dashboard />} />
         <Route path="roadmap" element={<Program key="roadmap" roadmap />} />
         <Route path="modules" element={<Program key="catalog" />} />
@@ -86,6 +90,7 @@ export function AppRoutes() {
         <Route path="modules/m01/reference" element={<Reference />} />
         <Route path="modules/:id" element={<ModulePage />} />
         <Route path="lessons/:id" element={<LessonPage />} />
+        <Route path="knowledge" element={<KnowledgeBase />} />
         <Route path="practice" element={<PracticePage />} />
         <Route path="questions" element={<QuestionsPage />} />
         <Route path="review" element={<Reviews />} />

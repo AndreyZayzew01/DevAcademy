@@ -3,11 +3,12 @@
 **HTTPS** — HTTP обмен, защищённый TLS. В упрощённом порядке client договаривается с server о параметрах, получает сертификатную цепочку и проверяет её для hostname в соответствии с trust store/policy. Затем устанавливается защищённый канал, внутри которого возможен HTTP обмен.
 
 ```diagram
-Browser opens HTTPS origin api.demo.test
+Браузер открывает api.demo.test через новое соединение TLS 1.3 с сертификатом сервера без ранних данных
 ClientHello предлагает поддерживаемые параметры и сообщает server name
-ServerHello выбирает общий вариант и предъявляет certificate chain
+ServerHello сообщает выбранные параметры
+Сервер передаёт цепочку отдельным сообщением Certificate и подтверждает владение ключом через CertificateVerify
 Client проверяет trust chain, срок действия и hostname/SAN
-TLS handshake завершается и формируются ключи канала
+Стороны завершают согласование сообщениями Finished
 HTTP request/response обмениваются внутри защищённого соединения
 ```
 

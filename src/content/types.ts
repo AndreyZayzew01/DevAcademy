@@ -40,6 +40,7 @@ export interface Lesson {
 
 export interface Task {
   practice?: {number: number; time: string; followUp?: string}
+  knowledgeIds?: string[]
   learning?: TaskLearning
   id: string
   lessonId: string

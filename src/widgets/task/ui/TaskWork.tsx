@@ -1,4 +1,5 @@
-import { LoadProfiles } from './LoadProfiles'
+import {reasoningIds} from '@/content/knowledge/links'
+import {TaskKnowledge} from '@/features/knowledge'
 import { useId, useState } from 'react'
 import { Check, ChevronDown, Lightbulb, Pencil, RotateCcw, Save } from 'lucide-react'
 import type { Task } from '@/content'
@@ -14,6 +15,7 @@ import {CodeDraftTools} from './CodeDraftTools'
 import { Button, Input, Select, AnswerField, ActionMenu, HistorySection } from '@/shared/ui'
 import { TaskDescriptionEditor } from './TaskDescriptionEditor'
 import { taskDescriptions } from './github-task-description'
+import { LoadProfiles } from './LoadProfiles'
 import './task-panel.css'
 
 export function TaskWork({ task }: { task: Task }) {
@@ -30,6 +32,7 @@ export function TaskWork({ task }: { task: Task }) {
   const [answer, setAnswer] = useState<string[]>(() => (task.learning ? active?.answer : undefined) ?? entry?.answer ?? [])
   const [openHints,setOpenHints]=useState<number[]>([])
   const [newAttempt,setNewAttempt]=useState(()=>!!task.learning&&!!active&&!active.closed&&active.id!==attempts?.[0]?.sessionId)
+  const [tooLong,setTooLong]=useState(false)
   const [showSolution, setShowSolution] = useState(false)
   const [checked, setChecked] = useState<string[]>([])
   const [confidence,setConfidence]=useState<number|undefined>(undefined)
@@ -71,6 +74,7 @@ export function TaskWork({ task }: { task: Task }) {
   }
 
   function edit(next: string[]) {
+    setTooLong(false)
     setAnswer(next)
     setShowSolution(false)
     setChecked([])
@@ -119,6 +123,14 @@ export function TaskWork({ task }: { task: Task }) {
       {descriptionPublished && (
         <p className="study-small" role="status">Правка сохранена в GitHub. Сборка GitHub Pages запущена.</p>
       )}
+      {!!task.knowledgeIds?.length&&!noHints&&task.learning?.mode!=='checkpoint'&&
+        <TaskKnowledge guided={task.learning?.mode==='guided'} key={`knowledge:${task.id}`} id={task.id} assist={()=>task.learning?help(task.id,1):recordHint(task.id)}
+          append={text=>{
+            const next=[answer[0],text].filter(Boolean).join('\n')
+            if(next.length>50000)setTooLong(true)
+            else edit([next])
+          }}/> }
+      {tooLong&&<p role="alert">Ответ превысит 50 000 символов. Сократите текст перед переносом. Черновик сохранён.</p>}
       {task.expected && !interview && <p className="study-muted">Результат работы · {task.expected}</p>}
       {task.fields ? (
         <div className="study-stack">
@@ -307,6 +319,11 @@ export function TaskWork({ task }: { task: Task }) {
             </details>
           </> : <Markdown value={task.solution} />}
           {task.id === 'f10-quality-3' && <LoadProfiles />}
+          {task.learning&&reasoningIds.includes(task.id)&&<>
+            <h4>Почему это важно</h4><p>{task.learning.rationale}</p>
+            {task.learning.alternatives.map(a=><div key={a.approach}><strong>Другой вариант</strong><p>{a.approach}</p><p>Когда подходит. {a.when}</p></div>)}
+            {task.learning.scenarios.map(s=><details key={s.input}><summary>Изменим условие. {s.input}</summary><p>{s.expected}</p></details>)}
+          </>}
           {task.mistakes && (
             <>
               <h4>Типичные ошибки</h4>

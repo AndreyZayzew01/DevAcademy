@@ -1,3 +1,4 @@
+import {LessonKnowledge} from '@/features/knowledge'
 import { Activity, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   BookOpen,
@@ -133,10 +134,11 @@ function LessonContent({ lesson,tasks,questions }: LessonBundle) {
           {tab==='theory'&&!lesson.learning?.sectionFiles.lecture&&lesson.markdownFile&&<LearningSection key={lesson.markdownFile.toString()} file={lesson.markdownFile} lessonId={lesson.id} section="theory"/>}
           {tab === 'theory' && !lesson.learning?.sectionFiles.lecture && !lesson.markdownFile && (
             <article className="study-card study-reading">
-              <ReadingPosition key={`${lesson.id}:theory`} lessonId={lesson.id} section="theory"/>
+              <ReadingPosition key={`${lesson.id}:theory`} lessonId={lesson.id} section="theory" lecture={lesson.markdown}/>
               <Markdown value={lesson.markdown} contents />
             </article>
           )}
+          {tab==='theory'&&<LessonKnowledge id={lesson.id}/>}
           {(['advanced','examples','summary'] as const).map(section=>tab===section&&lesson.learning?.sectionFiles[section]?<LearningSection key={lesson.learning.sectionFiles[section]} file={lesson.learning.sectionFiles[section]!} lessonId={lesson.id} section={section}/>:null)}
           {tab==='advanced-practice'&&lesson.id==='f10'&&<p>Эти пять заданий можно пройти по желанию. Для завершения основной практики они не нужны.</p>}
           {tab==='advanced-practice'&&advanced.map(task=><TaskWork key={task.id} task={task}/>)}

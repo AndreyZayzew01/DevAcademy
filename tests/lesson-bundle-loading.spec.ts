@@ -32,10 +32,11 @@ test('a late bundle cannot replace the lesson selected after it',async({page})=>
  await page.goto('/lessons/api01',{waitUntil:'domcontentloaded'})
  await requested
  await page.evaluate(()=>{history.pushState(null,'','/lessons/f01');dispatchEvent(new PopStateEvent('popstate'))})
- await expect(page.getByRole('heading',{name:'Введение в тестирование программного обеспечения',exact:true})).toBeVisible()
+ const title=page.locator('.study-page-head').getByRole('heading',{name:'Введение в тестирование программного обеспечения',exact:true})
+ await expect(title).toBeVisible()
  release();await finished
  await expect(page).toHaveURL(/\/lessons\/f01$/)
- await expect(page.getByRole('heading',{name:'Введение в тестирование программного обеспечения',exact:true})).toBeVisible()
+ await expect(title).toBeVisible()
  await expect.poll(async()=>page.evaluate(()=>Boolean(JSON.parse(localStorage.getItem('devacademy.progress')??'{}').lessons?.f01))).toBe(true)
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('devacademy.progress')??'{}').lessons?.api01)).toBeUndefined()
 })
