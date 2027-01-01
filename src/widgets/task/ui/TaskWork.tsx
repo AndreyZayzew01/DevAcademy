@@ -111,6 +111,12 @@ export function TaskWork({ task }: { task: Task }) {
         </div>
       </div>
       {task.learning&&<div className="study-muted"><p>Режим: {practiceModeLabels[task.learning.mode]}</p><p>Проверяемые навыки: {task.learning.skills.map(skill=>skillLabels[skill]??skill).join(' · ')}</p>{task.learning.technologies.length>0&&<p>Технологии: {task.learning.technologies.join(' · ')}</p>}</div>}
+      {task.preparation && (
+        <details className="lesson-toc">
+          <summary>{task.preparation.title}</summary>
+          <Markdown value={task.preparation.markdown} />
+        </details>
+      )}
       {editingDescription ? (
         <TaskDescriptionEditor taskId={task.id} original={description ?? task.prompt}
           previous={description} onCancel={() => setEditingDescription(false)}

@@ -39,6 +39,7 @@ export interface Lesson {
 }
 
 export interface Task {
+  preparation?: {title: string; markdown: string}
   practice?: {number: number; time: string; followUp?: string}
   knowledgeIds?: string[]
   learning?: TaskLearning
