@@ -14,6 +14,6 @@ const cases: Exercise[]=[
 ]
 export const f13Tasks=makeTasks('f13','exploratory-evidence', cases).map(task =>
   task.id === 'f13-v2-live-journal'
-    ? {...task, preparation: {title: 'JSON — формат хранения и передачи данных · 5–7 минут', markdown: jsonGuide}}
+    ? {...task, preparation: {title: 'JSON — формат хранения и передачи данных · 5–7 минут', markdown: jsonGuide.replace(/\r\n?/g, '\n')}}
     : task
 )
