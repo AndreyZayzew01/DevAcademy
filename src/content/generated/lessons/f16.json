@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f16-v2-example-1",
-          "title": "Два рода риска",
+          "title": "Основные этапы риск-ориентированного тестирования",
           "sectionFile": "expanded/m01/f16/examples.md"
         },
         {
           "id": "f16-v2-example-2",
-          "title": "Порядковый score",
+          "title": "Реестр рисков — Risk Register",
           "sectionFile": "expanded/m01/f16/examples.md"
         },
         {
           "id": "f16-v2-example-3",
-          "title": "Бюджет проверки",
+          "title": "Риск двойного перевода",
           "sectionFile": "expanded/m01/f16/examples.md"
         },
         {
           "id": "f16-v2-example-4",
-          "title": "Количественная модель",
+          "title": "Как распределить время, если до релиза осталось 30 минут",
           "sectionFile": "expanded/m01/f16/examples.md"
         },
         {
           "id": "f16-v2-example-5",
-          "title": "Проверка защиты",
+          "title": "Что делать, если на пятой минуте обнаружено двойное списание?",
           "sectionFile": "expanded/m01/f16/examples.md"
         }
       ],

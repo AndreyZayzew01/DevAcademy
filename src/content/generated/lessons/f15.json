@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f15-v2-example-1",
-          "title": "Редкий необратимый ущерб",
+          "title": "Высокий Severity и высокий Priority",
           "sectionFile": "expanded/m01/f15/examples.md"
         },
         {
           "id": "f15-v2-example-2",
-          "title": "Недоступный обход",
+          "title": "Высокий Severity и низкий Priority",
           "sectionFile": "expanded/m01/f15/examples.md"
         },
         {
           "id": "f15-v2-example-3",
-          "title": "Разные знаменатели",
+          "title": "Низкий Severity и высокий Priority",
           "sectionFile": "expanded/m01/f15/examples.md"
         },
         {
           "id": "f15-v2-example-4",
-          "title": "Новые последствия",
+          "title": "Низкий Severity и низкий Priority",
           "sectionFile": "expanded/m01/f15/examples.md"
         },
         {
           "id": "f15-v2-example-5",
-          "title": "Риск исправления",
+          "title": "Кто определяет Severity и Priority",
           "sectionFile": "expanded/m01/f15/examples.md"
         }
       ],

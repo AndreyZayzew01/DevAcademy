@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f17-v2-example-1",
-          "title": "Граница mock",
+          "title": "Ручное тестирование",
           "sectionFile": "expanded/m01/f17/examples.md"
         },
         {
           "id": "f17-v2-example-2",
-          "title": "Отрицательная экономия",
+          "title": "Модульный автотест на Jest",
           "sectionFile": "expanded/m01/f17/examples.md"
         },
         {
           "id": "f17-v2-example-3",
-          "title": "Контрольный дефект",
+          "title": "Автоматизированная проверка API",
           "sectionFile": "expanded/m01/f17/examples.md"
         },
         {
           "id": "f17-v2-example-4",
-          "title": "Общие данные",
+          "title": "Браузерный автотест на Playwright",
           "sectionFile": "expanded/m01/f17/examples.md"
         },
         {
           "id": "f17-v2-example-5",
-          "title": "Первые отказы",
+          "title": "Когда автоматизация окупается",
           "sectionFile": "expanded/m01/f17/examples.md"
         }
       ],
