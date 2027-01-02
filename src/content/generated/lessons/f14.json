@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f14-v2-example-1",
-          "title": "Поставка исправления",
+          "title": "Исследование проблемы",
           "sectionFile": "expanded/m01/f14/examples.md"
         },
         {
           "id": "f14-v2-example-2",
-          "title": "Различение дубликатов",
+          "title": "Регистрация баг-репорта",
           "sectionFile": "expanded/m01/f14/examples.md"
         },
         {
           "id": "f14-v2-example-3",
-          "title": "Старый профиль",
+          "title": "От рассмотрения до исправления",
           "sectionFile": "expanded/m01/f14/examples.md"
         },
         {
           "id": "f14-v2-example-4",
-          "title": "Решение без ремонта",
+          "title": "От Fixed до готовности к проверке",
           "sectionFile": "expanded/m01/f14/examples.md"
         },
         {
           "id": "f14-v2-example-5",
-          "title": "Возврат в новой версии",
+          "title": "Проверка и закрытие",
           "sectionFile": "expanded/m01/f14/examples.md"
         }
       ],

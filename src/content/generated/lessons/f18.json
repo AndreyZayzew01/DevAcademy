@@ -40,27 +40,27 @@
       "workedExamples": [
         {
           "id": "f18-v2-example-1",
-          "title": "Процент от выполненных",
+          "title": "Высокий Pass Rate, но выпуск запрещён",
           "sectionFile": "expanded/m01/f18/examples.md"
         },
         {
           "id": "f18-v2-example-2",
-          "title": "Нулевой знаменатель",
+          "title": "Успешных проверок меньше, но выпуск возможен",
           "sectionFile": "expanded/m01/f18/examples.md"
         },
         {
           "id": "f18-v2-example-3",
-          "title": "Повторы",
+          "title": "Заблокировано тестирование оплаты",
           "sectionFile": "expanded/m01/f18/examples.md"
         },
         {
           "id": "f18-v2-example-4",
-          "title": "Актуальность требований",
+          "title": "Возможен ограниченный выпуск",
           "sectionFile": "expanded/m01/f18/examples.md"
         },
         {
           "id": "f18-v2-example-5",
-          "title": "Ограниченный выпуск",
+          "title": "Что такое итоговый отчёт о тестировании",
           "sectionFile": "expanded/m01/f18/examples.md"
         }
       ],
